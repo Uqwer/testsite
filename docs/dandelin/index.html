@@ -4,8 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dandelin'sche Kugeln</title>
+<link rel="canonical" href="https://math.grazer.net/dandelin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="math.grazer.net">
+<meta property="og:locale" content="de_AT">
+<meta property="og:title" content="Dandelin&#x27;sche Kugeln in 3D">
+<meta property="og:description" content="Kreis, Ellipse, Parabel und Hyperbel als Schnitt von Ebene und Doppelkegel – zum Drehen, mit live gemessenen Abständen zu Brennpunkten und Leitlinien.">
+<meta property="og:url" content="https://math.grazer.net/dandelin/">
+<meta property="og:image" content="https://math.grazer.net/og/dandelin.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Interaktive 3D-Ansicht der Dandelin'schen Kugeln: Ein Doppelkegel wird von einer Ebene geschnitten, und Kreis, Ellipse, Parabel oder Hyperbel entstehen. Mit Reglern stellt man Öffnungswinkel, Neigung und Abstand der Ebene sowie einen Punkt P ein und sieht die Brennpunkt- und Leitlinienabstände live. Schwarzer Hintergrund, leuchtende Farben, im Stil einer Manim-Animation zu Kegelschnitten.">
+<meta name="description" content="Dandelin'sche Kugeln in 3D: Kreis, Ellipse, Parabel und Hyperbel als Schnitt von Ebene und Doppelkegel, mit live gemessenen Abständen zu Brennpunkten und Leitlinien.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M7 40C17 6 26 8 32 32S47 58 57 22' fill='none' stroke='%2358C4DD' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='6.5' fill='%23F7D96F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#000;--panel:#0b0b0d;--line:#26262b;--ink:#f2f2f2;--mute:#a8a8b0;--f1:#FFB000;--f2:#3FA9F5;--con:#FF4F6D;--dir:#7CE07C;--pl:#2bb3a3}
@@ -19,7 +34,8 @@ button,input{font:inherit;color:inherit}
 <body>
 <style>
 .app{display:grid;grid-template-columns:minmax(0,1fr) 370px;height:100vh;height:100dvh}
-#stage{position:relative;overflow:hidden;background:#000}
+#stage{position:relative;overflow:hidden;background:#000;container-type:inline-size}
+@container (max-width:760px){#stage #hud{top:auto;bottom:12px;right:12px;font-size:15px}#stage #hint{display:none}}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none}
 #head{position:absolute;left:22px;top:16px;pointer-events:none}
 #head h1{margin:0;font-size:clamp(32px,4vw,48px);line-height:1.05;font-weight:700}
@@ -41,6 +57,7 @@ button,input{font:inherit;color:inherit}
 
 <style>
 #panel{background:var(--panel);border-left:1px solid var(--line);padding:20px 20px 28px;overflow-y:auto}
+.home{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;margin:0 0 16px;border:1px solid var(--line);border-radius:8px;color:#d8d8de;text-decoration:none;font-size:14.5px}.home:hover{background:#141418}
 #panel h2{font-size:15px;font-weight:500;color:var(--mute);margin:22px 0 10px}
 #panel h2:first-child{margin-top:0}
 .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -63,6 +80,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--con);margin:2px 0 0}
 .bar{display:flex;gap:8px;margin-top:14px}
 </style>
 <aside id="panel">
+  <a class="home" href="../">← math.grazer.net</a>
   <h2>Kegelschnitt</h2>
   <div class="seg" id="presets">
     <button data-k="Kreis">Kreis</button><button data-k="Ellipse">Ellipse</button><button data-k="Parabel">Parabel</button><button data-k="Hyperbel">Hyperbel</button>
