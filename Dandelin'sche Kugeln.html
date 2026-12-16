@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dandelin'sche Kugeln</title>
+<meta name="claude:search" content="Interaktive 3D-Ansicht der Dandelin'schen Kugeln: Ein Doppelkegel wird von einer Ebene geschnitten, und Kreis, Ellipse, Parabel oder Hyperbel entstehen. Mit Reglern stellt man Öffnungswinkel, Neigung und Abstand der Ebene sowie einen Punkt P ein und sieht die Brennpunkt- und Leitlinienabstände live. Schwarzer Hintergrund, leuchtende Farben, im Stil einer Manim-Animation zu Kegelschnitten.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#0b0b0d;--line:#26262b;--ink:#f2f2f2;--mute:#a8a8b0;--f1:#FFB000;--f2:#3FA9F5;--con:#FF4F6D;--dir:#7CE07C;--pl:#2bb3a3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--f2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr) 370px;height:100vh;height:100dvh}
+#stage{position:relative;overflow:hidden;background:#000}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#head{position:absolute;left:22px;top:16px;pointer-events:none}
+#head h1{margin:0;font-size:clamp(32px,4vw,48px);line-height:1.05;font-weight:700}
+#head p{margin:6px 0 0;color:var(--mute);font-size:16px}
+#hud{position:absolute;right:16px;top:16px;background:rgba(0,0,0,.62);padding:10px 14px;border-radius:6px;font-size:17px;line-height:1.6;font-variant-numeric:tabular-nums;pointer-events:none;max-width:calc(100% - 32px)}
+#hud div{white-space:nowrap}
+#labels{position:absolute;inset:0;pointer-events:none}
+#labels span{position:absolute;transform:translate(-50%,-50%);font-weight:500;font-size:16px;text-shadow:0 0 4px #000,0 0 4px #000;white-space:nowrap}
+#hint{position:absolute;left:22px;bottom:14px;color:#77777f;font-size:13px;pointer-events:none}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr);height:auto}#stage{height:66vh;height:66dvh}#hud{top:auto;bottom:12px;right:12px;font-size:14px;padding:8px 10px}#head{left:14px;top:12px}#head p{font-size:14px}#hint{display:none}}
+</style>
+<main class="app">
+<section id="stage" aria-label="3D-Ansicht">
+  <div id="labels"></div>
+  <div id="head"><h1 id="tname">Ellipse</h1><p id="tsub">Ebene flacher geneigt als die Mantellinien</p></div>
+  <div id="hud"></div>
+  <div id="hint">Ziehen: drehen · Scrollen/Pinch: zoomen · Rechtsklick: verschieben</div>
+</section>
+
+<style>
+#panel{background:var(--panel);border-left:1px solid var(--line);padding:20px 20px 28px;overflow-y:auto}
+#panel h2{font-size:15px;font-weight:500;color:var(--mute);margin:22px 0 10px}
+#panel h2:first-child{margin-top:0}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.seg button{min-height:44px;border:1px solid var(--line);background:#141418;border-radius:6px;cursor:pointer;font-size:15px}
+.seg button.on{background:var(--con);border-color:var(--con);color:#000;font-weight:700}
+.row{margin:0 0 14px}
+.row label{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.row output{font-variant-numeric:tabular-nums;color:var(--mute)}
+input[type=range]{width:100%;height:32px;accent-color:var(--con);margin:2px 0 0}
+.prow{display:flex;gap:10px;align-items:center}
+.prow input{flex:1}
+.btn{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);background:#141418;border-radius:6px;cursor:pointer}
+.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+.tg label{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;cursor:pointer}
+.tg input{width:20px;height:20px;accent-color:var(--con)}
+#info{font-size:15.5px;color:#d8d8de;margin:0}
+#info b{font-weight:500}
+.k1{color:var(--f1)}.k2{color:var(--f2)}.kd{color:var(--dir)}.kc{color:var(--con)}
+#note{font-size:13px;color:#8a8a92;margin:10px 0 0}
+.bar{display:flex;gap:8px;margin-top:14px}
+</style>
+<aside id="panel">
+  <h2>Kegelschnitt</h2>
+  <div class="seg" id="presets">
+    <button data-k="Kreis">Kreis</button><button data-k="Ellipse">Ellipse</button><button data-k="Parabel">Parabel</button><button data-k="Hyperbel">Hyperbel</button>
+  </div>
+
+  <h2>Geometrie</h2>
+  <div class="row"><label for="alpha">Halber Öffnungswinkel α <output id="oalpha"></output></label><input type="range" id="alpha" min="15" max="40" step="0.5"></div>
+  <div class="row"><label for="phi">Neigung der Ebene φ <output id="ophi"></output></label><input type="range" id="phi" min="0" max="90" step="0.5"></div>
+  <div class="row"><label for="dd">Abstand der Ebene zur Spitze d <output id="odd"></output></label><input type="range" id="dd" min="0.3" max="1.6" step="0.02"></div>
+
+  <h2>Punkt P auf der Kurve</h2>
+  <div class="prow"><button class="btn" id="play" aria-label="Pause">❚❚</button><input type="range" id="pu" min="0" max="1" step="0.001" aria-label="Position von P"></div>
+
+  <h2>Anzeigen</h2>
+  <div class="tg">
+    <label><input type="checkbox" id="scone" checked>Kegel</label>
+    <label><input type="checkbox" id="splane" checked>Ebene</label>
+    <label><input type="checkbox" id="ssph" checked>Kugeln</label>
+    <label><input type="checkbox" id="sdir">Leitlinien</label>
+    <label><input type="checkbox" id="sgen" checked>Mantellinie</label>
+    <label><input type="checkbox" id="srot" checked>Kamera dreht</label>
+  </div>
+  <div class="bar"><button class="btn" id="cam">Ansicht zurücksetzen</button></div>
+
+  <h2>Warum das gilt</h2>
+  <p id="info"></p>
+  <p id="note"></p>
+</aside>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const V=THREE.Vector3, H=3.6, rad=x=>x*Math.PI/180;
+const COL={f1:0xFFB000,f2:0x3FA9F5,con:0xFF4F6D,dir:0x7CE07C,pl:0x2bb3a3,grey:0xbbbbbb};
+const CSS={f1:'#FFB000',f2:'#3FA9F5',con:'#FF4F6D',dir:'#7CE07C',w:'#f2f2f2',g:'#a8a8b0'};
+const PRE={Kreis:{phi:0,d:1.2},Ellipse:{phi:45,d:0.5},Parabel:{phi:null,d:1.2},Hyperbel:{phi:90,d:0.7}};
+const SUB={Kreis:'Schnittebene senkrecht zur Kegelachse',Ellipse:'Ebene flacher geneigt als die Mantellinien',Parabel:'Ebene parallel zu einer Mantellinie',Hyperbel:'Ebene schneidet beide Kegelhälften'};
+const S={alpha:30,phi:45,d:0.5,u:0.1,play:true,preset:'Ellipse'};
+const $=id=>document.getElementById(id);
+const f2=x=>x.toFixed(2).replace('.',',');
+
+/* ---------- Renderer / Szene ---------- */
+const stage=$('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setClearColor(0x000000);
+stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(38,1,0.1,200);
+camera.up.set(0,0,1);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.autoRotateSpeed=0.8;controls.autoRotate=true;
+function resetCam(){const t=cls()==='Hyperbel'?0:1.5;const r=(cls()==='Hyperbel'?15:10.5)*(camera.aspect<1?1.15:1);
+  camera.position.set(r*.914*.643,-r*.914*.766,t+r*.40);controls.target.set(0,0,t);controls.update();}
+scene.add(new THREE.AmbientLight(0xffffff,0.55));
+const dl=new THREE.DirectionalLight(0xffffff,0.8);dl.position.set(4,-6,9);scene.add(dl);
+const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();});
+ro.observe(stage);
+
+/* ---------- Mathematik ---------- */
+function cls(){const p=S.phi,b=90-S.alpha;if(p<0.01)return'Kreis';if(Math.abs(p-b)<1e-6)return'Parabel';return p<b?'Ellipse':'Hyperbel';}
+let G;
+function compute(){
+  const a=rad(S.alpha),TA=Math.tan(a),SA=Math.sin(a),CA=Math.cos(a),phi=rad(S.phi),d=S.d;
+  const n=new V(-Math.sin(phi),0,Math.cos(phi));
+  const sph=[];
+  for(const sz of[1,-1])for(const sg of[1,-1]){
+    const den=Math.cos(phi)-sg*sz*SA;if(Math.abs(den)<1e-9)continue;
+    const z0=d/den;if(Math.sign(z0)!==sz)continue;
+    if(sph.some(s=>Math.abs(s.z0-z0)<1e-9))continue;
+    const C=new V(0,0,z0),r=Math.abs(z0)*SA,F=C.clone().sub(n.clone().multiplyScalar(n.dot(C)-d));
+    const zt=z0*CA*CA;
+    sph.push({z0,C,r,F,zt,rho:Math.abs(zt)*TA,xd:Math.sin(phi)>1e-6?(Math.cos(phi)*zt-d)/Math.sin(phi):null});
+  }
+  sph.sort((p,q)=>q.z0-p.z0);
+  const pt=th=>{const u=new V(TA*Math.cos(th),TA*Math.sin(th),1),den=n.dot(u);if(Math.abs(den)<1e-6)return null;return u.multiplyScalar(d/den);};
+  function runs(zmax){
+    const N=1440,out=[];let cur=null;
+    for(let k=0;k<N;k++){const th=2*Math.PI*k/N,p=pt(th),ok=p&&Math.abs(p.z)<=zmax,s=p?Math.sign(p.z):0;
+      if(ok&&cur&&cur.s===s&&cur.end===k-1){cur.th.push(th);cur.end=k;}
+      else if(ok){cur={s,start:k,end:k,th:[th]};out.push(cur);} }
+    if(out.length>1){const f=out[0],l=out[out.length-1];if(f.start===0&&l.end===N-1&&f.s===l.s){l.th=l.th.concat(f.th.map(t=>t+2*Math.PI));out.shift();}}
+    const closed=out.length===1&&out[0].th.length===N;
+    return {closed,list:out.map(o=>o.th)};
+  }
+  G={TA,SA,CA,phi,d,n,sph,pt,draw:runs(H),move:runs(0.9*H),type:cls()};
+}
+function pAt(u){
+  const m=G.move;if(!m.list.length)return null;
+  if(m.closed)return G.pt(u*2*Math.PI);
+  const tot=m.list.reduce((s,l)=>s+l.length-1,0);let x=u*tot;
+  for(const l of m.list){const L=l.length-1;if(x<=L||l===m.list[m.list.length-1]){const i=Math.min(Math.floor(x),L-1),f=Math.min(x-i,1);return G.pt(l[i]+(l[i+1]-l[i])*f);}x-=L;}
+}
+
+/* ---------- Bausteine ---------- */
+let stat=new THREE.Group();scene.add(stat);
+const dyn=new THREE.Group();scene.add(dyn);
+const lineMat=(c,o)=>new THREE.LineBasicMaterial({color:c,transparent:true,opacity:o});
+function dashTex(){const c=document.createElement('canvas');c.width=4;c.height=32;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,4,18);
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;}
+const cyl=new THREE.CylinderGeometry(1,1,1,8,1,true);cyl.translate(0,.5,0);
+function seg(color,dashed,w=0.022){
+  const mat=new THREE.MeshBasicMaterial({color});
+  if(dashed){mat.map=dashTex();mat.alphaTest=.5;mat.side=THREE.DoubleSide;}
+  const m=new THREE.Mesh(cyl,mat);m.renderOrder=5;dyn.add(m);
+  m.set=(a,b)=>{const dir=b.clone().sub(a),L=dir.length();m.visible=L>1e-4;if(!m.visible)return;
+    m.position.copy(a);m.quaternion.setFromUnitVectors(new V(0,1,0),dir.normalize());m.scale.set(w,L,w);
+    if(dashed)mat.map.repeat.set(1,L/0.2);};
+  return m;}
+const dotG=new THREE.SphereGeometry(1,16,12);
+function dot(color,r=.065,par=dyn){const m=new THREE.Mesh(dotG,new THREE.MeshBasicMaterial({color}));m.scale.setScalar(r);m.renderOrder=6;par.add(m);return m;}
+
+/* Labels */
+const labLayer=$('labels');const labs=[];
+function label(text,color){const e=document.createElement('span');e.textContent=text;e.style.color=color;labLayer.append(e);const L={e,p:new V(),on:true};labs.push(L);return L;}
+function placeLabels(){const w=stage.clientWidth,h=stage.clientHeight,v=new V();
+  for(const L of labs){if(!L.on){L.e.style.display='none';continue;}v.copy(L.p).project(camera);
+    if(v.z>1){L.e.style.display='none';continue;}L.e.style.display='';L.e.style.left=((v.x+1)/2*w)+'px';L.e.style.top=((1-v.y)/2*h)+'px';}}
+
+/* ---------- statische Objekte neu bauen ---------- */
+let parts={};
+function clearGroup(g){g.traverse(o=>{if(o.geometry&&o.geometry!==cyl&&o.geometry!==dotG)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{m.map&&m.map.dispose();m.dispose();});}});}
+function buildStatic(){
+  clearGroup(stat);scene.remove(stat);stat=new THREE.Group();scene.add(stat);
+  const {TA,phi,d,n,sph}=G,both=G.type==='Hyperbel',R=H*TA;
+  // Kegel
+  const cone=new THREE.Group();
+  const cm=new THREE.MeshBasicMaterial({color:0x9a9aa2,transparent:true,opacity:.07,side:THREE.DoubleSide,depthWrite:false});
+  const up=new THREE.CylinderGeometry(R,0,H,64,1,true);up.rotateX(Math.PI/2);up.translate(0,0,H/2);cone.add(new THREE.Mesh(up,cm));
+  const lo=new THREE.CylinderGeometry(0,R,H,64,1,true);lo.rotateX(Math.PI/2);lo.translate(0,0,-H/2);cone.add(new THREE.Mesh(lo,cm));
+  const pts=[];
+  for(let k=0;k<36;k++){const t=k/36*2*Math.PI,c=Math.cos(t)*TA,s=Math.sin(t)*TA;pts.push(new V(-H*c,-H*s,-H),new V(H*c,H*s,H));}
+  for(const z of[-H,-H*.75,-H*.5,-H*.25,H*.25,H*.5,H*.75,H])for(let k=0;k<64;k++){const r=Math.abs(z)*TA,a1=k/64*2*Math.PI,a2=(k+1)/64*2*Math.PI;pts.push(new V(r*Math.cos(a1),r*Math.sin(a1),z),new V(r*Math.cos(a2),r*Math.sin(a2),z));}
+  cone.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),lineMat(0xcfcfd6,.22)));
+  const ax=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new V(0,0,-H-.4),new V(0,0,H+.4)]),new THREE.LineDashedMaterial({color:0x888888,dashSize:.12,gapSize:.1}));ax.computeLineDistances();cone.add(ax);
+  stat.add(cone);parts.cone=cone;
+  // Ebene
+  const plane=new THREE.Group();const a=S.phi>55?4.6:3.4,b=3;
+  const e1=new V(Math.cos(phi),0,Math.sin(phi)),e2=new V(0,1,0);
+  const M=new THREE.Matrix4().makeBasis(e1,e2,n.clone());M.setPosition(n.clone().multiplyScalar(d));
+  plane.matrixAutoUpdate=false;plane.matrix.copy(M);
+  plane.add(new THREE.Mesh(new THREE.PlaneGeometry(2*a,2*b),new THREE.MeshBasicMaterial({color:COL.pl,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false})));
+  const gp=[];for(let i=-a;i<=a+1e-6;i+=a/6)gp.push(new V(i,-b,0),new V(i,b,0));for(let j=-b;j<=b+1e-6;j+=b/5)gp.push(new V(-a,j,0),new V(a,j,0));
+  plane.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(gp),lineMat(0x5fe0d0,.4)));
+  stat.add(plane);parts.plane=plane;
+  // Kegelschnitt
+  for(const l of G.draw.list){const ps=l.map(G.pt);const closed=G.draw.closed;
+    const curve=new THREE.CatmullRomCurve3(ps,closed);const tg=new THREE.TubeGeometry(curve,Math.max(ps.length,64),.03,8,closed);
+    const m=new THREE.Mesh(tg,new THREE.MeshBasicMaterial({color:COL.con}));m.renderOrder=4;stat.add(m);}
+  // Kugeln, Berührkreise, Brennpunkte, Leitlinien
+  parts.sph=new THREE.Group();parts.dir=new THREE.Group();stat.add(parts.sph,parts.dir);
+  const cols=[COL.f1,COL.f2];
+  sph.forEach((s,i)=>{const far=Math.abs(s.z0)>3*H;s.far=far;if(far)return;
+    const g=new THREE.Mesh(new THREE.SphereGeometry(s.r,48,32),new THREE.MeshPhongMaterial({color:cols[i],transparent:true,opacity:.3,depthWrite:false,shininess:40}));
+    g.position.copy(s.C);parts.sph.add(g);
+    const tor=new THREE.Mesh(new THREE.TorusGeometry(s.rho,.022,8,120),new THREE.MeshBasicMaterial({color:cols[i]}));tor.position.z=s.zt;stat.add(tor);
+    dot(cols[i],.07,stat).position.copy(s.F);
+    if(s.xd!==null){const dm=new THREE.Mesh(cyl,new THREE.MeshBasicMaterial({color:COL.dir,transparent:true,opacity:.9}));
+      dm.position.set(s.xd,-3.6,s.zt);dm.scale.set(.018,7.2,.018);parts.dir.add(dm);}
+  });
+  applyVis();
+}
+
+/* ---------- dynamische Objekte ---------- */
+const D={pf:[seg(COL.f1),seg(COL.f2)],pt:[seg(COL.f1,true),seg(COL.f2,true)],pd:[seg(COL.dir),seg(COL.dir)],
+  td:[dot(COL.f1,.055),dot(COL.f2,.055)],dd:[dot(COL.dir,.055),dot(COL.dir,.055)],P:dot(0xffffff,.08)};
+const gen=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new V(),new V()]),lineMat(0xdddddd,.55));dyn.add(gen);
+const LB={P:label('P',CSS.w),F:[label('F1',CSS.f1),label('F2',CSS.f2)],T:[label('T1',CSS.f1),label('T2',CSS.f2)],D:[label('D1',CSS.dir),label('D2',CSS.dir)],L:label('Leitlinie',CSS.dir)};
+
+function vis(){return{cone:$('scone').checked,plane:$('splane').checked,sph:$('ssph').checked,dir:$('sdir').checked||G.type==='Parabel',gen:$('sgen').checked};}
+function applyVis(){const v=vis();parts.cone.visible=v.cone;parts.plane.visible=v.plane;parts.sph.visible=v.sph;parts.dir.visible=v.dir;}
+
+function updateDyn(){
+  const P=pAt(S.u),v=vis(),sp=G.sph,type=G.type;const one=sp.length===1,coin=type==='Kreis';
+  const dist=(a,b)=>a.distanceTo(b);
+  for(const k of['pf','pt','pd','td','dd'])D[k].forEach(m=>m.visible=false);
+  labs.forEach(L=>L.on=false);
+  if(!P){$('hud').innerHTML='';return;}
+  D.P.position.copy(P);LB.P.p.copy(P).add(new V(0,0,.32));LB.P.on=true;
+  const T=s=>P.clone().multiplyScalar(s.zt/P.z);
+  const data=sp.map((s,i)=>{const t=T(s);const o={s,t,pf:dist(P,s.F),pt:dist(P,t)};
+    if(s.xd!==null){o.D=new V(s.xd,P.y,s.zt);o.pd=dist(P,o.D);}return o;});
+  data.forEach((o,i)=>{if(o.s.far)return;
+    D.pf[i].set(P,o.s.F);D.pt[i].set(P,o.t);D.td[i].position.copy(o.t);D.td[i].visible=true;
+    const nm=coin?'M':one?'F':'F'+(i+1);if(!(coin&&i===1)){LB.F[i].e.textContent=nm;LB.F[i].e.style.color=coin?CSS.w:i?CSS.f2:CSS.f1;LB.F[i].p.copy(o.s.F).add(new V(.18,.18,.25));LB.F[i].on=true;}
+    LB.T[i].e.textContent=one?'T':'T'+(i+1);LB.T[i].p.copy(o.t).add(new V(0,0,-.3));LB.T[i].on=true;
+    if(v.dir&&o.D){D.pd[i].set(P,o.D);D.dd[i].position.copy(o.D);D.dd[i].visible=true;LB.D[i].e.textContent=one?'D':'D'+(i+1);LB.D[i].p.copy(o.D).add(new V(0,0,-.3));LB.D[i].on=true;}
+  });
+  if(v.dir&&sp[0]&&sp[0].xd!==null&&!sp[0].far){LB.L.p.set(sp[0].xd,3.9,sp[0].zt+.2);LB.L.on=true;}
+  // Mantellinie durch P und die Spitze
+  const ends=[P,new V()].concat(data.filter(o=>!o.s.far).map(o=>o.t));ends.sort((a,b)=>a.z-b.z);
+  gen.geometry.setFromPoints([ends[0],ends[ends.length-1]]);gen.visible=v.gen;
+  // HUD
+  const L=[],c=(t,col)=>L.push(`<div style="color:${col}">${t}</div>`);
+  const e=Math.sin(G.phi)/G.CA;
+  if(coin){c(`|PM| = |PT1| = |PT2| = ${f2(data[0].pf)}`,CSS.w);c(`Radius r = ${f2(sp[0].F.z*G.TA)} (konstant)`,CSS.g);}
+  else if(one){const o=data[0];c(`|PF| = ${f2(o.pf)}`,CSS.f1);c(`|PT| = ${f2(o.pt)}`,CSS.f1);c(`|PD| = ${f2(o.pd)} (Abstand zur Leitlinie)`,CSS.dir);c('⇒ |PF| = |PD|,  e = 1',CSS.w);}
+  else{const[a,b]=data;c(`|PF1| = |PT1| = ${f2(a.pf)}`,CSS.f1);c(`|PF2| = |PT2| = ${f2(b.pf)}`,CSS.f2);
+    if(type==='Ellipse')c(`|PF1| + |PF2| = ${f2(a.pf+b.pf)}`,CSS.w);else c(`| |PF1| − |PF2| | = ${f2(Math.abs(a.pf-b.pf))}`,CSS.w);
+    c(`|T1T2| = ${f2(dist(a.t,b.t))} (konstant)`,CSS.g);
+    if(v.dir){c(`|PF1| / |PD1| = ${f2(a.pf/a.pd)}`,CSS.dir);c(`e = sin φ / cos α = ${f2(e)}`,CSS.dir);}}
+  $('hud').innerHTML=L.join('');
+}
+
+/* ---------- UI ---------- */
+const INFO={
+ Kreis:'Die Ebene steht senkrecht zur Kegelachse. Beide Kugeln berühren sie im selben Punkt <b>M</b>. Von P aus sind |PM|, |PT1| und |PT2| Tangentenabschnitte an die Kugeln, also gleich lang – und das ist für jeden Punkt der Radius.',
+ Ellipse:'Von P aus sind <b class="k1">|PF1|</b> und <b class="k1">|PT1|</b> zwei Tangentenabschnitte an dieselbe Kugel, also gleich lang; genauso <b class="k2">|PF2| = |PT2|</b>. P liegt auf der Mantellinie zwischen den Berührkreisen, daher ist |PF1| + |PF2| = |PT1| + |PT2| = |T1T2| – der Abstand der beiden Kreise entlang der Mantellinie, für jeden Punkt gleich.',
+ Parabel:'Die Ebene ist parallel zu einer Mantellinie, deshalb passt nur eine Kugel hinein. Wieder ist <b class="k1">|PF| = |PT|</b>. Die <b class="kd">Leitlinie</b> ist der Schnitt der Ebene mit der Ebene des Berührkreises; weil die Ebene genauso steil ist wie die Mantellinie, ist |PT| = <b class="kd">|PD|</b>. Also hat jeder Punkt gleichen Abstand zu F und zur Leitlinie.',
+ Hyperbel:'Die Ebene trifft beide Kegelhälften, die Kugeln liegen auf verschiedenen Seiten der Spitze. Auch hier gilt <b class="k1">|PF1| = |PT1|</b> und <b class="k2">|PF2| = |PT2|</b>. Diesmal liegt P aber außerhalb der Strecke T1T2, also ist die <i>Differenz</i> konstant: ||PF1| − |PF2|| = |T1T2|.'};
+function syncUI(){
+  const t=G.type;$('tname').textContent=t;$('tsub').textContent=SUB[t];
+  $('oalpha').textContent=f2(S.alpha).replace(',00','')+'°';$('ophi').textContent=String(S.phi).replace('.',',')+'°'+(t==='Parabel'?' = 90° − α':'');$('odd').textContent=f2(S.d);
+  $('alpha').value=S.alpha;$('phi').value=S.phi;$('dd').value=S.d;
+  document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',b.dataset.k===t));
+  let note=t==='Parabel'?'Bei φ = 90° − α rastet der Regler auf die Parabel ein.':'';
+  if(G.sph.some(s=>s.far))note='Die zweite Kugel liegt sehr weit weg (fast eine Parabel) und wird nicht gezeichnet.';
+  $('info').innerHTML=INFO[t];$('note').textContent=note;
+}
+function rebuild(){compute();buildStatic();syncUI();updateDyn();}
+let lastType=null;
+function setParams(o){Object.assign(S,o);
+  if(S.preset==='Parabel'&&o.alpha!==undefined)S.phi=90-S.alpha;
+  const b=90-S.alpha;if(Math.abs(S.phi-b)<0.75){S.phi=b;}
+  rebuild();if(G.type!==lastType){const was=lastType;lastType=G.type;if(was&&((was==='Hyperbel')!==(G.type==='Hyperbel'))){const t=G.type==='Hyperbel'?0:1.5;controls.target.set(0,0,t);}}}
+document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,p=PRE[k];S.preset=k;
+  setParams({phi:p.phi===null?90-S.alpha:p.phi,d:p.d});S.u=G.move.closed?0:0.25;});
+$('alpha').oninput=e=>setParams({alpha:+e.target.value});
+$('phi').oninput=e=>{S.preset=null;setParams({phi:+e.target.value});};
+$('dd').oninput=e=>setParams({d:+e.target.value});
+$('pu').oninput=e=>{S.u=+e.target.value;setPlay(false);};
+function setPlay(p){S.play=p;$('play').textContent=p?'❚❚':'▶';$('play').setAttribute('aria-label',p?'Pause':'Abspielen');}
+$('play').onclick=()=>setPlay(!S.play);
+['scone','splane','ssph','sdir','sgen'].forEach(id=>$(id).onchange=()=>{applyVis();updateDyn();});
+$('srot').onchange=e=>controls.autoRotate=e.target.checked;
+$('cam').onclick=resetCam;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){controls.autoRotate=false;$('srot').checked=false;setPlay(false);}
+
+/* ---------- Loop ---------- */
+let last=performance.now(),dir=1;
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(S.play){if(G.move.closed){S.u=(S.u+dt*.07)%1;}else{S.u+=dir*dt*.08;if(S.u>1){S.u=1;dir=-1;}if(S.u<0){S.u=0;dir=1;}}$('pu').value=S.u;}
+  updateDyn();controls.update();renderer.render(scene,camera);placeLabels();requestAnimationFrame(loop);}
+setParams({});lastType=G.type;resetCam();setPlay(S.play);
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
