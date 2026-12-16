@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Analysis 1 – Mitschrift Grabner</title>
+<style>.home-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:9px;background:#000;color:#ece9e2;text-decoration:none;font:400 18px/1 KaTeX_Main,"Latin Modern Roman",Georgia,serif;white-space:nowrap;border:1px solid #2c2c33;box-shadow:0 2px 10px rgba(0,0,0,.18)}.home-btn b{color:#F7D96F;font-weight:400}.home-btn:hover{background:#1d1d22}.home-btn:focus-visible{outline:2px solid #F7D96F;outline-offset:2px}</style>
+<style>#side a.home-btn{display:inline-flex;color:#ece9e2;padding:0 15px;border-radius:9px;margin:0 6px 20px;font-size:18px}#side a.home-btn:hover{background:#1d1d22}.top .home-btn{min-height:40px;font-size:16.5px;padding:0 12px;box-shadow:none}.top .tt{flex:1;margin-left:12px;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:1060px){#side .home-btn{display:none}}@media(max-width:380px){.top .tt{display:none}}</style>
 <link rel="canonical" href="https://math.grazer.net/analysis-1/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="math.grazer.net">
@@ -61,9 +63,9 @@ html{scroll-padding-top:72px}
   #side{position:fixed;inset:56px auto 0 0;width:min(340px,88vw);height:auto;z-index:30;transform:translateX(-102%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.18)}
   #side.open{transform:none}}
 </style>
-<div class="top"><b>Analysis 1</b><button id="tocbtn" aria-expanded="false" aria-controls="side">Inhalt</button></div>
+<div class="top"><a class="home-btn" href="../" aria-label="Zur Startseite math.grazer.net">math<b>.</b>grazer<b>.</b>net</a><b class="tt">Analysis 1</b><button id="tocbtn" aria-expanded="false" aria-controls="side">Inhalt</button></div>
 <div class="layout">
-<nav id="side" aria-label="Inhaltsverzeichnis"><div class="sh">Inhaltsverzeichnis</div>
+<nav id="side" aria-label="Inhaltsverzeichnis"><a class="home-btn" href="../" aria-label="Zur Startseite math.grazer.net">math<b>.</b>grazer<b>.</b>net</a><div class="sh">Inhaltsverzeichnis</div>
 <ul>
 <li><a href="#zahlensystem-und-algebraische-grundlagen" id="toc-zahlensystem-und-algebraische-grundlagen"><span class="toc-section-number">1</span> Zahlensystem und algebraische Grundlagen</a>
 <ul>
@@ -148,7 +150,7 @@ html{scroll-padding-top:72px}
 <main>
 <style>
 .doc{max-width:790px;margin:0 auto;padding:40px 22px 120px}
-.crumbs{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:-14px 0 26px;font:500 15px "Fira Sans",sans-serif}.crumbs a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)}.crumbs a:hover{background:var(--side)}.crumbs span{display:flex;gap:8px}
+.crumbs{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin:-14px 0 26px;font:500 15px "Fira Sans",sans-serif}.crumbs a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)}.crumbs a:hover{background:var(--side)}.crumbs span{display:flex;gap:8px}
 .hero{padding:26px 0 30px;border-bottom:1px solid var(--line);margin-bottom:12px}
 .doc .hero h1{font-size:clamp(38px,6vw,52px);line-height:1.05;margin:0;border:0;padding:0}
 .hero .sub{font-size:24px;margin:6px 0 2px}
@@ -191,7 +193,7 @@ footer.end{margin-top:70px;padding-top:16px;border-top:1px solid var(--line);col
 </style>
 <article class="doc">
 <header class="hero">
-  <nav class="crumbs"><a href="../">← math.grazer.net</a><span><a href="../downloads/Analysis1-Skriptum.pdf" download>PDF ↓</a><a href="../downloads/Analysis1-LaTeX.zip" download>LaTeX (ZIP) ↓</a></span></nav>
+  <nav class="crumbs" aria-label="Downloads"><span><a href="../downloads/Analysis1-Skriptum.pdf" download>PDF ↓</a><a href="../downloads/Analysis1-LaTeX.zip" download>LaTeX (ZIP) ↓</a></span></nav>
   <h1>Analysis 1</h1>
   <p class="sub">Mitschrift Grabner</p>
   <p class="who">glegle · WiSe 2026</p>
@@ -5010,12 +5012,12 @@ body.vz-lock{overflow:hidden}
 /* ---------- Inhaltsverzeichnis ---------- */
 const side=document.getElementById('side'),btn=document.getElementById('tocbtn');
 btn.onclick=()=>{const o=side.classList.toggle('open');btn.setAttribute('aria-expanded',o);};
-const links=[...side.querySelectorAll('a')],byId=new Map(links.map(a=>[decodeURIComponent(a.getAttribute('href').slice(1)),a]));
+const links=[...side.querySelectorAll('a[href^="#"]')],byId=new Map(links.map(a=>[decodeURIComponent(a.getAttribute('href').slice(1)),a]));
 // Sprung, der auch bei noch nicht gezeichneten Abschnitten genau landet
 const go=(t,off)=>{const f=()=>window.scrollTo(0,t.getBoundingClientRect().top+scrollY-off);f();requestAnimationFrame(()=>{f();requestAnimationFrame(f);});};
 // Klick: direkt hinspringen, ohne dass sich etwas dazwischenschiebt
 let jumping=0;
-side.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();
+side.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();
   const t=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));if(!t)return;
   side.classList.remove('open');btn.setAttribute('aria-expanded',false);
   jumping=performance.now();mark(a);
