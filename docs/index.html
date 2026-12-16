@@ -36,7 +36,7 @@ button,input{font:inherit;color:inherit}
   <div id="labels"></div>
   <div id="head"><h1 id="tname">Ellipse</h1><p id="tsub">Ebene flacher geneigt als die Mantellinien</p></div>
   <div id="hud"></div>
-  <div id="hint">Ziehen: drehen · Scrollen/Pinch: zoomen · Rechtsklick: verschieben</div>
+  <div id="hint">Ziehen: drehen · Schwung geben: dreht weiter · Klick: stoppen · Scrollen: zoomen</div>
 </section>
 
 <style>
@@ -83,7 +83,6 @@ input[type=range]{width:100%;height:32px;accent-color:var(--con);margin:2px 0 0}
     <label><input type="checkbox" id="ssph" checked>Kugeln</label>
     <label><input type="checkbox" id="sdir">Leitlinien</label>
     <label><input type="checkbox" id="sgen" checked>Mantellinie</label>
-    <label><input type="checkbox" id="srot" checked>Kamera dreht</label>
   </div>
   <div class="bar"><button class="btn" id="cam">Ansicht zurücksetzen</button></div>
 
@@ -116,7 +115,22 @@ const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(38,1,0.1,200);
 camera.up.set(0,0,1);
 const controls=new THREE.OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;controls.autoRotateSpeed=0.8;controls.autoRotate=true;
+controls.enableDamping=false;controls.autoRotate=false;
+/* Schwung: nach dem Loslassen weiterdrehen, so schnell wie die Wischbewegung */
+const Z=new V(0,0,1);let spin=0,drag=false,smp=[];
+const azi=()=>{const o=camera.position.clone().sub(controls.target);return Math.atan2(o.y,o.x);};
+renderer.domElement.addEventListener('pointerdown',e=>{spin=0;if(e.button===0){drag=true;smp=[{t:performance.now(),a:azi()}];}});
+addEventListener('pointermove',()=>{if(drag){smp.push({t:performance.now(),a:azi()});if(smp.length>40)smp.shift();}});
+addEventListener('pointerup',()=>{if(!drag)return;drag=false;const now=performance.now();
+  const last=smp[smp.length-1];if(smp.length<2||now-last.t>150){spin=0;return;}
+  let ref=smp.find(s=>now-s.t<150);if(ref===last)ref=smp[smp.length-2];
+  let da=last.a-ref.a;da=Math.atan2(Math.sin(da),Math.cos(da));
+  const dt=(last.t-ref.t)/1000;spin=dt>0?da/dt:0;
+  if(Math.abs(spin)<0.15)spin=0;spin=Math.max(-6,Math.min(6,spin));});
+function applySpin(dt,now){
+  if(drag)return;
+  if(!spin)return;const o=camera.position.clone().sub(controls.target).applyAxisAngle(Z,spin*dt);
+  camera.position.copy(controls.target).add(o);}
 function resetCam(){const t=cls()==='Hyperbel'?0:1.5;const r=(cls()==='Hyperbel'?15:10.5)*(camera.aspect<1?1.15:1);
   camera.position.set(r*.914*.643,-r*.914*.766,t+r*.40);controls.target.set(0,0,t);controls.update();}
 scene.add(new THREE.AmbientLight(0xffffff,0.55));
@@ -299,15 +313,14 @@ $('pu').oninput=e=>{S.u=+e.target.value;setPlay(false);};
 function setPlay(p){S.play=p;$('play').textContent=p?'❚❚':'▶';$('play').setAttribute('aria-label',p?'Pause':'Abspielen');}
 $('play').onclick=()=>setPlay(!S.play);
 ['scone','splane','ssph','sdir','sgen'].forEach(id=>$(id).onchange=()=>{applyVis();updateDyn();});
-$('srot').onchange=e=>controls.autoRotate=e.target.checked;
-$('cam').onclick=resetCam;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){controls.autoRotate=false;$('srot').checked=false;setPlay(false);}
+$('cam').onclick=()=>{spin=0;resetCam();};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)setPlay(false);
 
 /* ---------- Loop ---------- */
 let last=performance.now(),dir=1;
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   if(S.play){if(G.move.closed){S.u=(S.u+dt*.07)%1;}else{S.u+=dir*dt*.08;if(S.u>1){S.u=1;dir=-1;}if(S.u<0){S.u=0;dir=1;}}$('pu').value=S.u;}
-  updateDyn();controls.update();renderer.render(scene,camera);placeLabels();requestAnimationFrame(loop);}
+  applySpin(dt,now);updateDyn();controls.update();renderer.render(scene,camera);placeLabels();requestAnimationFrame(loop);}
 setParams({});lastType=G.type;resetCam();setPlay(S.play);
 requestAnimationFrame(loop);
 }
