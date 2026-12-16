@@ -9,17 +9,17 @@
 <meta property="og:site_name" content="math.grazer.net">
 <meta property="og:locale" content="de_AT">
 <meta property="og:title" content="math.grazer.net – Mathematik, Schritt für Schritt">
-<meta property="og:description" content="Skripten zum Lesen im Browser, als PDF und LaTeX-Quellen – zuerst Analysis 1 – und interaktive Modelle wie die Dandelin&#x27;schen Kugeln in 3D.">
+<meta property="og:description" content="Skripten zum Lesen im Browser, als PDF und LaTeX-Quellen – zuerst Analysis 1 – interaktive Modelle wie die Dandelin&#x27;schen Kugeln in 3D und Videos zu den Übungsaufgaben.">
 <meta property="og:url" content="https://math.grazer.net/">
 <meta property="og:image" content="https://math.grazer.net/og/home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Startseite von math.grazer.net im Stil einer Manim-Animation: schwarzer Hintergrund, ein Koordinatengitter, auf dem sich Taylorpolynome an den Kosinus anschmiegen. Darunter die Einheiten mit dem Analysis-1-Skriptum (ansehen, PDF und LaTeX-Quellen herunterladen) und einer interaktiven 3D-Darstellung der Dandelin'schen Kugeln.">
-<meta name="description" content="Mathematik-Skripten zum Lesen im Browser, als PDF und LaTeX-Quellen – zuerst Analysis 1 (Mitschrift Grabner, WiSe 2026) – und interaktive Modelle wie die Dandelin'schen Kugeln in 3D.">
+<meta name="claude:search" content="Startseite von math.grazer.net im Stil einer Manim-Animation: schwarzer Hintergrund, ein Koordinatengitter, auf dem sich Taylorpolynome an den Kosinus anschmiegen. Darunter die Einheiten mit dem Analysis-1-Skriptum (ansehen, PDF und LaTeX-Quellen herunterladen) einer interaktiven 3D-Darstellung der Dandelin'schen Kugeln und Manim-Videos zu den Übungsblättern (Playlist Analysis 1).">
+<meta name="description" content="Mathematik-Skripten zum Lesen im Browser, als PDF und LaTeX-Quellen – zuerst Analysis 1 (Mitschrift Grabner, WiSe 2026) – interaktive Modelle wie die Dandelin'schen Kugeln in 3D und Videos zu den Übungsaufgaben.">
 <meta name="theme-color" content="#000000">
 <script>(function(){try{var t=localStorage.getItem('mgn-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<script>if(location.hash&&!["einheiten","modelle"].includes(location.hash.slice(1)))location.replace("analysis-1/"+location.hash)</script>
+<script>if(location.hash&&!["einheiten","modelle","videos"].includes(location.hash.slice(1)))location.replace("analysis-1/"+location.hash)</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M7 40C17 6 26 8 32 32S47 58 57 22' fill='none' stroke='%2358C4DD' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='6.5' fill='%23F7D96F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,6 +85,7 @@ a{color:var(--link)}
 @media(max-width:600px){.dd{position:static}.ddm{left:14px;right:14px;width:auto;top:66px}}
 @media(max-width:480px){.nav{padding:14px 14px}.nav .logo{font-size:18px}.ddb{padding:0 8px;font-size:15px}.menus .theme-btn{width:40px;height:40px}}
 @media(max-width:380px){.nav .logo{font-size:16px}.ddb span{display:none}.menus{gap:4px}}
+@media(max-width:560px){.nav{flex-wrap:wrap;row-gap:8px}.menus{width:100%}.menus .theme-btn{margin-left:auto}.ddm{top:calc(100% + 2px)}}
 </style>
 <header class="nav">
   <a class="logo cm" href="./">math<b>.</b>grazer<b>.</b>net</a>
@@ -93,6 +94,8 @@ a{color:var(--link)}
       <div class="ddm" id="m-units" hidden></div></div>
     <div class="dd"><button class="ddb" aria-expanded="false" aria-controls="m-models">Modelle <span aria-hidden="true">▾</span></button>
       <div class="ddm" id="m-models" hidden></div></div>
+    <div class="dd"><button class="ddb" aria-expanded="false" aria-controls="m-videos">Videos <span aria-hidden="true">▾</span></button>
+      <div class="ddm" id="m-videos" hidden></div></div>
     <button class="theme-btn" type="button" aria-label="Design wechseln" title="Design wechseln"><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.2 14.6A8.2 8.2 0 0 1 9.4 3.8a8.2 8.2 0 1 0 10.8 10.8z"/></svg></button>
   </nav>
 </header>
@@ -161,7 +164,7 @@ a{color:var(--link)}
   <p class="soon">Weitere Einheiten folgen im Laufe des Semesters.</p>
 </section>
 
-<section class="units" id="modelle" style="padding-bottom:70px">
+<section class="units" id="modelle">
   <h2 class="cm">Modelle</h2>
   <p class="sub">Interaktive Darstellungen zum Drehen, Verschieben und Ausprobieren. Jede öffnet sich als eigene Seite.</p>
   <div class="mgrid">
@@ -183,14 +186,43 @@ a{color:var(--link)}
   </div>
 </section>
 
+<style>
+.card.vid{display:flex;flex-direction:column;gap:12px}
+.card.vid .th{position:relative;display:block;border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
+.card.vid .th img{width:100%;height:100%;object-fit:cover;display:block}
+.card.vid .th .stack{position:absolute;right:0;top:0;bottom:0;width:34%;background:rgba(0,0,0,.72);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:15px}
+.card.vid .th .stack b{font:400 34px/1 KaTeX_Main,serif}
+.card.vid p{margin:0;color:var(--soft);font-size:16px}
+.card.vid .vl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.card.vid .vl li{border-bottom:1px solid var(--line)}
+.card.vid .vl a{display:flex;gap:12px;align-items:baseline;padding:10px 2px;color:var(--ink);text-decoration:none;font-size:16px}
+.card.vid .vl a:hover{color:var(--accent)}
+.card.vid .vl .t{color:var(--mute);font-size:14px;margin-left:auto;font-variant-numeric:tabular-nums}
+</style>
+<section class="units" id="videos" style="padding-bottom:70px">
+  <h2 class="cm">Videos</h2>
+  <p class="sub">Animationen im Manim-Stil, die Übungsaufgaben Schritt für Schritt vorrechnen – jeweils mit Skript und dem Aufgabenblatt daneben.</p>
+  <div class="mgrid">
+    <article class="card vid">
+      <h3 class="cm">Analysis 1</h3>
+      <a class="th" href="videos/analysis-1/" aria-label="Playlist Analysis 1 öffnen"><img src="videos/analysis-1/ue-08/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="stack"><b>1</b>Video</span></a>
+      <p>Playlist zu den Übungsblättern · WiSe 2026</p>
+      <ul class="vl"><li><a href="videos/analysis-1/ue-08/">UE-Blatt 08 · Aufgaben 1–3<span class="t">8:28</span></a></li></ul>
+      <div><a class="btn pri" href="videos/analysis-1/">Playlist öffnen →</a></div>
+    </article>
+  </div>
+</section>
+
 
 <script>
 {
 /* ---------- Menüs oben rechts ---------- */
 const UNITS=[{t:'Analysis 1',s:'Mitschrift Grabner · WiSe 2026',href:'analysis-1/',pdf:'downloads/Analysis1-Skriptum.pdf',zip:'downloads/Analysis1-LaTeX.zip'}];
 const MODELS=[{t:"Dandelin'sche Kugeln",s:'Kreis, Ellipse, Parabel und Hyperbel in 3D',href:'dandelin/'}];
+const PLAYLISTS=[{t:'Analysis 1',s:'Playlist · 1 Video · zuletzt UE-Blatt 08',href:'videos/analysis-1/'}];
 document.getElementById('m-units').innerHTML=UNITS.map(u=>`<div class="mi"><h4>${u.t}</h4><p>${u.s}</p><div class="row"><a class="pri" href="${u.href}">Skriptum öffnen</a><a href="${u.pdf}" download>PDF</a><a href="${u.zip}" download>LaTeX (ZIP)</a></div></div>`).join('')+'<a class="all" href="#einheiten">Alle Einheiten ansehen ↓</a>';
 document.getElementById('m-models').innerHTML=MODELS.map(m=>`<div class="mi"><h4>${m.t}</h4><p>${m.s}</p><div class="row"><a class="pri" href="${m.href}">Modell öffnen</a></div></div>`).join('')+'<a class="all" href="#modelle">Alle Modelle ansehen ↓</a>';
+document.getElementById('m-videos').innerHTML=PLAYLISTS.map(p=>`<div class="mi"><h4>${p.t}</h4><p>${p.s}</p><div class="row"><a class="pri" href="${p.href}">Playlist öffnen</a></div></div>`).join('')+'<a class="all" href="videos/">Alle Videos ansehen →</a>';
 const dds=[...document.querySelectorAll('.dd')];
 const closeAll=except=>dds.forEach(d=>{if(d===except)return;d.querySelector('.ddb').setAttribute('aria-expanded','false');d.querySelector('.ddm').hidden=true;});
 dds.forEach(d=>{const b=d.querySelector('.ddb'),m=d.querySelector('.ddm');

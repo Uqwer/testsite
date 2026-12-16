@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Videos – math.grazer.net</title>
+<link rel="canonical" href="https://math.grazer.net/videos/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="math.grazer.net">
+<meta property="og:locale" content="de_AT">
+<meta property="og:title" content="Videos – math.grazer.net">
+<meta property="og:description" content="Video-Playlists auf math.grazer.net: Manim-Animationen zu den Übungsblättern, mit Skript und Aufgabenblatt – zuerst Analysis 1.">
+<meta property="og:url" content="https://math.grazer.net/videos/">
+<meta property="og:image" content="https://math.grazer.net/og/videos-analysis-1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Video-Playlists auf math.grazer.net: Manim-Animationen zu den Übungsblättern, mit Skript und Aufgabenblatt – zuerst Analysis 1.">
+<meta name="theme-color" content="#000000">
+<script>(function(){try{var t=localStorage.getItem('mgn-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M7 40C17 6 26 8 32 32S47 58 57 22' fill='none' stroke='%2358C4DD' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='6.5' fill='%23F7D96F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root,:root[data-theme=dark]{color-scheme:dark;--bg:#000;--ink:#ece9e2;--mute:#9a9aa3;--line:#25252b;--soft:#cfcfd6;--btn:#0d0d10;--card:#0b0b0e;--line2:#2c2c33;--hl:#4a4a55;--pri:#58C4DD;--pri-ink:#000;--pri-h:#7fd6ea;--pri-s:#0b3a44;--accent:#F7D96F;--link:#58C4DD;--dash:#33333b;--shadow:rgba(0,0,0,.7);--focus:#F7D96F;--grid:#29ABCA;--axis:#ece9e2;--c1:#58C4DD;--c2:#F7D96F;--dot:#FC6255;--blue:#58C4DD;--yellow:#F7D96F;--red:#FC6255;--green:#83C167;--teal:#5CD0B3}
+:root[data-theme=light]{color-scheme:light;--bg:#f7f7f4;--ink:#17171a;--mute:#5b5b66;--line:#dedee5;--soft:#34343d;--btn:#ffffff;--card:#ffffff;--line2:#dcdce3;--hl:#9a9aa6;--pri:#1b7f9e;--pri-ink:#ffffff;--pri-h:#156b86;--pri-s:rgba(255,255,255,.85);--accent:#8a5f00;--link:#17698a;--dash:#c9c9d2;--shadow:rgba(20,20,30,.14);--focus:#17698a;--grid:#1f8fb0;--axis:#2a2a31;--c1:#1b7f9e;--c2:#d08400;--dot:#e0473a;--blue:#1b7f9e;--yellow:#8a5f00;--red:#d9463b;--green:#3f8f2f;--teal:#1f8f78}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.cm{font-family:KaTeX_Main,"Latin Modern Roman","Times New Roman",serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.top{max-width:1600px;margin:0 auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.top .left{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.logo{font-size:22px;color:var(--ink);text-decoration:none}
+.logo b{color:var(--accent);font-weight:400}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;font-size:15px;color:var(--mute)}
+.crumbs a{color:var(--soft);text-decoration:none}
+.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.crumbs span[aria-hidden]{opacity:.6}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border-radius:8px;font:500 15.5px "Fira Sans",sans-serif;text-decoration:none;border:1.5px solid var(--line);color:var(--ink);background:var(--btn);cursor:pointer}
+.btn:hover{border-color:var(--hl)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+.btn.pri:hover{background:var(--pri-h);border-color:var(--pri-h)}
+.btn small{color:var(--mute);font-weight:400;font-size:13.5px}
+.btn.pri small{color:var(--pri-s)}
+@media(max-width:480px){.top{padding:14px}.logo{font-size:18px}.crumbs{font-size:14px}}
+</style>
+<style>.theme-btn{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;border-radius:9px;border:1px solid var(--line);background:var(--btn);color:var(--ink);cursor:pointer;padding:0}.theme-btn:hover{border-color:var(--mute)}.theme-btn:focus-visible{outline:2px solid var(--focus,#F7D96F);outline-offset:2px}.theme-btn .i-moon{display:none}:root[data-theme=light] .theme-btn .i-moon{display:block}:root[data-theme=light] .theme-btn .i-sun{display:none}</style>
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:10px 22px 70px}
+.wrap h1{font:400 clamp(38px,5vw,56px)/1.05 KaTeX_Main,serif;margin:10px 0 6px}
+.wrap .sub{color:var(--mute);margin:0 0 26px;max-width:46em}
+.vlist{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.vitem{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:22px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.thumb{position:relative;display:block;border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.8);color:#fff;font-size:13px;padding:2px 7px;border-radius:5px}
+.thumb .play{position:absolute;inset:0;display:grid;place-items:center}
+.thumb .play span{width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.6);border:2px solid #fff;display:grid;place-items:center}
+.vitem h2,.vitem h3{font:400 27px/1.15 KaTeX_Main,serif;margin:2px 0 6px}
+.vitem h2 a,.vitem h3 a{color:var(--ink);text-decoration:none}
+.vitem h2 a:hover,.vitem h3 a:hover{color:var(--accent)}
+.vitem .m{color:var(--mute);font-size:15px;margin:0 0 10px}
+.vitem ol{margin:0 0 14px;padding:0;list-style:none;border-top:1px solid var(--line)}
+.vitem ol li{border-bottom:1px solid var(--line)}
+.vitem ol a{display:flex;gap:12px;align-items:baseline;padding:8px 2px;text-decoration:none;color:var(--soft)}
+.vitem ol a:hover{color:var(--ink)}
+.vitem ol .t{font-size:14px;color:var(--link);min-width:3em;font-variant-numeric:tabular-nums}
+.vitem ol .n{color:var(--accent);min-width:7em}
+.soon{margin-top:20px;padding:16px 20px;border:1px dashed var(--dash);border-radius:12px;color:var(--mute);font-size:15px}
+.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+.plc{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.plc .thumb{border:0;border-radius:0;border-bottom:1px solid var(--line)}
+.plc .stack{position:absolute;right:0;top:0;bottom:0;width:34%;background:rgba(0,0,0,.72);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:15px}
+.plc .stack b{font:400 34px/1 KaTeX_Main,serif}
+.plc .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.plc h2{font:400 30px/1.1 KaTeX_Main,serif;margin:0}
+.plc h2 a{color:var(--ink);text-decoration:none}
+.plc p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.plc .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:760px){.vitem{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="left"><a class="logo cm" href="/">math<b>.</b>grazer<b>.</b>net</a><nav class="crumbs" aria-label="Pfad"><span aria-current="page">Videos</span></nav></div>
+  <button class="theme-btn" type="button" aria-label="Design wechseln" title="Design wechseln"><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.2 14.6A8.2 8.2 0 0 1 9.4 3.8a8.2 8.2 0 1 0 10.8 10.8z"/></svg></button>
+</header>
+<main class="wrap">
+  <h1>Videos</h1>
+  <p class="sub">Animationen im Manim-Stil, die Aufgaben Schritt für Schritt vorrechnen. Jede Playlist gehört zu einer Einheit.</p>
+  <div class="pl">
+    <article class="plc">
+      <a class="thumb" href="analysis-1/" aria-label="Playlist Analysis 1 öffnen"><img src="analysis-1/ue-08/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="stack"><b>1</b>Video</span></a>
+      <div class="body">
+        <h2 class="cm"><a href="analysis-1/">Analysis 1</a></h2>
+        <p>Playlist · Übungsblätter WiSe 2026 · zuletzt: UE-Blatt 08, Aufgaben 1–3</p>
+        <a class="btn pri" href="analysis-1/">Playlist öffnen →</a>
+      </div>
+    </article>
+  </div>
+</main>
+<script>{const d=document.documentElement,DEF='dark',M={"light": "#f7f7f4", "dark": "#000000"};const cur=()=>d.getAttribute('data-theme')||DEF;const sync=()=>{const c=cur(),lab=c==='dark'?'Zu hellem Design wechseln':'Zu dunklem Design wechseln';document.querySelectorAll('.theme-btn').forEach(b=>{b.setAttribute('aria-label',lab);b.title=lab;b.setAttribute('aria-pressed',c==='dark');});const m=document.querySelector('meta[name=theme-color]');if(m)m.content=M[c];};document.querySelectorAll('.theme-btn').forEach(b=>b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';try{localStorage.setItem('mgn-theme',n);}catch(e){}d.setAttribute('data-theme',n);}));new MutationObserver(()=>{sync();dispatchEvent(new CustomEvent('themechange',{detail:cur()}));}).observe(d,{attributes:true,attributeFilter:['data-theme']});sync();}</script>
+</body>
+</html>
