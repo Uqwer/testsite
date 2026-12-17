@@ -67,7 +67,7 @@ button,input{font:inherit;color:inherit}
 <style>
 #panel{background:var(--panel);border-left:1px solid var(--line);padding:20px 20px 28px;overflow-y:auto}
 #panel h2{font-size:15px;font-weight:500;color:var(--mute);margin:22px 0 10px}
-#panel h2:first-child{margin-top:0}
+#panel details{margin:14px 0;padding:0 12px;border:1px solid var(--line);border-radius:8px;font-size:16px;line-height:1.55}#panel summary{padding:12px 0;cursor:pointer;color:var(--focus)}#panel a{color:var(--focus);text-underline-offset:3px}#panel summary:focus-visible,#panel a:focus-visible{outline:2px solid var(--focus)}#panel #experiment{margin:12px 0 0;font-size:16px;line-height:1.5}#panel h2:first-child{margin-top:0}
 .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .seg button{min-height:44px;border:1px solid var(--line);background:var(--btn);color:var(--ink);border-radius:6px;cursor:pointer;font-size:15px}
 .seg button.on{background:var(--con);border-color:var(--con);color:#000;font-weight:700}
@@ -101,6 +101,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--con);margin:2px 0 0}
   <h2>Punkt P auf der Kurve</h2>
   <div class="prow"><button class="btn" id="play" aria-label="Pause">❚❚</button><input type="range" id="pu" min="0" max="1" step="0.001" aria-label="Position von P"></div>
 
+  <p id="experiment"></p>
   <h2>Anzeigen</h2>
   <div class="tg">
     <label><input type="checkbox" id="scone" checked>Kegel</label>
@@ -114,6 +115,13 @@ input[type=range]{width:100%;height:32px;accent-color:var(--con);margin:2px 0 0}
   <h2>Warum das gilt</h2>
   <p id="info"></p>
   <p id="note"></p>
+  <details>
+    <summary>Beweis in drei Schritten</summary>
+    <p><b>1. Berührpunkte finden.</b> Betrachte eine Kugel mit Mittelpunkt Z. Sie berührt die Schnittebene in F. Die Mantellinie durch P berührt dieselbe Kugel in T. Im Kreisfall heißt F hier M.</p>
+    <p><b>2. Längen vergleichen.</b> Die Radien ZF und ZT stehen senkrecht auf den Tangenten PF und PT. In beiden rechtwinkligen Dreiecken ist PZ die Hypotenuse. Nach Pythagoras gilt |PF|² = |PZ|² − r² = |PT|², wobei r der Kugelradius ist. Weil Längen nicht negativ sind, folgt |PF| = |PT|.</p>
+    <p id="conclusion"></p>
+  </details>
+  <a href="/analysis-1/#kegelschnitte">Analysis 1 · 6.19 Kegelschnitte</a>
 </aside>
 </main>
 
@@ -309,6 +317,12 @@ function updateDyn(){
 }
 
 /* ---------- UI ---------- */
+const STUDY={
+  Kreis:['Verschiebe P. Warum bleibt |PM| trotz der Bewegung gleich?', 'Eine Drehung um die Kegelachse führt jeden Punkt des Schnitts in jeden anderen über und lässt M fest. Daher ist der Abstand zu M konstant.'],
+  Ellipse:['Verschiebe P in Richtung eines Brennpunkts. Vergleiche die Änderung beider Abstände mit ihrer Summe.', 'P liegt zwischen T₁ und T₂. Die zwei Tangentenlängen addieren sich daher zu |T₁T₂|. Die beiden Berührkreise sind rotationssymmetrisch, also ist diese Strecke auf jeder Mantellinie gleich lang. Das ist die konstante Brennpunktsumme der Ellipse.'],
+  Parabel:['Blende die Leitlinien ein. Vergleiche |PF| mit dem senkrechten Abstand |PD|, während du P bewegst.', 'D ist der Lotfuß auf der Leitlinie. D und T liegen in der horizontalen Ebene des Berührkreises. PD verläuft in der steilsten Richtung der Schnittebene. Bei φ = 90° − α haben PD und PT dieselbe Neigung zur Horizontalen und überwinden dieselbe Höhe. Daher gilt |PD| = |PT| = |PF|.'],
+  Hyperbel:['Verschiebe P und beobachte den Betrag der Differenz. Warum ist hier die Reihenfolge der Punkte wichtig?', 'P liegt außerhalb der Strecke T₁T₂. Der längere Tangentenabschnitt enthält den kürzeren. Durch Subtraktion bleibt |T₁T₂| übrig. Diese Länge ist durch Drehung um die Achse invariant. Der Betrag macht das Ergebnis unabhängig vom Ast.']
+};
 const INFO={
  Kreis:'Die Ebene steht senkrecht zur Kegelachse. Beide Kugeln berühren sie im selben Punkt <b>M</b>. Von P aus sind |PM|, |PT1| und |PT2| Tangentenabschnitte an die Kugeln, also gleich lang – und das ist für jeden Punkt der Radius.',
  Ellipse:'Von P aus sind <b class="k1">|PF1|</b> und <b class="k1">|PT1|</b> zwei Tangentenabschnitte an dieselbe Kugel, also gleich lang; genauso <b class="k2">|PF2| = |PT2|</b>. P liegt auf der Mantellinie zwischen den Berührkreisen, daher ist |PF1| + |PF2| = |PT1| + |PT2| = |T1T2| – der Abstand der beiden Kreise entlang der Mantellinie, für jeden Punkt gleich.',
@@ -318,7 +332,12 @@ function syncUI(){
   const t=G.type;$('tname').textContent=t;$('tsub').textContent=SUB[t];
   $('oalpha').textContent=f2(S.alpha).replace(',00','')+'°';$('ophi').textContent=String(S.phi).replace('.',',')+'°'+(t==='Parabel'?' = 90° − α':'');$('odd').textContent=f2(S.d);
   $('alpha').value=S.alpha;$('phi').value=S.phi;$('dd').value=S.d;
-  document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',b.dataset.k===t));
+  document.querySelectorAll('#presets button').forEach(b=>{
+    b.classList.toggle('on',b.dataset.k===t);
+    b.setAttribute('aria-pressed',String(b.dataset.k===t));
+  });
+  $('experiment').textContent=STUDY[t][0];
+  $('conclusion').textContent='3. '+t+'. '+STUDY[t][1];
   let note=t==='Parabel'?'Bei φ = 90° − α rastet der Regler auf die Parabel ein.':'';
   if(G.sph.some(s=>s.far))note='Die zweite Kugel liegt sehr weit weg (fast eine Parabel) und wird nicht gezeichnet.';
   $('info').innerHTML=INFO[t];$('note').textContent=note;
@@ -330,7 +349,7 @@ function setParams(o){Object.assign(S,o);
   const b=90-S.alpha;if(Math.abs(S.phi-b)<0.75){S.phi=b;}
   rebuild();if(G.type!==lastType){const was=lastType;lastType=G.type;if(was&&((was==='Hyperbel')!==(G.type==='Hyperbel'))){const t=G.type==='Hyperbel'?0:1.5;controls.target.set(0,0,t);}}}
 document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,p=PRE[k];S.preset=k;
-  setParams({phi:p.phi===null?90-S.alpha:p.phi,d:p.d});S.u=G.move.closed?0:0.25;});
+  setParams({phi:p.phi===null?90-S.alpha:p.phi,d:p.d});S.u=G.move.closed?0:0.25;$('pu').value=S.u;});
 $('alpha').oninput=e=>setParams({alpha:+e.target.value});
 $('phi').oninput=e=>{S.preset=null;setParams({phi:+e.target.value});};
 $('dd').oninput=e=>setParams({d:+e.target.value});

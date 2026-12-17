@@ -13,7 +13,7 @@
   const NAV = [
     { key: 'einheiten', label: 'Einheiten', all: ['/#einheiten', 'Alle Einheiten ansehen'], items: [
       { t: 'Analysis 1', s: 'Mitschrift Grabner · WiSe 2026', links: [
-        ['Skriptum öffnen', '/analysis-1/', 'pri'], ['PDF', '/downloads/Analysis1-Skriptum.pdf', 'dl'], ['LaTeX (ZIP)', '/downloads/Analysis1-LaTeX.zip', 'dl']] },
+        ['Skriptum öffnen', '/analysis-1/', 'pri'], ['Suchen', '/analysis-1/#suche'], ['PDF', '/downloads/Analysis1-Skriptum.pdf', 'dl'], ['LaTeX (ZIP)', '/downloads/Analysis1-LaTeX.zip', 'dl']] },
     ] },
     { key: 'modelle', label: 'Modelle', all: ['/#modelle', 'Alle Modelle ansehen'], items: [
       { t: "Dandelin'sche Kugeln", s: 'Kreis, Ellipse, Parabel und Hyperbel in 3D', links: [['Modell öffnen', '/dandelin/', 'pri']] },
@@ -89,3 +89,10 @@
   addEventListener('resize', place);
   addEventListener('scroll', place, { passive: true, capture: true });
 })();
+
+// Lernhilfen für die generierten Seiten separat halten.
+if (/^\/(analysis-1|videos\/analysis-1\/ue-08)\/(index\.html)?$/.test(location.pathname)) {
+  const script = document.createElement('script');
+  script.src = '/assets/lernhilfe.js';
+  document.head.append(script);
+}
