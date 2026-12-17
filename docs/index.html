@@ -37,6 +37,7 @@ a{color:var(--link)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>.theme-btn{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;border-radius:9px;border:1px solid var(--line);background:var(--btn);color:var(--ink);cursor:pointer;padding:0}.theme-btn:hover{border-color:var(--mute)}.theme-btn:focus-visible{outline:2px solid var(--focus,#F7D96F);outline-offset:2px}.theme-btn .i-moon{display:none}:root[data-theme=light] .theme-btn .i-moon{display:block}:root[data-theme=light] .theme-btn .i-sun{display:none}</style>
+<link rel="stylesheet" href="/assets/sitenav.css">
 </head>
 <body>
 
@@ -45,22 +46,7 @@ a{color:var(--link)}
 .nav .logo{font-size:22px;color:var(--ink);text-decoration:none}
 .nav .logo b{color:var(--accent);font-weight:400}
 .nav{position:relative;z-index:10}
-.menus{display:flex;gap:6px;align-items:center}
-.dd{position:relative}
-.ddb{white-space:nowrap;min-height:44px;padding:0 14px;border:1px solid transparent;border-radius:8px;background:none;color:var(--soft);font:500 15.5px "Fira Sans",sans-serif;cursor:pointer}
-.ddb:hover,.ddb[aria-expanded=true]{color:var(--ink);border-color:var(--line);background:var(--btn)}
-.ddb span{font-size:12px;margin-left:3px;display:inline-block;transition:transform .15s}
-.ddb[aria-expanded=true] span{transform:rotate(180deg)}
-.ddm{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:8px;box-shadow:0 20px 60px var(--shadow)}
-.mi{display:block;padding:12px 12px 10px;border-radius:8px}
-.mi+.mi{border-top:1px solid var(--line);border-radius:0 0 8px 8px}
-.mi h4{margin:0;font:400 21px/1.2 KaTeX_Main,serif;color:var(--ink)}
-.mi p{margin:2px 0 10px;color:var(--mute);font-size:14px}
-.mi .row{display:flex;flex-wrap:wrap;gap:6px}
-.mi .row a{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:7px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14.5px}
-.mi .row a.pri{background:var(--pri);border-color:var(--pri);color:var(--pri-ink);font-weight:500}
-.mi .row a:hover{border-color:var(--hl)}
-.ddm .all{display:block;padding:10px 12px;color:var(--link);text-decoration:none;font-size:14.5px;border-top:1px solid var(--line)}
+.menus{display:flex;gap:6px;align-items:center;flex:1 1 auto;justify-content:flex-end;min-width:0}
 .hero{max-width:1240px;margin:0 auto;padding:10px 22px 40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}
 .hero h1{font-size:clamp(40px,5.4vw,64px);line-height:1.05;font-weight:400;margin:0 0 14px}
 .hero h1 span{display:inline-block;animation:write 1.6s ease-out both}
@@ -82,20 +68,14 @@ a{color:var(--link)}
 #nlbl{right:4%;top:3%;color:var(--accent)}
 #clbl{right:6%;bottom:14%;color:var(--c1)}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.dd{position:static}.ddm{left:14px;right:14px;width:auto;top:66px}}
-@media(max-width:480px){.nav{padding:14px 14px}.nav .logo{font-size:18px}.ddb{padding:0 8px;font-size:15px}.menus .theme-btn{width:40px;height:40px}}
-@media(max-width:380px){.nav .logo{font-size:16px}.ddb span{display:none}.menus{gap:4px}}
-@media(max-width:560px){.nav{flex-wrap:wrap;row-gap:8px}.menus{width:100%}.menus .theme-btn{margin-left:auto}.ddm{top:calc(100% + 2px)}}
+@media(max-width:480px){.nav{padding:14px 14px}.nav .logo{font-size:18px}.menus .theme-btn{width:40px;height:40px}}
+@media(max-width:380px){.nav .logo{font-size:16px}.menus{gap:4px}}
+@media(max-width:560px){.nav{flex-wrap:wrap;row-gap:8px}.menus{width:100%}}
 </style>
 <header class="nav">
   <a class="logo cm" href="./">math<b>.</b>grazer<b>.</b>net</a>
-  <nav class="menus">
-    <div class="dd"><button class="ddb" aria-expanded="false" aria-controls="m-units">Einheiten <span aria-hidden="true">▾</span></button>
-      <div class="ddm" id="m-units" hidden></div></div>
-    <div class="dd"><button class="ddb" aria-expanded="false" aria-controls="m-models">Modelle <span aria-hidden="true">▾</span></button>
-      <div class="ddm" id="m-models" hidden></div></div>
-    <div class="dd"><button class="ddb" aria-expanded="false" aria-controls="m-videos">Videos <span aria-hidden="true">▾</span></button>
-      <div class="ddm" id="m-videos" hidden></div></div>
+  <nav class="menus" aria-label="Website">
+    <div class="sitenav" data-sitenav data-default="dark"></div>
     <button class="theme-btn" type="button" aria-label="Design wechseln" title="Design wechseln"><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.2 14.6A8.2 8.2 0 0 1 9.4 3.8a8.2 8.2 0 1 0 10.8 10.8z"/></svg></button>
   </nav>
 </header>
@@ -216,20 +196,7 @@ a{color:var(--link)}
 
 <script>
 {
-/* ---------- Menüs oben rechts ---------- */
-const UNITS=[{t:'Analysis 1',s:'Mitschrift Grabner · WiSe 2026',href:'analysis-1/',pdf:'downloads/Analysis1-Skriptum.pdf',zip:'downloads/Analysis1-LaTeX.zip'}];
-const MODELS=[{t:"Dandelin'sche Kugeln",s:'Kreis, Ellipse, Parabel und Hyperbel in 3D',href:'dandelin/'}];
-const PLAYLISTS=[{t:'Analysis 1',s:'Playlist · 1 Video · zuletzt UE-Blatt 08',href:'videos/analysis-1/'}];
-document.getElementById('m-units').innerHTML=UNITS.map(u=>`<div class="mi"><h4>${u.t}</h4><p>${u.s}</p><div class="row"><a class="pri" href="${u.href}">Skriptum öffnen</a><a href="${u.pdf}" download>PDF</a><a href="${u.zip}" download>LaTeX (ZIP)</a></div></div>`).join('')+'<a class="all" href="#einheiten">Alle Einheiten ansehen ↓</a>';
-document.getElementById('m-models').innerHTML=MODELS.map(m=>`<div class="mi"><h4>${m.t}</h4><p>${m.s}</p><div class="row"><a class="pri" href="${m.href}">Modell öffnen</a></div></div>`).join('')+'<a class="all" href="#modelle">Alle Modelle ansehen ↓</a>';
-document.getElementById('m-videos').innerHTML=PLAYLISTS.map(p=>`<div class="mi"><h4>${p.t}</h4><p>${p.s}</p><div class="row"><a class="pri" href="${p.href}">Playlist öffnen</a></div></div>`).join('')+'<a class="all" href="videos/">Alle Videos ansehen →</a>';
-const dds=[...document.querySelectorAll('.dd')];
-const closeAll=except=>dds.forEach(d=>{if(d===except)return;d.querySelector('.ddb').setAttribute('aria-expanded','false');d.querySelector('.ddm').hidden=true;});
-dds.forEach(d=>{const b=d.querySelector('.ddb'),m=d.querySelector('.ddm');
-  b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';closeAll(d);b.setAttribute('aria-expanded',o);m.hidden=!o;});
-  m.addEventListener('click',e=>{if(e.target.closest('a'))closeAll();});});
-document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeAll();});
-addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();});
+/* ---------- Menüs oben rechts: Inhalte und Logik in /assets/sitenav.js ---------- */
 
 /* ---------- Kapitelliste ---------- */
 const CH=[["zahlensystem-und-algebraische-grundlagen","Zahlensystem und algebraische Grundlagen"],["folgen-grenzwerte-und-vollständigkeit","Folgen, Grenzwerte und Vollständigkeit"],["reihen","Reihen"],["stetigkeit","Stetigkeit"],["funktionsgrenzwerte-und-exponentialfunktion","Funktionsgrenzwerte und Exponentialfunktion"],["exponentialfunktion-logarithmus-und-winkelfunktionen","Exponentialfunktion, Logarithmus und Winkelfunktionen"]];
@@ -290,5 +257,6 @@ if(!reduce){let t0=performance.now();(function mv(t){if(visible){const x=Math.si
 }
 </script>
 <script>{const d=document.documentElement,DEF='dark',M={"light": "#f7f7f4", "dark": "#000000"};const cur=()=>d.getAttribute('data-theme')||DEF;const sync=()=>{const c=cur(),lab=c==='dark'?'Zu hellem Design wechseln':'Zu dunklem Design wechseln';document.querySelectorAll('.theme-btn').forEach(b=>{b.setAttribute('aria-label',lab);b.title=lab;b.setAttribute('aria-pressed',c==='dark');});const m=document.querySelector('meta[name=theme-color]');if(m)m.content=M[c];};document.querySelectorAll('.theme-btn').forEach(b=>b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';try{localStorage.setItem('mgn-theme',n);}catch(e){}d.setAttribute('data-theme',n);}));new MutationObserver(()=>{sync();dispatchEvent(new CustomEvent('themechange',{detail:cur()}));}).observe(d,{attributes:true,attributeFilter:['data-theme']});sync();}</script>
+<script src="/assets/sitenav.js" defer></script>
 </body>
 </html>

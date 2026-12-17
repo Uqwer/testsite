@@ -84,11 +84,14 @@ a{color:var(--link)}
 .plc .btn{align-self:flex-start;margin-top:auto}
 @media(max-width:760px){.vitem{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style data-sitenav-page>.top .left{min-width:0;flex:0 1 auto}</style>
+<link rel="stylesheet" href="/assets/sitenav.css">
+<style data-site-fix>@media(max-width:560px){.vitem ol a{flex-wrap:wrap;row-gap:2px}.vitem ol a>span:not(.t):not(.n){flex:1 1 100%}}</style>
 </head>
 <body>
 <header class="top">
   <div class="left"><a class="logo cm" href="/">math<b>.</b>grazer<b>.</b>net</a><nav class="crumbs" aria-label="Pfad"><a href="../">Videos</a> <span aria-hidden="true">›</span> <span aria-current="page">Analysis 1</span></nav></div>
-  <button class="theme-btn" type="button" aria-label="Design wechseln" title="Design wechseln"><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.2 14.6A8.2 8.2 0 0 1 9.4 3.8a8.2 8.2 0 1 0 10.8 10.8z"/></svg></button>
+  <div class="navr"><div class="sitenav" data-sitenav data-active="videos" data-default="dark"></div><button class="theme-btn" type="button" aria-label="Design wechseln" title="Design wechseln"><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.2 14.6A8.2 8.2 0 0 1 9.4 3.8a8.2 8.2 0 1 0 10.8 10.8z"/></svg></button></div>
 </header>
 <main class="wrap">
   <h1>Analysis 1</h1>
@@ -113,5 +116,6 @@ a{color:var(--link)}
   <p class="soon">Weitere Videos folgen im Laufe des Semesters.</p>
 </main>
 <script>{const d=document.documentElement,DEF='dark',M={"light": "#f7f7f4", "dark": "#000000"};const cur=()=>d.getAttribute('data-theme')||DEF;const sync=()=>{const c=cur(),lab=c==='dark'?'Zu hellem Design wechseln':'Zu dunklem Design wechseln';document.querySelectorAll('.theme-btn').forEach(b=>{b.setAttribute('aria-label',lab);b.title=lab;b.setAttribute('aria-pressed',c==='dark');});const m=document.querySelector('meta[name=theme-color]');if(m)m.content=M[c];};document.querySelectorAll('.theme-btn').forEach(b=>b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';try{localStorage.setItem('mgn-theme',n);}catch(e){}d.setAttribute('data-theme',n);}));new MutationObserver(()=>{sync();dispatchEvent(new CustomEvent('themechange',{detail:cur()}));}).observe(d,{attributes:true,attributeFilter:['data-theme']});sync();}</script>
+<script src="/assets/sitenav.js" defer></script>
 </body>
 </html>
