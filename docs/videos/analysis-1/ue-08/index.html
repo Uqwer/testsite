@@ -51,7 +51,8 @@ a{color:var(--link)}
 </style>
 <style>.theme-btn{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;border-radius:9px;border:1px solid var(--line);background:var(--btn);color:var(--ink);cursor:pointer;padding:0}.theme-btn:hover{border-color:var(--mute)}.theme-btn:focus-visible{outline:2px solid var(--focus,#F7D96F);outline-offset:2px}.theme-btn .i-moon{display:none}:root[data-theme=light] .theme-btn .i-moon{display:block}:root[data-theme=light] .theme-btn .i-sun{display:none}</style>
 <style>
-.watch{max-width:1100px;margin:0 auto;padding:4px 22px 70px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px 26px;align-items:start}
+.watch{max-width:1600px;margin:0 auto;padding:4px 22px 70px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px 26px;align-items:start}
+
 .player{position:relative;background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9}
 .player video{display:block;width:100%;height:100%;background:#000}
 .v h1{font:400 clamp(28px,3vw,38px)/1.1 KaTeX_Main,serif;margin:18px 0 4px}
@@ -67,7 +68,9 @@ a{color:var(--link)}
 .ch .d{color:var(--soft)}
 .ch.now .d{color:var(--ink)}.ch.now{background:var(--btn)}
 /* Skript */
-.s{border-top:1px solid var(--line);padding-top:6px}
+.s{position:sticky;top:12px;height:calc(100vh - 24px);height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 18px 18px}
+.shead{position:sticky;top:0;z-index:2;background:var(--card);padding:6px 0 4px;border-bottom:1px solid var(--line)}
+@media(max-width:1000px){.watch{grid-template-columns:minmax(0,1fr)}.s{position:static;height:auto;overflow:visible;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:6px 0 0}.shead{position:static;background:none;border-bottom:0;padding:0}}
 .shead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 2px}
 .shead h2{font:400 clamp(26px,2.6vw,32px)/1.1 KaTeX_Main,serif;margin:0}
 .shead label{display:inline-flex;align-items:center;gap:8px;color:var(--soft);font-size:15px;cursor:pointer;min-height:44px}
@@ -151,7 +154,7 @@ a{color:var(--link)}
     Dein Browser kann das Video nicht abspielen. <a href="ue08-aufgaben-1-5.mp4">Video herunterladen</a>.
   </video></div>
   <h1>UE-Blatt 08 · Aufgaben 1–5</h1>
-  <p class="meta">Playlist <a href="../">Analysis 1</a> · Manim-Animation · 13:17 min · ohne Ton, alle Erklärungen stehen im Bild und im Skript unten</p>
+  <p class="meta">Playlist <a href="../">Analysis 1</a> · Manim-Animation · 13:17 min · ohne Ton, alle Erklärungen stehen im Bild und im Skript</p>
   <div class="acts">
     <a class="btn" href="ue08-aufgaben-1-5.mp4" download>Video herunterladen <small>MP4, 29 MB</small></a>
   </div>
@@ -686,7 +689,7 @@ let last=null;
 const upd=()=>{const t=v.currentTime+0.05;let cur=null;
   for(const it of items){if(+it.dataset.t<=t)cur=it;else break;}
   if(cur!==last){last&&last.classList.remove('now');cur&&cur.classList.add('now');last=cur;
-    if(cur&&follow.checked&&!v.paused){const r=cur.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-80)cur.scrollIntoView({behavior:'smooth',block:'center'});}}
+    if(cur&&follow.checked&&!v.paused){const P=document.getElementById('skript');if(P.scrollHeight>P.clientHeight+2){const pr=P.getBoundingClientRect(),r=cur.getBoundingClientRect();if(r.top<pr.top+80||r.bottom>pr.bottom-40)P.scrollTo({top:P.scrollTop+r.top-pr.top-P.clientHeight/3,behavior:'smooth'});}else{const r=cur.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-80)cur.scrollIntoView({behavior:'smooth',block:'center'});}}}
   let c=null;for(const b of chs){if(+b.dataset.t<=t)c=b;}chs.forEach(b=>b.classList.toggle('now',b===c));};
 v.addEventListener('timeupdate',upd);
 /* Verweise ins Skriptum: kleines Fenster am angeklickten Begriff */
@@ -707,7 +710,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('.ref');
   if(!win.hidden&&!win.contains(e.target))closeRef();},true);
 document.getElementById('refwin-x').onclick=closeRef;
 addEventListener('keydown',e=>{if(e.key==='Escape')closeRef();});
-addEventListener('resize',()=>{if(!win.hidden&&opener)place(opener);});v.addEventListener('seeked',upd);
+addEventListener('resize',()=>{if(!win.hidden&&opener)place(opener);});document.getElementById('skript').addEventListener('scroll',()=>{if(!win.hidden&&opener)place(opener);},{passive:true});v.addEventListener('seeked',upd);
 const m=location.hash.match(/t=(\d+)/);if(m){const go=()=>{v.currentTime=+m[1];upd();};v.readyState>0?go():v.addEventListener('loadedmetadata',go,{once:true});}
 }
 </script>
