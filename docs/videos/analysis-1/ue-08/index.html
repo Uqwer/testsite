@@ -9,13 +9,13 @@
 <meta property="og:site_name" content="math.grazer.net">
 <meta property="og:locale" content="de_AT">
 <meta property="og:title" content="UE-Blatt 08 · Aufgaben 1–5 – Analysis 1 Videos – math.grazer.net">
-<meta property="og:description" content="Manim-Video zu den Aufgaben 08-1 bis 08-5 (Analysis 1): Häufungspunkte einer Ziffernfolge, lim exp(x_n)=2, ein δ für 1/x, Stetigkeit der Thomae-Funktion und die Lösungsanzahl von Σ1/(x−a_k)=c – mit Skript und Aufgabenblatt.">
+<meta property="og:description" content="Manim-Video zu den Aufgaben 08-1 bis 08-5 (Analysis 1): Häufungspunkte einer Ziffernfolge, lim exp(x_n)=2, ein δ für 1/x, Stetigkeit der Thomae-Funktion und die Lösungsanzahl von Σ1/(x−a_k)=c – mit Skript.">
 <meta property="og:url" content="https://math.grazer.net/videos/analysis-1/ue-08/">
 <meta property="og:image" content="https://math.grazer.net/og/videos-analysis-1.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Manim-Video zu den Aufgaben 08-1 bis 08-5 (Analysis 1): Häufungspunkte einer Ziffernfolge, lim exp(x_n)=2, ein δ für 1/x, Stetigkeit der Thomae-Funktion und die Lösungsanzahl von Σ1/(x−a_k)=c – mit Skript und Aufgabenblatt.">
+<meta name="description" content="Manim-Video zu den Aufgaben 08-1 bis 08-5 (Analysis 1): Häufungspunkte einer Ziffernfolge, lim exp(x_n)=2, ein δ für 1/x, Stetigkeit der Thomae-Funktion und die Lösungsanzahl von Σ1/(x−a_k)=c – mit Skript.">
 <meta name="theme-color" content="#000000">
 <script>(function(){try{var t=localStorage.getItem('mgn-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M7 40C17 6 26 8 32 32S47 58 57 22' fill='none' stroke='%2358C4DD' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='6.5' fill='%23F7D96F'/%3E%3C/svg%3E">
@@ -51,8 +51,7 @@ a{color:var(--link)}
 </style>
 <style>.theme-btn{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;border-radius:9px;border:1px solid var(--line);background:var(--btn);color:var(--ink);cursor:pointer;padding:0}.theme-btn:hover{border-color:var(--mute)}.theme-btn:focus-visible{outline:2px solid var(--focus,#F7D96F);outline-offset:2px}.theme-btn .i-moon{display:none}:root[data-theme=light] .theme-btn .i-moon{display:block}:root[data-theme=light] .theme-btn .i-sun{display:none}</style>
 <style>
-.watch{max-width:1600px;margin:0 auto;padding:4px 22px 70px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:"v p" "s p";gap:22px 26px;align-items:start}
-.v{grid-area:v}.p{grid-area:p}.s{grid-area:s}
+.watch{max-width:1100px;margin:0 auto;padding:4px 22px 70px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px 26px;align-items:start}
 .player{position:relative;background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9}
 .player video{display:block;width:100%;height:100%;background:#000}
 .v h1{font:400 clamp(28px,3vw,38px)/1.1 KaTeX_Main,serif;margin:18px 0 4px}
@@ -67,19 +66,6 @@ a{color:var(--link)}
 .ch .n{font-size:19px;color:var(--accent)}
 .ch .d{color:var(--soft)}
 .ch.now .d{color:var(--ink)}.ch.now{background:var(--btn)}
-/* PDF */
-.p{position:sticky;top:12px;height:calc(100vh - 24px);height:calc(100dvh - 24px);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
-.pbar{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.pbar h2{font:400 20px/1.2 KaTeX_Main,serif;margin:0;flex:1 1 auto}
-.pbar .z{all:unset;display:inline-grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:7px;cursor:pointer;color:var(--ink);font-size:18px}
-.pbar .z:hover{border-color:var(--hl)}
-.pbar .z:focus-visible{outline:2px solid var(--focus)}
-.pbar a{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:7px;color:var(--ink);text-decoration:none;font-size:14.5px}
-.pbar a:hover{border-color:var(--hl)}
-.pages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;align-items:center;gap:14px;background:var(--bg)}
-.pages canvas{display:block;background:#fff;border-radius:4px;box-shadow:0 2px 14px var(--shadow);max-width:none}
-.pages iframe{width:100%;height:100%;border:0;background:#fff;border-radius:4px}
-.pages .msg{color:var(--mute);font-size:15px;margin:auto}
 /* Skript */
 .s{border-top:1px solid var(--line);padding-top:6px}
 .shead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 2px}
@@ -147,7 +133,6 @@ a{color:var(--link)}
 .refwin .chip:hover,.refwin .chip:focus-visible{border-color:var(--link);color:var(--link)}
 .refwin .chip .katex{font-size:1em}
 @media(max-width:700px){.refwin{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:auto;max-height:70vh;max-height:70dvh;border-radius:14px 14px 0 0;border-bottom:0}}
-@media(max-width:1000px){.watch{grid-template-columns:minmax(0,1fr);grid-template-areas:"v" "p" "s"}.p{position:relative;top:0;height:78vh;height:78dvh}}
 @media(max-width:560px){.watch{padding:4px 12px 60px}.ch{grid-template-columns:3.2em minmax(0,1fr)}.ch .d{grid-column:2}.it{gap:8px;padding:7px 2px}.tbl th,.tbl td{padding:4px 12px}}
 </style>
 <style data-sitenav-page>.top .left{min-width:0;flex:0 1 auto}</style>
@@ -169,7 +154,6 @@ a{color:var(--link)}
   <p class="meta">Playlist <a href="../">Analysis 1</a> · Manim-Animation · 13:17 min · ohne Ton, alle Erklärungen stehen im Bild und im Skript unten</p>
   <div class="acts">
     <a class="btn" href="ue08-aufgaben-1-5.mp4" download>Video herunterladen <small>MP4, 29 MB</small></a>
-    <a class="btn" href="UE-Blatt-08.pdf" download>Aufgabenblatt <small>PDF</small></a>
   </div>
   <ul class="chs" id="chs">
 <li><button class="ch" data-t="0.0"><span class="t">0:00</span><span class="n cm">Aufgabe 08-1</span><span class="d">Jeder Punkt <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">x\in[0,1]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">]</span></span></span></span> ist Häufungspunkt von <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x_n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></button></li>
@@ -179,14 +163,6 @@ a{color:var(--link)}
 <li><button class="ch" data-t="677.02"><span class="t">11:17</span><span class="n cm">Aufgabe 08-5</span><span class="d">Lösungen von <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mfrac><mn>1</mn><mrow><mi>x</mi><mo>−</mo><msub><mi>a</mi><mi>k</mi></msub></mrow></mfrac><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">\sum_{k=1}^n\frac{1}{x-a_k}=c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.296em;vertical-align:-0.4509em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8043em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mbin mtight">−</span><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1512em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4509em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></span></button></li>
   </ul>
 </div>
-
-<aside class="p" aria-label="Aufgabenblatt 08">
-  <div class="pbar"><h2>Aufgabenblatt 08</h2>
-    <button class="z" id="zout" aria-label="Verkleinern" title="Verkleinern">−</button>
-    <button class="z" id="zin" aria-label="Vergrößern" title="Vergrößern">+</button>
-    <a href="UE-Blatt-08.pdf" target="_blank" rel="noopener">Öffnen ↗</a></div>
-  <div class="pages" id="pdf"><p class="msg">Aufgabenblatt wird geladen …</p></div>
-</aside>
 
 <article class="s" id="skript">
   <div class="shead"><h2>Skript zum Video</h2>
@@ -734,36 +710,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeRef();});
 addEventListener('resize',()=>{if(!win.hidden&&opener)place(opener);});v.addEventListener('seeked',upd);
 const m=location.hash.match(/t=(\d+)/);if(m){const go=()=>{v.currentTime=+m[1];upd();};v.readyState>0?go():v.addEventListener('loadedmetadata',go,{once:true});}
 }
-</script>
-<script type="module">
-const box=document.getElementById('pdf');
-const URL_PDF='UE-Blatt-08.pdf';
-const fallback=()=>{box.innerHTML='<iframe src="'+URL_PDF+'#view=FitH" title="Aufgabenblatt 08"></iframe>';};
-try{
-  const pdfjs=await import('../../../vendor/pdfjs/pdf.min.mjs');
-  pdfjs.GlobalWorkerOptions.workerSrc=new URL('../../../vendor/pdfjs/pdf.worker.min.mjs',import.meta.url).href;
-  const doc=await pdfjs.getDocument(URL_PDF).promise;
-  let zoom=1,busy=null,lastW=0;
-  const render=async()=>{
-    const W=box.clientWidth-28;if(W<=0)return;lastW=box.clientWidth;
-    const dpr=Math.min(window.devicePixelRatio||1,3);
-    const frag=document.createDocumentFragment();
-    for(let i=1;i<=doc.numPages;i++){
-      const pg=await doc.getPage(i);const base=pg.getViewport({scale:1});
-      const css=W/base.width*zoom;const vp=pg.getViewport({scale:css*dpr});
-      const c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
-      c.style.width=Math.floor(vp.width/dpr)+'px';c.style.height=Math.floor(vp.height/dpr)+'px';
-      c.setAttribute('role','img');c.setAttribute('aria-label','Aufgabenblatt 08, Seite '+i);
-      await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;frag.append(c);
-    }
-    box.replaceChildren(frag);
-  };
-  const go=()=>{busy=(busy||Promise.resolve()).then(render).catch(e=>{console.error(e);fallback();});};
-  go();
-  document.getElementById('zin').onclick=()=>{zoom=Math.min(3,zoom*1.25);go();};
-  document.getElementById('zout').onclick=()=>{zoom=Math.max(.5,zoom/1.25);go();};
-  let tm;new ResizeObserver(()=>{if(Math.abs(box.clientWidth-lastW)<8)return;clearTimeout(tm);tm=setTimeout(go,200);}).observe(box);
-}catch(e){console.error(e);fallback();}
 </script>
 <script>{const d=document.documentElement,DEF='dark',M={"light": "#f7f7f4", "dark": "#000000"};const cur=()=>d.getAttribute('data-theme')||DEF;const sync=()=>{const c=cur(),lab=c==='dark'?'Zu hellem Design wechseln':'Zu dunklem Design wechseln';document.querySelectorAll('.theme-btn').forEach(b=>{b.setAttribute('aria-label',lab);b.title=lab;b.setAttribute('aria-pressed',c==='dark');});const m=document.querySelector('meta[name=theme-color]');if(m)m.content=M[c];};document.querySelectorAll('.theme-btn').forEach(b=>b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';try{localStorage.setItem('mgn-theme',n);}catch(e){}d.setAttribute('data-theme',n);}));new MutationObserver(()=>{sync();dispatchEvent(new CustomEvent('themechange',{detail:cur()}));}).observe(d,{attributes:true,attributeFilter:['data-theme']});sync();}</script>
 <script src="/assets/sitenav.js" defer></script>
