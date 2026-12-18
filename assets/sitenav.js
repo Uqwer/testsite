@@ -96,3 +96,24 @@ if (/^\/(analysis-1|videos\/analysis-1\/ue-08)\/(index\.html)?$/.test(location.p
   script.src = '/assets/lernhilfe.js';
   document.head.append(script);
 }
+// Lesefortschritt im langen Skriptum. Keine Speicherung von Lesedaten.
+if (document.querySelector('.doc')) {
+  const meter = document.createElement('div');
+  meter.className = 'reading-progress';
+  meter.setAttribute('aria-hidden', 'true');
+  document.body.append(meter);
+  let frame;
+  function refresh() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      const range = document.documentElement.scrollHeight - innerHeight;
+      const ratio = range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0;
+      meter.style.transform = 'scaleX(' + ratio + ')';
+      frame = null;
+    });
+  }
+  addEventListener('scroll', refresh, {passive: true});
+  addEventListener('resize', refresh);
+  new ResizeObserver(refresh).observe(document.body);
+  refresh();
+}

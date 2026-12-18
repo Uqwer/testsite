@@ -40,3 +40,63 @@
 .navr{flex:1 1 0;min-width:94px;display:flex;justify-content:flex-end;align-items:center;gap:6px}
 @media (max-width:480px){.sitenav .ddb{padding:0 9px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.sitenav .ddb .cr{transition:none}}
+/* Gemeinsame Farben und Navigation, auch für generierte Dokumente. */
+html:root[data-theme=light],html:root:not([data-theme]):has(.doc){
+  --bg:#fafaf7;--ink:#131d32;--soft:#26344b;--mute:#505d71;--line:#d6dce5;--card:#fff;
+  --btn:#fff;--panel:#f4f6fb;--side:#f1f4fa;--link:#234fd8;--accent:#234fd8;--focus:#214ddb;
+  --pri:#234fd8;--pri-ink:white;--pri-h:#153bac;--hover:#e0e9fa;--on-bg:#dbe5ff;--on-ink:#133fbf
+}
+html:root[data-theme=dark],html:root:not([data-theme]):not(:has(.doc)){
+  --bg:#101622;--ink:#f4f6fc;--soft:#dae1f0;--mute:#b2bed1;--line:#354258;--card:#192334;
+  --btn:#202c41;--panel:#151e30;--side:#151e30;--link:#9bbaff;--accent:#9bbaff;--focus:#abc4ff;
+  --pri:#9bbaff;--pri-ink:#0c1327;--pri-h:#bfd2ff;--hover:#202e47;--on-bg:#273b65;--on-ink:#e7edff
+}
+body .sitenav[data-sn-theme=light]{--sn-accent:#234fd8;--sn-link:#234fd8;--sn-pri:#234fd8}
+body .sitenav[data-sn-theme=dark]{--sn-accent:#9bbaff;--sn-link:#9bbaff;--sn-pri:#9bbaff;--sn-card:#192334;--sn-btn:#202c41}
+body .sitenav .ddb {font:500 15px system-ui,sans-serif;border-radius:22px}
+body .sitenav .ddm {border-radius:18px}
+body .theme-btn {border-radius:50%}
+html body :is(.nav,.top) :is(.logo,.home-btn){
+  font:700 19px/1 system-ui,sans-serif;letter-spacing:-.05em;display:inline-flex;
+  align-items:center;color:var(--ink);background:none;white-space:nowrap
+}
+body :is(.nav,.top) :is(.logo,.home-btn) b{color:var(--link)}
+body :is(.nav,.top) :is(.logo,.home-btn):before {
+  content:'';width:30px;height:30px;flex:none;margin-right:9px;background:var(--link);
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='black' stroke-width='2.4'%3E%3Cellipse cx='16' cy='16' rx='8' ry='15' transform='rotate(40 16 16)'/%3E%3Cellipse cx='16' cy='16' rx='8' ry='15' transform='rotate(-40 16 16)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat
+}
+/* Leseseite */
+html body #side {background:var(--side);padding-inline:14px}
+html body #side a {padding-block:7px;border-radius:9px}
+html body #side>ul>li>a {font-weight:600}
+body .doc .hero {border-bottom:1px solid var(--line);padding-bottom:24px}
+body .doc .hero h1,body main.wrap h1 {font:normal clamp(40px,6vw,74px)/1.07 Georgia,serif;letter-spacing:-.05em}
+body .doc h1 {border-color:var(--link);border-width:1px;padding-top:24px}
+body .doc h2 {font-size:clamp(22px,2.1vw,28px);letter-spacing:-.02em}
+body .doc :is(.satz,.defn,.bem,.lernbsp,.lem,.nebengedanken) {border-radius:12px;overflow-wrap:anywhere}
+body .doc .bt {font-family:system-ui,sans-serif;font-weight:600;padding-block:10px}
+body .doc :target {outline:2px solid var(--link);outline-offset:3px}
+/* Videothek und Transkript */
+body main.wrap {max-width:1160px;padding-top:40px}
+body .wrap :is(.plc,.vitem),body .player {border-radius:18px;overflow:hidden}
+body .wrap .btn,body .it .ts {border-radius:32px}
+body .wrap .plc h2,body .wrap .vitem h2 {font:normal 32px/1.1 Georgia,serif;letter-spacing:-.035em}
+body .it .ts {font-variant-numeric:tabular-nums;color:var(--link)}
+body .it:focus-within {outline:2px solid var(--link)}
+@media(min-width:800px){
+  body .wrap .pl {grid-template-columns:1fr}
+  body .wrap .plc {display:grid;grid-template-columns:52% 1fr;align-items:center}
+  body .wrap .plc .body {padding:32px;gap:14px}
+}
+/* Geometrie */
+html body #panel h2 {font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+html body #panel .seg button,html body #panel .btn {border-radius:12px}
+html body #panel details {border-radius:14px;background:var(--btn);padding:4px 14px}
+html body #panel .row {border-bottom:1px solid var(--line);padding-bottom:10px}
+html body #panel .row output {font-weight:600;color:var(--link)}
+@media(max-width:600px){
+  html body :is(.nav,.top) :is(.logo,.home-btn){font-size:15px;padding-inline:0}
+  body :is(.nav,.top) :is(.logo,.home-btn):before {width:23px;height:23px;margin-right:5px}
+}
+@media(max-width:400px){body .top :is(.logo,.home-btn):before{display:none}}
+.reading-progress {position:fixed;inset:0 0 auto;z-index:45;height:3px;pointer-events:none;background:var(--link);transform-origin:left;transform:scaleX(0)}
