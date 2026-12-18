@@ -64,7 +64,12 @@ a{color:var(--link)}
 .scene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .g-grid{stroke:var(--grid)}.g-ax{stroke:var(--axis)}.g-c1{stroke:var(--c1)}.g-c2{stroke:var(--c2)}.g-dot{fill:var(--dot)}.g-err{stroke:var(--dot)}.g-dt{fill:var(--c2)}
 .ty{display:flex;flex-direction:column;gap:12px}
-.scene svg{touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.scene svg{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.ty.on .scene svg{touch-action:pan-y;cursor:ew-resize}
+.ty-go{align-self:flex-start;animation:fade 1s 1.6s both}
+.ty.on .ty-go{border-color:var(--hl)}
+.ty-ctl[hidden]{display:none}
+@media(min-width:861px){.hero{row-gap:12px}.ty{display:contents}.hero>div:first-child{grid-column:1;grid-row:1}.scene{grid-column:2;grid-row:1}.ty-go{grid-column:2;grid-row:2;justify-self:start}.ty-ctl{grid-column:2;grid-row:3}}
 .scene svg:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:6px}
 .scene svg.ptr:focus-visible{outline:none}
 .tex{pointer-events:none;padding:2px 7px;border-radius:7px;background:color-mix(in srgb,var(--bg) 72%,transparent)}
@@ -114,12 +119,13 @@ a{color:var(--link)}
   </div>
   <div class="ty">
   <div class="scene" id="scene">
-    <svg id="plot" viewBox="0 0 800 500" role="slider" tabindex="0" aria-label="Stelle x: im Bild ziehen oder mit den Pfeiltasten verschieben" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0"></svg>
+    <svg id="plot" viewBox="0 0 800 500" aria-hidden="true"></svg>
     <div class="tex" id="lbl"></div>
     <div class="tex" id="nlbl"></div>
     <div class="tex" id="clbl"></div>
   </div>
-  <div class="ty-ctl">
+  <button type="button" class="btn ty-go" id="tygo" aria-expanded="false" aria-controls="tyctl"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Selbst ausprobieren</span></button>
+  <div class="ty-ctl" id="tyctl" hidden>
     <div class="ty-fn" role="group" aria-label="Funktion">
       <button type="button" class="ty-chip" data-f="cos" aria-pressed="true">cos x</button>
       <button type="button" class="ty-chip" data-f="sin" aria-pressed="false">sin x</button>
@@ -308,7 +314,8 @@ function fmt(v){if(!isFinite(v))return '–';const a=Math.abs(v);
   if(a!==0&&(a<1e-3||a>=1e5)){const e=Math.floor(Math.log10(a)),m=v/10**e;return m.toLocaleString('de-AT',{maximumFractionDigits:1}).replace('-','−')+' · 10'+(e<0?'⁻':'')+String(Math.abs(e)).split('').map(d=>SUP[d]).join('');}
   return v.toLocaleString('de-AT',{maximumFractionDigits:4}).replace('-','−');}
 /* Zustand und Zeichnen */
-let cur=[],anim=0,xp=0,userX=false,playing=!reduce,autoI=0;
+let cur=[],anim=0,xp=0,userX=false,playing=!reduce,autoI=0,active=false;
+const ty=document.querySelector('.ty'),goB=document.getElementById('tygo'),ctl=document.getElementById('tyctl');
 function morphTo(ms){const a=cur.length===xs.length?cur:ysT(),b=ysT();cancelAnimationFrame(anim);
   if(reduce||ms===0){cur=b;tayP.setAttribute('d',path(cur));return;}
   const t0=performance.now();const step=t=>{let u=Math.min(1,(t-t0)/ms);u=u<.5?2*u*u:1-(-2*u+2)**2/2;cur=a.map((y,i)=>y+(b[i]-y)*u);tayP.setAttribute('d',path(cur));if(u<1)anim=requestAnimationFrame(step);};anim=requestAnimationFrame(step);}
@@ -321,8 +328,8 @@ function setF(k,ms){fk=k;F=FN[k];document.querySelectorAll('.ty-chip').forEach(b
 const inView=(x,y)=>isFinite(y)&&y>=Y0&&y<=Y1;
 function upd(){const fy=F.f(xp),ty=Tn(xp);
   dot.setAttribute('cx',sx(xp));dot.setAttribute('cy',sy(isFinite(fy)?fy:0));dot.style.opacity=inView(xp,fy)?1:0;
-  const tyc=Math.max(Y0,Math.min(Y1,ty));dotT.setAttribute('cx',sx(xp));dotT.setAttribute('cy',sy(tyc));dotT.style.opacity=inView(xp,ty)?1:0;
-  errL.setAttribute('x1',sx(xp));errL.setAttribute('x2',sx(xp));errL.setAttribute('y1',sy(isFinite(fy)?Math.max(Y0,Math.min(Y1,fy)):tyc));errL.setAttribute('y2',sy(tyc));errL.style.opacity=isFinite(fy)?1:0;
+  const tyc=Math.max(Y0,Math.min(Y1,ty));dotT.setAttribute('cx',sx(xp));dotT.setAttribute('cy',sy(tyc));dotT.style.opacity=active&&inView(xp,ty)?1:0;
+  errL.setAttribute('x1',sx(xp));errL.setAttribute('x2',sx(xp));errL.setAttribute('y1',sy(isFinite(fy)?Math.max(Y0,Math.min(Y1,fy)):tyc));errL.setAttribute('y2',sy(tyc));errL.style.opacity=active&&isFinite(fy)?1:0;
   svg.setAttribute('aria-valuenow',xp.toFixed(2));svg.setAttribute('aria-valuetext','x = '+fmt(xp));
   read.innerHTML='bei <b>x = '+fmt(+xp.toFixed(2))+'</b>: '+F.name+' = <b>'+(isFinite(fy)?fmt(fy):'nicht definiert')+'</b> · '+polyPlain()+' = <b>'+fmt(ty)+'</b>'+(isFinite(fy)?' · <span class="e">Abweichung '+fmt(Math.abs(fy-ty))+'</span>':'');}
 /* Bedienung */
@@ -334,11 +341,22 @@ document.getElementById('nminus').onclick=()=>stepN(-1);document.getElementById(
 document.querySelectorAll('.ty-chip').forEach(b=>b.onclick=()=>{if(b.dataset.f!==fk){stop();setF(b.dataset.f,700);}});
 const toX=e=>{const r=svg.getBoundingClientRect();return Math.max(X0,Math.min(X1,X0+(e.clientX-r.left)/r.width*(X1-X0)));};
 let drag=false;
-svg.addEventListener('pointerdown',e=>{if(e.button>0)return;svg.classList.add('ptr');drag=true;userX=true;stop();xp=toX(e);upd();try{svg.setPointerCapture(e.pointerId);}catch(_){}});
+svg.addEventListener('pointerdown',e=>{if(!active||e.button>0)return;svg.classList.add('ptr');drag=true;userX=true;stop();xp=toX(e);upd();try{svg.setPointerCapture(e.pointerId);}catch(_){}});
 svg.addEventListener('pointermove',e=>{if(drag){xp=toX(e);upd();}});
 ['pointerup','pointercancel','lostpointercapture'].forEach(t=>svg.addEventListener(t,()=>drag=false));
-svg.addEventListener('keydown',e=>{svg.classList.remove('ptr');const s=(X1-X0)/(e.shiftKey?20:100);let d=0;if(e.key==='ArrowLeft'||e.key==='ArrowDown')d=-s;else if(e.key==='ArrowRight'||e.key==='ArrowUp')d=s;else if(e.key==='Home')d=X0-xp;else if(e.key==='End')d=X1-xp;else if(e.key==='+'){stepN(1);e.preventDefault();return;}else if(e.key==='-'){stepN(-1);e.preventDefault();return;}else return;
+svg.addEventListener('keydown',e=>{if(!active)return;svg.classList.remove('ptr');const s=(X1-X0)/(e.shiftKey?20:100);let d=0;if(e.key==='ArrowLeft'||e.key==='ArrowDown')d=-s;else if(e.key==='ArrowRight'||e.key==='ArrowUp')d=s;else if(e.key==='Home')d=X0-xp;else if(e.key==='End')d=X1-xp;else if(e.key==='+'){stepN(1);e.preventDefault();return;}else if(e.key==='-'){stepN(-1);e.preventDefault();return;}else return;
   e.preventDefault();userX=true;stop();xp=Math.max(X0,Math.min(X1,xp+d));upd();});
+/* Knopf: Animation ↔ selbst ausprobieren */
+const SV={role:'slider',tabindex:'0','aria-label':'Stelle x: im Bild ziehen oder mit den Pfeiltasten verschieben','aria-valuemin':'-10','aria-valuemax':'10'};
+function setActive(on){active=on;ty.classList.toggle('on',on);ctl.hidden=!on;goB.setAttribute('aria-expanded',String(on));
+  goB.querySelector('span').textContent=on?'Zurück zur Animation':'Selbst ausprobieren';
+  if(on){for(const k in SV)svg.setAttribute(k,SV[k]);svg.removeAttribute('aria-hidden');
+    [tayP,lbl,nlbl,clbl].forEach(e=>e.style.opacity=1);cosP.style.strokeDasharray='';cosP.style.strokeDashoffset=0;
+    stop();userX=true;}
+  else{for(const k in SV)svg.removeAttribute(k);svg.setAttribute('aria-hidden','true');svg.classList.remove('ptr');
+    userX=false;if(fk!=='cos')setF('cos',700);if(!reduce){playing=true;playB.setAttribute('aria-pressed','true');playB.setAttribute('aria-label','Anhalten');autoI=Math.max(0,F.auto.indexOf(n));}}
+  upd();}
+goB.onclick=()=>setActive(!active);
 /* Start: Linien zeichnen sich selbst, dann läuft die Animation, bis jemand eingreift */
 let visible=true;new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(svg);
 setF('cos',0);
