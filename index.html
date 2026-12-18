@@ -62,7 +62,30 @@ a{color:var(--link)}
 .btn.pri small{color:var(--pri-s)}
 .scene{position:relative;aspect-ratio:8/5;width:100%}
 .scene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.g-grid{stroke:var(--grid)}.g-ax{stroke:var(--axis)}.g-c1{stroke:var(--c1)}.g-c2{stroke:var(--c2)}.g-dot{fill:var(--dot)}
+.g-grid{stroke:var(--grid)}.g-ax{stroke:var(--axis)}.g-c1{stroke:var(--c1)}.g-c2{stroke:var(--c2)}.g-dot{fill:var(--dot)}.g-err{stroke:var(--dot)}.g-dt{fill:var(--c2)}
+.ty{display:flex;flex-direction:column;gap:12px}
+.scene svg{touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.scene svg:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:6px}
+.scene svg.ptr:focus-visible{outline:none}
+.tex{pointer-events:none;padding:2px 7px;border-radius:7px;background:color-mix(in srgb,var(--bg) 72%,transparent)}
+.ty-ctl{display:flex;flex-direction:column;gap:10px;padding:0 2px}
+.ty-fn{display:flex;flex-wrap:wrap;gap:8px}
+.ty-chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--btn);color:var(--soft);font:400 18px KaTeX_Main,"Times New Roman",serif;cursor:pointer}
+.ty-chip:hover{border-color:var(--hl)}
+.ty-chip[aria-pressed=true]{border-color:var(--c1);color:var(--c1)}
+.ty-chip sup{font-size:.7em}
+.ty-row{display:flex;align-items:center;gap:10px}
+.ty-sq{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:9px;border:1.5px solid var(--line);background:var(--btn);color:var(--ink);font:500 22px "Fira Sans",sans-serif;cursor:pointer;padding:0}
+.ty-sq:hover{border-color:var(--hl)}
+#play .i-play{display:none}#play[aria-pressed=false] .i-play{display:block}#play[aria-pressed=false] .i-pause{display:none}
+.ty-nl{flex:none;color:var(--soft);font-size:15px;min-width:4.6em}
+.ty-nl b{color:var(--accent);font-weight:500;font-variant-numeric:tabular-nums}
+#nrange{flex:1;min-width:60px;height:44px;margin:0;accent-color:var(--c2);cursor:pointer}
+.ty-poly{min-height:2.6em;display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;color:var(--ink);font-size:18px}
+.ty-read{margin:0;color:var(--mute);font-size:14.5px;font-variant-numeric:tabular-nums;line-height:1.5}
+.ty-read b{color:var(--soft);font-weight:500}
+.ty-read .e{color:var(--dot)}
+@media(max-width:480px){.ty-chip{padding:0 13px;font-size:17px}.ty-poly{font-size:16px}.ty-row{gap:7px}}
 .tex{position:absolute;color:var(--ink);font-size:clamp(14px,1.9vw,22px);white-space:nowrap;transition:opacity .35s}
 #lbl{left:4%;top:3%}
 #nlbl{right:4%;top:3%;color:var(--accent)}
@@ -89,11 +112,30 @@ a{color:var(--link)}
       <a class="btn" href="#modelle">Interaktive Modelle ↓</a>
     </div>
   </div>
-  <div class="scene" id="scene" aria-label="Animation: Taylorpolynome nähern sich dem Kosinus an">
-    <svg id="plot" viewBox="0 0 800 500" role="img" aria-hidden="true"></svg>
+  <div class="ty">
+  <div class="scene" id="scene">
+    <svg id="plot" viewBox="0 0 800 500" role="slider" tabindex="0" aria-label="Stelle x: im Bild ziehen oder mit den Pfeiltasten verschieben" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0"></svg>
     <div class="tex" id="lbl"></div>
     <div class="tex" id="nlbl"></div>
     <div class="tex" id="clbl"></div>
+  </div>
+  <div class="ty-ctl">
+    <div class="ty-fn" role="group" aria-label="Funktion">
+      <button type="button" class="ty-chip" data-f="cos" aria-pressed="true">cos x</button>
+      <button type="button" class="ty-chip" data-f="sin" aria-pressed="false">sin x</button>
+      <button type="button" class="ty-chip" data-f="exp" aria-pressed="false">e<sup>x</sup></button>
+      <button type="button" class="ty-chip" data-f="ln" aria-pressed="false">ln(1+x)</button>
+    </div>
+    <div class="ty-row">
+      <button type="button" class="ty-sq" id="nminus" aria-label="Grad verkleinern">−</button>
+      <label class="ty-nl" for="nrange">Grad <b id="nval">0</b></label>
+      <input type="range" id="nrange" min="0" max="20" step="1" value="0">
+      <button type="button" class="ty-sq" id="nplus" aria-label="Grad vergrößern">+</button>
+      <button type="button" class="ty-sq" id="play" aria-label="Anhalten" aria-pressed="true"><svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+    </div>
+    <div class="ty-poly" id="poly"></div>
+    <p class="ty-read" id="tread"></p>
+  </div>
   </div>
 </section>
 
@@ -203,58 +245,120 @@ a{color:var(--link)}
 const CH=[["zahlensystem-und-algebraische-grundlagen","Zahlensystem und algebraische Grundlagen"],["folgen-grenzwerte-und-vollständigkeit","Folgen, Grenzwerte und Vollständigkeit"],["reihen","Reihen"],["stetigkeit","Stetigkeit"],["funktionsgrenzwerte-und-exponentialfunktion","Funktionsgrenzwerte und Exponentialfunktion"],["exponentialfunktion-logarithmus-und-winkelfunktionen","Exponentialfunktion, Logarithmus und Winkelfunktionen"]];
 document.getElementById('chap').innerHTML=CH.map(([id,t],i)=>`<li><a href="analysis-1/#${encodeURIComponent(id)}"><span class="n cm">${i+1}</span><span>${t}</span></a></li>`).join('');
 
-/* ---------- Manim-artige Szene: Taylorpolynome des Kosinus ---------- */
+/* ---------- Interaktive Szene: Taylorpolynome (Manim-Stil) ---------- */
 const svg=document.getElementById('plot'),NS='http://www.w3.org/2000/svg';
-const W=800,Hh=500,X0=-2*Math.PI-0.4,X1=2*Math.PI+0.4,Y0=-2.6,Y1=2.6;
-const sx=x=>(x-X0)/(X1-X0)*W,sy=y=>Hh-(y-Y0)/(Y1-Y0)*Hh;
-const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.append(e);return e;};
+const W=800,Hh=500,PI=Math.PI;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Gitter (NumberPlane)
-const grid=[];
-for(let x=-6;x<=6;x++)grid.push(el('line',{x1:sx(x),y1:0,x2:sx(x),y2:Hh,'class':'g-grid','stroke-opacity':x%2?.18:.38,'stroke-width':1}));
-for(let y=-2;y<=2;y+=0.5)grid.push(el('line',{x1:0,y1:sy(y),x2:W,y2:sy(y),'class':'g-grid','stroke-opacity':y%1?.18:.38,'stroke-width':1}));
-const ax=[el('line',{x1:0,y1:sy(0),x2:W,y2:sy(0),'class':'g-ax','stroke-width':2}),el('line',{x1:sx(0),y1:0,x2:sx(0),y2:Hh,'class':'g-ax','stroke-width':2})];
-// Kurven
-const N=360,xs=Array.from({length:N+1},(_,i)=>X0+(X1-X0)*i/N);
-const dOf=f=>xs.map((x,i)=>{const y=Math.max(Y0-1,Math.min(Y1+1,f(x)));return(i?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1);}).join('');
 const fact=n=>n<2?1:n*fact(n-1);
-const T=n=>x=>{let s=0;for(let k=0;2*k<=n;k++)s+=(k%2?-1:1)*x**(2*k)/fact(2*k);return s;};
-const cp=el('clipPath',{id:'clipc'});const cr=document.createElementNS(NS,'rect');cr.setAttribute('x',0);cr.setAttribute('y',sy(2.0));cr.setAttribute('width',W);cr.setAttribute('height',sy(Y0)-sy(2.0));cp.append(cr);
-const cosP=el('path',{d:dOf(Math.cos),fill:'none','class':'g-c1','stroke-width':4,'stroke-linecap':'round','clip-path':'url(#clipc)'});
-const tayP=el('path',{d:dOf(T(0)),fill:'none','class':'g-c2','stroke-width':4,'stroke-linecap':'round',opacity:0,'clip-path':'url(#clipc)'});
-const dot=el('circle',{r:7,'class':'g-dot',cx:sx(0),cy:sy(1),opacity:0});
-// Beschriftungen mit KaTeX (falls geladen)
-const TEX={"T_n(x)=\\sum_{k=0}^{n/2}\\frac{(-1)^k\\,x^{2k}}{(2k)!}": "<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">T</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1514em;\"><span style=\"top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\">n</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1.6539em;vertical-align:-0.52em;\"></span><span class=\"mop\"><span class=\"mop op-symbol small-op\" style=\"position:relative;top:0em;\">∑</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:1.0448em;\"><span style=\"top:-2.3987em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.03148em;\">k</span><span class=\"mrel mtight\">=</span><span class=\"mord mtight\">0</span></span></span></span><span style=\"top:-3.2198em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\">n</span><span class=\"mord mtight\">/2</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3013em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\"><span class=\"mopen nulldelimiter\"></span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:1.1339em;\"><span style=\"top:-2.655em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mopen mtight\">(</span><span class=\"mord mtight\">2</span><span class=\"mord mathnormal mtight\" style=\"margin-right:0.03148em;\">k</span><span class=\"mclose mtight\">)!</span></span></span></span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"></span></span><span style=\"top:-3.485em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mopen mtight\">(</span><span class=\"mord mtight\">−</span><span class=\"mord mtight\">1</span><span class=\"mclose mtight\"><span class=\"mclose mtight\">)</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.927em;\"><span style=\"top:-2.931em;margin-right:0.0714em;\"><span class=\"pstrut\" style=\"height:2.5em;\"></span><span class=\"sizing reset-size3 size1 mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.03148em;\">k</span></span></span></span></span></span></span></span><span class=\"mspace mtight\" style=\"margin-right:0.1952em;\"></span><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\">x</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.927em;\"><span style=\"top:-2.931em;margin-right:0.0714em;\"><span class=\"pstrut\" style=\"height:2.5em;\"></span><span class=\"sizing reset-size3 size1 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">2</span><span class=\"mord mathnormal mtight\" style=\"margin-right:0.03148em;\">k</span></span></span></span></span></span></span></span></span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.52em;\"><span></span></span></span></span></span><span class=\"mclose nulldelimiter\"></span></span></span></span></span>", "\\cos x": "<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.4306em;\"></span><span class=\"mop\">cos</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\">x</span></span></span></span>", "n=0": "<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\">n</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0</span></span></span></span>", "n=2": "<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\">n</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">2</span></span></span></span>", "n=4": "<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\">n</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">4</span></span></span></span>", "n=6": "<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\">n</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">6</span></span></span></span>", "n=8": "<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\">n</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">8</span></span></span></span>", "n=10": "<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\">n</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">10</span></span></span></span>", "n=12": "<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\">n</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">12</span></span></span></span>"};
-const tex=(id,s)=>{const e=document.getElementById(id);e.innerHTML=TEX[s]||s;return e;};
-const lbl=tex('lbl','T_n(x)=\\sum_{k=0}^{n/2}\\frac{(-1)^k\\,x^{2k}}{(2k)!}');
-const clbl=tex('clbl','\\cos x');const nlbl=document.getElementById('nlbl');
-const setN=n=>{nlbl.style.opacity=0;setTimeout(()=>{tex('nlbl','n='+n);nlbl.style.opacity=1;},200);};
-// „Create“: Linien zeichnen sich selbst
-const draw=(e,ms,delay=0)=>{const L=e.getTotalLength?e.getTotalLength():1000;e.style.strokeDasharray=L;e.style.strokeDashoffset=L;
-  e.getBoundingClientRect();setTimeout(()=>{e.style.transition=`stroke-dashoffset ${ms}ms cubic-bezier(.4,0,.2,1)`;e.style.strokeDashoffset=0;},delay);};
-// Punkt-Arrays interpolieren (Transform)
-const pts=f=>xs.map(x=>f(x));
-const dFrom=ys=>ys.map((y,i)=>(i?'L':'M')+sx(xs[i]).toFixed(1)+' '+sy(Math.max(-8,Math.min(8,y))).toFixed(1)).join('');
-let cur=pts(T(0));
-function morph(n,ms){return new Promise(res=>{const a=cur,b=pts(T(n)),t0=performance.now();
-  const step=t=>{let u=Math.min(1,(t-t0)/ms);u=u<.5?2*u*u:1-(-2*u+2)**2/2;cur=a.map((y,i)=>y+(b[i]-y)*u);tayP.setAttribute('d',dFrom(cur));u<1?requestAnimationFrame(step):res();};requestAnimationFrame(step);});}
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-let visible=true;new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(svg);
-async function run(){
-  [lbl,clbl,nlbl].forEach(e=>e.style.opacity=0);
-  grid.forEach((g,i)=>draw(g,700,i*25));ax.forEach(a=>draw(a,900,300));
-  draw(cosP,1800,900);await wait(2600);clbl.style.opacity=1;
-  tayP.style.opacity=1;tayP.setAttribute('d',dFrom(cur));lbl.style.opacity=1;setN(0);
-  dot.style.opacity=1;await wait(900);
-  for(;;){
-    for(const n of [2,4,6,8,10,12]){while(!visible)await wait(400);await morph(n,900);setN(n);await wait(1100);}
-    await wait(1500);await morph(0,1200);setN(0);await wait(900);
-  }
+const FN={
+  cos:{f:Math.cos,c:k=>k%2?0:((k/2)%2?-1:1)/fact(k),v:[-2*PI-.4,2*PI+.4,-2.6,2.6],gy:.5,name:'cos x',tex:'\\cos x',
+       sum:'T_n(x)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\frac{(-1)^k\\,x^{2k}}{(2k)!}',auto:[0,2,4,6,8,10,12],dx:[0,2*PI]},
+  sin:{f:Math.sin,c:k=>k%2?(((k-1)/2)%2?-1:1)/fact(k):0,v:[-2*PI-.4,2*PI+.4,-2.6,2.6],gy:.5,name:'sin x',tex:'\\sin x',
+       sum:'T_n(x)=\\sum_{k=0}^{\\lfloor (n-1)/2\\rfloor}\\frac{(-1)^k\\,x^{2k+1}}{(2k+1)!}',auto:[1,3,5,7,9,11,13],dx:[0,2*PI]},
+  exp:{f:Math.exp,c:k=>1/fact(k),v:[-5.5,2.6,-1.2,7.3],gy:1,name:'eˣ',tex:'e^x',
+       sum:'T_n(x)=\\sum_{k=0}^{n}\\frac{x^{k}}{k!}',auto:[0,1,2,3,4,5,6,8,10],dx:[-1.5,2.5]},
+  ln:{f:x=>x>-1?Math.log1p(x):NaN,c:k=>k?(k%2?1:-1)/k:0,v:[-1.7,3.6,-3.4,2.2],gy:1,name:'ln(1+x)',tex:'\\ln(1+x)',
+       sum:'T_n(x)=\\sum_{k=1}^{n}\\frac{(-1)^{k+1}\\,x^{k}}{k}',auto:[1,2,3,4,5,6,8,10,12],dx:[.2,1.3]}
+};
+let fk='cos',F=FN.cos,n=0,X0,X1,Y0,Y1;
+const sx=x=>(x-X0)/(X1-X0)*W,sy=y=>Hh-(y-Y0)/(Y1-Y0)*Hh;
+const mk=(t,a,p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e;};
+const defs=mk('defs',{}),cp=mk('clipPath',{id:'clipc'},defs);mk('rect',{x:0,y:0,width:W,height:Hh},cp);
+const gGrid=mk('g',{}),gAx=mk('g',{});
+const cosP=mk('path',{fill:'none','class':'g-c1','stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round','clip-path':'url(#clipc)'});
+const tayP=mk('path',{fill:'none','class':'g-c2','stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round','clip-path':'url(#clipc)'});
+const errL=mk('line',{'class':'g-err','stroke-width':2.5,'stroke-dasharray':'6 6'});
+const dotT=mk('circle',{r:7,'class':'g-dt'}),dot=mk('circle',{r:8,'class':'g-dot'});
+const N=400;let xs=[];
+const clampY=y=>{const s=Y1-Y0;return Math.max(Y0-s,Math.min(Y1+s,y));};
+const path=ys=>{let d='',pen=false;ys.forEach((y,i)=>{if(!isFinite(y)){pen=false;return;}d+=(pen?'L':'M')+sx(xs[i]).toFixed(1)+' '+sy(y).toFixed(1);pen=true;});return d;};
+let coef=[];
+const setCoef=m=>{coef=Array.from({length:m+1},(_,k)=>F.c(k));};
+const Tn=x=>{let s=0;for(let k=coef.length-1;k>=0;k--)s=s*x+coef[k];return s;};
+const ysT=()=>xs.map(x=>clampY(Tn(x)));
+function build(){
+  [X0,X1,Y0,Y1]=F.v;xs=Array.from({length:N+1},(_,i)=>X0+(X1-X0)*i/N);
+  gGrid.replaceChildren();gAx.replaceChildren();
+  for(let x=Math.ceil(X0);x<=X1;x++)mk('line',{x1:sx(x),y1:0,x2:sx(x),y2:Hh,'class':'g-grid','stroke-opacity':x%2?.18:.38,'stroke-width':1},gGrid);
+  for(let y=Math.ceil(Y0/F.gy)*F.gy;y<=Y1;y+=F.gy)mk('line',{x1:0,y1:sy(y),x2:W,y2:sy(y),'class':'g-grid','stroke-opacity':Math.abs(y%1)>1e-9?.18:.38,'stroke-width':1},gGrid);
+  mk('line',{x1:0,y1:sy(0),x2:W,y2:sy(0),'class':'g-ax','stroke-width':2},gAx);mk('line',{x1:sx(0),y1:0,x2:sx(0),y2:Hh,'class':'g-ax','stroke-width':2},gAx);
+  cosP.setAttribute('d',path(xs.map(x=>{const y=F.f(x);return isFinite(y)?clampY(y):NaN;})));
 }
-if(reduce){cur=pts(T(8));tayP.setAttribute('d',dFrom(cur));tayP.style.opacity=1;dot.style.opacity=1;tex('nlbl','n=8');}
-else run();
-// roter Punkt wandert am Kosinus entlang
-if(!reduce){let t0=performance.now();(function mv(t){if(visible){const x=Math.sin((t-t0)/2400)*2*Math.PI;dot.setAttribute('cx',sx(x));dot.setAttribute('cy',sy(Math.cos(x)));}requestAnimationFrame(mv);})(t0);}
+/* KaTeX (wird nachgeladen; bis dahin Klartext) */
+const KT=[];
+const K=(el,t,plain)=>{el._t=t;el._p=plain;if(!KT.includes(el))KT.push(el);if(window.katex){try{katex.render(t,el,{throwOnError:false});return;}catch(e){}}el.textContent=plain;};
+const ks=document.createElement('script');ks.src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js';ks.async=true;ks.onload=()=>KT.forEach(e=>K(e,e._t,e._p));document.head.append(ks);
+const lbl=document.getElementById('lbl'),nlbl=document.getElementById('nlbl'),clbl=document.getElementById('clbl'),poly=document.getElementById('poly'),read=document.getElementById('tread');
+const nr=document.getElementById('nrange'),nv=document.getElementById('nval'),playB=document.getElementById('play');
+/* Polynom ausgeschrieben */
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+function termTex(k,c){const a=Math.abs(c),xp=k===0?'':k===1?'x':'x^{'+k+'}';
+  if(k===0)return String(Math.round(1/a)===1?1:a);
+  let den=fk==='ln'?k:fact(k);const ds=fk==='ln'?String(k):(k<=6?String(den):k+'!');
+  return den===1?xp:'\\frac{'+xp+'}{'+ds+'}';}
+function polyTex(){const T=[];coef.forEach((c,k)=>{if(c)T.push([k,c]);});
+  if(!T.length)return 'T_{'+n+'}(x)=0';
+  const one=([k,c],i)=>(c<0?'-':i?'+':'')+termTex(k,c);
+  let s;if(T.length<=4)s=T.map(one).join('');
+  else s=T.slice(0,3).map(one).join('')+(T[3][1]<0?'-':'+')+'\\cdots'+one(T[T.length-1],1);
+  return 'T_{'+n+'}(x)='+s;}
+function polyPlain(){return 'T'+String(n).split('').map(d=>'₀₁₂₃₄₅₆₇₈₉'[d]).join('')+'(x)';}
+/* Zahlen deutsch formatieren */
+function fmt(v){if(!isFinite(v))return '–';const a=Math.abs(v);
+  if(a!==0&&(a<1e-3||a>=1e5)){const e=Math.floor(Math.log10(a)),m=v/10**e;return m.toLocaleString('de-AT',{maximumFractionDigits:1}).replace('-','−')+' · 10'+(e<0?'⁻':'')+String(Math.abs(e)).split('').map(d=>SUP[d]).join('');}
+  return v.toLocaleString('de-AT',{maximumFractionDigits:4}).replace('-','−');}
+/* Zustand und Zeichnen */
+let cur=[],anim=0,xp=0,userX=false,playing=!reduce,autoI=0;
+function morphTo(ms){const a=cur.length===xs.length?cur:ysT(),b=ysT();cancelAnimationFrame(anim);
+  if(reduce||ms===0){cur=b;tayP.setAttribute('d',path(cur));return;}
+  const t0=performance.now();const step=t=>{let u=Math.min(1,(t-t0)/ms);u=u<.5?2*u*u:1-(-2*u+2)**2/2;cur=a.map((y,i)=>y+(b[i]-y)*u);tayP.setAttribute('d',path(cur));if(u<1)anim=requestAnimationFrame(step);};anim=requestAnimationFrame(step);}
+function setN(m,ms=450){n=Math.max(0,Math.min(20,m));setCoef(n);nr.value=n;nv.textContent=n;
+  nr.setAttribute('aria-valuetext','Grad '+n);K(nlbl,'n='+n,'n = '+n);K(poly,polyTex(),polyPlain());morphTo(ms);upd();}
+function setF(k,ms){fk=k;F=FN[k];document.querySelectorAll('.ty-chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k));
+  build();K(lbl,F.sum,'Taylorpolynom von '+F.name);K(clbl,F.tex,F.name);cur=[];
+  if(!userX)xp=F.dx[0];xp=Math.max(X0,Math.min(X1,xp));autoI=0;setN(playing?F.auto[0]:Math.max(n,F.auto[0]),0);
+  if(ms&&!reduce){const L=cosP.getTotalLength();cosP.style.transition='none';cosP.style.strokeDasharray=L;cosP.style.strokeDashoffset=L;cosP.getBoundingClientRect();cosP.style.transition=`stroke-dashoffset ${ms}ms cubic-bezier(.4,0,.2,1)`;cosP.style.strokeDashoffset=0;setTimeout(()=>{cosP.style.strokeDasharray='';},ms+50);}}
+const inView=(x,y)=>isFinite(y)&&y>=Y0&&y<=Y1;
+function upd(){const fy=F.f(xp),ty=Tn(xp);
+  dot.setAttribute('cx',sx(xp));dot.setAttribute('cy',sy(isFinite(fy)?fy:0));dot.style.opacity=inView(xp,fy)?1:0;
+  const tyc=Math.max(Y0,Math.min(Y1,ty));dotT.setAttribute('cx',sx(xp));dotT.setAttribute('cy',sy(tyc));dotT.style.opacity=inView(xp,ty)?1:0;
+  errL.setAttribute('x1',sx(xp));errL.setAttribute('x2',sx(xp));errL.setAttribute('y1',sy(isFinite(fy)?Math.max(Y0,Math.min(Y1,fy)):tyc));errL.setAttribute('y2',sy(tyc));errL.style.opacity=isFinite(fy)?1:0;
+  svg.setAttribute('aria-valuenow',xp.toFixed(2));svg.setAttribute('aria-valuetext','x = '+fmt(xp));
+  read.innerHTML='bei <b>x = '+fmt(+xp.toFixed(2))+'</b>: '+F.name+' = <b>'+(isFinite(fy)?fmt(fy):'nicht definiert')+'</b> · '+polyPlain()+' = <b>'+fmt(ty)+'</b>'+(isFinite(fy)?' · <span class="e">Abweichung '+fmt(Math.abs(fy-ty))+'</span>':'');}
+/* Bedienung */
+const stop=()=>{if(playing){playing=false;playB.setAttribute('aria-pressed','false');playB.setAttribute('aria-label','Abspielen');}};
+playB.onclick=()=>{playing=!playing;playB.setAttribute('aria-pressed',String(playing));playB.setAttribute('aria-label',playing?'Anhalten':'Abspielen');if(playing){userX=false;autoI=Math.max(0,F.auto.indexOf(n));}};
+nr.addEventListener('input',()=>{stop();setN(+nr.value);});
+const stepN=d=>{stop();const sp=(fk==='cos'||fk==='sin')?2:1;let m=n+d*sp;if(fk==='cos'&&m%2)m+=d<0?-1:1;if(fk==='sin'&&m%2===0)m+=d<0?-1:1;setN(Math.max(fk==='sin'?1:0,m));};
+document.getElementById('nminus').onclick=()=>stepN(-1);document.getElementById('nplus').onclick=()=>stepN(1);
+document.querySelectorAll('.ty-chip').forEach(b=>b.onclick=()=>{if(b.dataset.f!==fk){stop();setF(b.dataset.f,700);}});
+const toX=e=>{const r=svg.getBoundingClientRect();return Math.max(X0,Math.min(X1,X0+(e.clientX-r.left)/r.width*(X1-X0)));};
+let drag=false;
+svg.addEventListener('pointerdown',e=>{if(e.button>0)return;svg.classList.add('ptr');drag=true;userX=true;stop();xp=toX(e);upd();try{svg.setPointerCapture(e.pointerId);}catch(_){}});
+svg.addEventListener('pointermove',e=>{if(drag){xp=toX(e);upd();}});
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>svg.addEventListener(t,()=>drag=false));
+svg.addEventListener('keydown',e=>{svg.classList.remove('ptr');const s=(X1-X0)/(e.shiftKey?20:100);let d=0;if(e.key==='ArrowLeft'||e.key==='ArrowDown')d=-s;else if(e.key==='ArrowRight'||e.key==='ArrowUp')d=s;else if(e.key==='Home')d=X0-xp;else if(e.key==='End')d=X1-xp;else if(e.key==='+'){stepN(1);e.preventDefault();return;}else if(e.key==='-'){stepN(-1);e.preventDefault();return;}else return;
+  e.preventDefault();userX=true;stop();xp=Math.max(X0,Math.min(X1,xp+d));upd();});
+/* Start: Linien zeichnen sich selbst, dann läuft die Animation, bis jemand eingreift */
+let visible=true;new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(svg);
+setF('cos',0);
+if(reduce){setN(8,0);xp=1;upd();playB.setAttribute('aria-pressed','false');playB.setAttribute('aria-label','Abspielen');}
+else{
+  const draw=(e,ms,delay)=>{const L=e.getTotalLength();e.style.strokeDasharray=L;e.style.strokeDashoffset=L;e.getBoundingClientRect();setTimeout(()=>{e.style.transition=`stroke-dashoffset ${ms}ms cubic-bezier(.4,0,.2,1)`;e.style.strokeDashoffset=0;setTimeout(()=>{e.style.strokeDasharray='';e.style.transition='';},ms+50);},delay);};
+  [...gGrid.children].forEach((g,i)=>draw(g,700,i*25));[...gAx.children].forEach(a=>draw(a,900,300));draw(cosP,1800,900);
+  [tayP,dot,dotT,errL,lbl,nlbl].forEach(e=>{e.style.transition='opacity .5s';e.style.opacity=0;});clbl.style.opacity=0;
+  setTimeout(()=>{clbl.style.opacity=1;},2400);
+  setTimeout(()=>{[tayP,lbl,nlbl].forEach(e=>e.style.opacity=1);upd();
+    let last=performance.now(),t0=last,hold=0;
+    (function tick(t){const dt=t-last;last=t;
+      if(visible&&playing){
+        if(!userX){const m=(F.dx[0]+F.dx[1])/2,a=(F.dx[1]-F.dx[0])/2;xp=fk==='cos'||fk==='sin'?Math.sin((t-t0)/2400)*2*PI:m+a*Math.sin((t-t0)/2400);upd();}
+        hold+=dt;if(hold>1700){hold=0;autoI=(autoI+1)%F.auto.length;setN(F.auto[autoI],autoI?900:1200);}
+      }
+      requestAnimationFrame(tick);})(last);
+  },2700);
+}
+
 }
 </script>
 <script>{const d=document.documentElement,DEF='dark',M={"light": "#f7f7f4", "dark": "#000000"};const cur=()=>d.getAttribute('data-theme')||DEF;const sync=()=>{const c=cur(),lab=c==='dark'?'Zu hellem Design wechseln':'Zu dunklem Design wechseln';document.querySelectorAll('.theme-btn').forEach(b=>{b.setAttribute('aria-label',lab);b.title=lab;b.setAttribute('aria-pressed',c==='dark');});const m=document.querySelector('meta[name=theme-color]');if(m)m.content=M[c];};document.querySelectorAll('.theme-btn').forEach(b=>b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';try{localStorage.setItem('mgn-theme',n);}catch(e){}d.setAttribute('data-theme',n);}));new MutationObserver(()=>{sync();dispatchEvent(new CustomEvent('themechange',{detail:cur()}));}).observe(d,{attributes:true,attributeFilter:['data-theme']});sync();}</script>
