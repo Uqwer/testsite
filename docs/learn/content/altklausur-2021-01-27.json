@@ -1,0 +1,348 @@
+[
+  {
+    "id": "exam-2021-01-27-1a",
+    "bank": "exam-2021",
+    "type": "card",
+    "title": "1a · Peano-Axiome",
+    "points": 3,
+    "source": "natürliche-ganze-und-rationale-zahlen",
+    "sourceLabel": "§ 1.1 der VO-Mitschrift",
+    "voCheck": "§ 1.1 verwendet die Konvention \\(\\mathbb{N} = \\{1, 2, \\ldots \\}\\) und verweist auf die Peano-Axiome. Die vollständige Aufzählung ergänzt diesen Verweis.",
+    "question": "Gib die Peano-Axiome für die natürlichen Zahlen an. Verwende die Konvention der Mitschrift, in der \\(\\mathbb{N}\\) mit 1 beginnt.",
+    "solution": [
+      "1 ist eine natürliche Zahl. Jede natürliche Zahl n hat einen natürlichen Nachfolger \\(S(n)\\). Die 1 ist kein Nachfolger.",
+      "Der Nachfolger ist injektiv. Aus \\(S(m) = S(n)\\) folgt \\(m = n\\).",
+      "Induktionsaxiom. Enthält eine Teilmenge von \\(\\mathbb{N}\\) die 1 und mit jedem ihrer Elemente auch dessen Nachfolger, dann ist sie ganz \\(\\mathbb{N}\\)."
+    ],
+    "checks": [
+      "Start bei 1, Nachfolger und Ausschluss der 1 als Nachfolger.",
+      "Injektivität des Nachfolgers und Induktionsaxiom ausdrücklich angegeben."
+    ],
+    "voSection": "1.1",
+    "coursePart": "analysis-1a",
+    "hints": [
+      "Unterscheide Anfang, Nachfolger und Induktion. Welche Aussage verhindert, dass verschiedene Zahlen denselben Nachfolger haben?"
+    ]
+  },
+  {
+    "id": "exam-2021-01-27-1b",
+    "bank": "exam-2021",
+    "type": "proof",
+    "title": "1b · Wohlordnung",
+    "points": 3,
+    "source": "natürliche-ganze-und-rationale-zahlen",
+    "sourceLabel": "§ 1.1 der VO-Mitschrift",
+    "question": "Zeige durch Induktion, dass jede nichtleere Teilmenge der natürlichen Zahlen ein kleinstes Element hat.",
+    "solution": [
+      "Sei \\(A \\subseteq \\mathbb{N}\\) nichtleer. Angenommen, A hat kein kleinstes Element. Dann ist 1 nicht in A.",
+      "Wir zeigen durch Induktion, dass \\(\\{1, \\ldots , n\\} \\cap A\\) leer ist. Trifft das für n zu und wäre \\(n + 1\\) in A, dann wäre \\(n + 1\\) das kleinste Element von A. Also ist auch \\(n + 1\\) nicht in A.",
+      "Damit liegt überhaupt keine natürliche Zahl in A. Das widerspricht der Nichtleerheit."
+    ],
+    "checks": [
+      "Der Induktionssatz schließt alle Zahlen bis n aus.",
+      "Der Schritt benutzt, dass \\(n + 1\\) sonst das kleinste Element wäre.",
+      "Der Widerspruch zur Nichtleerheit wird ausgesprochen."
+    ],
+    "voSection": "1.1",
+    "coursePart": "analysis-1a",
+    "hints": [
+      "Nimm an, die Menge hat kein kleinstes Element. Was bedeutet das für die Zugehörigkeit von 1 und später von \\(n + 1\\)?"
+    ]
+  },
+  {
+    "id": "exam-2021-01-27-2a",
+    "bank": "exam-2021",
+    "type": "card",
+    "title": "2a · Vollständigkeit formulieren",
+    "points": 4,
+    "source": "äquivalente-formen-der-vollständigkeit",
+    "sourceLabel": "§ 2.9 der VO-Mitschrift",
+    "question": "Erläutere äquivalente Formulierungen der Vollständigkeit von \\(\\mathbb{R}\\) aus der VO und erkläre, wie die Aussagen zusammenhängen.",
+    "solution": [
+      "Supremumseigenschaft. Jede nichtleere, nach oben beschränkte Teilmenge von \\(\\mathbb{R}\\) hat ein Supremum. Entsprechend gibt es bei unterer Beschränktheit ein Infimum.",
+      "Intervallschachtelung. Verschachtelte, nichtleere abgeschlossene Intervalle mit Längen gegen 0 haben genau einen gemeinsamen Punkt.",
+      "Häufungsgrenzen. Jede beschränkte reelle Folge hat einen größten und einen kleinsten Häufungspunkt, ihren \\(\\limsup\\) und \\(\\liminf\\).",
+      "Bolzano-Weierstraß. Jede beschränkte reelle Folge hat eine konvergente Teilfolge. Cauchy-Vollständigkeit. Jede reelle Cauchyfolge konvergiert.",
+      "Die Schlusskette lautet. Intervallschachtelung \\(\\to\\) Supremum und Infimum \\(\\to \\limsup\\) und \\(\\liminf \\to\\) Bolzano-Weierstraß \\(\\to\\) Cauchy-Kriterium \\(\\to\\) Intervallschachtelung. Beispielsweise liefert ein größter Häufungspunkt bereits den Häufungspunkt für Bolzano-Weierstraß. Eine Cauchyfolge ist beschränkt und hat daher eine konvergente Teilfolge. Wegen ihrer Cauchy-Eigenschaft konvergiert die ganze Folge zum selben Grenzwert."
+    ],
+    "checks": [
+      "Nichtleerheit und passende Beschränktheit sind genannt.",
+      "Bei Intervallschachtelung steht ausdrücklich, dass die Längen gegen 0 gehen.",
+      "Zusammenhänge werden mit einer Beweisidee erklärt."
+    ],
+    "voSection": "2.9",
+    "coursePart": "analysis-1a",
+    "hints": [
+      "Beginne mit der Intervallschachtelung und verbinde sie nacheinander mit der Supremumseigenschaft und dem Cauchy-Kriterium."
+    ]
+  },
+  {
+    "id": "exam-2021-01-27-2b",
+    "bank": "exam-2021",
+    "type": "proof",
+    "title": "2b · Zwei Vollständigkeitsimplikationen",
+    "points": 4,
+    "source": "äquivalente-formen-der-vollständigkeit",
+    "sourceLabel": "§ 2.9 der VO-Mitschrift",
+    "question": "Beweise mindestens zwei Implikationen zwischen den Vollständigkeitsprinzipien für \\(\\mathbb R\\), etwa Intervallschachtelung, Supremumsprinzip, Bolzano–Weierstraß oder Cauchy-Kriterium.",
+    "solution": [
+      "Erster möglicher Beweis, Intervallschachtelung \\(\\to\\) Supremum. Sei A nichtleer und nach oben beschränkt. Wähle eine linke Grenze, die keine obere Schranke ist, und rechts eine obere Schranke. Halbiere wiederholt und behalte links eine Nichtschranke und rechts eine obere Schranke. Beide Grenzen konvergieren zum gemeinsamen Schachtelungspunkt s. Jedes Element aus A liegt unter allen rechten Grenzen, also unter oder gleich s. Jede Zahl \\(t < s\\) liegt irgendwann unter einer linken Nichtschranke und ist daher selbst keine obere Schranke. Somit ist s das Supremum. Für das Infimum wendet man das Argument auf \\(-A\\) an.",
+      "Zweiter möglicher Beweis. Seien \\([a_{n}, b_{n}]\\) nichtleere geschachtelte Intervalle mit Längen gegen 0. Zu \\(\\varepsilon>0\\) wähle \\(N\\) mit \\(b_N-a_N<\\varepsilon\\). Für \\(m,n\\ge N\\) liegen die Endpunkte in \\([a_N,b_N]\\); beide Endpunktabstände sind daher kleiner als \\(\\varepsilon\\). Beide Endpunktfolgen sind Cauchyfolgen und konvergieren nach der angenommenen Cauchy-Vollständigkeit. Weil \\(b_{n} - a_{n} \\to 0\\), ist ihr Grenzwert derselbe. Er liegt in jedem Intervall, da die Endpunkte aller späteren Intervalle im jeweiligen abgeschlossenen Intervall liegen. Zwei verschiedene gemeinsame Punkte wären durch jede Intervalllänge voneinander beschränkt. Also ist der gemeinsame Punkt eindeutig."
+    ],
+    "checks": [
+      "Zwei verschiedene Implikationen mit klarer Annahme und Folgerung.",
+      "Mindestens die entscheidenden Abschätzungen und Grenzwertschritte werden begründet.",
+      "Andere korrekte in der VO behandelte Implikationen zählen ebenfalls."
+    ],
+    "voSection": "2.9",
+    "coursePart": "analysis-1a",
+    "hints": [
+      "Bei einer Intervallschachtelung liegen späte Endpunkte in demselben kurzen Intervall. Was folgt daraus für ihre Abstände?"
+    ]
+  },
+  {
+    "id": "exam-2021-01-27-3a",
+    "bank": "exam-2021",
+    "type": "card",
+    "title": "3a · Folgenkonvergenz",
+    "points": 1,
+    "source": "konvergenz-umgebungen-und-offene-mengen",
+    "sourceLabel": "§ 2.1 der VO-Mitschrift",
+    "question": "Gib die Definition der Konvergenz einer Folge \\((a_{n})\\) gegen den Grenzwert a an.",
+    "solution": [
+      "Für jedes \\(\\varepsilon > 0\\) gibt es ein \\(N \\in \\mathbb{N}\\), sodass für alle \\(n \\ge N\\) gilt: \\(|a_{n} - a| < \\varepsilon\\)."
+    ],
+    "checks": [
+      "Die Reihenfolge der Quantoren und die strikte Ungleichung stimmen."
+    ],
+    "voSection": "2.1",
+    "coursePart": "analysis-1a",
+    "hints": [
+      "Starte mit einer vorgegebenen Fehlerschranke und benenne den Zeitpunkt, ab dem sie eingehalten werden muss."
+    ]
+  },
+  {
+    "id": "exam-2021-01-27-3b",
+    "bank": "exam-2021",
+    "type": "card",
+    "title": "3b · Häufungspunkt",
+    "points": 1,
+    "source": "einzwicksatz-und-häufungspunkte",
+    "sourceLabel": "§ 2.5 der VO-Mitschrift",
+    "question": "Gib die Definition eines Häufungspunkts einer Folge \\((a_{n})\\) an.",
+    "solution": [
+      "h ist ein Häufungspunkt, wenn jede \\(\\varepsilon\\)-Umgebung von h unendlich viele Folgenglieder nach ihren Indizes enthält. Das heißt: Für jedes \\(\\varepsilon > 0\\) und jede Indexschranke N gibt es ein \\(n \\ge N\\) mit \\(|a_{n} - h| < \\varepsilon\\)."
+    ],
+    "checks": [
+      "Für jede Umgebung müssen beliebig späte Indizes vorkommen, auch wenn sich ihre Werte wiederholen."
+    ],
+    "voSection": "2.5",
+    "coursePart": "analysis-1a",
+    "hints": [
+      "Eine einzige Annäherung reicht nicht. Was muss für jede Umgebung und jede vorgegebene Indexschranke gelten?"
+    ]
+  },
+  {
+    "id": "exam-2021-01-27-3c",
+    "bank": "exam-2021",
+    "type": "proof",
+    "title": "3c · Konvergente Teilfolge konstruieren",
+    "points": 3,
+    "source": "satz-2.9",
+    "sourceLabel": "§ 2.7 der VO-Mitschrift",
+    "question": "Zeige, dass jeder Häufungspunkt einer Folge Grenzwert einer konvergenten Teilfolge ist.",
+    "solution": [
+      "Sei h ein Häufungspunkt. Wähle \\(n_{1}\\) mit \\(|a_{n_1} - h| < 1\\). Nach Wahl von \\(n_{k-1}\\) liefert die Häufungspunkteigenschaft für \\(\\varepsilon = 1/k\\) einen Index \\(n_{k} > n_{k-1}\\) mit \\(|a_{n_k} - h| < 1/k\\).",
+      "Die Indizes wachsen streng, also ist \\((a_{n_k})\\) eine Teilfolge. Ihre Abstände zu h gehen wegen der Schranke \\(1/k\\) gegen 0."
+    ],
+    "checks": [
+      "Die Wahl von \\(n_{k}\\) erzwingt gleichzeitig Nähe und streng wachsende Indizes.",
+      "Die Abschätzung mit \\(1/k\\) begründet die Konvergenz."
+    ],
+    "voSection": "2.5",
+    "coursePart": "analysis-1a",
+    "hints": [
+      "Wähle zu jeder engeren Umgebung einen Index, der größer ist als der zuletzt gewählte."
+    ]
+  },
+  {
+    "id": "exam-2021-01-27-3d",
+    "bank": "exam-2021",
+    "type": "card",
+    "title": "3d · Limes superior und inferior",
+    "points": 3,
+    "source": "limes-superior-und-limes-inferior",
+    "sourceLabel": "§ 2.6 der VO-Mitschrift",
+    "question": "Gib die Definitionen und die Charakterisierungen von \\(\\limsup\\) und \\(\\liminf\\) einer beschränkten reellen Folge an.",
+    "solution": [
+      "Der Limes superior s ist der größte Häufungspunkt, der Limes inferior t der kleinste. Äquivalent gilt \\(s = \\inf _N \\sup _{n\\ge N} a_{n}\\) und \\(t = \\sup _N \\inf _{n\\ge N} a_{n}\\).",
+      "Für jedes \\(\\varepsilon > 0\\) liegen ab einer Schwelle alle Glieder unter \\(s + \\varepsilon\\), während unendlich viele über \\(s - \\varepsilon\\) liegen.",
+      "Für jedes \\(\\varepsilon > 0\\) liegen ab einer Schwelle alle Glieder über \\(t - \\varepsilon\\), während unendlich viele unter \\(t + \\varepsilon\\) liegen."
+    ],
+    "checks": [
+      "Größter und kleinster Häufungspunkt beziehungsweise die passenden Rest-Suprema und Rest-Infima.",
+      "Beide Aussagen pro Grenzwert und die korrekten Richtungen der Ungleichungen."
+    ],
+    "voSection": "2.6",
+    "coursePart": "analysis-1a",
+    "hints": [
+      "Betrachte jeweils alle Folgenglieder ab einem Index N. Was passiert mit ihrem Supremum und Infimum, wenn N wächst?"
+    ]
+  },
+  {
+    "id": "exam-2021-01-27-4a",
+    "bank": "exam-2021",
+    "type": "card",
+    "title": "4a · Konvergenz und absolute Konvergenz",
+    "points": 2,
+    "source": "cauchy-kriterium-und-absolute-konvergenz",
+    "sourceLabel": "§ 3.5 der VO-Mitschrift",
+    "question": "Definiere Konvergenz und absolute Konvergenz der Reihe \\(\\sum a_{n}\\) ab \\(n = 0\\).",
+    "solution": [
+      "Die Reihe konvergiert, wenn die Folge der Partialsummen \\(S_N = a_{0} + \\cdots + a_N\\) einen endlichen Grenzwert hat. Sie konvergiert absolut, wenn die Reihe \\(\\sum |a_{n}|\\) konvergiert."
+    ],
+    "checks": [
+      "Konvergenz bezieht sich auf die Partialsummen.",
+      "Bei absoluter Konvergenz stehen die Beträge an den einzelnen Gliedern."
+    ],
+    "voSection": "3.5",
+    "coursePart": "analysis-1a",
+    "hints": [
+      "Unterscheide die Glieder der Reihe von den Teilsummen. An welcher Stelle werden bei absoluter Konvergenz Beträge genommen?"
+    ]
+  },
+  {
+    "id": "exam-2021-01-27-4b",
+    "bank": "exam-2021",
+    "type": "proof",
+    "title": "4b · Nichtnegative Reihen",
+    "points": 3,
+    "source": "partialsummen-teleskopreihen-und-harmonische-reihe",
+    "sourceLabel": "§ 3.1 der VO-Mitschrift",
+    "question": "Zeige, dass eine Reihe mit nichtnegativen Gliedern genau dann konvergiert, wenn ihre Partialsummen beschränkt sind.",
+    "solution": [
+      "Für \\(a_{n} \\ge 0\\) gilt \\(S_{N+1} - S_N = a_{N+1} \\ge 0\\). Die Partialsummen wachsen monoton. Sind sie beschränkt, liefert das Monotoniekriterium ihre Konvergenz. Umgekehrt ist jede konvergente Folge von Partialsummen beschränkt."
+    ],
+    "checks": [
+      "Nichtnegativität begründet die Monotonie.",
+      "Beide Richtungen sind nachgewiesen."
+    ],
+    "voSection": "3.1",
+    "coursePart": "analysis-1a",
+    "hints": [
+      "Berechne die Differenz zweier aufeinanderfolgender Partialsummen. Welches Monotoniekriterium kannst du dann anwenden?"
+    ]
+  },
+  {
+    "id": "exam-2021-01-27-4c",
+    "bank": "exam-2021",
+    "type": "card",
+    "title": "4c · Cauchy-Kriterium für Reihen",
+    "points": 2,
+    "source": "cauchy-kriterium-und-absolute-konvergenz",
+    "sourceLabel": "§ 3.5 der VO-Mitschrift",
+    "question": "Formuliere das Cauchy-Kriterium für die Konvergenz einer Reihe.",
+    "solution": [
+      "Eine reelle oder komplexe Reihe konvergiert genau dann, wenn für jedes \\(\\varepsilon > 0\\) ein N existiert, sodass für alle \\(n > m \\ge N\\) gilt: \\(|a_{m+1} + \\cdots + a_{n}| < \\varepsilon\\). Der Ausdruck im Betrag ist die Differenz \\(S_{n} - S_{m}\\) der Partialsummen."
+    ],
+    "checks": [
+      "Es ist eine Äquivalenz.",
+      "Die Schranke gilt für alle ausreichend weit hinten liegenden Teilsummen, mit Betrag um die gesamte Summe."
+    ],
+    "voSection": "3.5",
+    "coursePart": "analysis-1a",
+    "hints": [
+      "Wende das Cauchy-Kriterium auf die Partialsummen an und vereinfache die Differenz der beiden Summen."
+    ]
+  },
+  {
+    "id": "exam-2021-01-27-4d",
+    "bank": "exam-2021",
+    "type": "proof",
+    "title": "4d · Eine konkrete Reihe untersuchen",
+    "points": 3,
+    "source": "cauchy-kriterium-und-absolute-konvergenz",
+    "sourceLabel": "§ 3.5 der VO-Mitschrift",
+    "question": "Untersuche die folgende Reihe auf Konvergenz.\n\\[\\sum_{n=1}^{\\infty}(-1)^{n-1}\\,\\frac{n+3}{n(n+1)(n+2)}\\]",
+    "solution": [
+      "Für \\(n\\ge 1\\) gilt \\(n+3\\le 4n\\) und \\(n(n+1)(n+2)\\ge n^3\\). Damit ist der Betrag des Glieds nach oben beschränkt.",
+      "\\[\\begin{aligned}&\\left|(-1)^{n-1}\\,\\frac{n+3}{n(n+1)(n+2)}\\right|\\\\&\\le\\frac{4}{n^2}.\\end{aligned}\\]",
+      "Die Majorante \\(\\sum_{n=1}^{\\infty}\\frac{4}{n^2}\\) konvergiert. Nach dem Majorantenkriterium konvergiert die gegebene Reihe absolut."
+    ],
+    "checks": [
+      "Eine gültige summierbare Majorante oder ein anderes vollständiges Konvergenzargument.",
+      "Das Ergebnis wird korrekt als absolute Konvergenz eingeordnet, wenn der Betragsvergleich verwendet wird."
+    ],
+    "voSection": "3.5",
+    "coursePart": "analysis-1a",
+    "hints": [
+      "Prüfe die Betragsreihe. Vergleiche den Zähler mit einem Vielfachen von n und den Nenner mit \\(n^{3}\\)."
+    ]
+  },
+  {
+    "id": "exam-2021-01-27-5a",
+    "bank": "exam-2021",
+    "type": "card",
+    "title": "5a · Summierbare Familien definieren",
+    "points": 2,
+    "voCheck": "Die verfügbare VO-Mitschrift enthält Reihen und absolute Konvergenz, aber keinen eigenen Abschnitt zur Definition summierbarer Familien.",
+    "question": "Definiere die Summierbarkeit einer Familie \\((a_i)_{i\\in I}\\) komplexer Zahlen.",
+    "solution": [
+      "Für eine endliche Teilmenge F von I sei \\(S_F = \\sum _{i\\in F} a_{i}\\). Die Familie ist summierbar mit Summe S, wenn für jedes \\(\\varepsilon > 0\\) eine endliche Teilmenge \\(F_{0}\\) existiert, sodass \\(|S_F - S| < \\varepsilon\\) für jede endliche Menge F mit \\(F_{0} \\subseteq F \\subseteq I\\) gilt."
+    ],
+    "checks": [
+      "Die Definition verwendet endliche Teilmengen und ihre Inklusion.",
+      "Jede endliche Obermenge einer ausreichend großen Anfangsmenge erfüllt die Fehlerschranke."
+    ],
+    "coursePart": "analysis-1a",
+    "hints": [
+      "Bei einer Familie ohne festgelegte Aufzählung betrachtest du endliche Teilmengen der Indexmenge. Wann sind deren Summen nahe genug am gesuchten Wert?"
+    ]
+  },
+  {
+    "id": "exam-2021-01-27-5b",
+    "bank": "exam-2021",
+    "type": "card",
+    "title": "5b · Hauptsatz über summierbare Familien",
+    "points": 2,
+    "voCheck": "Der genaue Wortlaut des in der historischen Klausur gemeinten Hauptsatzes ist in der vorliegenden Mitschrift nicht belegt.",
+    "question": "Welche Beziehung besteht zwischen der Summierbarkeit einer Familie komplexer Zahlen und der Summierbarkeit ihrer Beträge? Was folgt für die Menge der von Null verschiedenen Glieder und die Reihenfolge ihrer Summation?",
+    "solution": [
+      "Eine Familie komplexer Zahlen ist genau dann summierbar, wenn die Familie ihrer Beträge summierbar ist. Das ist äquivalent zur gleichmäßigen Beschränktheit aller endlichen Summen der Beträge.",
+      "Bei einer summierbaren Familie sind höchstens abzählbar viele Glieder ungleich null. Die Reihe über diese Glieder ist in jeder Aufzählung absolut konvergent und hat immer dieselbe Summe."
+    ],
+    "checks": [
+      "Äquivalenz zwischen Summierbarkeit und absoluter Summierbarkeit.",
+      "Die Summe hängt bei einer Aufzählung nicht von deren Reihenfolge ab."
+    ],
+    "coursePart": "analysis-1a",
+    "hints": [
+      "Vergleiche die endlichen Summen der Beträge und frage, welche Rolle eine gewählte Reihenfolge der Indizes spielen darf."
+    ]
+  },
+  {
+    "id": "exam-2021-01-27-5c",
+    "bank": "exam-2021",
+    "type": "proof",
+    "title": "5c · Zwei Familien vergleichen",
+    "points": 4,
+    "source": "cauchy-kriterium-und-absolute-konvergenz",
+    "sourceLabel": "§ 3.5 der VO-Mitschrift zur absoluten Konvergenz",
+    "voCheck": "Die verlinkte Mitschrift belegt die Kriterien für Reihen. Der Zusammenhang zwischen Betragsreihen und summierbaren Familien gehört zum Stoff dieser historischen Klausur.",
+    "question": "Entscheide, ob die Familien \\((i^n/n)_{n\\ge1}\\) und \\((1/n^2)_{n\\ge1}\\) summierbar sind. Begründe beide Entscheidungen.",
+    "solution": [
+      "Für die imaginäre Einheit i gilt \\(|i^{n}| = 1\\). Die Beträge der Glieder \\(\\frac{i^n}{n}\\) ergeben daher die divergente harmonische Reihe. Die erste Familie ist nicht summierbar, unabhängig vom Verhalten der Reihe in ihrer gewöhnlichen Reihenfolge.",
+      "\\(\\sum \\frac{1}{n^2}\\) ist eine konvergente p-Reihe mit \\(p = 2\\). Die Beträge stimmen mit den Gliedern überein. Damit ist die zweite Familie summierbar."
+    ],
+    "checks": [
+      "Bei \\(\\frac{i^n}{n}\\) wird die fehlende absolute Konvergenz mit der harmonischen Reihe begründet.",
+      "Bei \\(\\frac{1}{n^2}\\) wird die absolute Konvergenz begründet.",
+      "Summierbarkeit der Familie wird von Konvergenz in einer festen Reihenfolge unterschieden."
+    ],
+    "voSection": "3.5",
+    "coursePart": "analysis-1a",
+    "hints": [
+      "Bestimme zuerst \\(|i^{n}|\\). Mit welchen bekannten positiven Reihen kannst du dann vergleichen?"
+    ]
+  }
+]

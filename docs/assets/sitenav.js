@@ -7,13 +7,13 @@
  *        (oben rechts, direkt vor dem Design-Schalter; data-active: einheiten | modelle | videos;
  *         data-default: Standard-Design der Seite ohne gespeicherte Wahl, dark oder light)
  *   <script src="/assets/sitenav.js" defer></script>               (vor </body>)
- * Ist wenig Platz (z. B. am Handy), klappen die drei Menüs automatisch zu „Menü“ zusammen.
+ * Bei wenig Platz oder mit data-compact klappen die drei Menüs zu „Menü“ zusammen.
  */
 (() => {
   const NAV = [
     { key: 'einheiten', label: 'Einheiten', all: ['/#einheiten', 'Alle Einheiten ansehen'], items: [
       { t: 'Analysis 1', s: 'Mitschrift Grabner · WiSe 2026', links: [
-        ['Skriptum öffnen', '/analysis-1/', 'pri'], ['Suchen', '/analysis-1/#suche'], ['PDF', '/downloads/Analysis1-Skriptum.pdf', 'dl'], ['LaTeX (ZIP)', '/downloads/Analysis1-LaTeX.zip', 'dl']] },
+        ['Skriptum öffnen', '/analysis-1/', 'pri'], ['Lernen', '/learn/'], ['Suchen', '/analysis-1/#suche'], ['PDF', '/downloads/Analysis1-Skriptum.pdf', 'dl'], ['LaTeX (ZIP)', '/downloads/Analysis1-LaTeX.zip', 'dl']] },
     ] },
     { key: 'modelle', label: 'Modelle', all: ['/#modelle', 'Alle Modelle ansehen'], items: [
       { t: "Dandelin'sche Kugeln", s: 'Kreis, Ellipse, Parabel und Hyperbel in 3D', links: [['Modell öffnen', '/dandelin/', 'pri']] },
@@ -58,7 +58,7 @@
   // Stufe 1: drei Menüs → „☰ Menü“; Stufe 2 (noch enger): nur das ☰-Symbol
   const fit = m => {
     m.classList.remove('compact', 'tiny'); const row = m.firstElementChild; if (!row) return;
-    if (row.scrollWidth > m.clientWidth + 1) m.classList.add('compact');
+    if (m.hasAttribute('data-compact') || row.scrollWidth > m.clientWidth + 1) m.classList.add('compact');
     if (m.classList.contains('compact') && row.scrollWidth > m.clientWidth + 1) m.classList.add('tiny');
   };
   const ro = new ResizeObserver(es => es.forEach(e => fit(e.target)));

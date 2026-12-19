@@ -1,0 +1,290 @@
+[
+  {
+    "id": "uniform-definition",
+    "voSection": "4.2",
+    "type": "card",
+    "title": "Gleichmäßige Konvergenz definieren",
+    "source": "gleichmäßige-konvergenz",
+    "sourceLabel": "§ 4.2 · Definition",
+    "question": "Definiere die gleichmäßige Konvergenz von \\((f_{n})\\) gegen f auf U. Welche Wahl muss für alle Punkte gleichzeitig gelten?",
+    "solution": [
+      "Zu jedem \\(\\varepsilon > 0\\) gibt es ein N, sodass \\(|f_{n}(x) - f(x)| < \\varepsilon\\) für alle \\(n \\ge N\\) und alle \\(x \\in U\\). Bei punktweiser Konvergenz darf N zusätzlich vom betrachteten x abhängen."
+    ],
+    "checks": [
+      "Die Wahl von N erfolgt vor der Wahl von x.",
+      "Die Abschätzung gilt für alle \\(n \\ge N\\)."
+    ],
+    "hints": [
+      "Vergleiche mit punktweiser Konvergenz. An welcher Stelle relativ zur Wahl von N wird x festgelegt?"
+    ]
+  },
+  {
+    "id": "uniform-limit-proof",
+    "voSection": "4.2",
+    "type": "proof",
+    "title": "Stetigkeit des Grenzwerts",
+    "source": "beweis-satz-3.3",
+    "sourceLabel": "§ 4.2 · VO-Beweis zu Satz 3.3",
+    "question": "Formuliere und beweise: Der gleichmäßige Grenzwert von in \\(x_{0}\\) stetigen Funktionen ist in \\(x_{0}\\) stetig.",
+    "hints": [
+      "Schiebe dieselbe Funktion \\(f_N\\) zwischen \\(f(x)\\) und \\(f(x_{0})\\).",
+      "Verteile \\(\\varepsilon\\) auf drei Fehler. Die gleichmäßige Konvergenz kontrolliert zwei davon."
+    ],
+    "solution": [
+      "Zu \\(\\varepsilon > 0\\) wähle N mit \\(|f_N(y) - f(y)| < \\varepsilon /3\\) für alle \\(y \\in U\\). Die Stetigkeit von \\(f_N\\) in \\(x_{0}\\) liefert \\(\\delta > 0\\) mit \\(|f_N(x) - f_N(x_{0})| < \\varepsilon /3\\) für \\(x \\in U\\) und \\(|x - x_{0}| < \\delta\\).",
+      "Für solche \\(x\\) zerlegen wir den Fehler mit der Dreiecksungleichung.",
+      "\\[\\begin{aligned}&|f(x)-f(x_0)|\\\\&\\le |f(x)-f_N(x)|\\\\&\\quad+ |f_N(x)-f_N(x_0)|\\\\&\\quad+ |f_N(x_0)-f(x_0)|\\\\&<\\varepsilon.\\end{aligned}\\]"
+    ],
+    "checks": [
+      "Ein fixes N kontrolliert zugleich x und \\(x_{0}\\).",
+      "\\(\\delta\\) stammt aus der Stetigkeit von \\(f_N\\).",
+      "Die drei Abschätzungen werden kombiniert."
+    ]
+  },
+  {
+    "id": "weierstrass-test-proof",
+    "voSection": "4.2",
+    "type": "proof",
+    "title": "Weierstraßscher Majorantentest",
+    "source": "beweis-satz-3.4",
+    "sourceLabel": "§ 4.2 · VO-Beweis zu Satz 3.4",
+    "question": "Seien \\(f_n:U\\to\\mathbb R\\) oder \\(\\mathbb C\\) und \\(|f_n(x)|\\le a_n\\) für alle \\(x\\in U\\), wobei \\(\\sum a_n\\) konvergiert. Beweise, dass die Funktionenreihe \\(\\sum f_n\\) gleichmäßig auf \\(U\\) konvergiert.",
+    "hints": [
+      "Zeige zuerst mit der gewöhnlichen Majorante punktweise absolute Konvergenz.",
+      "Schätze den gesamten Reihenrest durch einen von x unabhängigen Zahlenreihenrest ab."
+    ],
+    "solution": [
+      "Gelten \\(|f_{n}(x)| \\le a_{n}\\) für alle \\(x \\in U\\) und konvergiert \\(\\sum a_{n}\\), so konvergiert \\(\\sum f_{n}(x)\\) an jedem x absolut. Schreibe f für die Summenfunktion und \\(F_{n}\\) für die Partialsumme bis einschließlich n.",
+      "Für alle \\(x \\in U\\) gilt \\(|F_{n}(x) - f(x)| \\le \\sum _{k>n} a_{k}\\). Der Zahlenreihenrest geht gegen null. Deshalb lässt sich ein einziges N für alle x wählen und die Konvergenz ist gleichmäßig."
+    ],
+    "checks": [
+      "Existenz der Summenfunktion und gemeinsame Restabschätzung werden getrennt begründet."
+    ]
+  },
+  {
+    "id": "power-series-continuity",
+    "voSection": "4.2",
+    "type": "proof",
+    "title": "Warum eine Potenzreihe im Konvergenzgebiet stetig ist",
+    "source": "gleichmäßige-konvergenz",
+    "sourceLabel": "§ 4.2 · Stetigkeit von Potenzreihen",
+    "question": "Sei \\(P(x)=\\sum_{n\\ge0}a_nx^n\\) eine Potenzreihe mit positivem Konvergenzradius \\(R\\). Zeige, dass \\(P\\) für \\(|x|<R\\) stetig ist. Erkläre dazu, wie eine summierbare Majorante auf \\(|x|\\le r<R\\) die gleichmäßige Konvergenz der Partialsummen sichert.",
+    "solution": [
+      "Sei \\(R > 0\\) der Konvergenzradius. Auf \\(|x| \\le r < R\\) gilt \\(|a_{n}x^{n}| \\le |a_{n}|r^{n}\\), und die Reihe der Majoranten konvergiert. Der Weierstraßsche Test liefert gleichmäßige Konvergenz auf \\(|x| \\le r\\).",
+      "Die Partialsummen sind Polynome und stetig. Der gleichmäßige Grenzwert der stetigen Partialsummen ist dort stetig. Jeder Punkt mit \\(|x| < R\\) liegt im Inneren einer solchen Menge. Dieselbe Abschätzung gilt für komplexe z."
+    ],
+    "checks": [
+      "r liegt strikt unter R.",
+      "Erst gleichmäßige Konvergenz, dann Stetigkeit der Summe."
+    ],
+    "hints": [
+      "Fixiere einen Radius r strikt kleiner als den Konvergenzradius. Suche für \\(|x| \\le r\\) eine Majorante ohne x."
+    ]
+  },
+  {
+    "id": "zero-theorem",
+    "voSection": "4.3",
+    "type": "proof",
+    "title": "Nullstellensatz",
+    "source": "beweis-satz-3.5",
+    "sourceLabel": "§ 4.3 · VO-Beweis zu Satz 3.5",
+    "question": "Sei \\(f:[a,b]\\to\\mathbb R\\) stetig mit \\(f(a)<0<f(b)\\). Beweise durch Halbieren des Intervalls, dass \\(f\\) mindestens eine Nullstelle in \\((a,b)\\) hat.",
+    "hints": [
+      "Behalte nach jeder Halbierung das Intervall mit verschiedenen Vorzeichen an seinen Enden.",
+      "Nutze die Stetigkeit am gemeinsamen Grenzwert beider Endpunktfolgen."
+    ],
+    "solution": [
+      "Sei \\(f: [a,b] \\to \\mathbb{R}\\) stetig und \\(f(a)f(b) < 0\\). Ohne Einschränkung sei \\(f(a) < 0 < f(b)\\). Falls der Mittelpunkt eine Nullstelle ist, sind wir fertig. Sonst behalte die Hälfte, auf der die Endpunktwerte verschiedenes Vorzeichen haben.",
+      "Die so geschachtelten Intervalle haben Längen \\(2^{-n}(b - a)\\). Ihr gemeinsamer Punkt \\(\\xi\\) ist der Grenzwert beider Endpunktfolgen. Stetigkeit liefert über die linke Folge \\(f(\\xi ) \\le 0\\), über die rechte \\(f(\\xi ) \\ge 0\\). Somit gilt \\(f(\\xi ) = 0\\). Die Randwerte sind ungleich null, also liegt \\(\\xi\\) im Inneren."
+    ],
+    "checks": [
+      "Vorzeicheninvariante und schrumpfende Längen.",
+      "Die strikten Vorzeichen werden im Grenzwert zu schwachen Ungleichungen."
+    ]
+  },
+  {
+    "id": "intermediate-value-theorem",
+    "voSection": "4.3",
+    "type": "proof",
+    "title": "Zwischenwertsatz",
+    "source": "beweis-satz-3.6",
+    "sourceLabel": "§ 4.3 · VO-Beweis zu Satz 3.6",
+    "question": "Sei \\(f:[a,b]\\to\\mathbb R\\) stetig. Zeige mithilfe des Nullstellensatzes, dass \\(f\\) jeden Wert zwischen \\(f(a)\\) und \\(f(b)\\) annimmt.",
+    "solution": [
+      "Ist \\(f: [a,b] \\to \\mathbb{R}\\) stetig, nimmt f jeden Wert y zwischen \\(f(a)\\) und \\(f(b)\\) auf dem Intervall an. Ist y ein Randwert, genügt der entsprechende Randpunkt.",
+      "Liegt y strikt dazwischen, setze \\(g(x) = f(x) - y\\). Die stetige Funktion g hat verschiedene Vorzeichen an den Rändern. Der Nullstellensatz liefert \\(\\xi\\) mit \\(g(\\xi ) = 0\\), also \\(f(\\xi ) = y\\).",
+      "Dieselbe Verschiebung gibt das VO-Argument für positive Wurzeln. Für \\(c>0\\) und \\(\\ell\\ge1\\) hat \\(g(x)=x^\\ell-c\\) an \\(0\\) und \\(1+c\\) verschiedene Vorzeichen. Der Nullstellensatz liefert eine positive Wurzel von \\(c\\); strenges Wachstum von \\(x\\mapsto x^\\ell\\) auf \\([0,\\infty)\\) sichert ihre Eindeutigkeit."
+    ],
+    "checks": [
+      "Randwerte separat berücksichtigen.",
+      "Die Hilfsfunktion verschiebt die Ziellinie auf null."
+    ],
+    "hints": [
+      "Verschiebe die gesuchte Höhe y auf die Nulllinie und prüfe, was mit den Werten an beiden Rändern passiert."
+    ]
+  },
+  {
+    "id": "bounded-on-compact",
+    "voSection": "4.4",
+    "type": "proof",
+    "title": "Beschränktheit auf Kompakta",
+    "source": "beweis-satz-3.7",
+    "sourceLabel": "§ 4.4 · VO-Beweis zu Satz 3.7",
+    "question": "Beweise, dass eine stetige Funktion auf einer kompakten Menge beschränkt ist.",
+    "solution": [
+      "Wäre f unbeschränkt, gäbe es zu jedem n ein \\(x_{n} \\in K\\) mit \\(|f(x_{n})| \\ge n\\). Kompaktheit liefert eine konvergente Teilfolge \\(x_{n_{k}} \\to \\xi \\in K\\).",
+      "Wegen Stetigkeit konvergiert \\(f(x_{n_{k}})\\) gegen \\(f(\\xi )\\) und ist damit beschränkt. Die Abschätzung \\(|f(x_{n_{k}})| \\ge n_{k}\\) widerspricht dem."
+    ],
+    "checks": [
+      "Die Teilfolge konvergiert zu einem Punkt in K.",
+      "Mindestens \\(n_{k}\\) bildet auf der Teilfolge die wachsende untere Schranke."
+    ],
+    "hints": [
+      "Versuche einen Widerspruch. Welche Folge in der kompakten Menge könntest du aus immer größeren Funktionswerten gewinnen?"
+    ]
+  },
+  {
+    "id": "extreme-value-theorem",
+    "voSection": "4.4",
+    "type": "proof",
+    "title": "Minimum und Maximum",
+    "source": "beweis-satz-3.8",
+    "sourceLabel": "§ 4.4 · VO-Beweis zu Satz 3.8",
+    "question": "Beweise, dass eine reellwertige stetige Funktion auf einer nichtleeren kompakten Menge ihr Minimum und Maximum annimmt.",
+    "solution": [
+      "Wegen der Stetigkeit auf dem nichtleeren Kompaktum ist \\(f(K)\\) nichtleer und beschränkt. Setze \\(s = \\sup f(K)\\) und wähle \\(x_{n} \\in K\\) mit \\(s - 1/n < f(x_{n}) \\le s\\).",
+      "Eine Teilfolge konvergiert wegen der Kompaktheit zu \\(\\xi \\in K\\). Aus der Stetigkeit folgt \\(f(\\xi ) = \\lim f(x_{n_{k}}) = s\\). Für das Minimum wähle entsprechend Punkte nahe am Infimum."
+    ],
+    "checks": [
+      "Die Existenz des Supremums wird begründet.",
+      "Es wird gezeigt, wo der Wert angenommen wird."
+    ],
+    "hints": [
+      "Nähere dich dem Supremum von \\(f(K)\\) zunächst mit Funktionswerten. Was sagt Kompaktheit über deren Urbilder?"
+    ]
+  },
+  {
+    "id": "uniform-continuity-definition",
+    "voSection": "4.4",
+    "type": "card",
+    "title": "Gleichmäßige Stetigkeit definieren",
+    "source": "stetige-funktionen-auf-kompakten-mengen",
+    "sourceLabel": "§ 4.4 · Definition",
+    "question": "Definiere die gleichmäßige Stetigkeit auf U und erkläre den Unterschied zur Stetigkeit in einem festen Punkt.",
+    "solution": [
+      "Für jedes \\(\\varepsilon > 0\\) gibt es \\(\\delta > 0\\), sodass für alle Paare \\(x_{1}, x_{2} \\in U\\) aus \\(|x_{1} - x_{2}| < \\delta\\) folgt: \\(|f(x_{1}) - f(x_{2})| < \\varepsilon\\). Dasselbe \\(\\delta\\) gilt für alle Paare. Bei Stetigkeit im Punkt darf \\(\\delta\\) zusätzlich vom Fixpunkt abhängen."
+    ],
+    "checks": [
+      "Ein einziges \\(\\delta\\) für alle Punktepaare.",
+      "Die Definition wird nicht mit gleichmäßiger Konvergenz einer Funktionenfolge verwechselt."
+    ],
+    "hints": [
+      "Überlege, wie du ausdrückst, dass du dieselbe Abstandsschranke für beliebige Punktepaare verwenden darfst."
+    ]
+  },
+  {
+    "id": "heine-cantor-proof",
+    "voSection": "4.4",
+    "type": "proof",
+    "title": "Gleichmäßige Stetigkeit auf Kompakta",
+    "source": "beweis-satz-3.9",
+    "sourceLabel": "§ 4.4 · VO-Beweis zu Satz 3.9",
+    "question": "Beweise mit der Negation der Definition, dass eine stetige Funktion auf einer kompakten Menge gleichmäßig stetig ist.",
+    "solution": [
+      "Wenn f nicht gleichmäßig stetig wäre, gäbe es ein festes \\(\\varepsilon > 0\\) und zu \\(\\delta = 1/n\\) Punkte \\(x_{n}, y_{n} \\in K\\) mit \\(|x_{n} - y_{n}| < 1/n\\), aber \\(|f(x_{n}) - f(y_{n})| \\ge \\varepsilon\\).",
+      "Eine Teilfolge \\(x_{n_{k}}\\) konvergiert wegen Kompaktheit gegen \\(\\xi \\in K\\). Aus der Abstandsschranke folgt \\(y_{n_{k}} \\to \\xi\\). Stetigkeit lässt daher beide Bildteilfolgen gegen \\(f(\\xi )\\) konvergieren und ihre Differenz gegen null gehen. Das widerspricht der festen unteren Schranke."
+    ],
+    "checks": [
+      "Das \\(\\varepsilon\\) ist unabhängig von n.",
+      "Für y werden dieselben Indizes wie für x benutzt.",
+      "Die gemeinsame Grenzstelle liegt in K."
+    ],
+    "hints": [
+      "Verneine die Definition und wähle \\(\\delta = 1/n\\). Was passiert mit der zweiten Punktfolge, wenn eine Teilfolge der ersten konvergiert?"
+    ]
+  },
+  {
+    "id": "compact-image-proof",
+    "voSection": "4.4",
+    "type": "proof",
+    "title": "Stetige Bilder kompakter Mengen",
+    "source": "stetige-funktionen-auf-kompakten-mengen",
+    "sourceLabel": "§ 4.4 · Bemerkung",
+    "question": "Zeige mit der Bolzano-Weierstraß-Eigenschaft, dass das stetige Bild einer kompakten Menge kompakt ist.",
+    "solution": [
+      "Sei \\((y_{n})\\) eine Folge in \\(f(K)\\). Wähle zu jedem \\(y_{n}\\) ein Urbild \\(x_{n} \\in K\\). Eine Teilfolge \\(x_{n_{k}}\\) konvergiert wegen Kompaktheit gegen \\(\\xi \\in K\\).",
+      "Stetigkeit liefert \\(y_{n_{k}} = f(x_{n_{k}}) \\to f(\\xi ) \\in f(K)\\). Damit hat jede Folge in \\(f(K)\\) eine Teilfolge, die in \\(f(K)\\) konvergiert. In \\(\\mathbb{R}\\) und \\(\\mathbb{C}\\) ist dies äquivalent zur Kompaktheit."
+    ],
+    "checks": [
+      "Die Urbilder werden in K gewählt.",
+      "Der Grenzwert der Bildteilfolge liegt in \\(f(K)\\)."
+    ],
+    "hints": [
+      "Beginne mit einer beliebigen Folge von Bildpunkten. Wähle zu jedem Bildpunkt ein Urbild in K."
+    ]
+  },
+  {
+    "id": "algebra-fundamental-statement",
+    "voSection": "4.5",
+    "type": "card",
+    "title": "Fundamentalsatz der Algebra",
+    "source": "satz-3.10",
+    "sourceLabel": "§ 4.5 · Satz 3.10",
+    "question": "Was sagt der Fundamentalsatz der Algebra über die Existenz einer Nullstelle aus? Welche zwei Aussagen über den kleinsten Betrag eines nichtkonstanten Polynoms tragen den Beweis?",
+    "solution": [
+      "Jedes komplexe Polynom P vom Grad \\(n \\ge 1\\) hat mindestens eine komplexe Nullstelle. Zuerst zeigt man, dass \\(|P|\\) auf \\(\\mathbb{C}\\) ein globales Minimum annimmt. Dann zeigt man, dass an einer solchen Stelle P null sein muss."
+    ],
+    "checks": [
+      "Komplexe Koeffizienten und positiver Grad.",
+      "Beide Lemmata in richtiger Reihenfolge."
+    ],
+    "hints": [
+      "Frage zuerst nach einem kleinsten Wert von \\(|P|\\). Was muss anschließend über diesen Wert gezeigt werden?"
+    ]
+  },
+  {
+    "id": "algebra-minimum-proof",
+    "voSection": "4.5",
+    "type": "proof",
+    "title": "Warum der Betrag eines Polynoms ein globales Minimum annimmt",
+    "source": "fundamentalsatz-der-algebra",
+    "sourceLabel": "§ 4.5 · Erstes Lemma",
+    "question": "Sei \\(P\\) ein nichtkonstantes komplexes Polynom. Begründe, warum \\(z\\mapsto |P(z)|\\) auf \\(\\mathbb C\\) ein globales Minimum annimmt, obwohl \\(\\mathbb C\\) nicht kompakt ist.",
+    "hints": [
+      "Schätze für große \\(|z|\\) die kleineren Potenzen gegen den führenden Term ab.",
+      "Vergleiche die Werte außerhalb einer großen Kreisscheibe mit \\(|P(0)|\\)."
+    ],
+    "solution": [
+      "Für \\(P(z)=\\sum_{j=0}^n a_jz^j\\) mit \\(a_n\\ne0\\) und \\(n\\ge1\\) setze \\(R=\\max_{0\\le j<n}|a_j/a_n|\\). Bei \\(R=0\\) gilt \\(P(z)=a_n z^n\\), also liegt das Minimum bei null. Für \\(R>0\\) und \\(r=|z|\\ge2R+1\\) liefert die geometrische Summe",
+      "\\[\\begin{aligned}|P(z)|&\\ge |a_n|\\left(r^n-R\\frac{r^n-1}{r-1}\\right)\\\\ &\\ge \\tfrac12|a_n|r^n.\\end{aligned}\\]",
+      "Wähle die kompakte Kreisscheibe so groß, dass außerhalb \\(|P(z)| > |P(0)|\\) gilt. Auf der Kreisscheibe nimmt \\(|P|\\) als stetige reellwertige Funktion auf dem Kompaktum ein Minimum an. Weil 0 in der Kreisscheibe liegt, ist dieses Minimum auch global."
+    ],
+    "checks": [
+      "Das Wachstum im Unendlichen wird aus dem führenden Term begründet.",
+      "Der lokale Extremwertsatz wird auf eine kompakte Kreisscheibe angewendet.",
+      "Der Vergleich mit \\(|P(0)|\\) liefert die globale Aussage."
+    ]
+  },
+  {
+    "id": "algebra-zero-proof",
+    "voSection": "4.5",
+    "type": "proof",
+    "title": "Warum an der Minimalstelle eine Nullstelle liegt",
+    "source": "fundamentalsatz-der-algebra",
+    "sourceLabel": "§ 4.5 · Zweites Lemma",
+    "question": "Sei \\(P\\) ein nichtkonstantes komplexes Polynom, dessen Betrag an \\(\\xi\\) sein globales Minimum annimmt. Zeige durch Normierung bei \\(\\xi\\), dass \\(P(\\xi)=0\\) gelten muss. Wofür braucht man im Beweis eine komplexe Wurzel?",
+    "hints": [
+      "Normiere \\(p(w)=P(\\xi+w)/P(\\xi)\\), wenn \\(P(\\xi)\\ne0\\).",
+      "Wähle für den ersten nichtkonstanten Term \\(bw^k\\) eine Richtung \\(\\alpha\\) mit \\(b\\alpha^k=-1\\)."
+    ],
+    "solution": [
+      "Angenommen, \\(P(\\xi)\\ne0\\). Dann hat \\(p(w)=P(\\xi+w)/P(\\xi)\\) die Eigenschaften \\(p(0)=1\\) und \\(|p(w)|\\ge1\\). Schreibe \\(p(w)=1+bw^k+\\text{höhere Terme}\\) mit \\(b\\ne0\\) und \\(k\\ge1\\).",
+      "Mit einer komplexen \\(k\\)-ten Wurzel von \\(-1/b\\) wähle \\(\\alpha\\) mit \\(b\\alpha^k=-1\\). Dann gilt \\(p(\\alpha t)=1-t^k+R(t)\\) mit \\(R(t)/t^k\\to0\\). Für kleine \\(0<t<1\\) gilt somit \\(|p(\\alpha t)|\\le1-t^k+|R(t)|<1-t^k/2<1\\). Dieser Widerspruch zur Minimalität zeigt \\(P(\\xi)=0\\)."
+    ],
+    "checks": [
+      "Die Normierung übersetzt die Minimalität in \\(|p| \\ge 1\\).",
+      "Richtung und Restabschätzung werden begründet.",
+      "Der Widerspruch ergibt die Nullstelle."
+    ]
+  }
+]

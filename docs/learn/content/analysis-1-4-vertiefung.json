@@ -1,0 +1,150 @@
+[
+  {
+    "id": "vo-4-2-stetige-funktionenreihe",
+    "voSection": "4.2",
+    "type": "proof",
+    "title": "Stetigkeit der Summe einer Funktionenreihe",
+    "source": "bem-11",
+    "sourceLabel": "§ 4.2 der VO-Mitschrift",
+    "question": "Seien alle \\(f_n\\) auf \\(U\\) stetig und ihre Beträge durch eine summierbare Folge unabhängig von \\(x\\) beschränkt. Warum ist die Summe der Funktionenreihe auf \\(U\\) stetig? Welche Rolle spielen die Partialsummen?",
+    "hints": [
+      "Verwende die Partialsummen als Folge stetiger Funktionen."
+    ],
+    "solution": [
+      "Seien \\(f_n:U\\to\\mathbb R\\) stetig. Es gebe eine konvergente Zahlenreihe \\(\\sum_{n=0}^\\infty a_n\\) mit \\(|f_n(x)|\\le a_n\\) für alle \\(x\\in U\\) und \\(n\\ge0\\). Der Weierstraßsche Majorantentest liefert gleichmäßige Konvergenz der Funktionenreihe gegen ihre Summe \\(f\\).",
+      "Die Funktionen \\(F_N=\\sum_{n=0}^N f_n\\) sind als endliche Summen stetig. Ihre gleichmäßige Konvergenz gegen \\(f\\) erlaubt es, den Stetigkeitssatz für gleichmäßige Grenzwerte an jedem Punkt von \\(U\\) anzuwenden. Somit ist \\(f\\) auf \\(U\\) stetig."
+    ],
+    "checks": [
+      "Die Majorante ist unabhängig von \\(x\\) und summierbar.",
+      "Die Stetigkeit folgt aus der gleichmäßigen Konvergenz der stetigen Partialsummen."
+    ]
+  },
+  {
+    "id": "vo-4-2-punktweiser-grenzwert",
+    "voSection": "4.2",
+    "type": "proof",
+    "title": "Welche Konvergenz erhält Stetigkeit?",
+    "source": "satz-3.3",
+    "sourceLabel": "§ 4.2 der VO-Mitschrift",
+    "question": "Für \\(n\\ge1\\) sei \\(f_n(x)=x^n\\) auf \\([0,1]\\). Bestimme den punktweisen Grenzwert und prüfe, ob er stetig ist. Welche stärkere Art der Konvergenz würde bei stetigen Funktionen einen stetigen Grenzwert sichern?",
+    "hints": [
+      "Unterscheide \\(0\\le x<1\\) und \\(x=1\\). Was gilt für den Grenzwert am Rand?",
+      "Für einen direkten Gegenbeweis zur gleichmäßigen Konvergenz kannst du für jedes \\(n\\) einen Punkt mit \\(x^n=1/2\\) wählen."
+    ],
+    "solution": [
+      "Für jedes feste \\(x\\in[0,1)\\) gilt \\(x^n\\to0\\); für \\(x=1\\) gilt \\(x^n=1\\). Die Grenzfunktion ist also auf \\([0,1)\\) null und hat in \\(1\\) den Wert eins. Sie ist dort unstetig.",
+      "Jedes \\(f_n\\) ist ein stetiges Polynom. Wäre die Konvergenz gleichmäßig, wäre der Grenzwert der stetigen Funktionen wieder stetig. Direkt sieht man den Fehler am Punkt \\(x_n=(1/2)^{1/n}\\in(0,1)\\): Dort gilt \\(f(x_n)=0\\), aber \\(f_n(x_n)=1/2\\)."
+    ],
+    "checks": [
+      "Die punktweise Grenzfunktion wird an \\(1\\) separat bestimmt.",
+      "Die fehlende Gleichmäßigkeit wird durch die Unstetigkeit des Grenzwerts oder ein von \\(n\\) abhängiges Gegenbeispiel begründet."
+    ]
+  },
+  {
+    "id": "vo-4-4-kompaktheit-bwe",
+    "voSection": "4.4",
+    "type": "card",
+    "title": "Kompaktheit und die Bolzano-Weierstraß-Eigenschaft",
+    "source": "def-29",
+    "sourceLabel": "§ 4.4 der VO-Mitschrift",
+    "question": "Wann heißt eine Teilmenge von \\(\\mathbb R\\) oder \\(\\mathbb C\\) kompakt? Welche Teilfolge muss jede Folge in einer kompakten Menge besitzen, und wo liegt deren Grenzwert? Begründe, wozu man die Abgeschlossenheit braucht. Beweise auch die Rückrichtung, wenn jede Folge eine Teilfolge mit Grenzwert in der Menge hat.",
+    "hints": [
+      "Welche Eigenschaft liefert eine konvergente Teilfolge und welche Eigenschaft hält ihren Grenzwert in der Menge?"
+    ],
+    "solution": [
+      "In der Mitschrift ist \\(K\\) kompakt, wenn \\(K\\) beschränkt und abgeschlossen ist. Jede Folge in \\(K\\) ist beschränkt und hat nach Bolzano-Weierstraß eine konvergente Teilfolge. Durch die Abgeschlossenheit gehört ihr Grenzwert wieder zu \\(K\\).",
+      "Gelte umgekehrt das Teilfolgenkriterium. Bei unbeschränktem \\(K\\) ließen sich \\(x_n\\in K\\) mit \\(|x_n|\\ge n\\) wählen. Keine Teilfolge wäre beschränkt, also könnte keine konvergieren. Zudem hat jede konvergente Folge in \\(K\\) nach Voraussetzung eine Teilfolge mit Grenzwert in \\(K\\). Da diese denselben Grenzwert hat wie die ganze Folge, ist \\(K\\) abgeschlossen. Damit ist \\(K\\) kompakt."
+    ],
+    "checks": [
+      "Beschränktheit und Abgeschlossenheit werden gemeinsam genannt.",
+      "Die Teilfolge muss gegen einen Punkt in \\(K\\) konvergieren.",
+      "In der Rückrichtung werden Beschränktheit und Abgeschlossenheit einzeln begründet."
+    ]
+  },
+  {
+    "id": "vo-4-4-bild-eines-intervalls",
+    "voSection": "4.4",
+    "type": "proof",
+    "title": "Warum das Bild eines kompakten Intervalls wieder ein Intervall ist",
+    "source": "bem-13",
+    "sourceLabel": "§ 4.4 der VO-Mitschrift",
+    "question": "Sei \\(f:[a,b]\\to\\mathbb R\\) stetig. Beweise, dass \\(f([a,b])\\) genau das abgeschlossene Intervall zwischen dem Minimum und dem Maximum von \\(f\\) ist.",
+    "hints": [
+      "Lege den Zwischenwertsatz zwischen die beiden Stellen, an denen die Extremwerte angenommen werden."
+    ],
+    "solution": [
+      "Nach dem Extremwertsatz nimmt \\(f\\) auf \\([a,b]\\) Minimum \\(m=f(x_{\\min})\\) und Maximum \\(M=f(x_{\\max})\\) an. Daher ist jeder Funktionswert in \\([m,M]\\).",
+      "Sind \\(m=M\\), ist das Bild der Einzelwert \\(\\{m\\}\\). Andernfalls liegen die beiden Extremstellen in \\([a,b]\\); auf dem Intervall zwischen ihnen liegen die Endwerte \\(m\\) und \\(M\\), möglicherweise in umgekehrter Reihenfolge. Der Zwischenwertsatz liefert für jedes \\(y\\in[m,M]\\) ein Urbild. Damit gilt \\(f([a,b])=[m,M]\\)."
+    ],
+    "checks": [
+      "Beide Inklusionen werden begründet.",
+      "Der Zwischenwertsatz wird auf das Intervall zwischen den Extremstellen angewandt, ohne ihre Reihenfolge vorauszusetzen."
+    ]
+  },
+  {
+    "id": "vo-4-4-heine-cantor-gegenpaare",
+    "voSection": "4.4",
+    "type": "proof",
+    "title": "Den entscheidenden Doppelfolgen-Schritt rekonstruieren",
+    "source": "beweis-satz-3.9",
+    "sourceLabel": "§ 4.4 der VO-Mitschrift",
+    "question": "Im Beweis der gleichmäßigen Stetigkeit auf kompakten Mengen startet man mit der Annahme, dass die Funktion nicht gleichmäßig stetig ist. Welche beiden Folgen liefert diese Negation, und warum genügt dieselbe Teilfolge von Indizes?",
+    "hints": [
+      "Das Gegenbeispiel verwendet ein festes positives \\(\\varepsilon\\), aber zwei Punkte für jedes \\(\\delta>0\\)."
+    ],
+    "solution": [
+      "Es gibt \\(\\varepsilon_0>0\\), sodass für jedes \\(\\delta>0\\) Punkte \\(x,y\\in K\\) mit \\(|x-y|<\\delta\\) und \\(|f(x)-f(y)|\\ge\\varepsilon_0\\) existieren. Für \\(\\delta=1/n\\) erhält man Paare \\((x_n,y_n)\\).",
+      "Wähle durch Kompaktheit \\(x_{n_k}\\to\\xi\\in K\\). Für dieselben Indizes gilt \\(|y_{n_k}-\\xi|\\le 1/n_k+|x_{n_k}-\\xi|\\to0\\). Stetigkeit an \\(\\xi\\) lässt beide Wertefolgen gegen \\(f(\\xi)\\) konvergieren. Ihr Abstand geht gegen null trotz der festen Untergrenze \\(\\varepsilon_0\\)."
+    ],
+    "checks": [
+      "Die Negation enthält ein festes \\(\\varepsilon_0\\) und den Vergleich \\(\\ge\\varepsilon_0\\).",
+      "Der gemeinsame Grenzwert wird mit denselben Indizes und der Dreiecksungleichung begründet."
+    ]
+  },
+  {
+    "id": "vo-4-5-fundamentalsatz-vollstaendig",
+    "voSection": "4.5",
+    "type": "proof",
+    "title": "Fundamentalsatz der Algebra zusammenhängend beweisen",
+    "source": "satz-3.10",
+    "sourceLabel": "§ 4.5 der VO-Mitschrift",
+    "question": "Beweise, dass jedes nichtkonstante komplexe Polynom eine Nullstelle besitzt. Zeige, dass sein Betrag ein globales Minimum annimmt und warum dieses Minimum Null sein muss.",
+    "hints": [
+      "Schränke zuerst den Ort eines Minimums auf eine abgeschlossene Kreisscheibe ein; normiere danach im angenommenen Minimum.",
+      "Der erste Term nach der Eins wird in einer geeigneten komplexen Richtung negativ reell."
+    ],
+    "solution": [
+      "Ein komplexes Polynom \\(P(z)=a_n z^n+\\cdots+a_0\\) mit \\(a_n\\ne0\\) und \\(n\\ge1\\) hat eine Nullstelle in \\(\\mathbb C\\).",
+      "Für die Abschätzung des Betrags auswärts setze \\(R=\\max_{0\\le j<n}|a_j/a_n|\\). Für \\(R=0\\) ist \\(P(z)=a_n z^n\\), also ist null eine Nullstelle. Sei \\(R>0\\). Für \\(r=|z|\\ge2R+1\\) schätzt man die niedrigeren Terme durch die geometrische Summe ab:",
+      "\\[\\begin{aligned}|P(z)| &\\ge |a_n|\\left(r^n-R\\frac{r^n-1}{r-1}\\right)\\\\ &\\ge \\frac12|a_n|r^n.\\end{aligned}\\]",
+      "Wähle die Kreisscheibe so groß, dass außerhalb \\(|P(z)|>|P(0)|\\) gilt. Auf der abgeschlossenen Kreisscheibe nimmt die stetige reellwertige Funktion \\(|P|\\) ein Minimum an. Weil null in der Kreisscheibe liegt, ist dieses Minimum global.",
+      "Sei \\(z_0\\) eine globale Minimalstelle. Falls \\(P(z_0)\\ne0\\), hat \\(p(w)=P(z_0+w)/P(z_0)\\) den Wert \\(p(0)=1\\) und überall Betrag mindestens eins. Schreibe \\(p(w)=1+b w^k+\\text{höhere Terme}\\), wobei \\(k\\ge1\\) der erste nichtverschwindende Exponent und \\(b\\ne0\\) ist.",
+      "Wähle mithilfe einer komplexen \\(k\\)-ten Wurzel \\(\\alpha\\) mit \\(b\\alpha^k=-1\\). Für kleines \\(t>0\\) gilt \\(p(\\alpha t)=1-t^k+R(t)\\) und \\(|R(t)|<t^k/2\\), da \\(R(t)/t^k\\to0\\). Für \\(t^k<1\\) folgt \\(|p(\\alpha t)|<1-t^k/2<1\\), ein Widerspruch. Also ist \\(P(z_0)=0\\)."
+    ],
+    "checks": [
+      "Die Abschätzung am Rand erklärt die Anwendung eines Extremwertsatzes auf einer kompakten Kreisscheibe.",
+      "Die Normierung und der erste nichtkonstante Term werden korrekt verwendet.",
+      "Die Benutzung komplexer \\(k\\)-ter Wurzeln und die Restabschätzung werden genannt."
+    ]
+  },
+  {
+    "id": "vo-4-5-richtung-und-rest",
+    "voSection": "4.5",
+    "type": "card",
+    "title": "Welche Richtung den Betrag eines Polynoms verkleinert",
+    "source": "lem-6",
+    "sourceLabel": "§ 4.5 der VO-Mitschrift",
+    "question": "Ein normiertes Polynom hat die Form \\(p(z)=1+bz^k+z^{k+1}q(z)\\) mit \\(b\\ne0\\), \\(k\\ge1\\) und einem Polynom \\(q\\). Warum liefert die Wahl \\(b\\alpha^k=-1\\) für hinreichend kleines \\(t>0\\) die Ungleichung \\(|p(\\alpha t)|<|p(0)|\\)?",
+    "hints": [
+      "Vergleiche die Größenordnungen von \\(-t^k\\) und der Terme ab Grad \\(k+1\\)."
+    ],
+    "solution": [
+      "Die Wahl macht aus \\(b(\\alpha t)^k\\) den negativen reellen Beitrag \\(-t^k\\). Für \\(0<t<1\\) hat \\(1-t^k\\) den Betrag \\(1-t^k\\).",
+      "Der Rest enthält nur höhere Potenzen von \\(t\\), daher gilt \\(|R(t)|/t^k\\to0\\). Für ausreichend kleines \\(t\\) ist \\(|R(t)|<t^k/2\\), sodass die Dreiecksungleichung den Betrag insgesamt unter eins hält. Wäre \\(0\\) eine Minimalstelle der normierten Funktion, wäre dies ein Widerspruch."
+    ],
+    "checks": [
+      "Die Wurzel liefert die passende komplexe Richtung für den ersten nichtkonstanten Term.",
+      "Die Restabschätzung wird an der Ordnung \\(k\\) gemessen."
+    ]
+  }
+]

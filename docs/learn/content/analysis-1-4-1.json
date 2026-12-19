@@ -1,0 +1,429 @@
+{
+  "id": "analysis-1-4-1",
+  "voSection": "4.1",
+  "title": "Stetigkeit und Folgenkriterium",
+  "source": "stetigkeit-und-folgenkriterium",
+  "goals": {
+    "L1": "Stetigkeit definieren und Quantoren begründen",
+    "L2": "Aussage und Voraussetzungen eines Satzes erklären",
+    "L3": "Einen VO-Beweis vollständig rekonstruieren",
+    "L4": "Eine Methode selbst wählen und begründen",
+    "L5": "Beweisschritte zur Verkettung und zu Polynomen begründen"
+  },
+  "sections": [
+    {
+      "id": "definition",
+      "title": "Stetigkeit definieren"
+    },
+    {
+      "id": "sequence",
+      "title": "Das Folgenkriterium beweisen"
+    },
+    {
+      "id": "composition",
+      "title": "Verkettung und Polynome"
+    }
+  ],
+  "items": [
+    {
+      "id": "continuity-definition",
+      "section": "definition",
+      "goal": "L1",
+      "type": "card",
+      "title": "Die ε-δ-Definition",
+      "source": "def-27",
+      "sourceLabel": "Definition 27",
+      "question": "Sei \\(f:U\\to\\mathbb R\\) oder \\(f:U\\to\\mathbb C\\), wobei \\(U\\) eine Teilmenge von \\(\\mathbb R\\) oder \\(\\mathbb C\\) ist und \\(x_0\\in U\\). Formuliere die Stetigkeit von \\(f\\) an \\(x_0\\) mit \\(\\varepsilon\\) und \\(\\delta\\). In welcher Reihenfolge werden diese Größen und der Punkt \\(x\\in U\\) gewählt?",
+      "solution": [
+        "Sei \\(U \\subseteq \\mathbb{R}\\) oder \\(U \\subseteq \\mathbb{C}, f\\) auf U definiert und \\(x_{0} \\in U\\). Für jedes \\(\\varepsilon > 0\\) gibt es ein \\(\\delta > 0\\), sodass für alle \\(x \\in U\\) gilt:",
+        "Aus \\(|x - x_{0}| < \\delta\\) folgt \\(|f(x) - f(x_{0})| < \\varepsilon\\).",
+        "Stetigkeit auf U bedeutet Stetigkeit in jedem Punkt \\(x_{0} \\in U\\)."
+      ],
+      "checks": [
+        "\\(\\varepsilon\\) ist beliebig und positiv. \\(\\delta\\) wird danach gewählt.",
+        "Die Implikation gilt für jedes \\(x \\in U\\) im \\(\\delta\\)-Umkreis.",
+        "Die Fehlergrenze ist strikt kleiner als \\(\\varepsilon\\)."
+      ],
+      "hints": [
+        "Beginne mit der erlaubten Abweichung im Funktionswert. Welche Entfernung vom Punkt \\(x_{0}\\) kannst du danach wählen?"
+      ]
+    },
+    {
+      "id": "delta-dependence",
+      "section": "definition",
+      "goal": "L1",
+      "type": "card",
+      "title": "Was darf δ beeinflussen?",
+      "source": "def-27",
+      "sourceLabel": "Definition 27",
+      "question": "Für eine fest vorgegebene Funktion f sollst du Stetigkeit im Punkt \\(x_{0}\\) zeigen. Wovon darf \\(\\delta\\) abhängen? Wann wird x gewählt?",
+      "solution": [
+        "Für festes f darf \\(\\delta\\) von \\(\\varepsilon\\) und vom betrachteten Punkt \\(x_{0}\\) abhängen. Nach der Wahl von \\(\\delta\\) muss das Argument für alle passenden \\(x \\in U\\) funktionieren.",
+        "Ein von x abhängiges \\(\\delta\\) würde die Reihenfolge der Quantoren verändern. Auch \\(x = x_{0}\\) ist erlaubt und erfüllt den geforderten Fehler automatisch."
+      ],
+      "checks": [
+        "\\(\\varepsilon\\) und \\(x_{0}\\) dürfen die Wahl beeinflussen.",
+        "Ein einziges \\(\\delta\\) gilt für alle \\(x \\in U\\) mit Abstand kleiner als \\(\\delta\\)."
+      ],
+      "hints": [
+        "Lies die Quantoren von links nach rechts. Was ist schon festgelegt, bevor du ein beliebiges x betrachtest?"
+      ]
+    },
+    {
+      "id": "delta-order-quiz",
+      "section": "definition",
+      "goal": "L1",
+      "type": "quiz",
+      "title": "Ein δ für welche Punkte?",
+      "source": "def-27",
+      "sourceLabel": "Definition 27",
+      "question": "Jemand will Stetigkeit an \\(x_0\\) zeigen und sagt: Zu jedem \\(x\\) nahe \\(x_0\\) suche ich ein eigenes \\(\\delta\\). Was muss man an diesem Ansatz korrigieren?",
+      "solution": [
+        "Zu jedem gegebenen \\(\\varepsilon > 0\\) braucht man ein einziges \\(\\delta > 0\\), das für alle \\(x \\in U\\) mit \\(|x - x_{0}| < \\delta\\) funktioniert."
+      ],
+      "options": [
+        {
+          "label": "Ein eigenes \\(\\delta\\) für jedes x ist zulässig, wenn \\(f(x)\\) beliebig nah an \\(f(x_{0})\\) liegt.",
+          "feedback": "Die Definition verlangt eine gemeinsame Umgebung. Die Fehlergrenze muss darin für alle x zugleich gelten."
+        },
+        {
+          "label": "Man wählt nach \\(\\varepsilon\\) ein \\(\\delta\\), das für alle passenden \\(x \\in U\\) gilt.",
+          "feedback": "Richtig. Erst \\(\\varepsilon\\) vorgeben, dann \\(\\delta\\) wählen und anschließend ein beliebiges passendes x betrachten."
+        },
+        {
+          "label": "Man braucht ein \\(\\delta\\), das für jedes \\(\\varepsilon > 0\\) unverändert gilt.",
+          "feedback": "Bei Stetigkeit in \\(x_{0}\\) darf man \\(\\delta\\) für jedes \\(\\varepsilon\\) neu wählen."
+        }
+      ],
+      "correct": 1,
+      "hints": [
+        "Vergleiche, wo „für alle passenden x“ und wo „es gibt \\(\\delta\\)“ in der Definition stehen."
+      ]
+    },
+    {
+      "id": "lipschitz",
+      "section": "definition",
+      "goal": "L1",
+      "type": "card",
+      "title": "Von Lipschitz-Stetigkeit zu Stetigkeit",
+      "source": "def-27",
+      "sourceLabel": "Definition 27 und Lernbeispiel",
+      "question": "Was bedeutet Lipschitz-Stetigkeit auf U? Wie leitest du daraus Stetigkeit in \\(x_{0}\\) her, auch wenn \\(L = 0\\) ist?",
+      "solution": [
+        "Es gibt ein \\(L \\ge 0\\) mit \\(|f(x) - f(y)| \\le L|x - y|\\) für alle \\(x, y \\in U\\).",
+        "Setze \\(y = x_{0}\\). Für \\(L > 0\\) wähle \\(\\delta = \\varepsilon /L\\). Dann ist \\(L|x - x_{0}| < \\varepsilon\\), sobald \\(|x - x_{0}| < \\delta\\).",
+        "Für \\(L = 0\\) verschwindet jeder Funktionswertunterschied. Dann genügt jedes \\(\\delta > 0\\).",
+        "Im VO-Beispiel \\(f(x) = x^{2}\\) auf \\([-1, 1]\\) gilt \\(|x^{2} - y^{2}| = |x - y||x + y| \\le 2|x - y|\\)."
+      ],
+      "checks": [
+        "Die Schranke gilt für beide Punkte in U.",
+        "Der Fall \\(L = 0\\) wird gesondert behandelt.",
+        "Der letzte Fehler bleibt strikt unter \\(\\varepsilon\\)."
+      ],
+      "hints": [
+        "Setze in der Lipschitz-Ungleichung \\(y = x_{0}\\). Überlege gesondert, was bei \\(L = 0\\) aus der rechten Seite wird."
+      ]
+    },
+    {
+      "id": "sequence-statement",
+      "section": "sequence",
+      "goal": "L2",
+      "type": "card",
+      "title": "Das Folgenkriterium für Stetigkeit",
+      "source": "satz-3.1",
+      "sourceLabel": "Satz 3.1",
+      "question": "Wie lässt sich die Stetigkeit von \\(f:U\\to\\mathbb R\\) an \\(x_0\\in U\\) mit Folgen charakterisieren? Gib an, welche Folgen \\(x_n\\) zulässig sind und gegen welchen Wert ihre Bilder konvergieren müssen.",
+      "solution": [
+        "Für \\(x_{0} \\in U\\) ist f genau dann in \\(x_{0}\\) stetig, wenn für jede Folge \\((x_{n})\\) in U mit \\(x_{n} \\to x_{0}\\) auch \\(f(x_{n}) \\to f(x_{0})\\) gilt.",
+        "Die Folge darf Werte wiederholen und auch \\(x_{0}\\) als Glied enthalten. Entscheidend sind die Zugehörigkeit zu U und die Konvergenz gegen \\(x_{0}\\)."
+      ],
+      "checks": [
+        "Die Aussage ist eine Äquivalenz.",
+        "Alle Folgenglieder liegen in U und \\(x_{n} \\to x_{0}\\).",
+        "Der Zielwert der Bildfolge ist \\(f(x_{0})\\)."
+      ],
+      "hints": [
+        "Unterscheide die Folge der Eingaben von der Folge der Funktionswerte. Wo müssen die Eingaben liegen?"
+      ]
+    },
+    {
+      "id": "sequence-domain-quiz",
+      "section": "sequence",
+      "goal": "L2",
+      "type": "quiz",
+      "title": "Welche Folge darf ich verwenden?",
+      "source": "satz-3.1",
+      "sourceLabel": "Satz 3.1",
+      "question": "Sei f auf \\([0, 1]\\) definiert. Jemand will die Stetigkeit in 0 mit \\(x_{n}=-\\frac{1}{n}\\) untersuchen. Wie beurteilst du den Ansatz?",
+      "solution": [
+        "Die Folge konvergiert gegen 0, liegt aber außerhalb von \\([0, 1]\\). Für das Folgenkriterium muss jede betrachtete Folge in der Definitionsmenge liegen."
+      ],
+      "options": [
+        {
+          "label": "Die Folge ist zulässig, weil ihr Grenzwert in der Definitionsmenge liegt.",
+          "feedback": "Auch jedes Folgenglied muss zur Definitionsmenge gehören. Hier sind die \\(f(x_{n})\\) nicht definiert."
+        },
+        {
+          "label": "Die Folge ist unzulässig, weil 0 ein Randpunkt ist.",
+          "feedback": "Stetigkeit lässt sich auch an Randpunkten prüfen. Man nimmt Folgen aus der Definitionsmenge."
+        },
+        {
+          "label": "Die Folge ist unzulässig, weil alle ihre Glieder außerhalb der Definitionsmenge liegen.",
+          "feedback": "Richtig. Eine Folge wie \\(1/n\\) liegt für \\(n \\ge 1\\) in \\([0, 1]\\). Ihr Verhalten allein würde Stetigkeit noch nicht beweisen."
+        }
+      ],
+      "correct": 2,
+      "hints": [
+        "Prüfe, für welche Eingaben f in dieser Aufgabe überhaupt definiert ist."
+      ]
+    },
+    {
+      "id": "sequence-forward",
+      "section": "sequence",
+      "goal": "L3",
+      "type": "proof",
+      "title": "Hinrichtung mit Hinweisen",
+      "source": "beweis-satz-3.1",
+      "sourceLabel": "VO-Beweis zu Satz 3.1",
+      "question": "Sei f stetig in \\(x_{0}\\) und \\((x_{n})\\) eine Folge in U mit \\(x_{n} \\to x_{0}\\). Beweise \\(f(x_{n}) \\to f(x_{0})\\). Begründe, warum du zuerst \\(\\delta\\) und erst danach N wählst.",
+      "hints": [
+        "Schreib die Zieldefinition für die Folge \\(f(x_{n})\\) hin. Welche Größe ist beliebig vorgegeben?",
+        "Die Stetigkeit liefert für dieses \\(\\varepsilon\\) eine Abstandsschranke für die x-Werte. Welche Definition liefert dir anschließend ein N?"
+      ],
+      "solution": [
+        "Sei \\(\\varepsilon > 0\\) beliebig. Wegen der Stetigkeit gibt es \\(\\delta > 0\\), sodass aus \\(|x - x_{0}| < \\delta\\) für \\(x \\in U\\) folgt, dass \\(|f(x) - f(x_{0})| < \\varepsilon\\).",
+        "Aus \\(x_{n} \\to x_{0}\\) folgt für dieses \\(\\delta\\) ein N, sodass \\(|x_{n} - x_{0}| < \\delta\\) für alle \\(n \\ge N\\).",
+        "Da \\(x_{n} \\in U\\) gilt, ist für alle \\(n \\ge N\\) daher \\(|f(x_{n}) - f(x_{0})| < \\varepsilon\\). Dies ist die Konvergenz gegen \\(f(x_{0})\\)."
+      ],
+      "checks": [
+        "\\(\\varepsilon\\) ist beliebig vorgegeben.",
+        "\\(\\delta\\) stammt aus der Stetigkeit und N aus der Folgenkonvergenz.",
+        "Die Funktionswertabschätzung gilt für alle \\(n \\ge N\\)."
+      ]
+    },
+    {
+      "id": "sequence-negation-quiz",
+      "section": "sequence",
+      "goal": "L3",
+      "type": "quiz",
+      "title": "Stetigkeit richtig verneinen",
+      "source": "beweis-satz-3.1",
+      "sourceLabel": "Rückrichtung im VO-Beweis",
+      "question": "Sei \\(f:U\\to\\mathbb R\\) in \\(x_0\\in U\\) unstetig. Welche Aussage über \\(\\varepsilon\\), \\(\\delta\\) und Gegenpunkte \\(x\\in U\\) folgt aus der Negation der Stetigkeit?",
+      "solution": [
+        "Es gibt ein festes \\(\\varepsilon > 0\\). Für jedes \\(\\delta > 0\\) gibt es \\(x \\in U\\) mit \\(|x - x_{0}| < \\delta\\) und \\(|f(x) - f(x_{0})| \\ge \\varepsilon\\)."
+      ],
+      "options": [
+        {
+          "label": "Es gibt ein festes \\(\\varepsilon > 0\\), das für beliebig kleine Umgebungen einen Fehler von mindestens \\(\\varepsilon\\) liefert.",
+          "feedback": "Richtig. Die Negation von „kleiner als \\(\\varepsilon\\)“ lautet „größer oder gleich \\(\\varepsilon\\)“."
+        },
+        {
+          "label": "Zu jedem \\(\\delta\\) gibt es ein neues \\(\\varepsilon\\), das den Fehler unterschätzt.",
+          "feedback": "Das \\(\\varepsilon\\) muss vor allen \\(\\delta\\) feststehen. Eine mit \\(\\delta\\) schrumpfende Fehlerschranke genügt nicht für die Gegenfolge."
+        },
+        {
+          "label": "Für jedes \\(\\varepsilon\\) gibt es eine Umgebung, in der alle Funktionswerte um mindestens \\(\\varepsilon\\) abweichen.",
+          "feedback": "Unstetigkeit verlangt je Umgebung einen passenden Punkt für ein festes \\(\\varepsilon\\). In \\(x_{0}\\) selbst ist der Fehler null."
+        }
+      ],
+      "correct": 0,
+      "hints": [
+        "Verneine die Quantoren nacheinander. Was wird aus der Bedingung, dass ein Fehler strikt kleiner als \\(\\varepsilon\\) bleibt?"
+      ]
+    },
+    {
+      "id": "sequence-backward",
+      "section": "sequence",
+      "goal": "L3",
+      "type": "proof",
+      "title": "Den Schritt zur Gegenfolge ergänzen",
+      "source": "beweis-satz-3.1",
+      "sourceLabel": "Rückrichtung im VO-Beweis",
+      "question": "Sei \\(f:U\\to\\mathbb R\\) und \\(x_0\\in U\\). Angenommen, für jede Folge \\(x_n\\in U\\) mit \\(x_n\\to x_0\\) gilt \\(f(x_n)\\to f(x_0)\\). Beweise die Stetigkeit von \\(f\\) an \\(x_0\\), indem du aus Unstetigkeit eine Gegenfolge konstruierst.",
+      "hints": [
+        "Beginne mit der Negation der Definition. Welche Größe bleibt über den gesamten Beweis fest?",
+        "Setze für jedes \\(n \\ge 1\\) die Umgebungsschranke \\(\\delta = 1/n\\) und wähle jeweils einen Punkt, der die Funktionswertbedingung verletzt."
+      ],
+      "solution": [
+        "Angenommen, f ist in \\(x_{0}\\) nicht stetig. Dann gibt es ein \\(\\varepsilon > 0\\), sodass zu jedem \\(\\delta > 0\\) ein \\(x \\in U\\) mit \\(|x - x_{0}| < \\delta\\) und \\(|f(x) - f(x_{0})| \\ge \\varepsilon\\) existiert.",
+        "Wähle zu \\(\\delta = 1/n\\) jeweils \\(x_{n} \\in U\\) mit diesen Eigenschaften. Wegen \\(|x_{n} - x_{0}| < 1/n\\) gilt \\(x_{n} \\to x_{0}\\).",
+        "Die Abstände \\(|f(x_{n}) - f(x_{0})|\\) sind alle mindestens \\(\\varepsilon\\). Somit gilt \\(f(x_{n}) \\to f(x_{0})\\) nicht. Das widerspricht der Voraussetzung."
+      ],
+      "checks": [
+        "Dasselbe positive \\(\\varepsilon\\) gilt für alle n.",
+        "\\(x_{n}\\) wird aus U gewählt und konvergiert gegen \\(x_{0}\\).",
+        "Der Schluss widerspricht genau der Voraussetzung über Bildfolgen."
+      ]
+    },
+    {
+      "id": "countersequence-card",
+      "section": "sequence",
+      "goal": "L2",
+      "type": "card",
+      "title": "Warum eine Gegenfolge genügt",
+      "source": "satz-3.1",
+      "sourceLabel": "Satz 3.1",
+      "question": "Sei \\(f:U\\to\\mathbb R\\) und \\(x_0\\in U\\). Warum genügt eine einzige geeignete Folge, um Stetigkeit an \\(x_0\\) zu widerlegen? Warum genügt eine Folge mit der gewünschten Bildkonvergenz gewöhnlich nicht, um Stetigkeit zu beweisen?",
+      "solution": [
+        "Der Satz verlangt die Bildkonvergenz für jede Folge in U, die gegen \\(x_{0}\\) konvergiert. Ein einziges Gegenbeispiel macht diese Allaussage falsch. Ein einziges positives Beispiel sagt nichts über alle anderen Folgen aus."
+      ],
+      "checks": [
+        "Die Folge liegt in U und konvergiert gegen \\(x_{0}\\).",
+        "Die Funktionswerte konvergieren nicht gegen \\(f(x_{0})\\).",
+        "Eine Allaussage wird durch ein Gegenbeispiel widerlegt."
+      ],
+      "hints": [
+        "Achte darauf, ob der Satz von einer Folge oder von allen zulässigen Folgen spricht."
+      ]
+    },
+    {
+      "id": "sequence-full-proof",
+      "section": "sequence",
+      "goal": "L3",
+      "type": "proof",
+      "title": "Beweis des Folgenkriteriums für Stetigkeit",
+      "source": "beweis-satz-3.1",
+      "sourceLabel": "Vollständiger VO-Beweis zu Satz 3.1",
+      "question": "Formuliere und beweise beide Richtungen des Folgenkriteriums für die Stetigkeit einer Funktion \\(f:U\\to\\mathbb R\\) an einem Punkt \\(x_0\\in U\\).",
+      "hints": [
+        "Schreib zuerst die beiden Richtungen getrennt hin. In der Rückrichtung frage dich, welche Folge die Negation der Stetigkeit liefern würde."
+      ],
+      "solution": [
+        "Sei \\(x_{0} \\in U\\) und f auf U definiert. Die Stetigkeit in \\(x_{0}\\) ist äquivalent dazu, dass für jede Folge \\((x_{n})\\) in U mit \\(x_{n} \\to x_{0}\\) auch \\(f(x_{n}) \\to f(x_{0})\\) gilt.",
+        "Hinrichtung. Für beliebiges \\(\\varepsilon > 0\\) liefert die Stetigkeit ein \\(\\delta > 0\\), das \\(|f(x) - f(x_{0})| < \\varepsilon\\) für \\(x \\in U\\) mit \\(|x - x_{0}| < \\delta\\) garantiert. Wegen \\(x_{n} \\to x_{0}\\) gibt es ein N mit \\(|x_{n} - x_{0}| < \\delta\\) für alle \\(n \\ge N\\). Für diese n ist daher \\(|f(x_{n}) - f(x_{0})| < \\varepsilon\\).",
+        "Rückrichtung. Aus Unstetigkeit folgt ein festes \\(\\varepsilon > 0\\), zu dem für jedes \\(\\delta > 0\\) ein \\(x \\in U\\) mit \\(|x - x_{0}| < \\delta\\) und \\(|f(x) - f(x_{0})| \\ge \\varepsilon\\) existiert. Für \\(\\delta = 1/n\\) wählen wir \\(x_{n}\\) entsprechend. Dann gilt \\(x_{n} \\to x_{0}\\), aber \\(f(x_{n})\\) konvergiert nicht gegen \\(f(x_{0})\\). Das widerspricht der Voraussetzung."
+      ],
+      "checks": [
+        "Voraussetzungen und Äquivalenz stehen vor dem Beweis.",
+        "Hinrichtung: \\(\\varepsilon , \\delta\\) und N werden in der richtigen Reihenfolge gewählt und begründet.",
+        "Rückrichtung: Die negierte Stetigkeit liefert ein festes \\(\\varepsilon\\) und die Wahl von \\(x_{n}\\).",
+        "Beide Eigenschaften der Gegenfolge führen zum Widerspruch."
+      ]
+    },
+    {
+      "id": "composition-statement",
+      "section": "composition",
+      "goal": "L5",
+      "type": "card",
+      "title": "Voraussetzungen der Verkettung",
+      "source": "satz-3.2",
+      "sourceLabel": "Satz 3.2",
+      "question": "Unter welchen Voraussetzungen an \\(f:U\\to\\mathbb R\\) und \\(g:V\\to\\mathbb R\\) ist \\(g\\circ f\\) auf \\(U\\) definiert und an \\(x_0\\in U\\) stetig? An welchem Punkt setzt der Verkettungssatz Stetigkeit von \\(g\\) voraus?",
+      "solution": [
+        "Seien \\(f: U \\to \\mathbb{R}\\) und \\(g: V \\to \\mathbb{R}\\) mit \\(f(U) \\subseteq V\\). Ist f in \\(x_{0} \\in U\\) stetig und g in \\(y_{0} = f(x_{0})\\) stetig, dann ist \\(g \\circ f\\) in \\(x_{0}\\) stetig."
+      ],
+      "checks": [
+        "g ist am Bildpunkt \\(f(x_{0})\\) stetig.",
+        "\\(f(U) \\subseteq V\\) stellt sicher, dass g auf alle Bilder angewandt werden kann."
+      ],
+      "hints": [
+        "Verfolge die Eingabe \\(x_{0}\\) durch f. Welche Zahl sieht g als Eingabe, und darf g auf sämtliche Werte \\(f(x)\\) angewandt werden?"
+      ]
+    },
+    {
+      "id": "composition-quiz",
+      "section": "composition",
+      "goal": "L5",
+      "type": "quiz",
+      "title": "Stetigkeit am richtigen Punkt",
+      "source": "satz-3.2",
+      "sourceLabel": "Satz 3.2",
+      "question": "Seien \\(f:U\\to\\mathbb R\\) und \\(g:V\\to\\mathbb R\\). \\(f\\) ist an \\(x_0\\in U\\) stetig und \\(f(U)\\subseteq V\\). Welche der folgenden Annahmen an \\(g\\) genügt für den Verkettungssatz und verlangt am wenigsten?",
+      "solution": [
+        "g ist in \\(y_{0} = f(x_{0})\\) stetig. An diesem Punkt treffen die Grenzwerte der inneren und der äußeren Funktion aufeinander."
+      ],
+      "options": [
+        {
+          "label": "g muss in \\(x_{0}\\) stetig sein.",
+          "feedback": "\\(x_{0}\\) ist die Eingabestelle von f. Die Eingaben von g sind die Bildwerte von f."
+        },
+        {
+          "label": "g muss in \\(f(x_{0})\\) stetig sein.",
+          "feedback": "Richtig. Die innere Bildfolge konvergiert gegen genau diesen Punkt."
+        },
+        {
+          "label": "g muss in jedem Punkt von V stetig sein.",
+          "feedback": "Das wäre hinreichend. Der VO-Satz braucht aber nur Stetigkeit an der Stelle \\(f(x_{0})\\)."
+        }
+      ],
+      "correct": 1,
+      "hints": [
+        "Die Stelle für die äußere Funktion ergibt sich erst, nachdem du die innere Funktion angewandt hast."
+      ]
+    },
+    {
+      "id": "composition-proof",
+      "section": "composition",
+      "goal": "L5",
+      "type": "proof",
+      "title": "Stetigkeit der Verkettung über Folgen beweisen",
+      "source": "beweis-satz-3.2",
+      "sourceLabel": "VO-Beweis zu Satz 3.2",
+      "question": "Seien \\(f:U\\to\\mathbb R\\) und \\(g:V\\to\\mathbb R\\) mit \\(f(U)\\subseteq V\\). \\(f\\) ist an \\(x_0\\in U\\) stetig, \\(g\\) an \\(f(x_0)\\). Beweise mit dem Folgenkriterium, dass \\(g\\circ f\\) an \\(x_0\\) stetig ist. Wofür brauchst du die Inklusion?",
+      "hints": [
+        "Beginne mit einer beliebigen Folge \\(x_{n} \\in U\\) mit \\(x_{n} \\to x_{0}\\). Welche Folge erhältst du nach Anwendung von f?",
+        "Auf diese Bildfolge kannst du das Folgenkriterium für g am Punkt \\(f(x_{0})\\) anwenden."
+      ],
+      "solution": [
+        "Sei \\((x_{n})\\) eine beliebige Folge in U mit \\(x_{n} \\to x_{0}\\). Aus der Stetigkeit von f folgt \\(f(x_{n}) \\to f(x_{0})\\).",
+        "Wegen \\(f(U) \\subseteq V\\) liegen die Bildfolge und ihr Zielpunkt in V. Die Stetigkeit von g in \\(f(x_{0})\\) liefert \\(g(f(x_{n})) \\to g(f(x_{0}))\\).",
+        "Weil die Wahl von \\((x_{n})\\) beliebig war, zeigt das Folgenkriterium die Stetigkeit von \\(g \\circ f\\) in \\(x_{0}\\)."
+      ],
+      "checks": [
+        "Die Ausgangsfolge ist beliebig.",
+        "Die Bildfolge liegt in V und hat den richtigen Grenzwert.",
+        "Das Folgenkriterium wird am Ende auf \\(g \\circ f\\) angewendet."
+      ]
+    },
+    {
+      "id": "polynomial-proof",
+      "section": "composition",
+      "goal": "L5",
+      "type": "proof",
+      "title": "Warum Polynome stetig sind",
+      "source": "stetigkeit-und-folgenkriterium",
+      "sourceLabel": "VO-Lernbeispiel zu Polynomen",
+      "question": "Beweise die Stetigkeit eines reellen Polynoms \\(p\\) an \\(x_0\\) mit der \\(\\varepsilon\\)-\\(\\delta\\)-Definition. Faktorisiere dazu die Differenzen \\(x^j-x_0^j\\) und erkläre, warum \\(|x-x_0|\\le1\\) beim Abschätzen hilft.",
+      "hints": [
+        "Faktorisiere jede Differenz \\(x^{j} - x_{0}^{j}\\) mit dem Faktor \\(x - x_{0}\\).",
+        "Aus \\(|x - x_{0}| \\le 1\\) folgt \\(|x| \\le |x_{0}| + 1\\). Damit kannst du alle übrigen Faktoren durch eine nur von p und \\(x_{0}\\) abhängende Konstante beschränken."
+      ],
+      "solution": [
+        "Schreibe \\(p(x) = a_{0} + a_{1}x + \\cdots + a_{l}x^{l}\\). Für \\(j \\ge 2\\) gilt \\(x^{j} - x_{0}^{j} = (x - x_{0})(x^{j-1} + x^{j-2}x_{0} + \\cdots + x_{0}^{j-1})\\). Für \\(j = 1\\) ist der verbleibende Faktor einfach 1.",
+        "Für \\(|x - x_{0}| \\le 1\\) ist \\(|x| \\le |x_{0}| + 1\\). Jeder der j Terme in der Klammer hat Betrag höchstens \\((|x_{0}| + 1)^{j-1}\\). Summiert mit den Beträgen der Koeffizienten ergibt sich \\(|p(x) - p(x_{0})| \\le C|x - x_{0}|\\) mit einer festen Konstante \\(C \\ge 0\\).",
+        "Zu \\(\\varepsilon > 0\\) wähle \\(\\delta = \\min (1, \\varepsilon /(C + 1))\\). Für \\(|x - x_{0}| < \\delta\\) darf die Abschätzung angewendet werden und \\(C|x - x_{0}| \\le (C + 1)|x - x_{0}| < \\varepsilon\\). So funktioniert die Wahl auch für konstante Polynome."
+      ],
+      "checks": [
+        "Der Faktor \\(x - x_{0}\\) wird korrekt abgespalten.",
+        "Die Abschätzung des übrigen Faktors ist lokal und unabhängig von x.",
+        "Die Wahl von \\(\\delta\\) garantiert beide Bedingungen und eine strikte Fehlergrenze."
+      ]
+    },
+    {
+      "id": "transfer-01",
+      "goal": "L4",
+      "type": "proof",
+      "reserved": true,
+      "origin": "Eigenes Beispiel",
+      "title": "Transferprobe",
+      "source": "stetigkeit-und-folgenkriterium",
+      "sourceLabel": "Theorie aus § 4.1",
+      "question": "Eine Funktion f auf \\(\\mathbb{R}\\) ist durch \\(f(x) = 2\\) für \\(x < 0\\) und \\(f(x) = x\\) für \\(x \\ge 0\\) gegeben. Wie ändert sich die Stetigkeit in 0, wenn du f auf \\([0, \\infty\\)) einschränkst? Begründe beide Antworten.",
+      "hints": [
+        "Der Funktionswert in 0 ist in beiden Fällen gleich. Welche Punkte darfst du in den beiden Definitionsmengen nahe bei 0 betrachten?",
+        "Auf \\(\\mathbb{R}\\) kannst du eine Folge negativer Punkte wählen. Auf \\([0, \\infty\\)) stimmt der Funktionswert mit dem Eingabewert überein."
+      ],
+      "solution": [
+        "Auf \\(\\mathbb{R}\\) gilt \\(f(0) = 0\\). Die Folge \\(x_{n}=-\\frac{1}{n}\\) konvergiert gegen 0, während \\(f(x_{n}) = 2\\) für alle n ist. Nach dem Folgenkriterium ist f in 0 nicht stetig.",
+        "Für die Einschränkung auf \\([0, \\infty\\)) kommen nur \\(x \\ge 0\\) vor. Dort ist \\(|f(x) - f(0)| = |x|\\). Zu \\(\\varepsilon > 0\\) genügt \\(\\delta = \\varepsilon\\). Somit ist die Einschränkung in 0 stetig.",
+        "Beide Aussagen lassen sich auch mit derselben Methode begründen. Auf \\(\\mathbb{R}\\) scheitert die Definition etwa für \\(\\varepsilon = 1\\) an negativen Punkten beliebig nahe bei 0. Auf \\([0, \\infty\\)) hat jede gegen 0 konvergente Folge dieselbe Bildfolge."
+      ],
+      "checks": [
+        "Beide Definitionsmengen werden ausdrücklich berücksichtigt.",
+        "Ein auf \\(\\mathbb{R}\\) zulässiger Grund für Unstetigkeit ist angegeben.",
+        "Die Stetigkeit der Einschränkung wird mit einem vollständigen Argument gezeigt."
+      ]
+    }
+  ]
+}

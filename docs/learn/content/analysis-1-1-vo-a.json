@@ -1,0 +1,413 @@
+[
+  {
+    "id": "vo-1-1-zahlbereiche-rechenregeln",
+    "voSection": "1.1",
+    "type": "card",
+    "title": "Von natürlichen zu ganzen und rationalen Zahlen",
+    "source": "natürliche-ganze-und-rationale-zahlen",
+    "sourceLabel": "§ 1.1 der VO-Mitschrift",
+    "question": "Wie definiert die VO Addition und Multiplikation auf \\(\\mathbb N_0\\) rekursiv? Wie kommen negative ganze Zahlen und rationale Zahlen hinzu?",
+    "hints": [
+      "Halte \\(n\\) fest und betrachte den Nachfolger des zweiten Arguments."
+    ],
+    "solution": [
+      "Mit \\(\\mathbb N=\\{1,2,\\ldots\\}\\), \\(\\mathbb N_0=\\mathbb N\\cup\\{0\\}\\) gelten \\(n+0=n,\\ n+(m+1)=(n+m)+1\\) sowie \\(n\\cdot0=0,\\ n(m+1)=nm+n\\).",
+      "\\(\\mathbb Z\\) erhält zusätzlich zu \\(\\mathbb N_0\\) die Zahlen \\(-n\\) für \\(n\\in\\mathbb N\\). Für natürliche \\(m,n\\) gilt \\(n>m\\) genau dann, wenn \\(n=m+k\\) für ein \\(k\\in\\mathbb N\\), und dann ist \\(n-m=k\\). Wenn \\(m=n+k\\), ist \\(n-m=-k\\).",
+      "Die Gleichung \\(nx=m\\) mit \\(n\\in\\mathbb N,\\ m\\in\\mathbb Z\\) motiviert \\(m/n\\in\\mathbb Q\\). Zwei Brüche addiert man über den gemeinsamen Nenner \\(n_1n_2\\). Bei Produkten werden die Zähler und Nenner jeweils multipliziert. Für \\(m\\ne0\\) ist \\(n/m\\) das Inverse von \\(m/n\\)."
+    ],
+    "checks": [
+      "Die vier Rekursionsgleichungen und die Zahlenbereichskonventionen stimmen.",
+      "Positiver Nenner und Bedingung für das Inverse sind angegeben."
+    ]
+  },
+  {
+    "id": "vo-1-1-wohlordnung-induktion",
+    "voSection": "1.1",
+    "type": "proof",
+    "title": "Wohlordnung aus dem Induktionsaxiom",
+    "source": "satz-1.1",
+    "sourceLabel": "§ 1.1 der VO-Mitschrift",
+    "question": "Beweise durch vollständige Induktion, dass jede nichtleere Teilmenge von \\(\\mathbb N\\) ein kleinstes Element besitzt. Untersuche dazu die endlichen Anfangsstücke.",
+    "hints": [
+      "Angenommen, \\(A\\subseteq\\mathbb N\\) ist nichtleer und besitzt kein kleinstes Element. Untersuche \\(A\\cap\\{1,\\ldots,n\\}\\)."
+    ],
+    "solution": [
+      "Bei \\(n=1\\) ist der Schnitt leer, da sonst \\(1\\) das kleinste Element wäre. Angenommen, \\(A\\cap\\{1,\\ldots,n\\}=\\emptyset\\). Wäre \\(n+1\\in A\\), dürfte \\(A\\) kein Element darunter haben und \\(n+1\\) wäre sein kleinstes Element.",
+      "Damit ist auch \\(A\\cap\\{1,\\ldots,n+1\\}=\\emptyset\\). Vollständige Induktion gibt die leeren Schnitte für alle \\(n\\). Jedes natürliche \\(a\\in A\\) läge aber im Schnitt mit \\(\\{1,\\ldots,a\\}\\), also ist \\(A=\\emptyset\\), ein Widerspruch."
+    ],
+    "checks": [
+      "Die Annahme, dass \\(A\\) kein kleinstes Element hat, erklärt beide Induktionsschritte.",
+      "Die Induktionsaussage impliziert am Ende \\(A=\\emptyset\\)."
+    ]
+  },
+  {
+    "id": "vo-1-1-ganzzahlige-extrema",
+    "voSection": "1.1",
+    "type": "proof",
+    "title": "Minimum und Maximum für beschränkte Mengen ganzer Zahlen",
+    "source": "satz-1.2",
+    "sourceLabel": "§ 1.1 der VO-Mitschrift",
+    "question": "Zeige aus der Wohlordnung von \\(\\mathbb N\\), dass jede nichtleere nach unten beschränkte Teilmenge von \\(\\mathbb Z\\) ein Minimum besitzt und jede nichtleere nach oben beschränkte Teilmenge ein Maximum.",
+    "hints": [
+      "Verschiebe die Menge für den unteren Fall so weit, dass alle Elemente positiv sind."
+    ],
+    "solution": [
+      "Sei \\(A\\subseteq\\mathbb Z\\) nichtleer und nach unten beschränkt. Wähle eine ganze Zahl \\(m\\) strikt unterhalb aller Elemente von \\(A\\). Die Menge \\(B=\\{n-m:n\\in A\\}\\subseteq\\mathbb N\\) ist nichtleer. Nach der Wohlordnung gibt es \\(b_0=\\min B\\). Daher ist \\(m+b_0\\in A\\), und jedes \\(n\\in A\\) erfüllt \\(n-m\\ge b_0\\).",
+      "Für eine nichtleere nach oben beschränkte Menge \\(A\\) ist \\(-A\\) nach unten beschränkt, und \\(-\\min(-A)\\) ist das Maximum von \\(A\\)."
+    ],
+    "checks": [
+      "Die Verschiebung führt in die positiven natürlichen Zahlen der VO.",
+      "Der obere Fall wird durch Vorzeichenwechsel aus dem unteren gewonnen."
+    ]
+  },
+  {
+    "id": "vo-1-1-angeordneter-koerper",
+    "voSection": "1.1",
+    "type": "card",
+    "title": "Axiome eines angeordneten Körpers",
+    "source": "def-1",
+    "sourceLabel": "§ 1.1 der VO-Mitschrift",
+    "question": "Welche Axiome für Addition, Multiplikation und Ordnung definieren einen angeordneten Körper? Warum sind Quadrate von Null verschiedener Elemente positiv?",
+    "hints": [
+      "Ordne beim Abruf die Axiome zu neutralen Elementen, Inversen, Rechengesetzen und Positivität."
+    ],
+    "solution": [
+      "Die Addition ist assoziativ und kommutativ, hat das neutrale Element \\(0\\) und zu jedem Element ein additives Inverses. Die Multiplikation ist assoziativ und kommutativ, hat ein neutrales \\(1\\ne0\\) und zu jedem \\(x\\ne0\\) ein multiplikatives Inverses. Das Distributivgesetz ist \\((x+y)z=xz+yz\\).",
+      "Genau einer der Fälle \\(x<0,\\ x=0,\\ x>0\\) gilt. Summe und Produkt zweier positiver Elemente sind positiv. Ist \\(x>0\\), ist damit \\(x^2>0\\). Bei \\(x<0\\) ist \\(-x>0\\), und \\(x^2=(-x)^2>0\\)."
+    ],
+    "checks": [
+      "Additive und multiplikative Inversen haben unterschiedliche Voraussetzungen.",
+      "Trichotomie und Abschluss positiver Elemente unter Addition und Produkt werden genannt."
+    ]
+  },
+  {
+    "id": "vo-1-1-archimedisch-rational",
+    "voSection": "1.1",
+    "type": "card",
+    "title": "Das Archimedische Axiom für rationale Zahlen",
+    "source": "def-2",
+    "sourceLabel": "§ 1.1 der VO-Mitschrift",
+    "question": "Formuliere das Archimedische Axiom, begründe es für \\(\\mathbb Q\\) und leite für \\(x,y>0\\) ein \\(nx>y\\) mit \\(n\\in\\mathbb N\\) her. Betrachte anschließend rationale Funktionen in einer Unbestimmten \\(\\xi\\), deren Ordnung durch das Vorzeichen des Quotienten der führenden Koeffizienten von Zähler und Nenner festgelegt ist. Warum ist dieser Körper nicht archimedisch?",
+    "hints": [
+      "Bei \\(p/q\\) mit \\(q\\ge1\\) unterteile nach dem Vorzeichen des Zählers."
+    ],
+    "solution": [
+      "Das Axiom lautet \\(\\forall u\\in K\\ \\exists n\\in\\mathbb N:n>u\\). Für \\(u=p/q,\\ q\\in\\mathbb N\\) ist \\(u\\le p\\) bei \\(p\\ge0\\), und \\(u<0\\) bei \\(p<0\\). Es genügt \\(n=\\max\\{1,p+1\\}\\).",
+      "Wende das Axiom auf \\(y/x\\) an. Weil \\(x>0\\), ergibt \\(n>y/x\\) die Abschätzung \\(nx>y\\).",
+      "Für Polynome in der Unbestimmten \\(\\xi\\) mit rationalen Koeffizienten bildet man den Quotientenkörper \\(\\mathbb Q(\\xi)\\). Der Term \\(\\xi-n\\) hat den positiven führenden Koeffizienten \\(1\\). Damit gilt \\(\\xi>n\\) und \\(0<1/\\xi<1/n\\) für jedes \\(n\\in\\mathbb N\\), was dem Archimedischen Axiom widerspricht."
+    ],
+    "checks": [
+      "Die Quantoren und das strikte Ungleichheitszeichen stimmen.",
+      "Die Folgerung entsteht über \\(y/x\\) und Multiplikation mit \\(x>0\\).",
+      "Die Nichtarchimedizität folgt aus \\(\\xi-n>0\\) für jedes natürliche \\(n\\)."
+    ]
+  },
+  {
+    "id": "vo-1-1-betragsungleichungen",
+    "voSection": "1.1",
+    "type": "proof",
+    "title": "Dreiecksungleichung und ihre Umkehrform",
+    "source": "def-3",
+    "sourceLabel": "§ 1.1 der VO-Mitschrift",
+    "question": "Definiere den Absolutbetrag in einem angeordneten Körper. Beweise die Dreiecksungleichung und die umgekehrte Dreiecksungleichung.",
+    "hints": [
+      "Benutze \\(\\pm x\\le|x|\\) und füge bei der umgekehrten Form \\((x-y)+y\\) ein."
+    ],
+    "solution": [
+      "Setze \\(|x|=x\\) für \\(x\\ge0\\) und \\(|x|=-x\\) für \\(x<0\\). Es gelten \\(|x|\\ge0,\\ |x|=0\\iff x=0,\\ |-x|=|x|\\).",
+      "Mit jeweils demselben Vorzeichen gilt \\(\\pm(x+y)=\\pm x\\pm y\\le|x|+|y|\\). Daraus folgt \\(|x+y|\\le|x|+|y|\\). Aus \\(|x|\\le|x-y|+|y|\\) und der vertauschten Ungleichung \\(|y|\\le|x-y|+|x|\\) folgt \\(||x|-|y||\\le|x-y|\\)."
+    ],
+    "checks": [
+      "Die Fallunterscheidung und die beiden Symmetrieeigenschaften stimmen.",
+      "Für die umgekehrte Dreiecksungleichung werden beide Richtungen erfasst."
+    ]
+  },
+  {
+    "id": "vo-1-1-bernoulli-geometrische-nullfolge",
+    "voSection": "1.1",
+    "type": "proof",
+    "title": "Bernoulli-Ungleichung und geometrische Nullfolge",
+    "source": "lem-1",
+    "sourceLabel": "§ 1.1 der VO-Mitschrift",
+    "question": "Beweise die Bernoulli-Ungleichung der Mitschrift und leite daraus ab, dass \\(q^n\\to0\\) für \\(|q|<1\\).",
+    "hints": [
+      "Im Induktionsschritt entsteht \\(nx^2\\). Schreibe danach \\(|q|=1/(1+x)\\) mit \\(x>0\\)."
+    ],
+    "solution": [
+      "Sei \\(x>-1\\). Für \\(n=1\\) gilt \\((1+x)^n=1+nx\\). Im Schritt nutzt man den positiven Multiplikator \\(1+x\\) und erhält \\((1+x)^{n+1}\\ge(1+nx)(1+x)=1+(n+1)x+nx^2\\ge1+(n+1)x\\).",
+      "Falls \\(0<|q|<1\\), setze \\(x=1/|q|-1>0\\). Dann gilt \\(|q|^n\\le1/(1+nx)<1/(nx)\\). Nach dem Archimedischen Axiom gibt es zu \\(\\varepsilon>0\\) ein \\(N\\) mit \\(N>1/(x\\varepsilon)\\), sodass \\(|q|^n<\\varepsilon\\) für \\(n\\ge N\\). Für \\(q=0\\) ist die Folge ab \\(n=1\\) identisch Null."
+    ],
+    "checks": [
+      "Die Induktion nutzt \\(1+x>0\\) und \\(nx^2\\ge0\\).",
+      "Der Grenzübergang wird mit Archimedes und einem konkreten \\(N\\) begründet."
+    ]
+  },
+  {
+    "id": "vo-1-2-vollstaendigkeit-schachtelung",
+    "voSection": "1.2",
+    "type": "card",
+    "title": "Vollständigkeitsaxiom als Intervallschachtelung",
+    "source": "def-4",
+    "sourceLabel": "§ 1.2 der VO-Mitschrift",
+    "question": "Seien nichtleere abgeschlossene reelle Intervalle ineinander geschachtelt. Welche weitere Voraussetzung sichert nach dem Vollständigkeitsaxiom, dass die Intervalle genau einen gemeinsamen Punkt haben? Begründe die Eindeutigkeit.",
+    "hints": [
+      "Nenne die Form der Intervalle, ihre Inklusion und die Bedingung für ihre Länge."
+    ],
+    "solution": [
+      "Die \\(I_n=[a_n,b_n]\\) sind nichtleere abgeschlossene Intervalle mit \\(I_{n+1}\\subseteq I_n\\). Für jedes \\(\\varepsilon>0\\) muss ein \\(n\\) mit \\(b_n-a_n<\\varepsilon\\) existieren. Das Vollständigkeitsaxiom sichert dann mindestens einen gemeinsamen Punkt \\(s\\).",
+      "Lägen zwei verschiedene Punkte \\(s,t\\) in allen Intervallen, wäre \\(|s-t|\\le b_n-a_n\\) für jedes \\(n\\). Wähle ein Intervall mit Länge kleiner als \\(|s-t|\\). Der Widerspruch zeigt \\(\\bigcap_n I_n=\\{s\\}\\)."
+    ],
+    "checks": [
+      "Nichtleerheit, Abgeschlossenheit, Schachtelung und kleine Längen sind angegeben.",
+      "Der Abstand zweier gemeinsamer Punkte wäre durch jede Intervalllänge beschränkt."
+    ]
+  },
+  {
+    "id": "vo-1-2-positive-wurzel-schachtelungen",
+    "voSection": "1.2",
+    "type": "proof",
+    "title": "Positive Wurzeln aus zwei Intervallschachtelungen",
+    "source": "satz-1.3",
+    "sourceLabel": "§ 1.2 der VO-Mitschrift",
+    "question": "Seien \\(x>0\\) und \\(k\\in\\mathbb N\\). Beweise durch Intervallschachtelung, dass es genau ein \\(y>0\\) mit \\(y^k=x\\) gibt. Warum betrachtet der Beweis neben den geschachtelten Intervallen \\([a_n,b_n]\\) auch die Intervalle \\([a_n^k,b_n^k]\\)?",
+    "hints": [
+      "Halbiere zunächst \\([1,x]\\) für \\(x>1\\) so, dass die Potenzen der Endpunkte \\(x\\) weiter einschließen."
+    ],
+    "solution": [
+      "Für \\(k=1\\) oder \\(x=1\\) ist die Lösung unmittelbar. Sei \\(x>1,\\ k\\ge2\\). Beginne bei \\([1,x]\\) und behalte bei jedem Halbierungsschritt die abgeschlossene Hälfte, in der \\(a_n^k\\le x\\le b_n^k\\) erhalten bleibt. Trifft die Mittelpunktpotenz \\(x\\), ist die Lösung gefunden. Sonst liefert (V) wegen der Längen \\((x-1)2^{-n}\\) einen eindeutigen gemeinsamen Punkt \\(y\\).",
+      "Die geschachtelten Intervalle \\([a_n^k,b_n^k]\\) haben Längen \\(b_n^k-a_n^k\\le kx^{k-1}(b_n-a_n)\\), da \\(b_n^k-a_n^k\\) sich faktorisieren lässt. Auch ihr Schnitt besteht aus einem Punkt und enthält \\(x\\) und \\(y^k\\). Also gilt \\(y^k=x\\).",
+      "Die \\(k\\)-te Potenz ist auf positiven Zahlen streng wachsend, also ist \\(y\\) eindeutig. Für \\(0<x<1\\) wende die Konstruktion auf \\(1/x\\) an und bilde den Kehrwert der Lösung."
+    ],
+    "checks": [
+      "Beide geschachtelten Folgen und die erhaltene Ungleichung sind genannt.",
+      "Die geschrumpfte Länge der Potenzintervalle begründet \\(y^k=x\\)."
+    ]
+  },
+  {
+    "id": "vo-1-2-supremum-infimum-kriterien",
+    "voSection": "1.2",
+    "type": "card",
+    "title": "Supremum, Infimum, Maximum und Minimum",
+    "source": "satz-1.4",
+    "sourceLabel": "§ 1.2 der VO-Mitschrift",
+    "question": "Definiere obere und untere Schranke, Supremum und Infimum. Wann sind Supremum und Infimum zugleich Maximum beziehungsweise Minimum? Welchen Wert hat das Infimum der Menge aller oberen Schranken einer nichtleeren nach oben beschränkten reellen Menge?",
+    "hints": [
+      "Für das Supremum genügt es, obere Schranke zu sein und zu zeigen, dass jeder kleinere Wert diese Eigenschaft verfehlt."
+    ],
+    "solution": [
+      "\\(b\\) ist obere Schranke von \\(M\\), wenn \\(x\\le b\\) für alle \\(x\\in M\\). \\(a\\) ist untere Schranke, wenn \\(a\\le x\\) für alle \\(x\\in M\\). Beschränkt bedeutet, dass es beide Arten von Schranken gibt.",
+      "Für \\(s=\\sup M\\) gilt \\(x\\le s\\) für alle \\(x\\in M\\), und zu jedem \\(s'<s\\) gibt es \\(x\\in M\\) mit \\(x>s'\\). Für \\(i=\\inf M\\) gelten die umgekehrten Ungleichungen. Ein Supremum beziehungsweise Infimum ist genau dann Maximum beziehungsweise Minimum, wenn es in \\(M\\) liegt.",
+      "Sind \\(O\\) die oberen Schranken einer nichtleeren nach oben beschränkten Menge, ist \\(\\inf O=\\sup M\\), denn \\(\\sup M\\) ist die kleinste obere Schranke und selbst in \\(O\\)."
+    ],
+    "checks": [
+      "Schranke und kleinste beziehungsweise größte Schranke werden sauber unterschieden.",
+      "Zugehörigkeit zur Menge entscheidet über Maximum oder Minimum.",
+      "Das Supremum ist selbst die kleinste obere Schranke."
+    ]
+  },
+  {
+    "id": "vo-1-2-supremum-schachtelung",
+    "voSection": "1.2",
+    "type": "proof",
+    "title": "Vom Vollständigkeitsaxiom zur Supremumseigenschaft",
+    "source": "satz-1.4",
+    "sourceLabel": "§ 1.2 der VO-Mitschrift",
+    "question": "Beweise mit einer Intervallschachtelung, dass jede nichtleere nach oben beschränkte reelle Menge ein Supremum besitzt. Welche Eigenschaften behalten die beiden Endpunkte? Wie folgt die Existenz des Infimums im nach unten beschränkten Fall?",
+    "hints": [
+      "Setze \\(a_0\\) unter ein konkretes Element von \\(M\\), und wähle für \\(b_0\\) eine obere Schranke."
+    ],
+    "solution": [
+      "Sei \\(M\\ne\\emptyset\\) und nach oben beschränkt. Wähle \\(b_0\\) als obere Schranke und \\(a_0<b_0\\) als Nichtschranke. Bei der Halbierung wird ein Mittelpunkt, der obere Schranke ist, zum neuen rechten Endpunkt und andernfalls zum neuen linken. Die Längen gehen gegen \\(0\\), also existiert nach (V) der gemeinsame Punkt \\(s\\).",
+      "Wäre \\(x\\in M\\) größer als \\(s\\), wähle \\(n\\) mit \\(b_n-a_n<x-s\\). Dann wäre \\(b_n<x\\), im Widerspruch zur oberen Schranke. Für \\(s'<s\\) wähle \\(n\\) mit \\(b_n-a_n<s-s'\\). Dann ist \\(s'<a_n\\). Da \\(a_n\\) keine obere Schranke ist, gibt es \\(x\\in M\\) mit \\(x>a_n\\). Beide Bedingungen ergeben \\(s=\\sup M\\).",
+      "Für das Infimum nutze \\(\\inf M=-\\sup(-M)\\)."
+    ],
+    "checks": [
+      "Rechte Endpunkte bleiben obere Schranken, linke bleiben Nichtschranken.",
+      "Beide Teile der Supremumscharakterisierung werden aus der Länge bewiesen."
+    ]
+  },
+  {
+    "id": "vo-1-2-schachtelung-aus-supremum",
+    "voSection": "1.2",
+    "type": "proof",
+    "title": "Von Supremum und Infimum zur Intervallschachtelung",
+    "source": "satz-1.5",
+    "sourceLabel": "§ 1.2 der VO-Mitschrift",
+    "question": "Seien \\([a_n,b_n]\\) nichtleere, ineinander geschachtelte Intervalle mit \\(b_n-a_n\\to0\\). Beweise mithilfe von Supremum und Infimum, dass ihr Schnitt aus genau einem Punkt besteht.",
+    "hints": [
+      "Setze \\(\\ell=\\sup\\{a_n:n\\ge0\\}\\) und \\(r=\\inf\\{b_n:n\\ge0\\}\\)."
+    ],
+    "solution": [
+      "Durch Schachtelung ist jedes \\(b_m\\) eine obere Schranke aller \\(a_n\\). Daher existiert \\(\\ell\\), ist untere Schranke aller \\(b_m\\) und erfüllt \\(\\ell\\le r\\). Für jedes \\(n\\) gilt \\(a_n\\le\\ell\\le r\\le b_n\\).",
+      "Folglich ist \\(0\\le r-\\ell\\le b_n-a_n\\) für alle \\(n\\), also \\(r-\\ell=0\\), da die Längen beliebig klein werden. Der gemeinsame Wert liegt in allen Intervallen. Jeder weitere Punkt im Schnitt müsste zwischen \\(\\ell\\) und \\(r\\) liegen und ist damit gleich diesem Wert."
+    ],
+    "checks": [
+      "Der Vergleich \\(a_n\\le b_m\\) gilt für beliebige Indizes und verbindet beide Endpunktmengen.",
+      "Die beliebig kleinen Längen liefern Gleichheit und Eindeutigkeit."
+    ]
+  },
+  {
+    "id": "vo-1-2-wurzel-zwei-irrational",
+    "voSection": "1.2",
+    "type": "proof",
+    "title": "Die Irrationalität von Wurzel zwei",
+    "source": "reelle-zahlen-und-vollständigkeit",
+    "sourceLabel": "§ 1.2 der VO-Mitschrift",
+    "question": "Beweise die Irrationalität von \\(\\sqrt2\\) mit dem Teilerfremdheitsargument.",
+    "hints": [
+      "Eine gerade Quadratzahl stammt von einer geraden ganzen Zahl."
+    ],
+    "solution": [
+      "Angenommen, \\(\\sqrt2=p/q\\) mit \\(p,q\\in\\mathbb N\\) teilerfremd. Dann ist \\(p^2=2q^2\\), also ist \\(p\\) gerade. Denn das Quadrat einer ungeraden Zahl ist ungerade.",
+      "Mit \\(p=2u\\) erhält man \\(q^2=2u^2\\), also ist auch \\(q\\) gerade. Damit hätten \\(p,q\\) den gemeinsamen Teiler \\(2\\), im Widerspruch zur gekürzten Darstellung."
+    ],
+    "checks": [
+      "Der Bruch wird teilerfremd gewählt.",
+      "Beide Paritätsschritte und der Widerspruch werden ausdrücklich gezeigt."
+    ]
+  },
+  {
+    "id": "vo-1-3-dichtheit-rational",
+    "voSection": "1.3",
+    "type": "proof",
+    "title": "Dichtheit rationaler Zahlen",
+    "source": "satz-1.6",
+    "sourceLabel": "§ 1.3 der VO-Mitschrift",
+    "question": "Beweise mit dem archimedischen Axiom, dass es zwischen zwei reellen Zahlen \\(x<y\\) eine rationale Zahl gibt. Nutze das kleinste ganze Element oberhalb einer geeigneten Schranke.",
+    "hints": [
+      "Streck das Intervall mit einem Faktor \\(n\\), sodass seine Länge größer als \\(1\\) wird. Wähle danach die kleinste ganze Zahl strikt oberhalb von \\(nx\\)."
+    ],
+    "solution": [
+      "Wähle \\(n\\in\\mathbb N\\) mit \\(n(y-x)>1\\). Die Menge \\(\\{k\\in\\mathbb Z:k>nx\\}\\) ist nichtleer und nach unten beschränkt. Die Extremumeigenschaft beschränkter ganzzahliger Mengen liefert ihr Minimum \\(m\\).",
+      "Aus \\(m-1\\le nx<m\\) folgt \\(x<m/n\\le x+1/n<y\\). Also ist \\(m/n\\) eine rationale Zahl zwischen \\(x\\) und \\(y\\)."
+    ],
+    "checks": [
+      "Archimedes liefert die richtige Längenungleichung.",
+      "Aus der Minimalität von \\(m\\) folgt sowohl die untere als auch die obere Abschätzung."
+    ]
+  },
+  {
+    "id": "vo-1-3-abzaehlbarkeit-q",
+    "voSection": "1.3",
+    "type": "card",
+    "title": "Abzählbarkeit und die rationalen Zahlen",
+    "source": "def-6",
+    "sourceLabel": "§ 1.3 der VO-Mitschrift",
+    "question": "Was bedeutet nach der VO abzählbar und gleichmächtig? Wie zeigt man \\(|\\mathbb Q|=|\\mathbb Z|=|\\mathbb N|\\)?",
+    "hints": [
+      "Verwende für die Injektion \\(\\mathbb Q\\to\\mathbb Z\\) eindeutig gekürzte Brüche und die Ziffernverschränkung. Setze dann den Satz von Schröder und Bernstein ein."
+    ],
+    "solution": [
+      "Abzählbar bedeutet in der Terminologie der VO, dass es eine Bijektion von \\(\\mathbb N\\) auf die Menge gibt. Gleichmächtigkeit bedeutet eine Bijektion, \\(|A|\\le|B|\\) eine Injektion von \\(A\\) nach \\(B\\).",
+      "\\(\\mathbb Z\\) ist durch abwechselndes Auflisten \\(0,1,-1,2,-2,\\ldots\\) abzählbar. Einer rationalen Zahl \\(m/n\\) ordnet man aus der gekürzten Darstellung mit positivem Nenner einen ganzen Code zu, indem man die Ziffern von \\(|m|\\) und \\(n\\) paarweise vom Einer her verschränkt und das Vorzeichen von \\(m\\) übernimmt. Aus dem Code kann man die Ziffernpaare eindeutig zurückgewinnen. Null erhält separat den Code \\(0\\).",
+      "Die Injektion durch den Code und die Inklusion \\(\\mathbb Z\\hookrightarrow\\mathbb Q\\) liefern die Gleichmächtigkeit nach Schröder–Bernstein."
+    ],
+    "checks": [
+      "Die VO-Konvention für abzählbar wird korrekt wiedergegeben.",
+      "Es werden Injektionen in beide Richtungen begründet."
+    ]
+  },
+  {
+    "id": "vo-1-3-schroeder-bernstein",
+    "voSection": "1.3",
+    "type": "proof",
+    "title": "Der Satz von Schröder und Bernstein",
+    "source": "satz-1.7",
+    "sourceLabel": "§ 1.3 der VO-Mitschrift",
+    "question": "Seien \\(f:A\\to B\\) und \\(g:B\\to A\\) injektiv. Konstruiere eine Bijektion \\(F:A\\to B\\) und begründe, dass sie injektiv und surjektiv ist.",
+    "hints": [
+      "Sammle ausgehend von \\(A\\setminus g(B)\\) die wiederholten Bilder unter \\(g\\circ f\\)."
+    ],
+    "solution": [
+      "Setze \\(C_0=A\\setminus g(B)\\), \\(C_{n+1}=g(f(C_n))\\) und \\(C=\\bigcup_{n\\ge0}C_n\\). Dann gilt \\(C=C_0\\cup g(f(C))\\). Definiere \\(F=f\\) auf \\(C\\) und \\(F=g^{-1}\\) auf \\(A\\setminus C\\). Die zweite Vorschrift ist wohldefiniert, weil \\(A\\setminus C\\subseteq g(B)\\).",
+      "Beide Vorschriften sind für sich injektiv. Eine Kollision \\(f(x)=g^{-1}(z)\\) für \\(x\\in C,\\ z\\notin C\\) ergäbe \\(z=g(f(x))\\in C\\), also ist \\(F\\) injektiv.",
+      "Für \\(y\\in B\\) mit \\(y\\in f(C)\\) trifft \\(F\\) den Wert direkt. Falls \\(y\\notin f(C)\\), liegt \\(g(y)\\) weder in \\(C_0\\) noch in \\(g(f(C))\\), letzteres wegen der Injektivität von \\(g\\). Also ist \\(g(y)\\notin C\\) und \\(F(g(y))=y\\)."
+    ],
+    "checks": [
+      "Die Menge \\(C\\) und die beiden Zweige sind richtig definiert.",
+      "Injektivität zwischen den Zweigen und Surjektivität werden gesondert bewiesen."
+    ]
+  },
+  {
+    "id": "vo-1-3-r-ueberabzaehlbar",
+    "voSection": "1.3",
+    "type": "proof",
+    "title": "Überabzählbarkeit der reellen Zahlen durch Schachtelung",
+    "source": "satz-1.8",
+    "sourceLabel": "§ 1.3 der VO-Mitschrift",
+    "question": "Beweise, dass \\(\\mathbb R\\) überabzählbar ist, indem du aus einer angenommenen Aufzählung eine Intervallschachtelung baust.",
+    "hints": [
+      "Beim nächsten Schritt soll das nächste Listenelement sicher außerhalb des gewählten Teilintervalls liegen."
+    ],
+    "solution": [
+      "Angenommen, \\(x_1,x_2,\\ldots\\) zählt alle reellen Zahlen auf. Beginne mit \\(I_1=[x_1+1,x_1+2]\\). In \\(I_n\\) wähle als \\(I_{n+1}\\) eine der abgeschlossenen Hälften, die \\(x_{n+1}\\) nicht enthält. Liegt \\(x_{n+1}\\) genau am gemeinsamen Mittelpunkt, wähle ein abgeschlossenes Randviertel.",
+      "Die Längen nehmen mindestens um den Faktor \\(1/2\\) ab. Nach (V) gibt es \\(a\\) in allen \\(I_n\\). Da \\(x_n\\notin I_n\\), gilt \\(a\\ne x_n\\) für jedes \\(n\\). Das widerspricht der Aufzählung."
+    ],
+    "checks": [
+      "Auch der gemeinsame Mittelpunkt beider Hälften wird behandelt.",
+      "Die Schachtelung liefert eine Zahl, die keinen Platz in der Aufzählung hat."
+    ]
+  },
+  {
+    "id": "vo-1-3-kontinuum-kardinalitaeten",
+    "voSection": "1.3",
+    "type": "proof",
+    "title": "Kontinuum, Bitfolgen und Teilmengen der natürlichen Zahlen",
+    "source": "satz-1.8",
+    "sourceLabel": "§ 1.3 der VO-Mitschrift",
+    "question": "Begründe die Gleichmächtigkeiten zwischen \\(\\mathbb R\\), \\([0,1]\\), den unendlichen Bitfolgen und \\(\\mathcal P(\\mathbb N)\\) mit den Zuordnungen der Mitschrift.",
+    "hints": [
+      "Für eine Richtung halbiere Intervalle. Für die andere speichere die Bits als Ternärziffern \\(0\\) und \\(2\\)."
+    ],
+    "solution": [
+      "Die Inklusion \\([0,1]\\hookrightarrow\\mathbb R\\) ist injektiv. Umgekehrt ist \\(x\\mapsto1/(2(1+x))\\) für \\(x\\ge0\\) und \\(x\\mapsto1/2+1/(2(1-x))\\) für \\(x<0\\) eine Injektion in \\([0,1]\\), denn die beiden Zweige sind injektiv und ihre Bilder disjunkt.",
+      "Für \\(x\\in[0,1]\\) notiere die Folgen der Halbierungen mit \\(0\\) links und \\(1\\) rechts. Bei einem gemeinsamen Mittelpunkt wähle rechts. Die Intervalle werden beliebig klein, weshalb dieselbe Bitfolge höchstens einen Punkt beschreibt. Das gibt die erste Injektion.",
+      "Umgekehrt ordne den Bits \\(a_j\\) die Zahl \\(\\sum_{j\\ge1}2a_j/3^j\\in[0,1]\\) zu. Bei der ersten Abweichung im Index \\(j\\) ist der führende Unterschied \\(2\\cdot3^{-j}\\) und der Rest höchstens \\(3^{-j}\\). Also ist auch diese Abbildung injektiv. Schröder–Bernstein gibt die Gleichmächtigkeiten. Die Menge der Einspositionen liefert direkt eine Bijektion zwischen Bitfolgen und Teilmengen von \\(\\mathbb N\\).",
+      "Nach der \\(n\\)-ten Ternärziffer ist der Rest höchstens \\(3^{-n}\\), denn \\(\\sum_{j>n}2/3^j=3^{-n}\\)."
+    ],
+    "checks": [
+      "Beide Richtungen zwischen Intervall und Bitfolgen sind mit Eindeutigkeit erklärt.",
+      "Die Einspositionen und die Indikatorfunktion sind zueinander invers."
+    ]
+  },
+  {
+    "id": "vo-1-3-rationale-intervalle-kontinuum",
+    "voSection": "1.3",
+    "type": "card",
+    "title": "Eine abzählbare Familie rationaler Intervalle",
+    "source": "bem-3",
+    "sourceLabel": "§ 1.3 der VO-Mitschrift",
+    "question": "Wie stellt man ein reelles offenes Intervall als höchstens abzählbare Vereinigung offener Intervalle mit rationalen Endpunkten dar? Warum widerspricht das nicht der Überabzählbarkeit der reellen Zahlen?",
+    "hints": [
+      "Umgib jeden Punkt mit zwei rationalen Zahlen, die beide noch im gegebenen Intervall liegen."
+    ],
+    "solution": [
+      "Für \\(x\\in(a,b)\\) wähle nach Dichtheit rationale \\(a<r<x<s<b\\). Damit ist \\((a,b)\\) die Vereinigung aller \\((r,s)\\) mit rationalen Endpunkten und \\(a\\le r<s\\le b\\).",
+      "Die Paare \\((r,s)\\) liegen in \\(\\mathbb Q^2\\), also gibt es höchstens abzählbar viele Intervalle in der Vereinigung. Gezählt werden die Intervalle. Jedes nichtleere offene Intervall enthält selbst überabzählbar viele Punkte, wie eine affine Einbettung von \\([0,1]\\) zeigt."
+    ],
+    "checks": [
+      "Beide Inklusionen der Vereinigung sind erklärt.",
+      "Die Anzahl der Intervalle wird von der Anzahl ihrer Punkte unterschieden."
+    ]
+  },
+  {
+    "id": "vo-1-3-kontinuumshypothese",
+    "voSection": "1.3",
+    "type": "card",
+    "title": "Die Mächtigkeit des Kontinuums",
+    "source": "bem-3",
+    "sourceLabel": "§ 1.3 der VO-Mitschrift",
+    "question": "Was bezeichnet \\(\\mathfrak c\\)? Welche Beziehung zu \\(\\aleph_0\\) wird in der VO bewiesen, und was behauptet die Kontinuumshypothese?",
+    "hints": [
+      "Unterscheide die überabzählbare Mächtigkeit der reellen Zahlen von der kleinsten überabzählbaren Kardinalzahl."
+    ],
+    "solution": [
+      "\\(\\mathfrak c=|\\mathbb R|\\) bezeichnet die Mächtigkeit des Kontinuums. Die Überabzählbarkeit der reellen Zahlen liefert \\(\\mathfrak c>\\aleph_0=|\\mathbb N|\\).",
+      "Die Kontinuumshypothese behauptet \\(\\mathfrak c=\\aleph_1\\), also dass es keine Kardinalzahl strikt zwischen \\(\\aleph_0\\) und \\(\\mathfrak c\\) gibt. Die VO nennt ihre Unabhängigkeit von ZFC unter der üblichen Konsistenzannahme."
+    ],
+    "checks": [
+      "Die bewiesene Ungleichung und die weitergehende Hypothese werden unterschieden.",
+      "\\(\\aleph_0\\) und \\(\\aleph_1\\) haben die richtige Bedeutung."
+    ]
+  }
+]

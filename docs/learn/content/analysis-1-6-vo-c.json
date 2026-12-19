@@ -1,0 +1,331 @@
+[
+  {
+    "id": "vo-6-10-parametrisierung-bijektiv",
+    "voSection": "6.10",
+    "type": "proof",
+    "title": "Den Einheitskreis genau einmal durchlaufen",
+    "source": "bem-45",
+    "sourceLabel": "§ 6.10 der VO-Mitschrift",
+    "question": "Zeige, dass \\(t\\mapsto(\\cos t,\\sin t)\\) auf \\([0,2\\pi)\\) bijektiv auf die Einheitskreislinie abbildet. Warum kann man auch \\((-\\pi,\\pi]\\) verwenden?",
+    "hints": [
+      "Gib zu einem Kreispunkt zuerst einen Winkel mit dem richtigen Kosinus an. Verwende dann das Vorzeichen der zweiten Koordinate."
+    ],
+    "solution": [
+      "Der Sinus ist auf \\((0,\\pi/2]\\) positiv. Aus \\(\\sin(\\pi-t)=\\sin t\\) folgt Positivität auf \\((0,\\pi)\\), aus \\(\\sin(\\pi+t)=-\\sin t\\) folgt Negativität auf \\((\\pi,2\\pi)\\).",
+      "Sei \\(x^2+y^2=1\\). Setze \\(t_0=\\arccos x\\in[0,\\pi]\\). Dann ist \\(\\sin t_0=\\sqrt{1-x^2}=|y|\\). Für \\(y\\ge0\\) nimm \\(t=t_0\\). Für \\(y<0\\) gilt \\(t_0\\in(0,\\pi)\\) und \\(t=2\\pi-t_0\\) hat denselben Kosinus und entgegengesetzten Sinus. Damit trifft man jeden Kreispunkt.",
+      "Bei gleichem Bild haben zwei Winkel gleiches Sinusvorzeichen. Sie liegen also beide in \\([0,\\pi]\\) oder beide in \\((\\pi,2\\pi)\\). Auf beiden Intervallen ist der Kosinus streng monoton, also sind die Winkel gleich.",
+      "Durch Addition oder Subtraktion von \\(2\\pi\\) wechselt man bijektiv zwischen den beiden halb offenen Parameterintervallen, ohne die Bildpunkte zu ändern."
+    ],
+    "checks": [
+      "Der passende Winkel wird für beide Halbkreise angegeben.",
+      "Die Eindeutigkeit folgt aus dem Vorzeichen des Sinus und der Monotonie des Kosinus."
+    ]
+  },
+  {
+    "id": "vo-6-10-polarform-argument",
+    "voSection": "6.10",
+    "type": "card",
+    "title": "Polarform und eindeutiges Argument",
+    "source": "bem-46",
+    "sourceLabel": "§ 6.10 der VO-Mitschrift",
+    "question": "Wie schreibt man \\(z=x+iy\\ne0\\) in Polarform mit dem Argument in \\([0,2\\pi)\\)? Wann gilt \\(e^{ia}=e^{ib}\\) für \\(a,b\\in\\mathbb R\\)?",
+    "hints": [
+      "Normiere zuerst auf Betrag \\(1\\). Für die zweite Frage reduziere \\(a-b\\) auf das Intervall \\([0,2\\pi)\\)."
+    ],
+    "solution": [
+      "\\(r=|z|=\\sqrt{x^2+y^2}>0\\) und \\(z/r\\) liegt auf dem komplexen Einheitskreis. Aus der bijektiven Parametrisierung des Einheitskreises folgt ein eindeutiger Winkel \\(\\varphi=\\operatorname{Arg}z\\in[0,2\\pi)\\) mit \\(z=r e^{i\\varphi}\\). Für \\(z=0\\) ist kein Argument definiert. Als alternative Konvention ist ein eindeutiges Argument in \\((-\\pi,\\pi]\\) möglich. Die Winkel unterscheiden sich gegebenenfalls um \\(2\\pi\\).",
+      "Schreibe \\(a-b=t+2\\pi k\\) mit \\(0\\le t<2\\pi,\\ k\\in\\mathbb Z\\). Die Gleichheit der Exponentialwerte ist äquivalent zu \\(e^{it}=1=e^{i0}\\). Wegen der Injektivität der Parametrisierung gilt das genau für \\(t=0\\), also \\(a-b\\in2\\pi\\mathbb Z\\)."
+    ],
+    "checks": [
+      "Betrag und Winkel werden über die Normierung getrennt.",
+      "Die Winkelgleichheit wird modulo \\(2\\pi\\) gezeigt."
+    ]
+  },
+  {
+    "id": "vo-6-10-komplexe-wurzeln",
+    "voSection": "6.10",
+    "type": "proof",
+    "title": "Alle n-ten Wurzeln einer komplexen Zahl",
+    "source": "bem-47",
+    "sourceLabel": "§ 6.10 der VO-Mitschrift",
+    "question": "Sei \\(w\\in\\mathbb C\\setminus\\{0\\}\\) und \\(n\\in\\mathbb N\\) mit \\(n\\ge1\\). Bestimme und begründe alle komplexen Lösungen \\(z\\) von \\(z^n=w\\). Was erhält man für \\(w=1\\)?",
+    "hints": [
+      "Vergleiche getrennt die Beträge und die Winkel modulo \\(2\\pi\\)."
+    ],
+    "solution": [
+      "Schreibe \\(w=|w|e^{i\\Phi}\\), \\(\\Phi\\in[0,2\\pi)\\), und \\(z=r e^{i\\varphi}\\). Dann ist \\(z^n=r^n e^{in\\varphi}\\). Die Gleichung verlangt \\(r=|w|^{1/n}\\) und \\(n\\varphi=\\Phi+2k\\pi\\), \\(k\\in\\mathbb Z\\).",
+      "Für \\(\\varphi\\in[0,2\\pi)\\) sind genau \\(k=0,\\ldots,n-1\\) möglich. Die Lösungen",
+      "\\[z_k=|w|^{1/n}e^{i(\\Phi+2k\\pi)/n},\\qquad k=0,\\dots,n-1,\\]",
+      "sind verschieden und haben am Kreis mit Radius \\(|w|^{1/n}\\) den Winkelabstand \\(2\\pi/n\\). Für \\(w=1\\) sind es die Einheitswurzeln \\(e^{2k\\pi i/n}\\). Für \\(w=0\\) ist \\(z=0\\) die einzige Lösung."
+    ],
+    "checks": [
+      "Betragsgleichung und Winkelgleichung sind korrekt.",
+      "Genau \\(n\\) verschiedene Lösungen werden begründet."
+    ]
+  },
+  {
+    "id": "vo-6-10-wurzel-fundamentalsatz",
+    "voSection": "6.10",
+    "type": "card",
+    "title": "Welche Wurzel im Beweis des Fundamentalsatzes gebraucht wird",
+    "source": "bem-48",
+    "sourceLabel": "§ 6.10 der VO-Mitschrift",
+    "question": "Beim Beweis des Fundamentalsatzes ist der erste nichtkonstante Term eines normierten Polynoms \\(bz^k\\) mit \\(b\\ne0\\). Welche Gleichung muss die Richtung \\(\\alpha\\) erfüllen, damit bei \\(z=\\alpha t\\) der Term zu \\(-t^k\\) wird? Warum kann man diese Richtung wählen?",
+    "hints": [
+      "Im normierten Polynom soll der erste nichtkonstante Term eine vorgegebene negative reelle Richtung erhalten."
+    ],
+    "solution": [
+      "In der Notation der VO wählt man zu \\(b\\ne0\\) und dem ersten relevanten Grad \\(k\\ge1\\) ein \\(\\alpha\\) mit \\(b\\alpha^k=-1\\). Damit wird der führende Term in der gewählten Richtung negativ reell und kann den Betrag für hinreichend kleine Schritte verkleinern.",
+      "Die Gleichung ist \\(\\alpha^k=-1/b\\). Die Formel für komplexe \\(k\\)-te Wurzeln in Polarform sichert ein solches \\(\\alpha\\)."
+    ],
+    "checks": [
+      "Der Zweck der Richtung im Widerspruchsbeweis ist genannt.",
+      "Die konkrete Hilfsgleichung und ihre Lösbarkeit sind angegeben."
+    ]
+  },
+  {
+    "id": "vo-6-11-bogenlaenge",
+    "voSection": "6.11",
+    "type": "proof",
+    "title": "Warum der Winkel am Einheitskreis eine Bogenlänge ist",
+    "source": "bem-49",
+    "sourceLabel": "§ 6.11 der VO-Mitschrift",
+    "question": "Zeige mit einbeschriebenen Polygonzügen, dass der Kreisbogen von \\(1\\) bis \\(e^{it}\\) für \\(0<t\\le2\\pi\\) in positiver Umlaufrichtung die Länge \\(t\\) hat.",
+    "hints": [
+      "Drücke die Sehnenlänge über den Sinus des halben Parameterabstands aus. Vergleiche allgemeine und äquidistante Zerlegungen."
+    ],
+    "solution": [
+      "Sei \\(0=t_0<\\cdots<t_n=t\\) eine Zerlegung und \\(\\Delta_\\ell=t_{\\ell+1}-t_\\ell\\). Ausklammern von \\(e^{i(t_\\ell+t_{\\ell+1})/2}\\) ergibt \\(|e^{it_{\\ell+1}}-e^{it_\\ell}|=2\\sin(\\Delta_\\ell/2)\\). Hier liegt \\(\\Delta_\\ell/2\\) in \\((0,\\pi]\\), wo \\(\\sin\\ge0\\).",
+      "Für \\(u\\ge0\\) gilt \\(\\sin u\\le u\\) nach der Leibniz-Abschätzung für \\(u\\le2\\) und aus \\(\\sin u\\le1\\) für \\(u>2\\). Die Polygonzuglänge ist damit höchstens \\(\\sum_\\ell\\Delta_\\ell=t\\).",
+      "Für \\(t_\\ell=\\ell t/n\\) ist die Länge \\(2n\\sin(t/(2n))=t\\,\\sin(t/(2n))/(t/(2n))\\to t\\). Also ist das Supremum aller Polygonzuglängen genau \\(t\\). Das erklärt das Bogenmaß und für \\(t=2\\pi\\) den Umfang."
+    ],
+    "checks": [
+      "Sehnenformel und allgemeine obere Schranke sind gezeigt.",
+      "Äquidistante Zerlegungen nähern die Schranke mit dem Sinusgrenzwert an."
+    ]
+  },
+  {
+    "id": "vo-6-12-polar-multiplikation",
+    "voSection": "6.12",
+    "type": "card",
+    "title": "Multiplikation als Drehstreckung",
+    "source": "bem-50",
+    "sourceLabel": "§ 6.12 der VO-Mitschrift",
+    "question": "Wie multipliziert man zwei komplexe Zahlen in Polarform? Welche geometrische Abbildung ist \\(z\\mapsto az\\) für festes \\(a\\ne0\\)?",
+    "hints": [
+      "Trenne die beiden positiven Beträge von den Exponentialfaktoren."
+    ],
+    "solution": [
+      "Für \\(z_j=r_j e^{i\\varphi_j}\\) ergibt die Funktionalgleichung \\(z_1z_2=r_1r_2 e^{i(\\varphi_1+\\varphi_2)}\\). Der Betrag ist \\(r_1r_2\\). Für den Winkel in \\([0,2\\pi)\\) zieht man nötigenfalls \\(2\\pi\\) von \\(\\varphi_1+\\varphi_2\\) ab.",
+      "Multiplikation mit \\(a\\ne0\\) dreht um den Ursprung um \\(\\operatorname{Arg}(a)\\) und streckt um \\(|a|\\). Der Ursprung bleibt fest."
+    ],
+    "checks": [
+      "Die Beträge werden multipliziert, die Winkel addiert.",
+      "Das gewählte Argument wird modulo \\(2\\pi\\) bestimmt."
+    ]
+  },
+  {
+    "id": "vo-6-12-exp-betrag-winkel",
+    "voSection": "6.12",
+    "type": "card",
+    "title": "Betrag, Winkel und Bild der komplexen Exponentialfunktion",
+    "source": "bem-52",
+    "sourceLabel": "§ 6.12 der VO-Mitschrift",
+    "question": "Gib die Polarform von \\(e^{x+iy}\\) an. Folgere den Wertebereich und bestimme alle Perioden.",
+    "hints": [
+      "Der Exponentialwert von \\(x\\) ist positiv, und \\(e^{iy}\\) liegt auf dem Einheitskreis."
+    ],
+    "solution": [
+      "\\(e^{x+iy}=e^x(\\cos y+i\\sin y)\\), also \\(|e^{x+iy}|=e^x\\) und \\(\\operatorname{Arg}(e^{x+iy})-y\\in2\\pi\\mathbb Z\\). Für \\(w\\ne0\\) ist \\(e^{\\ln|w|+i\\operatorname{Arg}w}=w\\), und \\(0\\) liegt wegen \\(e^x>0\\) nicht im Bild.",
+      "Eine Periode \\(h\\) erfüllt \\(e^h=1\\), wie man bei \\(z=0\\) sieht. Umgekehrt genügt das nach der Funktionalgleichung. Betrag und Winkel geben \\(\\operatorname{Re}h=0,\\ \\operatorname{Im}h\\in2\\pi\\mathbb Z\\), also die Perioden \\(2\\pi i k\\), \\(k\\in\\mathbb Z\\)."
+    ],
+    "checks": [
+      "Realteil liefert den Betrag, Imaginärteil den Winkel modulo \\(2\\pi\\).",
+      "Jedes \\(w\\ne0\\) hat ein Urbild, und alle Perioden werden bestimmt."
+    ]
+  },
+  {
+    "id": "vo-6-13-exp-bild-geraden",
+    "voSection": "6.13",
+    "type": "card",
+    "title": "Bilder von Geraden unter exp",
+    "source": "der-komplexe-logarithmus",
+    "sourceLabel": "§ 6.13 der VO-Mitschrift",
+    "question": "Was wird unter \\(\\exp\\) aus einer senkrechten Geraden, aus einer waagrechten Geraden und aus dem Streifen \\(0\\le\\operatorname{Im}z<2\\pi\\)?",
+    "hints": [
+      "Auf jeder der beiden Geraden ist entweder der Betrag oder der Winkel des Bildpunktes fest."
+    ],
+    "solution": [
+      "Für \\(\\operatorname{Re}z=x\\) fest erhält man den ganzen Kreis mit Radius \\(e^x\\), denn der Winkel durchläuft alle Richtungen. Für \\(\\operatorname{Im}z=y\\) fest erhält man den Strahl \\(\\{r e^{iy}:r>0\\}\\), weil \\(e^x\\) alle positiven Werte annimmt.",
+      "Im Streifen bestimmt der Betrag des Bildes genau einen Realteil und der Winkel in \\([0,2\\pi)\\) genau einen Imaginärteil. Daher wird der Streifen bijektiv auf \\(\\mathbb C\\setminus\\{0\\}\\) abgebildet."
+    ],
+    "checks": [
+      "Kreis und Strahl sind den Geraden richtig zugeordnet.",
+      "Die Halb-Offenheit des Streifens erhält ein eindeutiges Urbild."
+    ]
+  },
+  {
+    "id": "vo-6-13-komplexe-exp-urbilder",
+    "voSection": "6.13",
+    "type": "proof",
+    "title": "Alle Urbilder unter der Exponentialfunktion",
+    "source": "bem-53",
+    "sourceLabel": "§ 6.13 der VO-Mitschrift",
+    "question": "Löse \\(e^z=w\\) für beliebiges \\(w\\in\\mathbb C\\) und begründe die Vollständigkeit der Lösungsmenge.",
+    "hints": [
+      "Vergleiche bei \\(z=x+iy\\) zunächst den Betrag und dann die Winkel."
+    ],
+    "solution": [
+      "Ist \\(w=0\\), gibt es keine Lösung, denn \\(|e^z|=e^{\\operatorname{Re}z}>0\\). Für \\(w\\ne0\\) gilt \\(e^z=w\\) genau dann, wenn \\(e^x=|w|\\) und \\(e^{iy}=e^{i\\operatorname{Arg}w}\\).",
+      "Daraus folgen \\(x=\\ln|w|\\) und \\(y=\\operatorname{Arg}w+2k\\pi\\), \\(k\\in\\mathbb Z\\). Jede Zahl dieser Form erfüllt wegen der Periode \\(2\\pi i\\) die Gleichung."
+    ],
+    "checks": [
+      "Realteil und Imaginärteil werden unabhängig bestimmt.",
+      "Sowohl der Fall \\(w=0\\) als auch die Vollständigkeit aller \\(k\\) werden behandelt."
+    ]
+  },
+  {
+    "id": "vo-6-13-log-hauptzweig-schnitt",
+    "voSection": "6.13",
+    "type": "card",
+    "title": "Hauptzweig des komplexen Logarithmus",
+    "source": "der-komplexe-logarithmus",
+    "sourceLabel": "§ 6.13 der VO-Mitschrift",
+    "question": "Definiere den Hauptzweig des komplexen Logarithmus über Betrag und Argument. Welcher Bereich für das Argument gehört dazu, warum wird die nichtpositive reelle Achse entfernt und wann gilt \\(\\log(e^z)=z\\)?",
+    "hints": [
+      "Verfolge das Argument beim Überqueren der negativen reellen Achse."
+    ],
+    "solution": [
+      "Für \\(w\\in\\mathbb C\\setminus(-\\infty,0]\\) ist \\(\\log w=\\ln|w|+i\\operatorname{Arg}w\\) mit dem auf \\((-\\pi,\\pi)\\) festgelegten Hauptargument \\(\\operatorname{Arg}w\\). Dabei gilt \\(e^{\\log w}=w\\). Für \\(w>0\\) ist \\(\\log w=\\ln w\\).",
+      "Die Exponentialfunktion nimmt \\(0\\) nicht an. Beim Überqueren der negativen Achse springt der auf \\((-\\pi,\\pi)\\) festgelegte Winkel von einem Grenzwert \\(\\pi\\) zum anderen Grenzwert \\(-\\pi\\). Der Schnitt ermöglicht einen stetigen Hauptzweig.",
+      "\\(\\log(e^z)=z\\) gilt für \\(-\\pi<\\operatorname{Im}z<\\pi\\). Auf den Linien mit Imaginärteil \\((2k+1)\\pi\\) ist \\(\\log(e^z)\\) undefiniert. Sonst liefert der Hauptzweig gegebenenfalls einen um ein Vielfaches von \\(2\\pi i\\) verschobenen Wert."
+    ],
+    "checks": [
+      "Der Argumentbereich stimmt mit dem Schnitt und der reellen Normierung überein.",
+      "Die beiden Umkehridentitäten haben die richtigen Voraussetzungen."
+    ]
+  },
+  {
+    "id": "vo-6-13-log-produktregel",
+    "voSection": "6.13",
+    "type": "card",
+    "title": "Wann die Produktregel für den komplexen Logarithmus gilt",
+    "source": "der-komplexe-logarithmus",
+    "sourceLabel": "§ 6.13 der VO-Mitschrift",
+    "question": "Für den Hauptzweig \\(\\log\\) liegt das Argument im Intervall \\((-\\pi,\\pi)\\). Seien \\(z_1,z_2\\) und \\(z_1z_2\\) alle im Definitionsbereich. Unter welcher Bedingung gilt \\(\\log(z_1z_2)=\\log z_1+\\log z_2\\)? Begründe die Bedingung.",
+    "hints": [
+      "Die Beträge multiplizieren sich. Prüfe, wann die Summe zweier Hauptwinkel wieder im Hauptintervall liegt."
+    ],
+    "solution": [
+      "Der Realteil erfüllt die Produktregel, denn \\(\\ln|z_1z_2|=\\ln|z_1|+\\ln|z_2|\\). Beim Imaginärteil ist der Hauptwinkel des Produkts die Summe der beiden Hauptwinkel modulo \\(2\\pi\\).",
+      "Die Produktregel gilt genau dann, wenn \\(\\operatorname{Arg}z_1+\\operatorname{Arg}z_2\\in(-\\pi,\\pi)\\). Dann liegt die Winkelsumme bereits im Hauptintervall. Andernfalls muss sie um \\(2\\pi\\) erhöht oder vermindert werden."
+    ],
+    "checks": [
+      "Realteil und Imaginärteil werden getrennt begründet.",
+      "Das offene Hauptintervall ist korrekt angegeben."
+    ]
+  },
+  {
+    "id": "vo-6-14-komplexe-log-reihe",
+    "voSection": "6.14",
+    "type": "proof",
+    "title": "Die logarithmische Reihe trifft den Hauptzweig",
+    "source": "bem-54",
+    "sourceLabel": "§ 6.14 der VO-Mitschrift",
+    "question": "Sei \\(l(z)=\\sum_{n\\ge1}(-1)^{n-1}z^n/n\\) für \\(|z|<1\\). Aus der binomischen Reihe ist \\(e^{l(z)}=1+z\\) bekannt. Zeige durch Stetigkeit, dass \\(l(z)=\\log(1+z)\\) für den Hauptzweig des komplexen Logarithmus gilt.",
+    "hints": [
+      "Vergleiche die beiden Lösungswerte zunächst auf der Strecke von \\(0\\) nach \\(z\\). Wie unterscheiden sich die Urbilder derselben Zahl unter der Exponentialfunktion?"
+    ],
+    "solution": [
+      "Nach Voraussetzung gilt \\(e^{l(tz)}=1+tz\\) für jedes \\(0\\le t\\le1\\). Wegen \\(\\operatorname{Re}(1+tz)>0\\) ist \\(\\log(1+tz)\\) auf der ganzen Strecke definiert und es gilt ebenfalls \\(e^{\\log(1+tz)}=1+tz\\).",
+      "Die zwei Werte \\(l(tz)\\) und \\(\\log(1+tz)\\) unterscheiden sich als Urbilder derselben Zahl um \\(2\\pi i\\) mal eine ganze Zahl. Die Funktion \\(f(t)=\\operatorname{Im}(l(tz)-\\log(1+tz))/(2\\pi)\\) ist stetig. Die Reihe ist auf dieser Strecke stetig, und in der rechten Halbebene ist der Hauptwinkel durch \\(\\arctan(\\operatorname{Im}(1+tz)/\\operatorname{Re}(1+tz))\\) gegeben.",
+      "Nach dem Zwischenwertsatz ist eine stetige ganzzahlige Funktion auf dem Intervall konstant. Weil \\(f(0)=0\\), gilt auch \\(f(1)=0\\), also stimmen die beiden Werte überein."
+    ],
+    "checks": [
+      "Die rechte Halbebene hält die ganze Strecke im Definitionsbereich.",
+      "Der ganzzahlige Unterschied wird mittels Stetigkeit und Normierung auf Null festgelegt."
+    ]
+  },
+  {
+    "id": "vo-6-14-arctan-reihe",
+    "voSection": "6.14",
+    "type": "proof",
+    "title": "Die Arcus-tangens-Reihe aus dem komplexen Logarithmus",
+    "source": "bem-55",
+    "sourceLabel": "§ 6.14 der VO-Mitschrift",
+    "question": "Leite für \\(|x|<1\\) die Potenzreihe von \\(\\arctan x\\) über \\(\\log(1+ix)\\) her.",
+    "hints": [
+      "Der geometrische Hauptwinkel des Punktes \\(1+ix\\) liegt zwischen \\(-\\pi/2\\) und \\(\\pi/2\\). In der Reihe tragen nur ungerade Indizes zum Imaginärteil bei."
+    ],
+    "solution": [
+      "Das Argument von \\(1+ix\\) ist \\(\\arctan x\\) und der Betrag \\(\\sqrt{1+x^2}\\). Also gilt \\(\\log(1+ix)=\\tfrac12\\ln(1+x^2)+i\\arctan x\\).",
+      "Für reelles \\(|x|<1\\) gilt \\(\\log(1+ix)=\\sum_{n\\ge1}(-1)^{n-1}(ix)^n/n\\). Die logarithmische Reihe konvergiert absolut. Gerade Indizes liefern den reellen Anteil \\(\\frac12\\sum_{m=1}^\\infty (-1)^{m-1}x^{2m}/m\\). Aus \\(i^{2m+1}=i(-1)^m\\) folgt für den Imaginärteil",
+      "\\[\\arctan x=\\sum_{m=0}^\\infty(-1)^m\\frac{x^{2m+1}}{2m+1}.\\]"
+    ],
+    "checks": [
+      "Der Hauptwinkel wird über die rechte Halbebene eindeutig gewählt.",
+      "Die ungeraden Reihenglieder mit Vorzeichen und Nenner ergeben die Arcus-tangens-Reihe."
+    ]
+  },
+  {
+    "id": "vo-6-14-leibniz-pi",
+    "voSection": "6.14",
+    "type": "proof",
+    "title": "Die Leibniz-Reihe für π",
+    "source": "bem-56",
+    "sourceLabel": "§ 6.14 der VO-Mitschrift",
+    "question": "Zeige aus der Potenzreihe von \\(\\arctan x\\) für \\(|x|<1\\), dass \\(\\sum_{n\\ge0}(-1)^n/(2n+1)=\\pi/4\\). Wie begründest du den Übergang zur Stelle \\(x=1\\)?",
+    "hints": [
+      "Verwende eine Leibniz-Restschranke, die bei \\(x\\to1^-\\) einen endlichen Grenzwert hat."
+    ],
+    "solution": [
+      "Für \\(0<x<1\\) liefert Leibniz für die Summe bis \\(n=N\\) die Restschranke \\(x^{2N+3}/(2N+3)\\). Bei festem \\(N\\) bringt der Grenzübergang \\(x\\to1^-\\) durch Stetigkeit eine Restschranke \\(1/(2N+3)\\) bei \\(x=1\\). Lässt man dann \\(N\\to\\infty\\), folgt \\(\\arctan 1=\\sum_{n=0}^\\infty(-1)^n/(2n+1)\\).",
+      "Wegen der Verschiebungsformel und der Geradheit des Kosinus gilt \\(\\sin(\\pi/4)=\\cos(\\pi/4)\\). Damit ist \\(\\tan(\\pi/4)=1\\) im Hauptintervall, also \\(\\arctan 1=\\pi/4\\)."
+    ],
+    "checks": [
+      "Die Reihenfolge der beiden Grenzübergänge ist erklärt.",
+      "Die Bestimmung von \\(\\arctan 1\\) nutzt das Hauptintervall."
+    ]
+  },
+  {
+    "id": "vo-6-15-arctan-als-logquotient",
+    "voSection": "6.15",
+    "type": "proof",
+    "title": "Arcus tangens als komplexer Logarithmus",
+    "source": "bem-57",
+    "sourceLabel": "§ 6.15 der VO-Mitschrift",
+    "question": "Zeige für \\(x\\in\\mathbb R\\) den Zusammenhang \\(\\log((1+ix)/(1-ix))=2i\\arctan x\\).",
+    "hints": [
+      "Die beiden Zahlen sind konjugiert komplex. Überprüfe, dass der doppelte Winkel im Wertebereich des Hauptarguments liegt."
+    ],
+    "solution": [
+      "Beide Zahlen haben Betrag \\(\\sqrt{1+x^2}\\). Ihre Argumente in der rechten Halbebene sind \\(\\arctan x\\) und \\(-\\arctan x\\). Ihr Quotient ist daher \\(e^{2i\\arctan x}\\).",
+      "Da \\(2\\arctan x\\in(-\\pi,\\pi)\\), ist dies schon der Hauptwinkel. Der Logarithmus des Betrages \\(1\\) ist \\(0\\), und der Imaginärteil des Hauptzweigs ist \\(2\\arctan x\\)."
+    ],
+    "checks": [
+      "Die Beträge kürzen sich, die Argumente werden subtrahiert.",
+      "Der doppelte Winkel liegt für jedes reelle \\(x\\) im Hauptintervall."
+    ]
+  },
+  {
+    "id": "vo-6-15-machin-reihe",
+    "voSection": "6.15",
+    "type": "proof",
+    "title": "Wie die Machinsche Formel die Berechnung von π beschleunigt",
+    "source": "bem-58",
+    "sourceLabel": "§ 6.15 der VO-Mitschrift",
+    "question": "Leite \\(\\pi/4=4\\arctan(1/5)-\\arctan(1/239)\\) her und erkläre anhand der Potenzreihe, warum diese Darstellung schnell konvergiert.",
+    "hints": [
+      "Verdopple den ersten Winkel zweimal. Nutze anschließend die Differenzformel des Arcus tangens mit dem kleinen Korrekturwinkel."
+    ],
+    "solution": [
+      "Die Additionsformel mit den Paaren \\((1/5,1/5)\\) und \\((5/12,5/12)\\) liefert \\(2\\arctan(1/5)=\\arctan(5/12)\\) und \\(4\\arctan(1/5)=\\arctan(120/119)\\). Beide Produkte sind kleiner als \\(1\\).",
+      "Die Differenzformel \\(\\arctan s-\\arctan t=\\arctan((s-t)/(1+st))\\) gilt für \\(st>-1\\). Setze \\(s=120/119,\\ t=1/239\\). Dann ist \\((s-t)/(1+st)=(120\\cdot239-119)/(119\\cdot239+120)=1\\). Damit ergibt sich \\(\\arctan1=\\pi/4\\).",
+      "Die Arcus-tangens-Reihen an \\(1/5\\) und \\(1/239\\) haben Beträge \\(x^{2n+1}/(2n+1)\\), deren Verhältnis aufeinanderfolgender Glieder kleiner als \\(x^2\\) ist. Damit fällt der Fehler geometrisch, während die Leibniz-Restschranke an \\(1\\) nur wie \\(1/(2N+3)\\) abnimmt."
+    ],
+    "checks": [
+      "Die doppelten Winkel und die Differenz ergeben exakt \\(\\arctan 1\\).",
+      "Der Vergleich der Reihen erklärt den schnelleren Abfall des Fehlers."
+    ]
+  }
+]

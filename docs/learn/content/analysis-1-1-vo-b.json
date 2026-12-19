@@ -1,0 +1,268 @@
+[
+  {
+    "id": "vo-1-4-komplexer-koerper",
+    "voSection": "1.4",
+    "type": "proof",
+    "title": "Rechenregeln, Konjugation und Inverses in C",
+    "source": "def-7",
+    "sourceLabel": "§ 1.4 der VO-Mitschrift",
+    "question": "Definiere die komplexen Zahlen und ihre Grundoperationen. Leite das Inverse von \\(z\\ne0\\) her und begründe, warum \\(\\mathbb C\\) keine Körperordnung besitzt.",
+    "hints": [
+      "Rechne \\(z\\overline z\\) aus und erinnere dich an die Positivität von Quadraten in einem angeordneten Körper."
+    ],
+    "solution": [
+      "\\(\\mathbb C=\\{a+bi:a,b\\in\\mathbb R\\}\\) mit \\(i^2=-1\\). Real- und Imaginärteil sind \\(a,b\\). Man addiert komponentenweise und multipliziert nach \\((a+bi)(c+di)=(ac-bd)+(ad+bc)i\\). Die Konjugierte ist \\(\\overline z=a-bi\\).",
+      "\\(z\\overline z=a^2+b^2>0\\) für \\(z\\ne0\\). Somit erfüllt \\(z^{-1}=\\overline z/(a^2+b^2)\\) die Gleichung \\(zz^{-1}=1\\). Konjugation respektiert Addition und Multiplikation, ist ihre eigene Umkehrung und lässt genau die reellen Zahlen fest.",
+      "In einer Körperordnung wäre \\(1=1^2>0\\) und damit \\(-1<0\\), während \\(i^2=-1\\) als Quadrat eines von Null verschiedenen Elements positiv sein müsste. Das ist ein Widerspruch."
+    ],
+    "checks": [
+      "Addition, Produkt und Konjugation sind korrekt.",
+      "Das Inverse wird überprüft und der Widerspruch zur Anordnung aus Körperaxiomen hergeleitet."
+    ]
+  },
+  {
+    "id": "vo-1-4-quadratwurzel-komplex",
+    "voSection": "1.4",
+    "type": "proof",
+    "title": "Komplexe Quadratwurzeln in kartesischen Koordinaten",
+    "source": "komplexe-zahlen",
+    "sourceLabel": "§ 1.4 der VO-Mitschrift",
+    "question": "Wie bestimmt man die Quadratwurzeln von \\(w=a+bi\\) aus Real- und Imaginärteil? Welche Fälle sind bei der Wahl der Vorzeichen zu berücksichtigen?",
+    "hints": [
+      "Schreibe \\(z=x+iy\\) und vergleiche zusätzlich die Beträge der beiden Seiten von \\(z^2=w\\)."
+    ],
+    "solution": [
+      "Es gilt \\(x^2-y^2=a\\) und \\(2xy=b\\). Aus \\(z^2\\overline z^{\\,2}=w\\overline w\\) folgt \\(x^2+y^2=\\sqrt{a^2+b^2}\\). Damit sind",
+      "\\[x^2=\\frac{\\sqrt{a^2+b^2}+a}{2},\\qquad y^2=\\frac{\\sqrt{a^2+b^2}-a}{2}.\\]",
+      "Beide rechten Seiten sind nichtnegativ. Für \\(b\\ne0\\) wähle die beiden Vorzeichenpaare mit \\(2xy=b\\), was wegen \\(4x^2y^2=b^2\\) möglich ist. Bei \\(b=0\\) und \\(a\\ne0\\) ist eine Komponente Null, und die andere hat beide Vorzeichen. Bei \\(w=0\\) ist \\(z=0\\) die einzige Lösung.",
+      "Die vollständig reelle quadratische Ergänzung lässt sich damit auch bei negativer Diskriminante in \\(\\mathbb C\\) fortsetzen."
+    ],
+    "checks": [
+      "Die Formel entsteht aus Summe und Differenz der Quadrate.",
+      "Die Vorzeichenbedingung und die reellen Sonderfälle sind berücksichtigt."
+    ]
+  },
+  {
+    "id": "vo-1-4-komplexer-betrag",
+    "voSection": "1.4",
+    "type": "proof",
+    "title": "Betrag und Dreiecksungleichung in C",
+    "source": "def-8",
+    "sourceLabel": "§ 1.4 der VO-Mitschrift",
+    "question": "Definiere den komplexen Betrag und zeige \\(|zw|=|z||w|\\) sowie \\(|z+w|\\le|z|+|w|\\).",
+    "hints": [
+      "Entwickle das Quadrat von \\(|z+w|\\) und schätze den darin auftretenden Realteil ab."
+    ],
+    "solution": [
+      "\\(|z|=\\sqrt{z\\overline z}=\\sqrt{x^2+y^2}\\) für \\(z=x+iy\\). Aus \\((zw)\\overline{zw}=(z\\overline z)(w\\overline w)\\) folgt nach Wurzelziehen die Multiplikativität.",
+      "Ausmultiplizieren liefert \\(|z+w|^2=|z|^2+|w|^2+2\\operatorname{Re}(z\\overline w)\\). Da \\(\\operatorname{Re}(z\\overline w)\\le|z\\overline w|=|z||w|\\), ist die rechte Seite höchstens \\((|z|+|w|)^2\\). Beide Seiten vor dem Quadrieren sind nichtnegativ, also folgt die Behauptung."
+    ],
+    "checks": [
+      "Betragsdefinition und Multiplikativität verwenden die Konjugation.",
+      "Der Kreuzterm wird über den Betrag abgeschätzt."
+    ]
+  },
+  {
+    "id": "vo-1-4-kubische-einheitswurzeln",
+    "voSection": "1.4",
+    "type": "card",
+    "title": "Dritte Einheitswurzeln",
+    "source": "komplexe-zahlen",
+    "sourceLabel": "§ 1.4 der VO-Mitschrift",
+    "question": "Bestimme alle Lösungen von \\(z^3=1\\), indem du \\(z^3-1\\) faktorisierst. Wie hängen die beiden nichtreellen Wurzeln zusammen?",
+    "hints": [
+      "Klammere \\(z-1\\) aus und vervollständige im quadratischen Faktor das Quadrat."
+    ],
+    "solution": [
+      "Aus \\(z^3-1=(z-1)(z^2+z+1)\\) folgt zuerst \\(z=1\\). Die anderen Lösungen sind \\(\\zeta=(-1+i\\sqrt3)/2\\) und \\(\\overline\\zeta=(-1-i\\sqrt3)/2\\).",
+      "Weil \\(|\\zeta|=1\\) und \\(\\zeta^3=1\\), gilt \\(\\overline\\zeta=\\zeta^{-1}=\\zeta^2\\)."
+    ],
+    "checks": [
+      "Die drei Lösungen folgen aus der Faktorisierung und quadratischen Ergänzung.",
+      "Die Beziehung zwischen Konjugation und Quadrat wird begründet."
+    ]
+  },
+  {
+    "id": "vo-1-4-cardano-ansatz",
+    "voSection": "1.4",
+    "type": "proof",
+    "title": "Der Ansatz von Cardano",
+    "source": "komplexe-zahlen",
+    "sourceLabel": "§ 1.4 der VO-Mitschrift",
+    "question": "Wie reduziert Cardano \\(x^3+ax^2+bx+c=0\\) und welche quadratische Gleichung bestimmt die gesuchten Kuben? Warum müssen die Kubikwurzeln gekoppelt werden?",
+    "hints": [
+      "Beseitige den quadratischen Term und schreibe \\(y=u+v\\). Vergleiche Summe und Produkt von \\(u^3\\) und \\(v^3\\)."
+    ],
+    "solution": [
+      "Die Substitution \\(x=y-a/3\\) ergibt \\(y^3+py+q=0\\) mit \\(p=b-a^2/3,\\ q=2a^3/27-ab/3+c\\). Nach \\(y=u+v\\) wird die Gleichung zu \\(u^3+v^3+(3uv+p)(u+v)+q=0\\).",
+      "Wähle \\(uv=-p/3\\) und \\(u^3+v^3=-q\\). Damit sind \\(u^3,v^3\\) die Wurzeln von \\(X^2+qX-(p/3)^3=0\\), also \\(-q/2\\pm\\sqrt{(q/2)^2+(p/3)^3}\\).",
+      "Bei \\(u\\ne0\\) setze nach Wahl einer Kubikwurzel \\(u\\) den Wert \\(v=-p/(3u)\\). So gilt auch wirklich \\(uv=-p/3\\). Für eine verschwindende Kubikgröße wählt man die andere entsprechend, und wenn beide Null sind, erhält man die dreifache Wurzel \\(y=0\\). Die anderen kompatiblen Paare sind \\((\\zeta u,\\overline\\zeta v)\\) und \\((\\overline\\zeta u,\\zeta v)\\) mit einer nichttrivialen dritten Einheitswurzel \\(\\zeta\\).",
+      "Für reelle Koeffizienten und negative Diskriminante \\((q/2)^2+(p/3)^3\\) treten nach der Mitschrift komplexe Zwischenwerte auf, obwohl die drei Nullstellen reell und verschieden sind."
+    ],
+    "checks": [
+      "Die beiden Bedingungen kommen aus der Entwicklung von \\((u+v)^3\\).",
+      "Die quadratische Gleichung und die Bindung der Kubikwurzeln stimmen."
+    ]
+  },
+  {
+    "id": "vo-1-5-polynom-koeffizienten",
+    "voSection": "1.5",
+    "type": "card",
+    "title": "Polynomring und Koeffizienten im Produkt",
+    "source": "polynome-und-der-binomische-lehrsatz",
+    "sourceLabel": "§ 1.5 der VO-Mitschrift",
+    "question": "Definiere Grad und Produkt zweier Polynome über ihre Koeffizienten. Was besagt der Einsetzhomomorphismus?",
+    "hints": [
+      "Sammle im Produkt alle Paare von Potenzen mit derselben Summe der Indizes."
+    ],
+    "solution": [
+      "Ein Polynom ist eine endliche Summe \\(p(x)=\\sum_{j=0}^n a_jx^j\\). Sein Grad ist \\(n\\), wenn \\(a_n\\ne0\\). Der Koeffizient von \\(x^k\\) in \\(pq\\) ist \\(\\sum_{j+\\ell=k}a_jb_\\ell\\), zum Beispiel \\(a_0b_2+a_1b_1+a_2b_0\\) bei \\(k=2\\).",
+      "Einsetzen von \\(\\alpha\\) erhält Summe, Differenz und Produkt, also etwa \\((pq)(\\alpha)=p(\\alpha)q(\\alpha)\\). Man darf auch eine komplexe Zahl in ein Polynom mit reellen Koeffizienten einsetzen."
+    ],
+    "checks": [
+      "Die Summationsbedingung im Produkt ist \\(j+\\ell=k\\).",
+      "Einsetzen verträgt sich mit den Rechenoperationen im Ring."
+    ]
+  },
+  {
+    "id": "vo-1-5-polynomdivision",
+    "voSection": "1.5",
+    "type": "proof",
+    "title": "Existenz und Eindeutigkeit der Polynomdivision",
+    "source": "polynome-und-der-binomische-lehrsatz",
+    "sourceLabel": "§ 1.5 der VO-Mitschrift",
+    "question": "Beweise für \\(q\\ne0\\) die eindeutige Zerlegung \\(p=dq+r\\) mit \\(r=0\\) oder \\(\\deg r<\\deg q\\).",
+    "hints": [
+      "Subtrahiere im Existenzbeweis das Vielfache von \\(q\\), das den führenden Term von \\(p\\) auslöscht."
+    ],
+    "solution": [
+      "Falls \\(p=0\\) oder \\(\\deg p<\\deg q=m\\), wähle \\(d=0,r=p\\). Sonst sei \\(n=\\deg p\\ge m\\). Haben die führenden Terme die Koeffizienten \\(a_n,b_m\\), so ist \\(p_1=p-(a_n/b_m)x^{n-m}q\\) vom Grad kleiner als \\(n\\) oder Null. Nach Induktion über den Grad ergibt sich eine Zerlegung für \\(p_1\\) und damit durch Addition des subtrahierten Vielfachen für \\(p\\).",
+      "Bei zwei Zerlegungen gilt \\((d-d')q=r'-r\\). Falls \\(d\\ne d'\\), ist links der Grad mindestens \\(m\\), während rechts der Grad kleiner als \\(m\\) ist oder Null vorliegt. Also sind \\(d=d'\\) und \\(r=r'\\)."
+    ],
+    "checks": [
+      "Der auszuschaltende führende Term und der Gradabstieg sind erklärt.",
+      "Die Eindeutigkeit entsteht aus dem Gradvergleich."
+    ]
+  },
+  {
+    "id": "vo-1-5-nullstellen-vielfachheit",
+    "voSection": "1.5",
+    "type": "proof",
+    "title": "Nullstellen, Linearfaktoren und Vielfachheiten",
+    "source": "polynome-und-der-binomische-lehrsatz",
+    "sourceLabel": "§ 1.5 der VO-Mitschrift",
+    "question": "Warum gilt \\(p(\\alpha)=0\\) genau dann, wenn \\(x-\\alpha\\) ein Faktor von \\(p\\) ist? Was folgt über die Anzahl der Nullstellen und die Eindeutigkeit eines Polynoms durch Stützwerte?",
+    "hints": [
+      "Dividiere durch \\(x-\\alpha\\) und setze \\(x=\\alpha\\)."
+    ],
+    "solution": [
+      "Polynomdivision liefert \\(p=(x-\\alpha)q+r\\) mit konstantem Rest \\(r=p(\\alpha)\\). Also ist der Rest genau bei einer Nullstelle gleich Null. Die Vielfachheit \\(k\\) einer Nullstelle bedeutet \\(p=(x-\\alpha)^k q\\) mit \\(q(\\alpha)\\ne0\\).",
+      "Jede Abspaltung senkt den Grad um eins. Ein von Null verschiedenes Polynom vom Grad \\(n\\) hat daher höchstens \\(n\\) Nullstellen mit Vielfachheit. Stimmen zwei Polynome vom Grad höchstens \\(n\\) an \\(n+1\\) verschiedenen Stellen überein, hat ihre Differenz zu viele Nullstellen für ein von Null verschiedenes Polynom."
+    ],
+    "checks": [
+      "Der Rest wird am Einsetzpunkt berechnet.",
+      "Gradabstieg liefert beide Folgerungen."
+    ]
+  },
+  {
+    "id": "vo-1-5-konjugierte-nullstellen",
+    "voSection": "1.5",
+    "type": "proof",
+    "title": "Konjugierte Nullstellen haben gleiche Vielfachheit",
+    "source": "polynome-und-der-binomische-lehrsatz",
+    "sourceLabel": "§ 1.5 der VO-Mitschrift",
+    "question": "Formuliere den Fundamentalsatz der Algebra in seiner Faktorisierungsform. Zeige, dass bei reellen Koeffizienten konjugierte Nullstellen dieselbe Vielfachheit haben.",
+    "hints": [
+      "Konjugiere alle Koeffizienten einer Faktorisierung und setze danach am konjugierten Punkt ein."
+    ],
+    "solution": [
+      "Ein komplexes Polynom vom Grad \\(n\\ge1\\) hat \\(n\\) Nullstellen mit Vielfachheit und zerfällt in \\(p(x)=a_n\\prod_{j=1}^s(x-\\beta_j)^{k_j}\\) mit paarweise verschiedenen \\(\\beta_j\\) und \\(\\sum_j k_j=n\\).",
+      "Hat \\(p\\) reelle Koeffizienten und \\(p(x)=(x-z)^k r(x)\\) mit \\(r(z)\\ne0\\), führt Koeffizientenkonjugation zu \\(p(x)=(x-\\overline z)^k\\overline r(x)\\). Dabei bedeutet \\(\\overline r\\), dass alle Koeffizienten konjugiert werden. Nun gilt \\(\\overline r(\\overline z)=\\overline{r(z)}\\ne0\\), also ist die Vielfachheit ebenso \\(k\\)."
+    ],
+    "checks": [
+      "Die Faktorisierung zählt Nullstellen mit Vielfachheit.",
+      "Die exakte Vielfachheit bleibt wegen des von Null verschiedenen Restfaktors erhalten."
+    ]
+  },
+  {
+    "id": "vo-1-5-binomischer-lehrsatz",
+    "voSection": "1.5",
+    "type": "proof",
+    "title": "Der binomische Lehrsatz und die Pascal-Identität",
+    "source": "polynome-und-der-binomische-lehrsatz",
+    "sourceLabel": "§ 1.5 der VO-Mitschrift",
+    "question": "Begründe den binomischen Lehrsatz über die Anzahl der gewählten Faktoren. Wie läuft zusätzlich der Induktionsschritt mit der Pascal-Identität?",
+    "hints": [
+      "Ein Term \\(x^k\\) entsteht durch Auswahl von genau \\(k\\) der \\(n\\) Faktoren für den \\(x\\)-Beitrag."
+    ],
+    "solution": [
+      "In \\((1+x)^n\\) hat \\(x^k\\) den Koeffizienten \\(\\binom nk=n!/(k!(n-k)!)\\), da \\(n(n-1)\\cdots(n-k+1)\\) geordnete Auswahlen jeweils \\(k!\\) Anordnungen der gleichen Teilmenge enthalten.",
+      "Bei Induktion ist \\(n=0\\) unmittelbar. Multipliziert man die Summe bis \\(n\\) mit \\(1+x\\), liefert der Koeffizient von \\(x^k\\) für \\(1\\le k\\le n\\) die beiden Beiträge \\(\\binom nk\\) und \\(\\binom n{k-1}\\). Ihre Summe ist \\(\\binom{n+1}k\\), weil sich die \\(k\\)-Auswahlen daraus unterscheiden, ob das letzte Element gewählt wurde. Die Randkoeffizienten bei \\(0\\) und \\(n+1\\) sind \\(1\\)."
+    ],
+    "checks": [
+      "Der Koeffizient erfasst ungeordnete Auswahlen.",
+      "Indizes und Randterme der Multiplikation mit \\(1+x\\) stimmen."
+    ]
+  },
+  {
+    "id": "vo-1-5-vandermonde-komplex",
+    "voSection": "1.5",
+    "type": "proof",
+    "title": "Vandermonde für natürliche und komplexe Parameter",
+    "source": "def-9",
+    "sourceLabel": "§ 1.5 der VO-Mitschrift",
+    "question": "Formuliere und beweise die Vandermonde-Identität für natürliche Parameter. Warum gilt dieselbe Identität auch für das Binomialprodukt mit komplexen Parametern?",
+    "hints": [
+      "Vergleiche einen Koeffizienten im Produkt zweier binomischer Ausdrücke. Fixiere anschließend jeweils einen Parameter."
+    ],
+    "solution": [
+      "Für \\(m,n,k\\in\\mathbb N_0\\) ergibt der Koeffizient von \\(x^k\\) in \\((1+x)^m(1+x)^n=(1+x)^{m+n}\\) die Formel \\(\\binom{m+n}k=\\sum_{\\ell=0}^k\\binom m\\ell\\binom n{k-\\ell}\\), wobei unzulässige Auswahlen \\(0\\) ergeben.",
+      "Für \\(s\\in\\mathbb C\\) definiert man \\(\\binom s0=1\\) und \\(\\binom sk=s(s-1)\\cdots(s-k+1)/k!\\) für \\(k\\ge1\\). Bei festem natürlichem \\(m\\) sind beide Seiten Polynome im anderen Parameter. Ihre Differenz verschwindet an allen natürlichen Zahlen, also identisch. Fixiere nun einen beliebigen komplexen zweiten Parameter. Nach dem ersten Schritt gilt die Gleichheit für alle natürlichen ersten Parameter. Erneut folgt, dass die Differenz identisch Null ist."
+    ],
+    "checks": [
+      "Der Koeffizientenvergleich summiert über die passenden Indexpaare.",
+      "Die Erweiterung auf komplexe Zahlen verwendet zweimal die Endlichkeit der Nullstellen eines Nichtnullpolynoms."
+    ]
+  },
+  {
+    "id": "vo-1-6-partialbruch-voraussetzungen",
+    "voSection": "1.6",
+    "type": "card",
+    "title": "Wann die Partialbruchzerlegung ansetzt",
+    "source": "satz-1.9",
+    "sourceLabel": "§ 1.6 der VO-Mitschrift",
+    "question": "Wo ist die rationale Funktion \\(p/q\\) definiert? Wie spaltet man ihren Polynomanteil ab, und welche Partialbrüche gehören zu einer Nullstelle des Nenners mit Vielfachheit \\(k\\)?",
+    "hints": [
+      "Spalte zuerst einen Polynomanteil ab. Berücksichtige bei einem mehrfachen Faktor auch die kleineren Potenzen."
+    ],
+    "solution": [
+      "Die Funktion \\(p/q\\) ist dort definiert, wo \\(q(x)\\ne0\\). Polynomdivision ergibt \\(p/q=d+r/q\\) mit \\(r=0\\) oder \\(\\deg r<\\deg q\\). Einen nicht normierten Nenner normiert man, indem man seinen führenden Koeffizienten in Zähler und Nenner herausdividiert.",
+      "Hat \\(q(x)=\\prod_{j=1}^s(x-\\beta_j)^{k_j}\\) paarweise verschiedene Nullstellen \\(\\beta_j\\), gibt es für den echten Bruch zu jedem \\(j\\) die Terme \\(A_{j,\\ell}/(x-\\beta_j)^\\ell\\) für \\(1\\le\\ell\\le k_j\\). Auch bei einer Kürzung bleibt beim Vergleich mit der Ausgangsfunktion der ursprüngliche Definitionsbereich maßgeblich."
+    ],
+    "checks": [
+      "Polynomanteil, echter Bruch und Nennernormalisierung sind richtig eingeordnet.",
+      "Ein Nennerfaktor der Vielfachheit \\(k_j\\) liefert einen Koeffizienten für jede Potenz von \\(1\\) bis \\(k_j\\)."
+    ]
+  },
+  {
+    "id": "vo-1-6-partialbruch-induktion",
+    "voSection": "1.6",
+    "type": "proof",
+    "title": "Partialbruchzerlegung durch Abspalten der höchsten Potenz",
+    "source": "satz-1.9",
+    "sourceLabel": "§ 1.6 der VO-Mitschrift",
+    "question": "Sei \\(p/q\\) ein echter rationaler Bruch mit \\(q(x)=\\prod_{j=1}^s(x-\\beta_j)^{k_j}\\) und paarweise verschiedenen \\(\\beta_j\\). Beweise die eindeutige Zerlegung in Summanden der Form \\(A_{j,\\ell}/(x-\\beta_j)^\\ell\\) für \\(1\\le\\ell\\le k_j\\). Wie bestimmst du den Koeffizienten zur höchsten Potenz eines Faktors?",
+    "hints": [
+      "Schreibe \\(q=(x-\\beta)^k\\widetilde q\\) und wähle \\(C\\), sodass \\(p-C\\widetilde q\\) bei \\(x=\\beta\\) verschwindet."
+    ],
+    "solution": [
+      "Für \\(\\deg q=1\\) ist der Zähler des echten Bruchs konstant. Für höheren Grad setze \\(C=p(\\beta)/\\widetilde q(\\beta)\\), was wegen \\(\\widetilde q(\\beta)\\ne0\\) möglich ist. Dann gilt \\(p-C\\widetilde q=(x-\\beta)p_1\\).",
+      "Nach Abspalten von \\(C/(x-\\beta)^k\\) bleibt der echte Bruch \\(p_1/((x-\\beta)^{k-1}\\widetilde q)\\), dessen Nennergrad um eins kleiner ist. Induktion liefert die restlichen Terme.",
+      "Zur Eindeutigkeit multipliziere mit \\((x-\\beta)^k\\) und werte nach der Kürzung bei \\(x=\\beta\\) aus. Alle anderen Terme verschwinden dort, sodass \\(C\\) eindeutig ist. Wiederhole für den verbleibenden Bruch. Für reelle Ausgangskoeffizienten folgt aus Konjugation und Eindeutigkeit, dass konjugierte Nennernullstellen konjugierte Koeffizienten derselben Potenz haben."
+    ],
+    "checks": [
+      "\\(C\\) wird so gewählt, dass der Restzähler den gewünschten Linearfaktor hat.",
+      "Der neue Bruch bleibt echt und die Auswertung begründet die Eindeutigkeit."
+    ]
+  }
+]

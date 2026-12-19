@@ -1,0 +1,382 @@
+{
+  "parts": [
+    {
+      "id": "analysis-1a",
+      "title": "Analysis 1a",
+      "fromChapter": 1
+    },
+    {
+      "id": "analysis-1b",
+      "title": "Analysis 1b",
+      "fromChapter": 4
+    }
+  ],
+  "defaultArea": "4",
+  "sourcePath": "/analysis-1/",
+  "contentFiles": [
+    "analysis-1-1-vo-a.json",
+    "analysis-1-1-vo-b.json",
+    "analysis-1-2-vo-a.json",
+    "analysis-1-2-vo-b.json",
+    "analysis-1-2-vo-c.json",
+    "analysis-1-3-vo-a.json",
+    "analysis-1-3-vo-b.json",
+    "analysis-1-3-vo-c.json",
+    "analysis-1-4-1.json",
+    "analysis-1-4-rest.json",
+    "analysis-1-4-vertiefung.json",
+    "analysis-1-5-vo.json",
+    "analysis-1-6-vo-a.json",
+    "analysis-1-6-vo-b.json",
+    "analysis-1-6-vo-c.json",
+    "analysis-1-6-vo-d.json",
+    "altklausur-2021-01-27.json",
+    "altfragen-anki.json"
+  ],
+  "exams": [
+    {
+      "id": "exam-2021",
+      "title": "Analysis 1a · Klausur vom 27.01.2021",
+      "description": "Originale Aufgabenfolge mit 40 erreichbaren Punkten."
+    }
+  ],
+  "chapters": [
+    {
+      "number": "1",
+      "anchor": "zahlensystem-und-algebraische-grundlagen",
+      "title": "Zahlensystem und algebraische Grundlagen",
+      "sections": [
+        {
+          "number": "1.1",
+          "anchor": "natürliche-ganze-und-rationale-zahlen",
+          "title": "Natürliche, ganze und rationale Zahlen"
+        },
+        {
+          "number": "1.2",
+          "anchor": "reelle-zahlen-und-vollständigkeit",
+          "title": "Reelle Zahlen und Vollständigkeit"
+        },
+        {
+          "number": "1.3",
+          "anchor": "dichtheit-und-mächtigkeit",
+          "title": "Dichtheit und Mächtigkeit"
+        },
+        {
+          "number": "1.4",
+          "anchor": "komplexe-zahlen",
+          "title": "Komplexe Zahlen"
+        },
+        {
+          "number": "1.5",
+          "anchor": "polynome-und-der-binomische-lehrsatz",
+          "title": "Polynome und der binomische Lehrsatz"
+        },
+        {
+          "number": "1.6",
+          "anchor": "rationale-funktionen-und-partialbrüche",
+          "title": "Rationale Funktionen und Partialbrüche"
+        }
+      ]
+    },
+    {
+      "number": "2",
+      "anchor": "folgen-grenzwerte-und-vollständigkeit",
+      "title": "Folgen, Grenzwerte und Vollständigkeit",
+      "sections": [
+        {
+          "number": "2.1",
+          "anchor": "konvergenz-umgebungen-und-offene-mengen",
+          "title": "Konvergenz, Umgebungen und offene Mengen"
+        },
+        {
+          "number": "2.2",
+          "anchor": "beschränktheit-monotonie-und-rekursionen",
+          "title": "Beschränktheit, Monotonie und Rekursionen"
+        },
+        {
+          "number": "2.3",
+          "anchor": "wallis-produkt-und-asymptotische-gleichheit",
+          "title": "Wallis-Produkt und asymptotische Gleichheit"
+        },
+        {
+          "number": "2.4",
+          "anchor": "babylonisches-wurzelziehen",
+          "title": "Babylonisches Wurzelziehen"
+        },
+        {
+          "number": "2.5",
+          "anchor": "einzwicksatz-und-häufungspunkte",
+          "title": "Einzwicksatz und Häufungspunkte"
+        },
+        {
+          "number": "2.6",
+          "anchor": "limes-superior-und-limes-inferior",
+          "title": "Limes superior und Limes inferior"
+        },
+        {
+          "number": "2.7",
+          "anchor": "kompaktheit-und-teilfolgen",
+          "title": "Kompaktheit und Teilfolgen"
+        },
+        {
+          "number": "2.8",
+          "anchor": "eulersche-zahl-und-cauchy-kriterium",
+          "title": "Euler’sche Zahl und Cauchy-Kriterium"
+        },
+        {
+          "number": "2.9",
+          "anchor": "äquivalente-formen-der-vollständigkeit",
+          "title": "Äquivalente Formen der Vollständigkeit"
+        }
+      ]
+    },
+    {
+      "number": "3",
+      "anchor": "reihen",
+      "title": "Reihen",
+      "sections": [
+        {
+          "number": "3.1",
+          "anchor": "partialsummen-teleskopreihen-und-harmonische-reihe",
+          "title": "Partialsummen, Teleskopreihen und harmonische Reihe"
+        },
+        {
+          "number": "3.2",
+          "anchor": "verallgemeinerte-harmonische-reihe-und-vergleich",
+          "title": "Verallgemeinerte harmonische Reihe und Vergleich"
+        },
+        {
+          "number": "3.3",
+          "anchor": "geometrische-reihe-und-dezimaldarstellung",
+          "title": "Geometrische Reihe und Dezimaldarstellung"
+        },
+        {
+          "number": "3.4",
+          "anchor": "quotienten--wurzel--und-raabe-kriterium",
+          "title": "Quotienten-, Wurzel- und Raabe-Kriterium"
+        },
+        {
+          "number": "3.5",
+          "anchor": "cauchy-kriterium-und-absolute-konvergenz",
+          "title": "Cauchy-Kriterium und absolute Konvergenz"
+        },
+        {
+          "number": "3.6",
+          "anchor": "cauchy-produkt",
+          "title": "Cauchy-Produkt"
+        },
+        {
+          "number": "3.7",
+          "anchor": "produkt-und-randwerte-der-binomialreihe",
+          "title": "Produkt und Randwerte der Binomialreihe"
+        },
+        {
+          "number": "3.8",
+          "anchor": "cesàro-mittel-des-cauchy-produkts",
+          "title": "Cesàro-Mittel des Cauchy-Produkts"
+        },
+        {
+          "number": "3.9",
+          "anchor": "umordnung-absolut-und-bedingt-konvergenter-reihen",
+          "title": "Umordnung absolut und bedingt konvergenter Reihen"
+        },
+        {
+          "number": "3.10",
+          "anchor": "alternierende-reihen-und-leibniz-kriterium",
+          "title": "Alternierende Reihen und Leibniz-Kriterium"
+        },
+        {
+          "number": "3.11",
+          "anchor": "potenzreihen-und-konvergenzradius",
+          "title": "Potenzreihen und Konvergenzradius"
+        },
+        {
+          "number": "3.12",
+          "anchor": "weierstraßscher-doppelreihensatz-und-identitätssatz",
+          "title": "Weierstraßscher Doppelreihensatz und Identitätssatz"
+        }
+      ]
+    },
+    {
+      "number": "4",
+      "anchor": "stetigkeit",
+      "title": "Stetigkeit",
+      "sections": [
+        {
+          "number": "4.1",
+          "anchor": "stetigkeit-und-folgenkriterium",
+          "title": "Stetigkeit und Folgenkriterium"
+        },
+        {
+          "number": "4.2",
+          "anchor": "gleichmäßige-konvergenz",
+          "title": "Gleichmäßige Konvergenz"
+        },
+        {
+          "number": "4.3",
+          "anchor": "nullstellensatz-und-zwischenwertsatz",
+          "title": "Nullstellensatz und Zwischenwertsatz"
+        },
+        {
+          "number": "4.4",
+          "anchor": "stetige-funktionen-auf-kompakten-mengen",
+          "title": "Stetige Funktionen auf kompakten Mengen"
+        },
+        {
+          "number": "4.5",
+          "anchor": "fundamentalsatz-der-algebra",
+          "title": "Fundamentalsatz der Algebra"
+        }
+      ]
+    },
+    {
+      "number": "5",
+      "anchor": "funktionsgrenzwerte-und-exponentialfunktion",
+      "title": "Funktionsgrenzwerte und Exponentialfunktion",
+      "sections": [
+        {
+          "number": "5.1",
+          "anchor": "funktionsgrenzwerte",
+          "title": "Funktionsgrenzwerte"
+        },
+        {
+          "number": "5.2",
+          "anchor": "einseitige-und-uneigentliche-grenzwerte",
+          "title": "Einseitige und uneigentliche Grenzwerte"
+        },
+        {
+          "number": "5.3",
+          "anchor": "elementare-funktionen-die-exponentialfunktion",
+          "title": "Elementare Funktionen: die Exponentialfunktion"
+        }
+      ]
+    },
+    {
+      "number": "6",
+      "anchor": "exponentialfunktion-logarithmus-und-winkelfunktionen",
+      "title": "Exponentialfunktion, Logarithmus und Winkelfunktionen",
+      "sections": [
+        {
+          "number": "6.1",
+          "anchor": "charakterisierung-der-exponentialfunktion-ausgearbeiteter-beweis",
+          "title": "Charakterisierung der Exponentialfunktion (ausgearbeiteter Beweis)"
+        },
+        {
+          "number": "6.2",
+          "anchor": "die-exponentialfunktion-und-die-eulersche-zahl",
+          "title": "Die Exponentialfunktion und die Eulersche Zahl"
+        },
+        {
+          "number": "6.3",
+          "anchor": "die-reelle-exponentialfunktion-und-der-logarithmus",
+          "title": "Die reelle Exponentialfunktion und der Logarithmus"
+        },
+        {
+          "number": "6.4",
+          "anchor": "sec:logreihe",
+          "title": "Binomische Reihe und logarithmische Reihe"
+        },
+        {
+          "number": "6.5",
+          "anchor": "winkelfunktionen",
+          "title": "Winkelfunktionen"
+        },
+        {
+          "number": "6.6",
+          "anchor": "abschätzungen-für-sinus-und-kosinus-und-die-zahl-pi",
+          "title": "Abschätzungen für Sinus und Kosinus und die Zahl π"
+        },
+        {
+          "number": "6.7",
+          "anchor": "periodizität-monotonie-und-arcusfunktionen",
+          "title": "Periodizität, Monotonie und Arcusfunktionen"
+        },
+        {
+          "number": "6.8",
+          "anchor": "gerade-und-ungerade-funktionen-tangens-und-cotangens",
+          "title": "Gerade und ungerade Funktionen, Tangens und Cotangens"
+        },
+        {
+          "number": "6.9",
+          "anchor": "der-einheitskreis",
+          "title": "Der Einheitskreis"
+        },
+        {
+          "number": "6.10",
+          "anchor": "polarkoordinaten-und-n-te-wurzeln",
+          "title": "Polarkoordinaten und n-te Wurzeln"
+        },
+        {
+          "number": "6.11",
+          "anchor": "bogenlänge-am-einheitskreis",
+          "title": "Bogenlänge am Einheitskreis"
+        },
+        {
+          "number": "6.12",
+          "anchor": "multiplikation-in-polarform-und-die-komplexe-exponentialfunktion",
+          "title": "Multiplikation in Polarform und die komplexe Exponentialfunktion"
+        },
+        {
+          "number": "6.13",
+          "anchor": "der-komplexe-logarithmus",
+          "title": "Der komplexe Logarithmus"
+        },
+        {
+          "number": "6.14",
+          "anchor": "die-logarithmische-reihe-im-komplexen-und-die-leibniz-reihe-für-pi",
+          "title": "Die logarithmische Reihe im Komplexen und die Leibniz-Reihe für π"
+        },
+        {
+          "number": "6.15",
+          "anchor": "die-berechnung-von-pi",
+          "title": "Die Berechnung von π"
+        },
+        {
+          "number": "6.16",
+          "anchor": "rationale-approximation-dirichlet-und-kettenbrüche",
+          "title": "Rationale Approximation: Dirichlet und Kettenbrüche"
+        },
+        {
+          "number": "6.17",
+          "anchor": "hyperbelfunktionen",
+          "title": "Hyperbelfunktionen"
+        },
+        {
+          "number": "6.18",
+          "anchor": "die-hyperbel",
+          "title": "Die Hyperbel"
+        },
+        {
+          "number": "6.19",
+          "anchor": "kegelschnitte",
+          "title": "Kegelschnitte"
+        },
+        {
+          "number": "6.20",
+          "anchor": "additionstheoreme-der-hyperbelfunktionen",
+          "title": "Additionstheoreme der Hyperbelfunktionen"
+        },
+        {
+          "number": "6.21",
+          "anchor": "zusammenfassung-elementare-funktionen",
+          "title": "Zusammenfassung: elementare Funktionen"
+        },
+        {
+          "number": "6.22",
+          "anchor": "das-argument-mit-arccos-und-ein-beispiel-für-n-te-wurzeln",
+          "title": "Das Argument mit arccos und ein Beispiel für n-te Wurzeln"
+        },
+        {
+          "number": "6.23",
+          "anchor": "konstruierbare-regelmäßige-n-ecke",
+          "title": "Konstruierbare regelmäßige n-Ecke"
+        },
+        {
+          "number": "6.24",
+          "anchor": "zusammenfassung-arcusfunktionen-tangens-und-hyperbelfunktionen",
+          "title": "Zusammenfassung: Arcusfunktionen, Tangens und Hyperbelfunktionen"
+        }
+      ]
+    }
+  ]
+}
