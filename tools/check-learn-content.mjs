@@ -89,7 +89,7 @@ for (const { file, item } of items) {
   }
   if (item.source && !anchors.has(item.source)) err(where, `Quellenanker fehlt im Skriptum: ${item.source}`);
   if (item.voSection && !sections.has(item.voSection)) err(where, `voSection unbekannt: ${item.voSection}`);
-  if (item.bank && !examIds.has(item.bank) && item.bank !== 'anki') warn(where, `bank ${item.bank}`);
+  if (item.bank && !examIds.has(item.bank) && !item.bank.startsWith('anki')) warn(where, `bank ${item.bank}`);
   if (!item.voSection && !item.bank) warn(where, 'weder voSection noch bank');
   if (item.voSection && !item.bank) perSection.set(item.voSection, (perSection.get(item.voSection) ?? 0) + 1);
   walkStrings(where, item);

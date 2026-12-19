@@ -12,8 +12,8 @@
     ],
     "solution": [
       "Sei \\(a_n\\ge0\\), monoton nicht wachsend und \\(a_n\\to0\\). Die geraden Partialsummen fallen, denn \\(S_{2j}-S_{2j-2}=-a_{2j-1}+a_{2j}\\le0\\). Die ungeraden steigen, denn \\(S_{2j+1}-S_{2j-1}=a_{2j}-a_{2j+1}\\ge0\\).",
-      "\\(S_{2j+1}\\le S_{2j}\\), also sind beide Teilfolgen beschränkt und konvergieren. Weil \\(S_{2j}-S_{2j+1}=a_{2j+1}\\to0\\), haben sie denselben Grenzwert \\(S\\).",
-      "Bei geradem Index liegt \\(S\\) zwischen \\(S_n\\) und \\(S_{n+1}\\), und bei ungeradem Index liegt es zwischen \\(S_{n+1}\\) und \\(S_n\\). Der Abstand beider Partialsummen ist jeweils \\(a_{n+1}\\)."
+      "Wegen \\(S_{2j+1}=S_{2j}-a_{2j+1}\\le S_{2j}\\) gilt \\(S_1\\le S_{2j+1}\\le S_{2j}\\le S_0\\). Die geraden Partialsummen fallen und sind durch \\(S_1\\) nach unten beschränkt, die ungeraden steigen und sind durch \\(S_0\\) nach oben beschränkt. Beide konvergieren, und wegen \\(S_{2j}-S_{2j+1}=a_{2j+1}\\to0\\) haben sie denselben Grenzwert \\(S\\).",
+      "Da die geraden Partialsummen von oben und die ungeraden von unten gegen \\(S\\) streben, gilt für gerades \\(n\\) die Ungleichung \\(S_{n+1}\\le S\\le S_n\\) und für ungerades \\(n\\) die Ungleichung \\(S_n\\le S\\le S_{n+1}\\). In beiden Fällen liegt \\(S\\) in einem Intervall der Länge \\(|S_{n+1}-S_n|=a_{n+1}\\), also \\(|S-S_n|\\le a_{n+1}\\)."
     ],
     "checks": [
       "Die Monotonierichtungen und der gemeinsame Grenzwert sind begründet.",
@@ -32,12 +32,37 @@
       "Achte auf die Monotonie und den Grenzwert der Beträge. Für absolute Konvergenz ist die Betragsreihe entscheidend."
     ],
     "solution": [
-      "Eine alternierende Reihe hat die Form \\(\\sum_{n\\ge0}(-1)^n a_n\\) mit \\(a_n\\ge0\\). Das Leibniz-Kriterium garantiert Konvergenz, wenn \\(a_n\\) monoton nicht wächst und gegen Null geht.",
-      "Eine solche konvergente Reihe ist bedingt konvergent, wenn ihre Betragsreihe \\(\\sum_{n\\ge0}a_n\\) divergiert."
+      "Eine alternierende Reihe hat die Form \\(\\sum_{n\\ge0}(-1)^n a_n\\) mit \\(a_n\\ge0\\). Das Leibniz-Kriterium garantiert Konvergenz, wenn \\(a_n\\) monoton nicht wächst und gegen null geht.",
+      "Eine solche konvergente Reihe ist bedingt konvergent, wenn ihre Betragsreihe \\(\\sum_{n\\ge0}a_n\\) divergiert. Standardbeispiel ist die alternierende harmonische Reihe \\(\\sum_{n\\ge1}(-1)^{n-1}/n\\): Sie konvergiert nach Leibniz, ihre Betragsreihe ist die harmonische Reihe."
     ],
     "checks": [
       "Vorzeichen, Monotonie und Nullfolgenbedingung werden auseinandergehalten.",
       "Die Konvergenz der Betragsreihe entscheidet zwischen absoluter und bedingter Konvergenz."
+    ]
+  },
+  {
+    "id": "vo-3-10-leibniz-beispiele",
+    "voSection": "3.10",
+    "type": "proof",
+    "title": "Alternierende harmonische Reihe und Leibniz-Reihe für π/4",
+    "source": "satz-2.23",
+    "sourceLabel": "§ 3.10 der VO-Mitschrift",
+    "question": "Zeige mit dem Leibniz-Kriterium, dass \\(\\sum_{n=1}^\\infty\\frac{(-1)^{n-1}}n\\) und \\(\\sum_{n=0}^\\infty\\frac{(-1)^n}{2n+1}\\) konvergieren. Warum konvergieren beide nicht absolut? Die zweite Reihe hat die Summe \\(\\pi/4\\). Schließe \\(\\pi/4\\) mit den Partialsummen \\(S_2\\) und \\(S_3\\) ein und gib eine Fehlerschranke für \\(S_2\\) an.",
+    "hints": [
+      "Prüfe, ob die Beträge \\(1/(n+1)\\) bzw. \\(1/(2n+1)\\) monoton fallende Nullfolgen sind. Für die Betragsreihen hilft ein Vergleich mit der harmonischen Reihe.",
+      "Nach dem Leibniz-Beweis liegt die Summe zwischen einer ungeraden und der folgenden geraden Partialsumme, und es gilt \\(|S-S_n|\\le a_{n+1}\\)."
+    ],
+    "solution": [
+      "Schreibt man die erste Reihe als \\(\\sum_{n\\ge0}(-1)^n a_n\\) mit \\(a_n=1/(n+1)\\), so ist \\((a_n)\\) monoton fallend mit Grenzwert \\(0\\). Dasselbe gilt für \\(a_n=1/(2n+1)\\). Nach dem Leibniz-Kriterium konvergieren beide Reihen. Die Summenwerte \\(\\ln2\\) und \\(\\pi/4\\) stehen im Skriptum ohne Herleitung.",
+      "Die Betragsreihe der ersten Reihe ist die harmonische Reihe und divergiert. Für die zweite gilt \\(1/(2n+1)\\ge1/(2n+2)\\), und \\(\\sum_{n\\ge0}1/(2n+2)\\) ist die halbe harmonische Reihe, also eine divergente Minorante. Beide Reihen sind daher bedingt konvergent.",
+      "Für \\(a_n=1/(2n+1)\\) ist \\(S_2=1-\\frac13+\\frac15=\\frac{13}{15}\\) und \\(S_3=S_2-\\frac17=\\frac{76}{105}\\). Die ungeraden Partialsummen liegen unter, die geraden über dem Grenzwert. Also gilt \\(\\frac{76}{105}\\le\\frac\\pi4\\le\\frac{13}{15}\\).",
+      "Die Restgliedabschätzung gibt \\(\\bigl|\\frac\\pi4-\\frac{13}{15}\\bigr|\\le a_3=\\frac17\\), also höchstens den Betrag des ersten weggelassenen Glieds."
+    ],
+    "checks": [
+      "Monotonie und Nullfolge der Beträge werden für beide Reihen geprüft.",
+      "Die Divergenz der Betragsreihen wird mit der harmonischen Reihe begründet.",
+      "Die Einschließung hat die richtige Richtung: ungerade Partialsumme unten, gerade oben.",
+      "Die Fehlerschranke ist das nächste Glied \\(1/7\\)."
     ]
   },
   {
@@ -74,11 +99,12 @@
     "solution": [
       "\\(R=\\sup\\{r\\ge0:\\sum a_n r^n\\text{ konvergiert}\\}\\). Die Menge enthält \\(0\\). Für \\(|z|<R\\) gibt es nach der Supremumsdefinition ein \\(r>|z|\\), an dem die Reihe konvergiert. Daraus folgt absolute Konvergenz bei \\(z\\).",
       "Wäre die Reihe an einem \\(z\\) mit \\(|z|>R\\) konvergent, so wäre sie auch an einem reellen \\(r\\) zwischen \\(R\\) und \\(|z|\\) konvergent. Das widerspricht der Definition von \\(R\\).",
-      "Bei \\(|z|=R\\) muss die Konvergenz gesondert geprüft werden, sofern \\(0<R<\\infty\\). Bei \\(R=0\\) konvergiert die Reihe nur am Entwicklungspunkt. Bei \\(R=\\infty\\) konvergiert sie an jedem endlichen \\(z\\) absolut."
+      "Bei \\(|z|=R\\) mit \\(0<R<\\infty\\) greift keines der beiden Argumente: Das Lemma braucht einen Konvergenzpunkt mit größerem Betrag, der Widerspruchsbeweis einen reellen Punkt strikt zwischen \\(R\\) und \\(|z|\\). Am Rand ist keine allgemeine Aussage möglich. Für \\(R=1\\) divergiert \\(\\sum z^n\\) auf dem ganzen Randkreis, \\(\\sum z^n/n^2\\) konvergiert dort überall absolut, und \\(\\sum z^n/n\\) divergiert bei \\(z=1\\) (harmonische Reihe), konvergiert aber bei \\(z=-1\\) (Leibniz). Bei \\(R=0\\) konvergiert die Reihe nur am Entwicklungspunkt. Bei \\(R=\\infty\\) konvergiert sie an jedem endlichen \\(z\\) absolut."
     ],
     "checks": [
       "Die Innenseite und die Außenseite nutzen beide die absolute Konvergenz bei kleinerem Betrag.",
-      "Rand und beide Extremfälle sind korrekt formuliert."
+      "Rand und beide Extremfälle sind korrekt formuliert.",
+      "Am Randkreis wird durch Beispiele gezeigt, dass Konvergenz und Divergenz beide vorkommen."
     ]
   },
   {
@@ -93,8 +119,8 @@
       "Ziehe bei \\(a_n z^n\\) den Faktor \\(|z|\\) aus der \\(n\\)-ten Wurzel heraus."
     ],
     "solution": [
-      "Für \\(z\\ne0\\) gilt \\(\\limsup |a_nz^n|^{1/n}=|z|L\\) mit \\(L=\\limsup |a_n|^{1/n}\\). Für \\(0<L<\\infty\\) liefert das Wurzelkriterium absolute Konvergenz für \\(|z|<1/L\\) und Divergenz für \\(|z|>1/L\\). Also ist \\(R=1/L\\).",
-      "Bei \\(L=0\\) konvergiert die Reihe an jedem endlichen \\(z\\) absolut, also ist \\(R=\\infty\\). Bei \\(L=\\infty\\) divergiert sie für jedes \\(z\\ne0\\), also ist \\(R=0\\). Am Entwicklungspunkt konvergiert sie stets."
+      "Für \\(z\\ne0\\) gilt \\(\\limsup |a_nz^n|^{1/n}=|z|L\\) mit \\(L=\\limsup |a_n|^{1/n}\\). Für \\(0<L<\\infty\\) liefert das Wurzelkriterium absolute Konvergenz für \\(|z|<1/L\\). Für \\(|z|>1/L\\) gilt \\(|a_nz^n|\\ge1\\) für unendlich viele \\(n\\) (Beweis des Wurzelkriteriums), also ist \\((a_nz^n)\\) keine Nullfolge und \\(\\sum a_nz^n\\) divergiert. Also ist \\(R=1/L\\).",
+      "Bei \\(L=0\\) konvergiert die Reihe an jedem endlichen \\(z\\) absolut, also ist \\(R=\\infty\\). Bei \\(L=\\infty\\) gilt für jedes \\(z\\ne0\\) unendlich oft \\(|a_nz^n|\\ge1\\), also divergiert sie dort, also ist \\(R=0\\). Am Entwicklungspunkt konvergiert sie stets."
     ],
     "checks": [
       "Der Wurzeltest wird auf die Betragsglieder angewandt.",
@@ -108,12 +134,12 @@
     "title": "Was der Quotiententest über den Radius aussagt",
     "source": "bem-9",
     "sourceLabel": "§ 3.11 der VO-Mitschrift",
-    "question": "Welche Schranken für den Konvergenzradius liefert \\(r_n=|a_n|/|a_{n+1}|\\), wenn die Koeffizienten schließlich von Null verschieden sind? Wann ergibt sich der Radius exakt?",
+    "question": "Welche Schranken für den Konvergenzradius liefert \\(r_n=|a_n|/|a_{n+1}|\\), wenn die Koeffizienten schließlich von null verschieden sind? Wann ergibt sich der Radius exakt?",
     "hints": [
       "Der Quotient der Betragsglieder einer Potenzreihe ist für \\(z\\ne0\\) gleich \\(|z|/r_n\\)."
     ],
     "solution": [
-      "Ist \\(|z|<\\liminf r_n\\), sind die Gliederquotienten schließlich gleichmäßig kleiner als \\(1\\), also folgt absolute Konvergenz. Ist \\(|z|>\\limsup r_n\\), liegen sie schließlich gleichmäßig über \\(1\\), also folgt Divergenz. Folglich \\(\\liminf r_n\\le R\\le\\limsup r_n\\).",
+      "Ist \\(|z|<\\liminf r_n\\), sind die Gliederquotienten schließlich gleichmäßig kleiner als \\(1\\), also folgt absolute Konvergenz. Ist \\(|z|>\\limsup r_n\\), gilt schließlich \\(|a_{n+1}z^{n+1}|\\ge q|a_nz^n|\\) mit einem festen \\(q>1\\). Die Glieder bilden also keine Nullfolge, und die Reihe divergiert. Folglich \\(\\liminf r_n\\le R\\le\\limsup r_n\\).",
       "Falls \\(r_n\\) einen Grenzwert besitzt, ist dieser gleich \\(R\\), auch bei \\(0\\) oder \\(+\\infty\\). Bei einem endlichen positiven Grenzwert bleibt die Konvergenz auf dem Randkreis zu prüfen."
     ],
     "checks": [
@@ -134,7 +160,7 @@
     ],
     "solution": [
       "Sei \\(0<r<R\\). Dann konvergiert \\(\\sum|a_k|r^k\\). Zu \\(\\varepsilon>0\\) wähle \\(M\\) so, dass der Rest ab \\(M+1\\) kleiner als \\(\\varepsilon/2\\) ist. Für große \\(n\\) gilt \\(|z_n|<r\\).",
-      "Dann ist \\(|P(z_n)-a_0|\\le\\sum_{k=1}^M|a_k||z_n|^k+\\sum_{k>M}|a_k|r^k\\). Die erste Summe geht als endliche Summe gegen Null, die zweite ist kleiner als \\(\\varepsilon/2\\). Daher folgt der Grenzwert."
+      "Dann ist \\(|P(z_n)-a_0|\\le\\sum_{k=1}^M|a_k||z_n|^k+\\sum_{k>M}|a_k|r^k\\). Die erste Summe geht als endliche Summe gegen null, die zweite ist kleiner als \\(\\varepsilon/2\\). Daher folgt der Grenzwert."
     ],
     "checks": [
       "Der Reihenrest wird gleichmäßig mit einem festen \\(r\\) beschränkt.",
@@ -154,7 +180,7 @@
     ],
     "solution": [
       "Gäbe es unterschiedliche Koeffizienten, sei \\(K\\) der kleinste Index mit \\(a_K\\ne b_K\\). Für \\(z\\ne0\\) im gemeinsamen Kreis ist \\((A(z)-B(z))/z^K=\\sum_{\\ell=0}^\\infty(a_{\\ell+K}-b_{\\ell+K})z^\\ell\\).",
-      "Diese Potenzreihe hat positiven Radius. Wegen der Stetigkeit im Entwicklungspunkt geht ihr Wert an \\(z_n\\) gegen \\(a_K-b_K\\). Die Voraussetzung \\(A(z_n)=B(z_n)\\) macht den Quotienten aber für jedes \\(n\\) gleich Null. Das widerspricht \\(a_K\\ne b_K\\)."
+      "Wegen \\(a_k=b_k\\) für \\(k<K\\) fallen die ersten \\(K\\) Glieder weg. Die rechte Seite konvergiert für alle \\(0<|z|<\\min(R_A,R_B)\\), ihr Konvergenzradius ist also mindestens \\(\\min(R_A,R_B)>0\\). Wegen der Stetigkeit im Entwicklungspunkt geht ihr Wert an \\(z_n\\) gegen \\(a_K-b_K\\). Die Voraussetzung \\(A(z_n)=B(z_n)\\) macht den Quotienten aber für jedes \\(n\\) gleich null. Das widerspricht \\(a_K\\ne b_K\\)."
     ],
     "checks": [
       "Der kleinste Index ermöglicht das Ausklammern von \\(z^K\\).",
@@ -170,12 +196,13 @@
     "sourceLabel": "§ 3.12 der VO-Mitschrift",
     "question": "Sei \\(\\sum_k\\sum_\\ell |a_{k\\ell}|<\\infty\\). Zeige, dass man die Doppelsumme der \\(a_{k\\ell}\\) nach Zeilen, nach Spalten oder entlang der Diagonalen \\(k+\\ell=n\\) mit demselben Ergebnis bilden kann. Warum genügt es, zunächst nichtnegative Glieder zu betrachten?",
     "hints": [
-      "Zerlege Real- und Imaginärteil in positive und negative Teile. Vergleiche das Indexdreieck mit zwei Quadraten."
+      "Führe den komplexen Fall über Real- und Imaginärteil und deren positive und negative Teile auf nichtnegative Glieder zurück.",
+      "Für nichtnegative Glieder vergleiche endliche Rechtecksummen mit beiden iterierten Summen und das Indexdreieck \\(k+\\ell\\le N\\) mit zwei Quadraten."
     ],
     "solution": [
       "Wenn \\(\\sum_{k\\ge0}\\sum_{\\ell\\ge0}|a_{k\\ell}|<\\infty\\), haben die beiden iterierten Summen und die Diagonalsumme \\(\\sum_{n\\ge0}\\sum_{k=0}^n a_{k,n-k}\\) denselben Wert. Die vier nichtnegativen Teile von Real- und Imaginärteil sind einzeln durch \\(|a_{k\\ell}|\\) majorisiert. Linearität führt den allgemeinen auf den nichtnegativen Fall zurück.",
       "Für \\(z_{k\\ell}\\ge0\\) sei \\(S=\\sum_k\\sum_\\ell z_{k\\ell}\\). Jedes endliche Rechteck hat Summe höchstens \\(S\\). Nach Vertauschen der endlichen Summen und sukzessiven Grenzübergängen ergibt sich \\(\\sum_\\ell\\sum_k z_{k\\ell}\\le S\\). Weil die neue Summe endlich ist, kann man die Rollen vertauschen und erhält Gleichheit.",
-      "Zu jeder Toleranz kann man mit hinreichend großen endlichen Rechtecken nahe an \\(S\\) kommen. Also gehen die Quadratsummen \\(S_N=\\sum_{k,\\ell\\le N}z_{k\\ell}\\) gegen \\(S\\). Da das Indexdreieck \\(k+\\ell\\le N\\) das Quadrat der Seitenlänge bis \\(\\lfloor N/2\\rfloor\\) enthält und in dem bis \\(N\\) liegt, ergibt Einzwicken denselben Grenzwert für die Diagonalsumme."
+      "Zu jeder Toleranz kann man mit hinreichend großen endlichen Rechtecken nahe an \\(S\\) kommen. Also gehen die Quadratsummen \\(S_N=\\sum_{k,\\ell\\le N}z_{k\\ell}\\) gegen \\(S\\). Das Indexdreieck \\(k+\\ell\\le N\\) enthält das Quadrat \\(0\\le k,\\ell\\le\\lfloor N/2\\rfloor\\) und liegt im Quadrat \\(0\\le k,\\ell\\le N\\). Bei nichtnegativen Gliedern liegt die Dreieckssumme daher zwischen \\(S_{\\lfloor N/2\\rfloor}\\) und \\(S_N\\). Nach dem Einzwicksatz hat die Diagonalsumme denselben Grenzwert \\(S\\)."
     ],
     "checks": [
       "Die absolute Konvergenz legitimiert die Zerlegung und alle vier nichtnegativen Doppelreihen.",
@@ -199,7 +226,7 @@
       "Das Cauchy-Produkt konvergiert auch absolut, denn \\(\\sum_n|\\sum_{k=0}^n a_kb_{n-k}|\\le\\sum_k\\sum_\\ell|a_kb_\\ell|<\\infty\\)."
     ],
     "checks": [
-      "Die absolute Doppelsumme wird als Produkt zweier endlicher Betragsreihen ausgewertet.",
+      "Die absolute Doppelsumme wird als Produkt zweier konvergenter Betragsreihen ausgewertet.",
       "Die Diagonalsumme entspricht der richtigen Cauchy-Faltung."
     ]
   },
@@ -215,12 +242,12 @@
       "Entwickle \\(z^n=((z-z_0)+z_0)^n\\) binomisch und berechne die Doppelsumme der Beträge."
     ],
     "solution": [
-      "Der binomische Lehrsatz ergibt die Terme \\(a_n\\binom nk (z-z_0)^k z_0^{n-k}\\) für \\(0\\le k\\le n\\). Ihre absolute Doppelsumme ist \\(\\sum_{n\\ge0}|a_n|(|z-z_0|+|z_0|)^n\\) und konvergiert bei der angenommenen Schranke.",
+      "Nach dem binomischen Lehrsatz ist \\(z^n=((z-z_0)+z_0)^n=\\sum_{k=0}^n\\binom nk(z-z_0)^kz_0^{n-k}\\). Das ergibt die Terme \\(a_n\\binom nk(z-z_0)^kz_0^{n-k}\\) für \\(0\\le k\\le n\\). Ihre absolute Doppelsumme ist \\(\\sum_{n\\ge0}|a_n|(|z-z_0|+|z_0|)^n\\). Sie konvergiert, weil \\(|z-z_0|+|z_0|<R\\) ist und die Potenzreihe im Inneren des Konvergenzkreises absolut konvergiert.",
       "Wähle \\(0<r<R-|z_0|\\). Für jedes feste \\(k\\) ist die Reihe \\(\\sum_{n\\ge k}|a_n|\\binom nk r^k |z_0|^{n-k}\\) durch die absolute Doppelsumme zur Wahl \\(|z-z_0|=r\\) beschränkt. Division durch \\(r^k>0\\) zeigt die absolute Konvergenz der Reihe für den Koeffizienten \\(b_k(z_0)\\).",
       "Daher erlaubt der Doppelreihensatz das Sammeln nach Potenzen von \\(z-z_0\\). Es ergibt sich \\(A(z)=\\sum_{k\\ge0}b_k(z_0)(z-z_0)^k\\) mit \\(b_k(z_0)=\\sum_{n\\ge k}a_n\\binom nk z_0^{n-k}\\). Der Radius dieser Entwicklung ist mindestens \\(R-|z_0|\\) bei endlichem \\(R\\), und bei \\(R=\\infty\\) konvergiert sie für jedes endliche \\(z\\)."
     ],
     "checks": [
-      "Der Koeffizientensumme liegt \\(n\\ge k\\) zugrunde.",
+      "Die Reihe für \\(b_k(z_0)\\) läuft über \\(n\\ge k\\).",
       "Die absolute Doppelsumme wird durch die Bedingung im ursprünglichen Kreis gesichert."
     ]
   },
@@ -233,11 +260,12 @@
     "sourceLabel": "§ 3.12 der VO-Mitschrift",
     "question": "Sei \\(A(z)=\\sum_{k\\ge0}a_kz^k\\) mit Konvergenzradius \\(R>0\\). Die Reihe hat Nullstellen \\(z_n\\ne z_0\\), die gegen einen Punkt \\(z_0\\) mit \\(|z_0|<R\\) konvergieren. Beweise, dass alle Koeffizienten null sind. Warum genügt es, das lokale Verschwinden bis zum Ursprung fortzusetzen?",
     "hints": [
-      "Entwickle zuerst am Häufungspunkt, dann in überlappenden Kreisscheiben auf der Strecke zum Ursprung."
+      "Entwickle zuerst am Häufungspunkt und zeige, dass \\(A\\) auf einer Kreisscheibe um \\(z_0\\) verschwindet.",
+      "Gehe in Schritten auf der Strecke von \\(z_0\\) zum Ursprung. Jeder neue Mittelpunkt soll im Inneren der vorigen Scheibe liegen, auf der \\(A\\) schon verschwindet. Wie wächst dabei der Abstand \\(R-|w|\\) zum Rand?"
     ],
     "solution": [
-      "Entwickle \\(A\\) um \\(z_0\\). Wegen \\(z_n\\to z_0\\) liegen die Nullstellen schließlich in der neuen Entwicklungsscheibe. Der Identitätssatz am Entwicklungspunkt angewandt auf die Folge \\(z_n-z_0\\) und die Nullreihe zeigt, dass alle Koeffizienten der neuen Entwicklung null sind. Somit verschwindet \\(A\\) auf \\(|z-z_0|<R-|z_0|\\).",
-      "Setze \\(w_0=z_0\\). Bei endlichem \\(R\\) wähle, solange \\(|w_j|\\ge R/2\\), auf der Strecke zum Ursprung den Punkt \\(w_{j+1}\\) im Abstand \\((R-|w_j|)/2\\) von \\(w_j\\). Der Punkt liegt im Inneren der bisherigen Nullscheibe und hat dort eine Folge verschiedener benachbarter Nullstellen. Der gleiche lokale Beweis ergibt eine neue Nullscheibe. Der Abstand zum Rand \\(R-|w_j|\\) wächst bei jedem Schritt um den Faktor \\(3/2\\). Also gilt nach endlich vielen Schritten \\(|w_j|<R/2\\).",
+      "Entwickle \\(A\\) um \\(z_0\\). Wegen \\(z_n\\to z_0\\) liegen die Nullstellen schließlich in der neuen Entwicklungsscheibe. Der Identitätssatz am Entwicklungspunkt angewandt auf die Folge \\(z_n-z_0\\) und die Nullreihe zeigt, dass alle Koeffizienten der neuen Entwicklung null sind. Somit verschwindet \\(A\\) auf der ganzen Scheibe \\(|z-z_0|<R-|z_0|\\). Eine solche Scheibe, auf der \\(A\\) identisch null ist, heißt im Folgenden Nullscheibe.",
+      "Setze \\(w_0=z_0\\). Bei endlichem \\(R\\) wähle, solange \\(|w_j|\\ge R/2\\), auf der Strecke zum Ursprung den Punkt \\(w_{j+1}\\) im Abstand \\((R-|w_j|)/2\\) von \\(w_j\\). Der Punkt \\(w_{j+1}\\) liegt im Inneren der Nullscheibe um \\(w_j\\). Also ist er Grenzwert einer Folge von Nullstellen, die von \\(w_{j+1}\\) verschieden sind. Der gleiche lokale Beweis ergibt eine neue Nullscheibe. Der Abstand zum Rand \\(R-|w_j|\\) wächst bei jedem Schritt um den Faktor \\(3/2\\). Also gilt nach endlich vielen Schritten \\(|w_j|<R/2\\).",
       "Dann liegt der Ursprung im Inneren der neuen Nullscheibe. Sie enthält eine Folge von Nullstellen \\(u_n\\ne0\\) mit \\(u_n\\to0\\). Der Identitätssatz am Ursprung macht damit alle ursprünglichen Koeffizienten zu null. Bei \\(R=\\infty\\) ist bereits die erste neue Entwicklung überall konvergent und identisch null."
     ],
     "checks": [

@@ -6,13 +6,13 @@
     "title": "Warum Umklammern keine Konvergenz beweist",
     "source": "def-20",
     "sourceLabel": "§ 3.1 der VO-Mitschrift",
-    "question": "Definiere Reihenkonvergenz. Warum darf man \\(1-1+1-1+\\cdots\\) durch Klammerung keinen Reihenwert zuweisen?",
+    "question": "Definiere Reihenkonvergenz. Warum kann man dem Ausdruck \\(1-1+1-1+\\cdots\\) nicht durch Klammern einen Reihenwert zuweisen?",
     "hints": [
       "Vergleiche bei Startindex \\(0\\) die geraden und ungeraden Partialsummen."
     ],
     "solution": [
       "\\(\\sum_{k=0}^\\infty a_k\\) konvergiert genau dann, wenn \\(s_N=\\sum_{k=0}^N a_k\\) einen endlichen Grenzwert besitzt. Der Grenzwert ist die Summe. Endlich viele Startglieder beeinflussen die Existenz des Grenzwerts nicht und ändern bei Konvergenz den Summenwert nur um die entsprechende endliche Summe.",
-      "Für \\(1-1+1-1+\\cdots\\) ist \\(s_{2j}=1,\\ s_{2j+1}=0\\). Die abweichenden Teilfolgengrenzwerte zeigen Divergenz. Die formalen Klammerungen wählen jeweils nur bestimmte Partialsummen aus."
+      "Für \\(1-1+1-1+\\cdots\\) ist \\(s_{2j}=1\\) und \\(s_{2j+1}=0\\). Zwei Teilfolgen mit verschiedenen Grenzwerten zeigen, dass \\((s_N)\\) divergiert. Die Klammerung \\((1-1)+(1-1)+\\cdots=0\\) betrachtet nur die Partialsummen \\(s_{2j+1}\\), die Klammerung \\(1+(-1+1)+\\cdots=1\\) nur die \\(s_{2j}\\). Klammern wählt also eine Teilfolge der Partialsummen aus und täuscht so verschiedene Werte vor. Auch das formale Addieren von \\(s=1-1+1-\\cdots\\) und \\(s=0+1-1+\\cdots\\) zu \\(2s=1\\) liefert keinen Reihenwert, denn es setzt voraus, dass \\(s\\) existiert. Der Wert \\(1/2\\) erscheint erst später als Grenzwert der Cesàro-Mittel."
     ],
     "checks": [
       "Der Grenzwert wird für die ganze Folge der Partialsummen verlangt.",
@@ -44,7 +44,7 @@
     "voSection": "3.1",
     "type": "proof",
     "title": "Die harmonische Reihe divergiert trotz Nullfolge",
-    "source": "partialsummen-teleskopreihen-und-harmonische-reihe",
+    "source": "satz-2.11",
     "sourceLabel": "§ 3.1 der VO-Mitschrift",
     "question": "Beweise die Divergenz der harmonischen Reihe \\(\\sum_{k\\ge1}1/k\\). Gruppiere dazu die Glieder in Blöcke, die bei \\(2,4,8,\\ldots\\) enden. Wie entscheidet man allgemein anhand der Partialsummen, ob eine Reihe mit nichtnegativen Gliedern konvergiert?",
     "hints": [
@@ -52,7 +52,7 @@
     ],
     "solution": [
       "Die Indizes \\(2^{j-1}+1,\\ldots,2^j\\) ergeben \\(2^{j-1}\\) Terme, jeder mindestens \\(2^{-j}\\). Die Blocksumme ist daher mindestens \\(1/2\\).",
-      "Mit dem ersten Glied \\(1\\) erhält man \\(s_{2^n}\\ge1+n/2\\to+\\infty\\). Die Partialsummen wachsen monoton, also gilt \\(s_N\\to+\\infty\\).",
+      "Mit dem ersten Glied \\(1\\) erhält man \\(s_{2^n}\\ge1+n/2\\to+\\infty\\), etwa \\(s_8\\ge1+\\frac32=\\frac52\\). Die Partialsummen wachsen monoton, also gilt \\(s_N\\to+\\infty\\).",
       "Allgemein wachsen die Partialsummen einer Reihe mit nichtnegativen Gliedern monoton. Die Reihe konvergiert genau dann, wenn diese Partialsummen nach oben beschränkt sind, denn dann liefert monotone Konvergenz ihren endlichen Grenzwert. Jede konvergente Partialsummenfolge ist beschränkt."
     ],
     "checks": [
@@ -68,7 +68,7 @@
     "title": "Wann die verallgemeinerte harmonische Reihe konvergiert",
     "source": "verallgemeinerte-harmonische-reihe-und-vergleich",
     "sourceLabel": "§ 3.2 der VO-Mitschrift",
-    "question": "Für welche \\(s\\in\\mathbb R\\) konvergiert \\(\\sum_{k=1}^\\infty k^{-s}\\)? Beweise die Schwelle mit Zweierblöcken.",
+    "question": "Für welche \\(s\\in\\mathbb R\\) konvergiert \\(\\sum_{k=1}^\\infty k^{-s}\\)? Beweise die Antwort, indem du die Glieder in Blöcke zwischen aufeinanderfolgenden Zweierpotenzen zusammenfasst.",
     "hints": [
       "Für eine obere Schranke beginne den Block bei \\(2^j\\). Für eine untere Schranke lass ihn bei \\(2^j\\) enden."
     ],
@@ -107,7 +107,7 @@
     "voSection": "3.2",
     "type": "card",
     "title": "Vergleich durch Quotienten und asymptotische Gleichheit",
-    "source": "verallgemeinerte-harmonische-reihe-und-vergleich",
+    "source": "satz-2.12",
     "sourceLabel": "§ 3.2 der VO-Mitschrift",
     "question": "Seien \\(a_n\\ge0\\) und \\(b_n>0\\). Welche Schranken für \\(\\limsup a_n/b_n\\) oder \\(\\liminf a_n/b_n\\) genügen, um Konvergenz beziehungsweise Divergenz von \\(\\sum b_n\\) auf \\(\\sum a_n\\) zu übertragen? Begründe damit die Konvergenz von \\(\\sum_{n\\ge0}|\\binom{1/2}{n}|\\) aus \\(|\\binom{1/2}{n}|\\sim(2p n^{3/2})^{-1}\\) für \\(p>0\\).",
     "hints": [
@@ -123,6 +123,26 @@
     ]
   },
   {
+    "id": "vo-3-2-vergleich-beispiele",
+    "voSection": "3.2",
+    "type": "card",
+    "title": "Majorante und Minorante an Beispielen",
+    "source": "satz-2.12",
+    "sourceLabel": "§ 3.2 der VO-Mitschrift",
+    "question": "Entscheide mit dem Majoranten- bzw. Minorantenkriterium, ob \\(\\sum_{n=1}^\\infty\\frac1{n^2+3n}\\) und \\(\\sum_{n=1}^\\infty\\frac1{2n-1}\\) konvergieren. Gib jeweils die Vergleichsreihe an.",
+    "hints": [
+      "Vergrößere bzw. verkleinere den Nenner und vergleiche mit einer verallgemeinerten harmonischen Reihe \\(\\sum n^{-s}\\)."
+    ],
+    "solution": [
+      "Für \\(n\\ge1\\) gilt \\(0<\\frac1{n^2+3n}\\le\\frac1{n^2}\\). Die Reihe \\(\\sum_{n\\ge1}1/n^2\\) konvergiert wegen \\(2>1\\). Nach dem Majorantenkriterium konvergiert \\(\\sum_{n\\ge1}\\frac1{n^2+3n}\\).",
+      "Für \\(n\\ge1\\) gilt \\(\\frac1{2n-1}\\ge\\frac1{2n}>0\\). Die halbe harmonische Reihe \\(\\sum_{n\\ge1}\\frac1{2n}\\) divergiert. Nach dem Minorantenkriterium divergiert \\(\\sum_{n\\ge1}\\frac1{2n-1}\\)."
+    ],
+    "checks": [
+      "Die Ungleichungen haben die zum Ziel passende Richtung und nichtnegative Glieder.",
+      "Konvergenz von \\(\\sum1/n^2\\) und Divergenz von \\(\\sum1/(2n)\\) werden begründet."
+    ]
+  },
+  {
     "id": "vo-3-3-geometrische-reihe",
     "voSection": "3.3",
     "type": "proof",
@@ -135,7 +155,7 @@
     ],
     "solution": [
       "Aus \\((1-q)\\sum_{n=0}^Nq^n=1-q^{N+1}\\) folgt für \\(q\\ne1\\) die Formel \\((1-q^{N+1})/(1-q)\\). Für \\(q=1\\) ist die Partialsumme \\(N+1\\).",
-      "Bei \\(|q|<1\\) geht \\(q^{N+1}\\to0\\), daher ist die Summe \\(1/(1-q)\\). Bei \\(|q|\\ge1\\) streben die Glieder nicht gegen Null, also divergiert die Reihe. Für reelles \\(q\\ge1\\) gehen ihre Partialsummen gegen \\(+\\infty\\)."
+      "Bei \\(|q|<1\\) geht \\(q^{N+1}\\to0\\), daher ist die Summe \\(1/(1-q)\\). Bei \\(|q|\\ge1\\) ist \\(|q^n|=|q|^n\\ge1\\) für jedes \\(n\\), auch für negative und komplexe \\(q\\). Die Glieder bilden also keine Nullfolge, und die Reihe divergiert. Für reelles \\(q\\ge1\\) gehen ihre Partialsummen gegen \\(+\\infty\\)."
     ],
     "checks": [
       "Die endliche Gleichung wird mit korrektem letztem Exponenten benutzt.",
@@ -154,13 +174,34 @@
       "Multipliziere den aktuellen Rest mit \\(10\\). Trenne die erste Ziffer vom neuen Rest."
     ],
     "solution": [
-      "Setze \\(T(x)=10x-\\lfloor10x\\rfloor\\) und \\(\\varepsilon_n=\\lfloor10T^{(n-1)}(x)\\rfloor\\), wobei \\(T^{(j)}\\) die \\(j\\)-fache Anwendung bezeichnet. Die Ziffern liegen zwischen \\(0\\) und \\(9\\).",
-      "Wiederholtes Einsetzen von \\(T^{(j)}(x)=(\\varepsilon_{j+1}+T^{(j+1)}(x))/10\\) liefert \\(x=\\sum_{k=1}^n\\varepsilon_k/10^k+T^{(n)}(x)/10^n\\). Weil \\(0\\le T^{(n)}(x)<1\\), verschwindet der Rest im Grenzwert.",
+      "Setze \\(T(x)=10x-\\lfloor10x\\rfloor\\) und \\(\\varepsilon_n=\\lfloor10T^{(n-1)}(x)\\rfloor\\), wobei \\(T^{(j)}\\) die \\(j\\)-fache Anwendung bezeichnet. Wegen \\(y-\\lfloor y\\rfloor\\in[0,1)\\) bildet \\(T\\) das Intervall \\([0,1)\\) in sich ab. Also ist \\(10T^{(n-1)}(x)\\in[0,10)\\), und die Ziffern liegen in \\(\\{0,\\dots,9\\}\\).",
+      "Wiederholtes Einsetzen von \\(T^{(j)}(x)=(\\varepsilon_{j+1}+T^{(j+1)}(x))/10\\) liefert \\(x=\\sum_{k=1}^n\\varepsilon_k/10^k+T^{(n)}(x)/10^n\\). Weil \\(0\\le T^{(n)}(x)<1\\), liegt der Rest \\(T^{(n)}(x)/10^n\\) in \\([0,10^{-n})\\) und verschwindet im Grenzwert.",
       "Für \\(0{,}999\\ldots\\) ergibt die geometrische Reihe \\(\\sum_{k=1}^\\infty9/10^k=1\\)."
     ],
     "checks": [
       "Die Rekursion trennt Ziffer und Rest.",
       "Die Restabschätzung und die geometrische Auswertung sind korrekt."
+    ]
+  },
+  {
+    "id": "vo-3-3-dezimal-beispiel",
+    "voSection": "3.3",
+    "type": "card",
+    "title": "Dezimalziffern von 3/8 per Iteration",
+    "source": "geometrische-reihe-und-dezimaldarstellung",
+    "sourceLabel": "§ 3.3 der VO-Mitschrift",
+    "question": "Bestimme mit \\(T(x)=10x-\\lfloor10x\\rfloor\\) und \\(\\varepsilon_n=\\lfloor10\\,T^{(n-1)}(x)\\rfloor\\) die Dezimalziffern von \\(x=3/8\\). Warum konvergiert \\(\\sum_{k\\ge1}\\varepsilon_k/10^k\\) für jede Ziffernfolge \\(\\varepsilon_k\\in\\{0,\\ldots,9\\}\\)?",
+    "hints": [
+      "Multipliziere den aktuellen Rest mit \\(10\\), notiere den ganzzahligen Teil als Ziffer und rechne mit dem Nachkommaanteil weiter."
+    ],
+    "solution": [
+      "\\(T^{(0)}(x)=0{,}375\\): \\(10\\cdot0{,}375=3{,}75\\), also \\(\\varepsilon_1=3\\) und \\(T(x)=0{,}75\\).",
+      "\\(10\\cdot0{,}75=7{,}5\\), also \\(\\varepsilon_2=7\\) und \\(T^{(2)}(x)=0{,}5\\). Dann \\(10\\cdot0{,}5=5\\), also \\(\\varepsilon_3=5\\) und \\(T^{(3)}(x)=0\\). Alle weiteren Ziffern sind \\(0\\). Somit \\(x=\\frac3{10}+\\frac7{100}+\\frac5{1000}\\).",
+      "Die Glieder erfüllen \\(0\\le\\varepsilon_k/10^k\\le9/10^k\\), und \\(\\sum_{k\\ge1}9/10^k=1\\) ist eine konvergente geometrische Reihe. Nach dem Majorantenkriterium konvergiert jede solche Dezimalreihe, ihr Wert liegt in \\([0,1]\\)."
+    ],
+    "checks": [
+      "Ziffer und neuer Rest werden in jedem Schritt getrennt.",
+      "Die Majorante \\(\\sum9/10^k=1\\) wird genannt."
     ]
   },
   {
@@ -170,13 +211,14 @@
     "title": "Quotientenkriterium mit Limes superior und inferior",
     "source": "satz-2.13",
     "sourceLabel": "§ 3.4 der VO-Mitschrift",
-    "question": "Formuliere das Quotientenkriterium für positive Glieder. Warum werden für Konvergenz und Divergenz verschiedene Häufungsgrenzen verwendet?",
+    "question": "Formuliere und beweise das Quotientenkriterium für Reihen mit positiven Gliedern \\(a_n>0\\). Warum verwendet man für die Konvergenz den Limes superior und für die Divergenz den Limes inferior der Quotienten \\(a_{n+1}/a_n\\)?",
     "hints": [
       "Produkte aufeinanderfolgender Quotienten teleskopieren. Für Divergenz brauchst du eine untere Schranke ab einem festen Index."
     ],
     "solution": [
       "Ist \\(\\limsup a_{n+1}/a_n<1\\), wähle \\(Q\\) strikt zwischen dieser Häufungsgrenze und \\(1\\). Ab \\(N\\) gilt \\(a_{n+1}/a_n\\le Q\\), also durch Multiplikation \\(a_{N+m}\\le a_N Q^m\\) für jedes \\(m\\ge0\\). Die geometrische Majorante konvergiert.",
       "Ist \\(\\liminf a_{n+1}/a_n>1\\), wähle \\(Q>1\\) unterhalb dieser Grenze. Dann gilt ab \\(N\\) die umgekehrte Schranke und \\(a_{N+m}\\ge a_N Q^m\\). Die geometrische Minorante divergiert.",
+      "Für die geometrische Majorante muss \\(a_{n+1}/a_n\\le Q<1\\) für alle späten \\(n\\) gelten. Ein solches \\(Q\\) gibt es genau dann, wenn der Limes superior der Quotienten kleiner als \\(1\\) ist. Für die Minorante muss \\(a_{n+1}/a_n\\ge Q>1\\) für alle späten \\(n\\) gelten, und das kontrolliert der Limes inferior. Ist \\(\\liminf a_{n+1}/a_n\\le1\\le\\limsup a_{n+1}/a_n\\), gilt keine der beiden Schranken für alle späten \\(n\\).",
       "Hat der Quotient den Grenzwert \\(1\\), entscheidet der Satz nicht. Beispielsweise gilt das sowohl für \\(a_n=1/n\\) als auch für \\(a_n=1/n^2\\)."
     ],
     "checks": [
@@ -191,13 +233,13 @@
     "title": "Wurzelkriterium und der Unterschied zum Quotienten",
     "source": "satz-2.14",
     "sourceLabel": "§ 3.4 der VO-Mitschrift",
-    "question": "Beweise das Wurzelkriterium für eine Reihe mit nichtnegativen Gliedern \\(a_n\\). Gib als Vergleich ein Beispiel mit positiven Gliedern, bei dem das Wurzelkriterium entscheidet und das Quotientenkriterium offen bleibt.",
+    "question": "Sei \\(a_n\\ge0\\) und \\(q=\\limsup a_n^{1/n}\\). Beweise: Bei \\(q<1\\) konvergiert \\(\\sum a_n\\), bei \\(q>1\\) divergiert die Reihe. Gib außerdem ein Beispiel mit positiven Gliedern an, bei dem das Wurzelkriterium entscheidet und das Quotientenkriterium offen bleibt.",
     "hints": [
-      "Betrachte \\(q=\\limsup a_n^{1/n}\\). Bei \\(q>1\\) reichen unendlich viele große Wurzeln."
+      "Wähle bei \\(q<1\\) eine feste Zahl \\(Q\\) zwischen \\(q\\) und \\(1\\). Bei \\(q>1\\) reichen unendlich viele große Wurzeln."
     ],
     "solution": [
-      "Setze \\(q=\\limsup_{n\\to\\infty}a_n^{1/n}\\). Bei \\(q<1\\) wähle \\(Q\\) zwischen \\(q\\) und \\(1\\). Dann gilt ab einem Index \\(a_n^{1/n}\\le Q\\) und \\(a_n\\le Q^n\\). Die geometrische Majorante konvergiert. Bei \\(q>1\\) wähle \\(1<Q<q\\). Unendlich viele Glieder sind mindestens \\(Q^n\\), also geht \\(a_n\\) nicht gegen Null und die Reihe divergiert.",
-      "Für gerade \\(n\\) setze \\(a_n=(1/2)^n\\), für ungerade \\(n\\) setze \\(a_n=(1/3)^n\\). Der Limes superior der Wurzeln ist \\(1/2\\). Die Quotienten gehen auf dem geraden Indexzweig gegen \\(0\\), auf dem ungeraden gegen \\(+\\infty\\). Daher folgt Konvergenz nur aus dem Wurzelkriterium der beiden gegebenen Tests."
+      "Setze \\(q=\\limsup_{n\\to\\infty}a_n^{1/n}\\). Bei \\(q<1\\) wähle \\(Q\\) zwischen \\(q\\) und \\(1\\). Dann gilt ab einem Index \\(a_n^{1/n}\\le Q\\) und \\(a_n\\le Q^n\\). Die geometrische Majorante konvergiert. Bei \\(q>1\\) wähle \\(1<Q<q\\). Unendlich viele Glieder sind mindestens \\(Q^n\\), also geht \\(a_n\\) nicht gegen null und die Reihe divergiert.",
+      "Für gerade \\(n\\) setze \\(a_n=(1/2)^n\\), für ungerade \\(n\\) setze \\(a_n=(1/3)^n\\). Der Limes superior der Wurzeln ist \\(1/2\\). Die Quotienten gehen auf dem geraden Indexzweig gegen \\(0\\), auf dem ungeraden gegen \\(+\\infty\\). Wegen \\(\\liminf a_{n+1}/a_n=0<1<+\\infty=\\limsup a_{n+1}/a_n\\) bleibt das Quotientenkriterium offen. Von den beiden Tests zeigt nur das Wurzelkriterium die Konvergenz."
     ],
     "checks": [
       "Ein fester geometrischer Faktor wird auf der richtigen Seite der Grenze \\(1\\) gewählt.",
@@ -216,7 +258,7 @@
       "Wähle eine untere und eine obere Schranke für alle ausreichend späten Quotienten und multipliziere sie."
     ],
     "solution": [
-      "Existiert \\(q=\\lim_{n\\to\\infty}a_{n+1}/a_n\\) mit \\(0<q<\\infty\\), seien \\(0<L<q<U\\). Ab \\(N\\) liegt jeder Quotient zwischen \\(L,U\\). Dann gilt \\(a_N L^{n-N}\\le a_n\\le a_N U^{n-N}\\). Die \\(n\\)-ten Wurzeln der beiden Schranken gehen gegen \\(L,U\\). Weil \\(L,U\\) beliebig eng um \\(q\\) gewählt werden können, folgt der Grenzwert \\(q\\).",
+      "Existiert \\(q=\\lim_{n\\to\\infty}a_{n+1}/a_n\\) mit \\(0<q<\\infty\\), seien \\(0<L<q<U\\). Ab \\(N\\) liegt jeder Quotient zwischen \\(L,U\\). Dann gilt \\(a_N L^{n-N}\\le a_n\\le a_N U^{n-N}\\). Die \\(n\\)-ten Wurzeln der Schranken sind \\((a_NL^{-N})^{1/n}L\\) und \\((a_NU^{-N})^{1/n}U\\). Wegen \\(c^{1/n}\\to1\\) für \\(c>0\\) gehen sie gegen \\(L\\) und \\(U\\). Weil \\(L,U\\) beliebig eng um \\(q\\) gewählt werden können, folgt der Grenzwert \\(q\\).",
       "Bei \\(q=0\\) genügt eine beliebig kleine obere Schranke \\(U>0\\) zusammen mit Nichtnegativität. Bei \\(q=+\\infty\\) genügt eine beliebig große untere Schranke \\(L>0\\).",
       "Dieselbe Abschätzung gilt ab einer Schwelle, sobald \\(0<L<\\liminf (a_{n+1}/a_n)\\) oder \\(U>\\limsup (a_{n+1}/a_n)\\). Es folgt \\(\\liminf (a_{n+1}/a_n)\\le\\liminf a_n^{1/n}\\le\\limsup a_n^{1/n}\\le\\limsup (a_{n+1}/a_n)\\). In den Entscheidungsfällen des Quotiententests liegt daher der Limes superior der Wurzeln unter \\(1\\) beziehungsweise über \\(1\\), sodass der Wurzeltest dieselbe Entscheidung liefert."
     ],
@@ -238,7 +280,7 @@
       "Bilde den Quotienten mit der Produktformel für \\(\\binom sn\\)."
     ],
     "solution": [
-      "Für \\(s\\notin\\mathbb N_0\\) und \\(x\\ne0\\) gilt \\(b_{n+1}/b_n=|x||s-n|/(n+1)\\to|x|\\). Für \\(|x|<1\\) ist die Reihe absolut konvergent, für \\(|x|>1\\) gehen ihre Beträge nicht gegen Null und die Reihe divergiert.",
+      "Für \\(s\\notin\\mathbb N_0\\) und \\(x\\ne0\\) sind alle \\(b_n=|\\binom sn||x|^n>0\\), und aus \\(\\binom s{n+1}=\\binom sn\\frac{s-n}{n+1}\\) folgt \\(b_{n+1}/b_n=|x||s-n|/(n+1)\\to|x|\\). Für \\(|x|<1\\) ist die Reihe absolut konvergent, für \\(|x|>1\\) gehen ihre Beträge nicht gegen null und die Reihe divergiert.",
       "Bei \\(|x|=1\\) entscheidet der Quotientengrenzwert \\(1\\) nicht. Für \\(s\\in\\mathbb N_0\\) bricht die binomische Reihe ab, und \\(x=0\\) lässt nur das konstante Glied übrig."
     ],
     "checks": [
@@ -258,13 +300,35 @@
       "Multipliziere ab einem festen Index mit \\(na_{n-1}\\) und vergleiche aufeinanderfolgende Werte von \\(na_n\\)."
     ],
     "solution": [
-      "Gilt für \\(\\beta>1\\) ab \\(N\\ge2\\) die Schranke \\(a_n/a_{n-1}\\le1-\\beta/n\\), dann ist \\((n-1)a_{n-1}-na_n\\ge(\\beta-1)a_{n-1}>0\\). Aufsummieren teleskopiert zu \\((N-1)a_{N-1}-Ma_M\\le(N-1)a_{N-1}\\). Daher bleiben die Partialsummen von \\(\\sum a_{n-1}\\) beschränkt, also konvergiert die Reihe.",
+      "Gilt für ein festes \\(\\beta>1\\) und alle \\(n\\ge N\\ge2\\) die Schranke \\(a_n/a_{n-1}\\le1-\\beta/n\\), dann folgt nach Multiplikation mit \\(na_{n-1}\\) die Ungleichung \\((\\beta-1)a_{n-1}\\le(n-1)a_{n-1}-na_n\\). Summation von \\(n=N\\) bis \\(M\\) teleskopiert: \\((\\beta-1)\\sum_{n=N}^{M}a_{n-1}\\le(N-1)a_{N-1}-Ma_M\\le(N-1)a_{N-1}\\). Die Partialsummen von \\(\\sum_{n\\ge N}a_{n-1}\\) sind also durch \\((N-1)a_{N-1}/(\\beta-1)\\) beschränkt. Wegen \\(a_n>0\\) konvergiert die Reihe nach dem Kriterium für nichtnegative Glieder.",
       "Ist \\(a_n/a_{n-1}\\ge1-1/n\\) ab \\(N\\), dann ist \\(na_n\\) schließlich monoton wachsend und durch eine positive Konstante \\(C\\) nach unten beschränkt. Damit ist \\(a_n\\ge C/n\\) und die Reihe divergiert durch Vergleich.",
       "Für die Anwendung genügt \\(\\liminf_{n\\to\\infty}n(1-a_n/a_{n-1})>1\\) zur Konvergenz. Wähle eine feste Zahl \\(\\beta>1\\) unterhalb dieses Limes inferior. Dann ist ab einer Schwelle \\(n(1-a_n/a_{n-1})\\ge\\beta\\), was der ersten Bedingung entspricht."
     ],
     "checks": [
       "In der ersten Bedingung wird ein festes \\(\\beta>1\\) gebraucht.",
       "Teleskopschranke und harmonische Minorante werden in den richtigen Fällen benutzt."
+    ]
+  },
+  {
+    "id": "vo-3-4-raabe-beispiel",
+    "voSection": "3.4",
+    "type": "card",
+    "title": "Raabe-Test bei 1/n² und 1/n",
+    "source": "satz-2.15",
+    "sourceLabel": "§ 3.4 der VO-Mitschrift",
+    "question": "Warum entscheidet das Quotientenkriterium bei \\(a_n=1/n^2\\) und \\(a_n=1/n\\) nicht? Wende stattdessen den Raabe-Test an: Welches \\(\\beta>1\\) kann man bei \\(a_n=1/n^2\\) wählen, und welche Bedingung trifft bei \\(a_n=1/n\\) zu?",
+    "hints": [
+      "Berechne \\(a_n/a_{n-1}\\) für \\(n\\ge2\\) und den Raabe-Ausdruck \\(n\\bigl(1-a_n/a_{n-1}\\bigr)\\)."
+    ],
+    "solution": [
+      "In beiden Fällen gilt \\(a_{n+1}/a_n\\to1\\). Das Quotientenkriterium bleibt daher offen.",
+      "Für \\(a_n=1/n^2\\) und \\(n\\ge2\\) ist \\(\\frac{a_n}{a_{n-1}}=\\Bigl(\\frac{n-1}n\\Bigr)^2=1-\\frac2n+\\frac1{n^2}\\) und \\(n\\Bigl(1-\\frac{a_n}{a_{n-1}}\\Bigr)=2-\\frac1n\\ge\\frac32\\). Also gilt \\(\\frac{a_n}{a_{n-1}}\\le1-\\frac{3/2}n\\), und mit \\(\\beta=\\frac32\\) liefert der Raabe-Test Konvergenz.",
+      "Für \\(a_n=1/n\\) ist \\(\\frac{a_n}{a_{n-1}}=\\frac{n-1}n=1-\\frac1n\\). Der Raabe-Ausdruck ist genau \\(1\\). Die Divergenzbedingung \\(a_n/a_{n-1}\\ge1-1/n\\) trifft zu, die Reihe divergiert."
+    ],
+    "checks": [
+      "Der Quotientengrenzwert \\(1\\) wird als unentschieden erkannt.",
+      "Der Raabe-Ausdruck \\(2-1/n\\) und eine feste Wahl \\(\\beta=3/2\\) werden angegeben.",
+      "Bei \\(1/n\\) wird die Divergenzbedingung mit Gleichheit erfüllt."
     ]
   },
   {
@@ -279,7 +343,7 @@
       "Schreibe den Reihenabschnitt als Differenz zweier Partialsummen."
     ],
     "solution": [
-      "Für \\(s_n=\\sum_{k=0}^n a_k\\) gilt \\(\\sum_{k=n}^{n+m}a_k=s_{n+m}-s_{n-1}\\) bei \\(n\\ge1\\). Das Folgenkriterium führt daher durch Verschieben der Schwelle auf \\(\\forall\\varepsilon>0\\ \\exists N\\ \\forall n\\ge N\\ \\forall m\\in\\mathbb N_0:|\\sum_{k=n}^{n+m}a_k|<\\varepsilon\\).",
+      "Für \\(s_n=\\sum_{k=0}^n a_k\\) gilt \\(\\sum_{k=n}^{n+m}a_k=s_{n+m}-s_{n-1}\\) bei \\(n\\ge1\\), umgekehrt \\(s_{n+\\ell}-s_n=\\sum_{k=n+1}^{(n+1)+(\\ell-1)}a_k\\) für \\(\\ell\\ge1\\). Damit übersetzt sich die Cauchy-Bedingung für \\((s_n)\\) durch Verschieben der Schwelle um \\(1\\) in beide Richtungen. Also gilt: \\(\\sum a_k\\) konvergiert genau dann, wenn \\(\\forall\\varepsilon>0\\ \\exists N\\ \\forall n\\ge N\\ \\forall m\\in\\mathbb N_0:|\\sum_{k=n}^{n+m}a_k|<\\varepsilon\\).",
       "Für \\(m=0\\) folgt \\(|a_n|<\\varepsilon\\) ab \\(N\\), also \\(a_n\\to0\\). Die harmonische Reihe zeigt, dass das allein nicht genügt, denn \\(\\sum_{k=n}^{2n}1/k\\ge(n+1)/(2n)>1/2\\)."
     ],
     "checks": [
@@ -294,7 +358,7 @@
     "title": "Absolute Konvergenz impliziert Konvergenz",
     "source": "satz-2.17",
     "sourceLabel": "§ 3.5 der VO-Mitschrift",
-    "question": "Definiere absolute Konvergenz und beweise die Folgerung auf gewöhnliche Konvergenz ohne Umordnung.",
+    "question": "Definiere absolute Konvergenz einer Reihe und beweise, dass jede absolut konvergente Reihe konvergiert.",
     "hints": [
       "Wende das Cauchy-Kriterium auf die Betragsreihe an und vergleiche endliche Reste."
     ],

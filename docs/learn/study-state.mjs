@@ -76,7 +76,17 @@ export function masteryLevel(record) {
   return independentStreak(record) >= 2 ? 'secure' : 'building';
 }
 
+const ratingRank = { repeat: 0, assisted: 1, independent: 2 };
+
 export function recordAttempt(rating, now = new Date(), previous) {
+  // On the same calendar day the first attempt counts. A later retry, usually after seeing the
+  // solution, is a short-term correction: it may lower the rating but neither raises the level
+  // nor postpones the next-day check.
+  if (previous && Number.isFinite(previous.completedAt) &&
+      dateKey(new Date(previous.completedAt)) === dateKey(now) &&
+      ratingRank[rating] >= ratingRank[previous.rating]) {
+    return previous;
+  }
   const due = new Date(now);
   due.setDate(due.getDate() + (rating === 'independent' ? 3 : 1));
   return {

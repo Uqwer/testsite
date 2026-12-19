@@ -160,3 +160,84 @@ Letzten Satz von solution[2] ersetzen durch
 "Für reelle Ausgangskoeffizienten folgt aus Konjugation und Eindeutigkeit: An reellen Polen sind die Koeffizienten reell, und an konjugierten Polen gehören zu gleicher Potenz konjugierte Koeffizienten."
 ```
 
+
+### 18. [Fehler] analysis-1-1-vo-a.json · fehlende Frage · Bemerkung 2 (Konventionen in den erweiterten reellen Zahlen)
+**Befund:** Bemerkung 2 [#bem-2] hat eigenen Inhalt: „\(\sup\emptyset=-\infty\), \(\inf\emptyset=+\infty\). Ohne obere Schranke setzt man \(\sup M=+\infty\), ohne untere Schranke \(\inf M=-\infty\).“ Dazu kommt das Mini-Beispiel \(M=(-1,2]\). Kein Eintrag hat `source: "bem-2"`. `vo-1-2-supremum-infimum-kriterien` behandelt nur \(\inf O=\sup M\). Die Konventionen werden später gebraucht (lim sup/lim inf) und sind eine typische Fehlerquelle, weil \(\sup\emptyset=-\infty\) leicht vertauscht wird. Rechnung zum Beispiel geprüft: Zu \(i'>-1\) liegt \(x=\tfrac{-1+\min\{i',2\}}2\in(-1,\tfrac12]\subseteq M\) mit \(x<i'\).
+**Korrektur:** neuer Eintrag in `analysis-1-1-vo-a.json`, nach `vo-1-2-supremum-infimum-kriterien`:
+```json
+{
+  "id": "vo-1-2-sup-inf-konventionen",
+  "voSection": "1.2",
+  "type": "card",
+  "title": "Supremum und Infimum in den erweiterten reellen Zahlen",
+  "source": "bem-2",
+  "sourceLabel": "§ 1.2 der VO-Mitschrift",
+  "question": "Welche Werte setzt man in den erweiterten reellen Zahlen für \\(\\sup\\emptyset\\) und \\(\\inf\\emptyset\\) sowie für Supremum und Infimum einer nach oben beziehungsweise nach unten unbeschränkten Menge? Bestimme Supremum, Infimum, Maximum und Minimum von \\(M=(-1,2]\\).",
+  "hints": [
+    "Jede reelle Zahl ist obere Schranke der leeren Menge. Welche Schranke wäre dann die kleinste?"
+  ],
+  "solution": [
+    "Man setzt \\(\\sup\\emptyset=-\\infty\\) und \\(\\inf\\emptyset=+\\infty\\). Ist \\(M\\) nicht nach oben beschränkt, setzt man \\(\\sup M=+\\infty\\); ist \\(M\\) nicht nach unten beschränkt, \\(\\inf M=-\\infty\\).",
+    "Für \\(M=(-1,2]\\) ist \\(2\\) obere Schranke und liegt in \\(M\\), also \\(\\sup M=\\max M=2\\).",
+    "\\(-1\\) ist untere Schranke. Zu \\(i'>-1\\) liegt \\(x=\\frac{-1+\\min\\{i',2\\}}2\\) in \\(M\\) und erfüllt \\(x<i'\\). Also \\(\\inf M=-1\\). Wegen \\(-1\\notin M\\) hat \\(M\\) kein Minimum."
+  ],
+  "checks": [
+    "Die Konventionen für die leere Menge sind nicht vertauscht.",
+    "Maximum und Minimum werden über die Zugehörigkeit zu \\(M\\) entschieden.",
+    "Für das Infimum werden beide Bedingungen der Charakterisierung geprüft."
+  ]
+}
+```
+
+### 19. [Fehler] analysis-1-1-vo-b.json · fehlende Frage · Rechenbeispiele zur Partialbruchzerlegung (§ 1.6)
+**Befund:** § 1.6 [#satz-1.9] enthält drei durchgerechnete Beispiele: zwei einfache Faktoren mit Koeffizientenvergleich, drei einfache Faktoren mit Einsetzen der Nullstellen und einen doppelten Faktor. Das ist die rechnerische Kernanwendung des Satzes, aber keine Frage fragt sie ab. Beide Einträge zu § 1.6 sind rein theoretisch. Alle Koeffizienten nachgerechnet: \(A=-4,B=5\); \(A=-\tfrac52,B=\tfrac15,D=\tfrac{53}{10}\) (Probe \(A+B+D=3\) = Koeffizient von \(x^2\)); \(3x+2=3(x+1)-1\).
+**Korrektur:** neuer Eintrag in `analysis-1-1-vo-b.json`, am Ende:
+```json
+{
+  "id": "vo-1-6-partialbruch-beispiele",
+  "voSection": "1.6",
+  "type": "proof",
+  "title": "Partialbruchzerlegung an den Beispielen der VO",
+  "source": "satz-1.9",
+  "sourceLabel": "§ 1.6 der VO-Mitschrift",
+  "question": "Zerlege in Partialbrüche: (a) \\(\\dfrac{x+3}{(x-1)(x-2)}\\), (b) \\(\\dfrac{3x^2-7x+5}{(x+1)(x-2)(x+3)}\\), (c) \\(\\dfrac{3x+2}{(x+1)^2}\\).",
+  "hints": [
+    "Alle drei Brüche sind echt. Multipliziere mit dem Nenner und vergleiche Koeffizienten oder setze die Nullstellen des Nenners ein.",
+    "Beim doppelten Faktor schreibe den Zähler als Vielfaches von \\(x+1\\) plus eine Konstante."
+  ],
+  "solution": [
+    "(a) Der Ansatz \\(\\frac{x+3}{(x-1)(x-2)}=\\frac A{x-1}+\\frac B{x-2}\\) gibt \\(x+3=A(x-2)+B(x-1)=(A+B)x-2A-B\\). Aus \\(A+B=1\\) und \\(-2A-B=3\\) folgt \\(A=-4\\), \\(B=5\\).",
+    "(b) Aus \\(3x^2-7x+5=A(x-2)(x+3)+B(x+1)(x+3)+D(x+1)(x-2)\\) folgt durch Einsetzen: \\(x=-1\\) gibt \\(15=-6A\\), also \\(A=-\\tfrac52\\); \\(x=2\\) gibt \\(3=15B\\), also \\(B=\\tfrac15\\); \\(x=-3\\) gibt \\(53=10D\\), also \\(D=\\tfrac{53}{10}\\).",
+    "(c) Wegen \\(3x+2=3(x+1)-1\\) ist \\(\\frac{3x+2}{(x+1)^2}=\\frac3{x+1}-\\frac1{(x+1)^2}\\)."
+  ],
+  "checks": [
+    "Es gibt keinen Polynomanteil, weil alle Brüche echt sind.",
+    "In (b) stimmt die Probe \\(A+B+D=3\\) mit dem Koeffizienten von \\(x^2\\) überein.",
+    "Beim doppelten Pol treten beide Potenzen \\((x+1)^{-1}\\) und \\((x+1)^{-2}\\) auf."
+  ]
+}
+```
+
+### 20. [Hinweis] analysis-1-1-vo-a.json · vo-1-1-archimedisch-rational · source
+**Befund:** Der dritte Teil (der Körper \(\mathbb Q(\xi)\) ist nicht archimedisch) gehört zu Bemerkung 1 mit eigenem Anker [#bem-1]. Der Eintrag zeigt nur auf `def-2`. Inhaltlich ist der Teil korrekt: \(\xi-n\) hat den führenden Koeffizienten \(1>0\).
+**Korrektur:** optional `sourceLabel` ergänzen: `"§ 1.1 der VO-Mitschrift (Definition 2 und Bemerkung 1)"`, oder den \(\xi\)-Teil als eigene Karte mit `source: "bem-1"` abtrennen.
+
+### 21. [Hinweis] analysis-1-1-vo-a.json · vo-1-3-kontinuum-kardinalitaeten · solution[3]
+**Befund:** Der letzte Absatz („Nach der \(n\)-ten Ternärziffer ist der Rest höchstens \(3^{-n}\) …“) stammt aus Bemerkung 4 [#bem-4]. Die Frage fragt danach nicht, deshalb wirkt der Absatz angehängt. Die Rechnung \(\sum_{j>n}2\cdot3^{-j}=3^{-n}\) stimmt. Der zweite Inhalt von Bemerkung 4 fehlt: „Einzelne Intervalle \(J_n\) dürfen über \(1\) hinausragen“.
+**Korrektur:** solution[3] ersetzen durch
+```json
+"Ergänzung (Bemerkung 4): Nach der \\(n\\)-ten Ternärziffer ist der Rest höchstens \\(\\sum_{j>n}2\\cdot3^{-j}=3^{-n}\\). Daher genügen schon die engeren Intervalle \\([T_n,T_n+3^{-n}]\\). Die Intervalle \\(J_n=[T_n,T_n+2\\cdot3^{-n}]\\) dürfen über \\(1\\) hinausragen, der gemeinsame Punkt liegt trotzdem in \\([0,1]\\)."
+```
+
+### 22. [Hinweis] Abdeckung · weitere Lernbeispiele und Aussagen des Skriptums ohne eigene Frage (für die Abdeckungs-Reviewer)
+**Befund:** Mathematisch geprüft und korrekt im Skriptum. In keiner Frage von Kapitel 1 kommen vor:
+- „Brüche vergleichen“ \(\tfrac35>\tfrac47\), Ordnung in \(\mathbb Q\) (\(m/n>0\iff m>0\), \(\mathbb Q\) als angeordneter Körper) [#natürliche-ganze-und-rationale-zahlen]
+- Vorzeichenregel \((-x)y=-xy\) und Umkehr der Ungleichung beim Multiplizieren mit negativen Zahlen [#def-1]
+- \(n|x|>1\) für \(x\ne0\) [#def-3]; \(1/n<\varepsilon\) [#lem-1]; „Bernoulli bei negativem \(x\)“ [#lem-1]
+- Halbierungstabelle für \(\sqrt2\) [#satz-1.3]
+- „Rationale Zahl zwischen 0,32 und 0,34“ [#satz-1.6]; Ziffernverschränkung \(13/24\mapsto1234\); \(|\mathbb N_0|=\aleph_0\) über \(n\mapsto n-1\) [#satz-1.7]
+- „Binärziffern und Schachtelung“ \(x=5/8\) [#bem-4]
+- \(\sqrt{3+4i}=\pm(2+i)\); Cardano an \(y^3+3y-4=0\) [#komplexe-zahlen]
+- schriftliche Polynomdivision \(d=5x^2+42x+279\), \(r=1825x-832\) (nachgerechnet, stimmt); doppelte Nullstelle \(x^3-3x+2=(x-1)^2(x+2)\); Vandermonde-Beispiel \(3+6+1=10\) [#polynome-und-der-binomische-lehrsatz]
+
+**Korrektur:** Die Abdeckungs-Reviewer sollen entscheiden, welche dieser Beispiele eigene Rechenkarten bekommen.

@@ -11,8 +11,8 @@
       "Für die Schranke vergleiche \\(\\binom nk/n^k\\) mit \\(1/k!\\). Für die Monotonie verwende den Quotienten aufeinanderfolgender Glieder."
     ],
     "solution": [
-      "Sei \\(a_n=(1+1/n)^n\\). Der binomische Lehrsatz gibt \\(a_n\\le \\sum_{k=0}^n1/k!\\). Für \\(k\\ge2\\) gilt \\(k!\\ge2^{k-1}\\), also ist die letzte Summe höchstens \\(2+\\sum_{k=2}^n2^{-(k-1)}\\le3\\).",
-      "Es gilt \\(a_{n+1}/a_n=(1-1/(n+1)^2)^{n+1}(n+1)/n\\). Bernoulli liefert als untere Schranke \\((1-1/(n+1))(n+1)/n=1\\).",
+      "Sei \\(a_n=(1+1/n)^n\\). Nach dem binomischen Lehrsatz ist \\(a_n=\\sum_{k=0}^n\\binom nk n^{-k}\\). Wegen \\(\\binom nk=\\frac{n(n-1)\\cdots(n-k+1)}{k!}\\le\\frac{n^k}{k!}\\) folgt \\(a_n\\le\\sum_{k=0}^n1/k!\\). Für \\(k\\ge2\\) gilt \\(k!\\ge2^{k-1}\\), also ist diese Summe höchstens \\(2+\\sum_{k=2}^n2^{-(k-1)}\\le3\\).",
+      "Bringt man beide Glieder auf die Potenz \\(n+1\\), wird \\(\\frac{a_{n+1}}{a_n}=\\Bigl(\\frac{n(n+2)}{(n+1)^2}\\Bigr)^{n+1}\\frac{n+1}n=\\Bigl(1-\\frac1{(n+1)^2}\\Bigr)^{n+1}\\frac{n+1}n\\). Bernoulli mit \\(x=-1/(n+1)^2>-1\\) und Exponent \\(n+1\\) gibt die untere Schranke \\(\\bigl(1-\\frac1{n+1}\\bigr)\\frac{n+1}n=1\\). Also gilt \\(a_{n+1}\\ge a_n\\).",
       "Die positive Folge wächst monoton und ist nach oben beschränkt, also konvergiert sie nach dem Satz über monotone Konvergenz. Ihr Grenzwert wird mit \\(e\\) bezeichnet."
     ],
     "checks": [
@@ -33,11 +33,12 @@
     ],
     "solution": [
       "Für jedes \\(\\varepsilon>0\\) gibt es \\(N\\), sodass für alle \\(m,n\\ge N\\) die Ungleichung \\(|a_m-a_n|<\\varepsilon\\) gilt. Gleichwertig gilt für dieses \\(N\\) und alle \\(n\\ge N,\\ k\\in\\mathbb N_0\\) die Ungleichung \\(|a_{n+k}-a_n|<\\varepsilon\\).",
-      "Um die zweite Form auf ein Paar anzuwenden, nenne den kleineren Index \\(n\\) und schreibe den größeren als \\(n+k\\). Ein von \\(k\\) abhängiges \\(N\\) würde kein gemeinsames Folgenschwanzintervall für sämtliche Paare liefern."
+      "Um die zweite Form auf ein Paar anzuwenden, nenne den kleineren Index \\(n\\) und schreibe den größeren als \\(n+k\\). Darf \\(N\\) von \\(k\\) abhängen, so verlangt die Bedingung nur \\(a_{n+k}-a_n\\to0\\) für jedes feste \\(k\\). Das ist echt schwächer: Für \\(a_n=\\sqrt n\\) gilt \\(\\sqrt{n+k}-\\sqrt n=k/(\\sqrt{n+k}+\\sqrt n)\\to0\\) für jedes feste \\(k\\), aber die Folge ist unbeschränkt, also keine Cauchy-Folge."
     ],
     "checks": [
       "In beiden Formulierungen wird ein gemeinsames \\(N\\) nach \\(\\varepsilon\\) gewählt.",
-      "Der Indexabstand darf beliebig groß sein."
+      "Der Indexabstand darf beliebig groß sein.",
+      "Ein Beispiel wie \\(a_n=\\sqrt n\\) zeigt, dass ein von \\(k\\) abhängiges \\(N\\) nicht genügt."
     ]
   },
   {
@@ -49,7 +50,8 @@
     "sourceLabel": "§ 2.8 der VO-Mitschrift",
     "question": "Beweise, dass eine reelle oder komplexe Folge genau dann konvergiert, wenn sie eine Cauchy-Folge ist. Wie verwendest du in der Rückrichtung eine konvergente Teilfolge?",
     "hints": [
-      "In der Rückrichtung erst Beschränktheit sichern, dann Bolzano–Weierstraß anwenden und einen geeigneten Teilfolgenindex festhalten."
+      "In der Rückrichtung erst Beschränktheit sichern, dann Bolzano–Weierstraß anwenden.",
+      "Ist \\(a_{n_k}\\to a\\), vergleiche ein spätes \\(a_n\\) zuerst mit einem festen Teilfolgenglied \\(a_{n_k}\\) mit \\(n_k\\ge N\\) und dieses dann mit \\(a\\)."
     ],
     "solution": [
       "Aus \\(a_n\\to a\\) folgt die Cauchy-Bedingung durch \\(|a_m-a_n|\\le|a_m-a|+|a_n-a|\\) mit beiden Termen kleiner als \\(\\varepsilon/2\\).",
@@ -65,17 +67,17 @@
     "id": "vo-2-8-rekursion-cauchy",
     "voSection": "2.8",
     "type": "proof",
-    "title": "Konvergenz einer alternierenden Rekursion mit Cauchy",
+    "title": "Konvergenz einer Kettenbruch-Rekursion mit Cauchy",
     "source": "eulersche-zahl-und-cauchy-kriterium",
     "sourceLabel": "§ 2.8 der VO-Mitschrift",
-    "question": "Zeige mit der Cauchy-Abschätzung der VO, dass \\(a_0=0,\\ a_{n+1}=1/(1+a_n)\\) konvergiert, und bestimme den Grenzwert.",
+    "question": "Zeige mit dem Cauchy-Kriterium, dass \\(a_0=0,\\ a_{n+1}=1/(1+a_n)\\) konvergiert, und bestimme den Grenzwert. Schätze dazu \\(|a_{n+k}-a_n|\\) unabhängig von \\(k\\) ab.",
     "hints": [
       "Ab \\(a_1\\) liegen die Glieder in \\([1/2,1]\\). Vergleiche \\(a_{n+k}\\) und \\(a_n\\) über die Rekursion."
     ],
     "solution": [
       "\\(a_1=1\\), und \\(1/2\\le a_n\\le1\\) wird durch \\(a\\mapsto1/(1+a)\\) erhalten. Für \\(n\\ge2\\) sind die beiden Nennerfaktoren \\(1+a_{n+k-1}\\) und \\(1+a_{n-1}\\) mindestens \\(3/2\\), also",
       "\\[|a_{n+k}-a_n|\\le (4/9)|a_{n+k-1}-a_{n-1}|.\\]",
-      "Wiederholen ergibt \\(|a_{n+k}-a_n|\\le (4/9)^{n-1}/2\\) für jedes \\(k\\ge0\\). Die Schranke geht unabhängig von \\(k\\) gegen Null. Nach dem Cauchy-Kriterium existiert der Grenzwert \\(a\\in[1/2,1]\\). Er erfüllt \\(a=1/(1+a)\\), also \\(a=(\\sqrt5-1)/2\\)."
+      "Nach \\(n-1\\) Anwendungen gilt \\(|a_{n+k}-a_n|\\le(4/9)^{n-1}|a_{k+1}-a_1|\\le\\frac12(4/9)^{n-1}\\), denn \\(a_1=1\\) und \\(a_{k+1}\\in[1/2,1]\\). Das gilt für jedes \\(k\\ge0\\). Die Schranke geht unabhängig von \\(k\\) gegen null. Für \\(n=6\\) ist sie etwa \\(512/59049<0{,}01\\), also liegen alle \\(a_m\\) mit \\(m\\ge6\\) näher als \\(0{,}01\\) an \\(a_6\\). Nach dem Cauchy-Kriterium existiert der Grenzwert \\(a\\in[1/2,1]\\). Er erfüllt \\(a=1/(1+a)\\), also \\(a=(\\sqrt5-1)/2\\)."
     ],
     "checks": [
       "Das Intervall bleibt erhalten und liefert den Faktor \\(4/9\\).",
@@ -91,14 +93,16 @@
     "sourceLabel": "§ 2.9 der VO-Mitschrift",
     "question": "Begründe für beschränkte reelle Folgen die Formel \\(\\limsup a_n=\\inf_N\\sup_{n\\ge N}a_n\\). Wie bekommt man die entsprechende Formel für \\(\\liminf\\)?",
     "hints": [
-      "Die Restsuprema sind obere Schranken der jeweiligen Schwänze. Ihre kleinste Annäherungsgrenze kontrolliert die Überschreitungen."
+      "Die Restsuprema \\(\\sup_{n\\ge N}a_n\\) fallen in \\(N\\) und sind nach unten beschränkt. Ihr Infimum \\(s\\) existiert.",
+      "Nutze zweimal die Definition von Infimum bzw. Supremum: einmal für ein Restsupremum unter \\(s+\\varepsilon\\), einmal dafür, dass jedes Restsupremum mindestens \\(s\\) ist."
     ],
     "solution": [
       "Setze \\(s=\\inf_N\\sup_{n\\ge N}a_n\\). Zu \\(\\varepsilon>0\\) liegt ein Restsupremum unter \\(s+\\varepsilon\\). Also liegen nur endlich viele Glieder oberhalb \\(s+\\varepsilon\\). Zugleich ist jedes Restsupremum mindestens \\(s\\), daher enthält jeder Folgenschwanz ein Glied größer als \\(s-\\varepsilon\\).",
-      "Diese zwei Schwellen charakterisieren \\(s=\\limsup a_n\\). Insbesondere liegt zu jeder Kugel um \\(s\\) unendlich viel in ihr, indem man zuerst beide Bedingungen mit einer halbierten Toleranz verwendet. Auf \\((-a_n)\\) angewandt und negiert erhält man \\(\\liminf a_n=\\sup_N\\inf_{n\\ge N}a_n\\)."
+      "Mit Toleranz \\(\\varepsilon/2\\) liegen nach Abzug der endlich vielen Glieder oberhalb \\(s+\\varepsilon/2\\) in jedem Schwanz noch Glieder in \\(B_\\varepsilon(s)\\), also Glieder zu unendlich vielen Indizes. Somit ist \\(s\\) ein Häufungspunkt. Für \\(b>s\\) setze \\(\\varepsilon=(b-s)/2\\). Oberhalb \\(s+\\varepsilon\\) liegen nur endlich viele Glieder, also enthält \\(B_\\varepsilon(b)\\) nur endlich viele, und \\(b\\) ist kein Häufungspunkt. Daher ist \\(s=\\max H=\\limsup a_n\\). Auf \\((-a_n)\\) angewandt und negiert erhält man \\(\\liminf a_n=\\sup_N\\inf_{n\\ge N}a_n\\)."
     ],
     "checks": [
-      "Die zwei Schwellen folgen durch zwei verschiedene Anwendungen der Definition des Supremums.",
+      "Die zwei Schwellen folgen aus der Infimumsdefinition (ein Restsupremum unter \\(s+\\varepsilon\\)) und der Supremumsdefinition (jeder Schwanz hat ein Glied über \\(s-\\varepsilon\\)).",
+      "Es wird gezeigt, dass \\(s\\) ein Häufungspunkt ist und kein \\(b>s\\) einer ist.",
       "Vorzeichenwechsel vertauscht Infimum und Supremum."
     ]
   },
@@ -116,11 +120,12 @@
     "solution": [
       "Sind \\(I_n=[a_n,b_n]\\) geschachtelt mit beliebig kleinen Längen, so liegen \\(a_m,a_n,b_m,b_n\\) für \\(m,n\\ge N\\) alle in \\(I_N\\). Daher sind beide Endpunktfolgen Cauchy-Folgen. Seien \\(a,b\\) ihre Grenzwerte.",
       "Für festes \\(n\\) liegt \\(a_m\\le b_m\\) für \\(m\\ge n\\) in \\(I_n\\). Grenzübergang gibt \\(a_n\\le a\\le b\\le b_n\\). Da die Längen beliebig klein sind, ist \\(a=b\\). Dieser Punkt liegt in allen Intervallen und ist eindeutig.",
-      "(V) liefert die Supremumseigenschaft durch Halbierung. Aus ihr gewinnt man über Restsuprema einen Häufungspunkt für jede beschränkte Folge. Bolzano–Weierstraß und die Beschränktheit von Cauchy-Folgen geben das Cauchy-Kriterium. Der Endpunktbeweis schließt den Kreis."
+      "Das Vollständigkeitsaxiom (V) liefert die Supremumseigenschaft durch Halbierung. Aus ihr gewinnt man über Restsuprema einen Häufungspunkt für jede beschränkte Folge. Bolzano–Weierstraß und die Beschränktheit von Cauchy-Folgen geben das Cauchy-Kriterium. Der Endpunktbeweis schließt den Kreis."
     ],
     "checks": [
       "Die Schachtelung macht die beiden Endpunktfolgen zu Cauchy-Folgen.",
-      "Der Beweis zeigt Existenz und Eindeutigkeit des gemeinsamen Punktes."
+      "Der Beweis zeigt Existenz und Eindeutigkeit des gemeinsamen Punktes.",
+      "Die Schlusskette (V) \\(\\Rightarrow\\) Supremumseigenschaft \\(\\Rightarrow\\) Häufungspunkt beschränkter Folgen \\(\\Rightarrow\\) Cauchy-Kriterium \\(\\Rightarrow\\) (V) wird in der richtigen Reihenfolge genannt."
     ]
   },
   {

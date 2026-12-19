@@ -110,6 +110,13 @@ async function compareAndRate(page, rating) {
   await page.locator('.attempt-result').waitFor();
 }
 
+// In derselben Sitzung steht nach einem Versuch „Erneut versuchen“ bereit; nach einem
+// Neuladen beginnt die Frage direkt mit einem neuen Versuch.
+async function retry(page) {
+  const again = btn(page, 'Erneut versuchen');
+  if (await again.count()) await again.first().click();
+}
+
 async function ratingOptions(page) {
   return page.locator('.rating-actions button').allInnerTexts();
 }
@@ -163,8 +170,9 @@ test('Einstufung bleibt nach Neuladen erhalten (alle drei Stufen)', async ({ pag
   assert.equal(await badgeFor('Von Lipschitz-Stetigkeit zu Stetigkeit'), 'Üben');
   assert.equal(await badgeFor('Ein δ für welche Punkte?'), 'Offen');
   assert.match(await panelText(page), /3 von \d+ VO- und Altfragen bearbeitet/);
+  // Neue Sitzung: Frage zeigt die gespeicherte Einstufung, ein neuer Versuch ist möglich.
   await open(page, '#lernen/4.1/continuity-definition');
-  assert.match(await panelText(page), /Diese Frage hast du schon bearbeitet/);
+  assert.equal(await page.locator('.question-meta .mastery').innerText(), 'Im Aufbau');
 });
 
 test('Fälligkeit 1 bzw. 3 Kalendertage, Monats-, Jahres- und Schaltjahrwechsel', async ({ page }) => {
@@ -219,7 +227,7 @@ test('Fällige Einträge: Abnahmeablauf 1 (Mo Hilfe → Di fällig → Fr erneut
   // Neuer Versuch vor Fälligkeit setzt die Fälligkeit neu.
   await setDay(page, at('2026-12-16'));
   await open(page, '#lernen/4.1/sequence-forward');
-  await btn(page, 'Erneut versuchen').click();
+  await retry(page);
   await compareAndRate(page, 'Wiederholen');
   assert.equal((await stored(page)).records['sequence-forward'].due, '2026-12-17');
 });
@@ -245,7 +253,8 @@ test('Weiterlernen und zuletzt geöffnete Frage pro Kapitel/Abschnitt nach Neula
   await open(page, '#lernen/4.2');
   const first42 = await link(page, 'Lernen starten').getAttribute('href');
   await page.locator('.item-row').nth(2).click();
-  await ready(page);
+  await page.waitForFunction(() => location.hash.split('/').length === 3);
+  await page.locator('.question-meta').waitFor();
   const opened42 = page.url().split('#')[1];
   assert.notEqual('#' + opened42, first42);
   await open(page, '');
@@ -349,6 +358,7 @@ test('Gleicher Tag: „Erneut versuchen“ nach gesehener Lösung hebt nicht auf
   for (let i = 0; i < 2; i += 1) {
     await btn(page, 'Erneut versuchen').click();
     await answerQuiz(page, quiz.correct);
+    assert.match(await panelText(page), /Heute zählt dein erster Versuch/);
   }
   const saved = (await stored(page)).records['delta-order-quiz'];
   assert.notEqual(masteryOf(saved), 'secure', 'zwei Wiederholungen derselben Sitzung dürfen nicht „Sicher“ ergeben');
@@ -356,11 +366,11 @@ test('Gleicher Tag: „Erneut versuchen“ nach gesehener Lösung hebt nicht auf
   // An einem neuen Tag zählen selbstständige Erfolge in Folge wie vorgesehen.
   await setDay(page, at('2026-12-15'));
   await open(page, '#lernen/4.1/delta-order-quiz');
-  await btn(page, 'Erneut versuchen').click().catch(() => {});
-  if (await page.locator('.choice-form').count()) await answerQuiz(page, quiz.correct);
+  await retry(page);
+  await answerQuiz(page, quiz.correct);
   await setDay(page, at('2026-12-18'));
   await open(page, '#lernen/4.1/delta-order-quiz');
-  if (await btn(page, 'Erneut versuchen').count()) await btn(page, 'Erneut versuchen').click();
+  await retry(page);
   await answerQuiz(page, quiz.correct);
   assert.equal(masteryOf((await stored(page)).records['delta-order-quiz']), 'secure');
 });
@@ -383,7 +393,7 @@ test('Status Offen/Üben/Im Aufbau/Sicher über mehrere Tage', async ({ page }) 
   for (const [day, rating] of steps) {
     await setDay(page, at(day));
     await open(page, '#lernen/4.1/composition-statement');
-    await btn(page, 'Erneut versuchen').click();
+    await retry(page);
     await compareAndRate(page, rating);
     levels.push(await badge());
   }
@@ -426,7 +436,7 @@ test('Zusatzrunde „Fehler noch einmal üben“ ändert die reguläre Fälligke
     await answerQuiz(page, i === 0 ? item.correct : (item.correct + 1) % item.options.length);
     await btn(page, i === 0 ? 'Nächste Frage' : 'Runde abschließen').click();
   }
-  assert.equal(await heading(page), 'Runde abschließen' === '' ? '' : 'Runde abgeschlossen');
+  assert.equal(await heading(page), 'Runde abgeschlossen');
   assert.equal(await btn(page, 'Fehler noch einmal üben').count(), 0, 'Zusatzrunde endet ohne weitere Zusatzrunde');
   const after = (await stored(page)).records;
   assert.deepEqual(after['sequence-negation-quiz'], before['sequence-negation-quiz']);
@@ -469,7 +479,7 @@ test('Beschädigter Lernstand: kein Absturz, Hinweis erscheint, neue Versuche we
     await page.evaluate(([key, value]) => localStorage.setItem(key, value), [KEY, raw]);
     await reload(page);
     assert.equal(await page.locator('#storage-status').isVisible(), true, 'Hinweis bei ' + raw);
-    assert.match(await page.locator('#storage-status').innerText(), /Lernstand/);
+    assert.match(await page.locator('#storage-status').innerText(), /nicht lesbar.*wieder gespeichert/);
     assert.match(await heading(page), /§ 4\.1/);
   }
   await open(page, '#lernen/4.1/continuity-definition');
@@ -498,7 +508,7 @@ test('Blockierter Speicher (SecurityError): kein Absturz, Hinweis, Bedienung in 
   const page = await context.newPage();
   await open(page, '#lernen/4.1/continuity-definition');
   assert.equal(await page.locator('#storage-status').isVisible(), true);
-  assert.match(await page.locator('#storage-status').innerText(), /nicht|Sitzung/);
+  assert.match(await page.locator('#storage-status').innerText(), /bis zum Verlassen der Seite/);
   await compareAndRate(page, 'Selbstständig');
   await go(page, '#lernen/4.1');
   assert.equal(await page.locator('.item-row', { hasText: 'Die ε-δ-Definition' }).locator('.mastery').innerText(), 'Im Aufbau');

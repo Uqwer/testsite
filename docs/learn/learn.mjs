@@ -1,4 +1,4 @@
-import { STORAGE_KEY, LEARNING_FORMATS, RATINGS, readProgress, recordAttempt, masteryLevel, dueItems, nextItem, itemsForFormat, allowedRatings } from './study-state.mjs?v=fragenansicht-2';
+import { STORAGE_KEY, LEARNING_FORMATS, RATINGS, readProgress, recordAttempt, masteryLevel, dueItems, nextItem, itemsForFormat, allowedRatings } from './study-state.mjs?v=lernstand-1';
 
 const $ = id => document.getElementById(id);
 const typeNames = { card: 'Karte', quiz: 'Quiz', proof: 'Beweis' };
@@ -102,15 +102,32 @@ themeButton.addEventListener('click', () => {
 syncTheme();
 
 function restoreProgress() {
+  const empty = () => readProgress({ getItem: () => null }, allItems);
   try {
     storage = window.localStorage;
-    progress = readProgress(storage, allItems);
   } catch {
     storage = null;
-    progress = readProgress({ getItem: () => null }, allItems);
-    showStorageNotice('Der gespeicherte Lernstand konnte nicht geladen werden. Neue Versuche sind in dieser Sitzung verfügbar.');
+    progress = empty();
+    showStorageNotice('Der Browser erlaubt hier keinen Speicher. Dein Fortschritt bleibt nur bis zum Verlassen der Seite erhalten.');
+    return;
+  }
+  try {
+    progress = readProgress(storage, allItems);
+  } catch {
+    progress = empty();
+    try {
+      // Keep the unreadable value for recovery and continue with a fresh, saved state.
+      storage.setItem(STORAGE_KEY + '-defekt', storage.getItem(STORAGE_KEY));
+      storage.removeItem(STORAGE_KEY);
+      showStorageNotice('Der gespeicherte Lernstand war nicht lesbar. Du beginnst mit einem leeren Lernstand, neue Versuche werden wieder gespeichert.');
+    } catch {
+      storage = null;
+      showStorageNotice('Der gespeicherte Lernstand konnte nicht geladen werden. Dein Fortschritt bleibt nur bis zum Verlassen der Seite erhalten.');
+    }
   }
 }
+
+let saveFailed = false;
 
 function showStorageNotice(text) {
   $('storage-status').textContent = text;
@@ -148,8 +165,10 @@ function saveProgress(changes) {
     storage.setItem(STORAGE_KEY, JSON.stringify(saved));
     pendingProgress.length = 0;
     useSharedProgress(saved);
-    $('storage-status').hidden = true;
+    if (saveFailed) $('storage-status').hidden = true;
+    saveFailed = false;
   } catch {
+    saveFailed = true;
     showStorageNotice('Dein Fortschritt bleibt für diese Sitzung verfügbar. Der Browser speichert ihn nicht über das Verlassen der Seite hinaus.');
   }
 }
@@ -625,14 +644,17 @@ function finish(rating, feedback = null) {
   const { item } = active;
   const previousLevel = masteryLevel(progress.records[item.id]);
   const extra = round?.kind === 'extra';
+  let kept = false;
   if (!extra) {
+    const before = JSON.stringify(progress.records[item.id] ?? null);
     saveProgress({ record: { id: item.id, rating, now: new Date() } });
+    kept = before !== 'null' && JSON.stringify(progress.records[item.id]) === before;
     if (round) {
       practiceAttempts.delete(item.id);
       if (rating === 'repeat') round.errors.push(item.id);
     }
   }
-  active.result = { rating, feedback };
+  active.result = { rating, feedback, kept };
   active.showAnswer = true;
   if (round) saveRound();
   else saveLearningResult();
@@ -856,6 +878,10 @@ function renderResult(item, result) {
   if (!item.reserved && round?.kind !== 'extra' && result.rating === 'independent' &&
       masteryLevel(progress.records[item.id]) === 'building') {
     feedback.append(node('p', 'muted', 'Ein weiterer selbstständiger Erfolg in Folge ergibt „Sicher“.'));
+  }
+  if (result.kept) {
+    feedback.append(node('p', 'muted', 'Heute zählt dein erster Versuch. Die Einstufung bleibt „' +
+      RATINGS[progress.records[item.id].rating] + '“.'));
   }
   if (due) feedback.append(node('p', 'muted', 'Nächste fällige Wiederholung am ' + formatDueDate(due)));
   panel.append(feedback);
