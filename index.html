@@ -11,7 +11,7 @@
 <meta property="og:title" content="math.grazer.net – Mathematik">
 <meta property="og:description" content="Skripten zum Lesen im Browser, als PDF und LaTeX-Quellen – zuerst Analysis 1 – interaktive Modelle wie die Dandelin&#x27;schen Kugeln in 3D und Videos zu den Übungsaufgaben.">
 <meta property="og:url" content="https://math.grazer.net/">
-<meta property="og:image" content="https://math.grazer.net/og/home.jpg">
+<meta property="og:image" content="https://media.grazer.net/og/home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,7 +37,7 @@ a{color:var(--link)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>.theme-btn{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;border-radius:9px;border:1px solid var(--line);background:var(--btn);color:var(--ink);cursor:pointer;padding:0}.theme-btn:hover{border-color:var(--mute)}.theme-btn:focus-visible{outline:2px solid var(--focus,#F7D96F);outline-offset:2px}.theme-btn .i-moon{display:none}:root[data-theme=light] .theme-btn .i-moon{display:block}:root[data-theme=light] .theme-btn .i-sun{display:none}</style>
-<link rel="stylesheet" href="/assets/sitenav.css">
+<link rel="stylesheet" href="https://media.grazer.net/assets/sitenav.css">
 </head>
 <body>
 
@@ -183,8 +183,8 @@ a{color:var(--link)}
       <div class="acts">
         <a class="btn pri" href="analysis-1/">Skriptum ansehen</a>
         <a class="btn" href="analysis-1/#suche">Definitionen und Sätze suchen</a>
-        <a class="btn" href="downloads/Analysis1-Skriptum.pdf" download>PDF herunterladen <small>1,0 MB</small></a>
-        <a class="btn" href="downloads/Analysis1-LaTeX.zip" download>LaTeX-Quellen (ZIP) <small>98 KB</small></a>
+        <a class="btn" href="https://media.grazer.net/downloads/Analysis1-Skriptum.pdf?download=1" download>PDF herunterladen <small>1,0 MB</small></a>
+        <a class="btn" href="https://media.grazer.net/downloads/Analysis1-LaTeX.zip?download=1" download>LaTeX-Quellen (ZIP) <small>98 KB</small></a>
       </div>
       <ul class="chap" id="chap"></ul>
     </article>
@@ -234,7 +234,7 @@ a{color:var(--link)}
   <div class="mgrid">
     <article class="card vid">
       <h3 class="cm">Analysis 1</h3>
-      <a class="th" href="videos/analysis-1/" aria-label="Playlist Analysis 1 öffnen"><img src="videos/analysis-1/ue-08/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="stack"><b>1</b>Video</span></a>
+      <a class="th" href="videos/analysis-1/" aria-label="Playlist Analysis 1 öffnen"><img src="https://media.grazer.net/videos/analysis-1/ue-08/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="stack"><b>1</b>Video</span></a>
       <p>Playlist zu den Übungsblättern · WiSe 2026</p>
       <ul class="vl"><li><a href="videos/analysis-1/ue-08/">UE-Blatt 08 · Aufgaben 1–5<span class="t">13:17</span></a></li></ul>
       <div><a class="btn pri" href="videos/analysis-1/">Playlist öffnen →</a></div>
@@ -380,6 +380,6 @@ else{
 }
 </script>
 <script>{const d=document.documentElement,DEF='dark',M={"light": "#f7f7f4", "dark": "#000000"};const cur=()=>d.getAttribute('data-theme')||DEF;const sync=()=>{const c=cur(),lab=c==='dark'?'Zu hellem Design wechseln':'Zu dunklem Design wechseln';document.querySelectorAll('.theme-btn').forEach(b=>{b.setAttribute('aria-label',lab);b.title=lab;b.setAttribute('aria-pressed',c==='dark');});const m=document.querySelector('meta[name=theme-color]');if(m)m.content=M[c];};document.querySelectorAll('.theme-btn').forEach(b=>b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';try{localStorage.setItem('mgn-theme',n);}catch(e){}d.setAttribute('data-theme',n);}));new MutationObserver(()=>{sync();dispatchEvent(new CustomEvent('themechange',{detail:cur()}));}).observe(d,{attributes:true,attributeFilter:['data-theme']});sync();}</script>
-<script src="/assets/sitenav.js" defer></script>
+<script src="https://media.grazer.net/assets/sitenav.js" defer></script>
 </body>
 </html>
