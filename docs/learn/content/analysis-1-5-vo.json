@@ -84,7 +84,7 @@
     "voSection": "5.1",
     "type": "proof",
     "title": "Cauchy-Kriterium für Funktionsgrenzwerte beweisen",
-    "source": "beweis-satz-3.11",
+    "source": "satz-3.11",
     "sourceLabel": "§ 5.1 der VO-Mitschrift",
     "question": "Sei \\(x_0\\) ein Häufungspunkt von \\(U\\) und \\(f:U\\to\\mathbb R\\) oder \\(f:U\\to\\mathbb C\\) stetig. Welche Bedingung an den Abstand \\(|f(x)-f(y)|\\) für zwei beliebige Punkte \\(x,y\\in U\\) nahe \\(x_0\\) ist gleichwertig dazu, dass \\(\\lim_{x\\to x_0}f(x)\\) existiert? Beweise beide Richtungen und erkläre, wo du die Vollständigkeit des Zielraums brauchst.",
     "hints": [
@@ -314,7 +314,7 @@
     "voSection": "5.3",
     "type": "proof",
     "title": "Existenzteil der Exponentialcharakterisierung",
-    "source": "beweis-satz-3.12",
+    "source": "satz-3.12",
     "sourceLabel": "§ 5.3 der VO-Mitschrift",
     "question": "Sei \\(C\\in\\mathbb C\\) und \\(f(z)=\\sum_{n=0}^{\\infty}(Cz)^n/n!\\). Zeige \\(f(s+t)=f(s)f(t)\\) und \\(\\lim_{s\\to0}(f(s)-1)/s=C\\). Wo brauchst du das Cauchy-Produkt und den binomischen Lehrsatz?",
     "hints": [
@@ -336,7 +336,7 @@
     "voSection": "5.3",
     "type": "proof",
     "title": "Eindeutigkeit ohne unzulässigen Summengrenzübergang",
-    "source": "beweis-satz-3.12",
+    "source": "satz-3.12",
     "sourceLabel": "§ 5.3 der VO-Mitschrift",
     "question": "Sei \\(f:\\mathbb C\\to\\mathbb C\\) mit \\(f(s+t)=f(s)f(t)\\) und \\(\\lim_{s\\to0}(f(s)-1)/s=C\\). Beweise, dass \\(f(z)=\\sum_{k\\ge0}(Cz)^k/k!\\) gelten muss. Wie kontrollierst du beim binomischen Entwickeln von \\(f(z/n)^n\\) die wachsende Zahl von Summanden?",
     "hints": [

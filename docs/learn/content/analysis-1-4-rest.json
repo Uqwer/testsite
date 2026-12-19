@@ -23,7 +23,7 @@
     "voSection": "4.2",
     "type": "proof",
     "title": "Stetigkeit des Grenzwerts",
-    "source": "beweis-satz-3.3",
+    "source": "satz-3.3",
     "sourceLabel": "§ 4.2 · VO-Beweis zu Satz 3.3",
     "question": "Formuliere und beweise: Der gleichmäßige Grenzwert von in \\(x_{0}\\) stetigen Funktionen ist in \\(x_{0}\\) stetig.",
     "hints": [
@@ -46,7 +46,7 @@
     "voSection": "4.2",
     "type": "proof",
     "title": "Weierstraßscher Majorantentest",
-    "source": "beweis-satz-3.4",
+    "source": "satz-3.4",
     "sourceLabel": "§ 4.2 · VO-Beweis zu Satz 3.4",
     "question": "Seien \\(f_n:U\\to\\mathbb R\\) oder \\(\\mathbb C\\) und \\(|f_n(x)|\\le a_n\\) für alle \\(x\\in U\\), wobei \\(\\sum a_n\\) konvergiert. Beweise, dass die Funktionenreihe \\(\\sum f_n\\) gleichmäßig auf \\(U\\) konvergiert.",
     "hints": [
@@ -86,7 +86,7 @@
     "voSection": "4.3",
     "type": "proof",
     "title": "Nullstellensatz",
-    "source": "beweis-satz-3.5",
+    "source": "satz-3.5",
     "sourceLabel": "§ 4.3 · VO-Beweis zu Satz 3.5",
     "question": "Sei \\(f:[a,b]\\to\\mathbb R\\) stetig mit \\(f(a)<0<f(b)\\). Beweise durch Halbieren des Intervalls, dass \\(f\\) mindestens eine Nullstelle in \\((a,b)\\) hat.",
     "hints": [
@@ -107,7 +107,7 @@
     "voSection": "4.3",
     "type": "proof",
     "title": "Zwischenwertsatz",
-    "source": "beweis-satz-3.6",
+    "source": "satz-3.6",
     "sourceLabel": "§ 4.3 · VO-Beweis zu Satz 3.6",
     "question": "Sei \\(f:[a,b]\\to\\mathbb R\\) stetig. Zeige mithilfe des Nullstellensatzes, dass \\(f\\) jeden Wert zwischen \\(f(a)\\) und \\(f(b)\\) annimmt.",
     "solution": [
@@ -128,7 +128,7 @@
     "voSection": "4.4",
     "type": "proof",
     "title": "Beschränktheit auf Kompakta",
-    "source": "beweis-satz-3.7",
+    "source": "satz-3.7",
     "sourceLabel": "§ 4.4 · VO-Beweis zu Satz 3.7",
     "question": "Beweise, dass eine stetige Funktion auf einer kompakten Menge beschränkt ist.",
     "solution": [
@@ -148,7 +148,7 @@
     "voSection": "4.4",
     "type": "proof",
     "title": "Minimum und Maximum",
-    "source": "beweis-satz-3.8",
+    "source": "satz-3.8",
     "sourceLabel": "§ 4.4 · VO-Beweis zu Satz 3.8",
     "question": "Beweise, dass eine reellwertige stetige Funktion auf einer nichtleeren kompakten Menge ihr Minimum und Maximum annimmt.",
     "solution": [
@@ -187,7 +187,7 @@
     "voSection": "4.4",
     "type": "proof",
     "title": "Gleichmäßige Stetigkeit auf Kompakta",
-    "source": "beweis-satz-3.9",
+    "source": "satz-3.9",
     "sourceLabel": "§ 4.4 · VO-Beweis zu Satz 3.9",
     "question": "Beweise mit der Negation der Definition, dass eine stetige Funktion auf einer kompakten Menge gleichmäßig stetig ist.",
     "solution": [

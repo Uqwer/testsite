@@ -86,7 +86,7 @@
     "voSection": "4.4",
     "type": "proof",
     "title": "Den entscheidenden Doppelfolgen-Schritt rekonstruieren",
-    "source": "beweis-satz-3.9",
+    "source": "satz-3.9",
     "sourceLabel": "§ 4.4 der VO-Mitschrift",
     "question": "Im Beweis der gleichmäßigen Stetigkeit auf kompakten Mengen startet man mit der Annahme, dass die Funktion nicht gleichmäßig stetig ist. Welche beiden Folgen liefert diese Negation, und warum genügt dieselbe Teilfolge von Indizes?",
     "hints": [

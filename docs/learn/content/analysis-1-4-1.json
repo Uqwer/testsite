@@ -183,7 +183,7 @@
       "goal": "L3",
       "type": "proof",
       "title": "Hinrichtung mit Hinweisen",
-      "source": "beweis-satz-3.1",
+      "source": "satz-3.1",
       "sourceLabel": "VO-Beweis zu Satz 3.1",
       "question": "Sei f stetig in \\(x_{0}\\) und \\((x_{n})\\) eine Folge in U mit \\(x_{n} \\to x_{0}\\). Beweise \\(f(x_{n}) \\to f(x_{0})\\). Begründe, warum du zuerst \\(\\delta\\) und erst danach N wählst.",
       "hints": [
@@ -207,7 +207,7 @@
       "goal": "L3",
       "type": "quiz",
       "title": "Stetigkeit richtig verneinen",
-      "source": "beweis-satz-3.1",
+      "source": "satz-3.1",
       "sourceLabel": "Rückrichtung im VO-Beweis",
       "question": "Sei \\(f:U\\to\\mathbb R\\) in \\(x_0\\in U\\) unstetig. Welche Aussage über \\(\\varepsilon\\), \\(\\delta\\) und Gegenpunkte \\(x\\in U\\) folgt aus der Negation der Stetigkeit?",
       "solution": [
@@ -238,7 +238,7 @@
       "goal": "L3",
       "type": "proof",
       "title": "Den Schritt zur Gegenfolge ergänzen",
-      "source": "beweis-satz-3.1",
+      "source": "satz-3.1",
       "sourceLabel": "Rückrichtung im VO-Beweis",
       "question": "Sei \\(f:U\\to\\mathbb R\\) und \\(x_0\\in U\\). Angenommen, für jede Folge \\(x_n\\in U\\) mit \\(x_n\\to x_0\\) gilt \\(f(x_n)\\to f(x_0)\\). Beweise die Stetigkeit von \\(f\\) an \\(x_0\\), indem du aus Unstetigkeit eine Gegenfolge konstruierst.",
       "hints": [
@@ -283,7 +283,7 @@
       "goal": "L3",
       "type": "proof",
       "title": "Beweis des Folgenkriteriums für Stetigkeit",
-      "source": "beweis-satz-3.1",
+      "source": "satz-3.1",
       "sourceLabel": "Vollständiger VO-Beweis zu Satz 3.1",
       "question": "Formuliere und beweise beide Richtungen des Folgenkriteriums für die Stetigkeit einer Funktion \\(f:U\\to\\mathbb R\\) an einem Punkt \\(x_0\\in U\\).",
       "hints": [
@@ -358,7 +358,7 @@
       "goal": "L5",
       "type": "proof",
       "title": "Stetigkeit der Verkettung über Folgen beweisen",
-      "source": "beweis-satz-3.2",
+      "source": "satz-3.2",
       "sourceLabel": "VO-Beweis zu Satz 3.2",
       "question": "Seien \\(f:U\\to\\mathbb R\\) und \\(g:V\\to\\mathbb R\\) mit \\(f(U)\\subseteq V\\). \\(f\\) ist an \\(x_0\\in U\\) stetig, \\(g\\) an \\(f(x_0)\\). Beweise mit dem Folgenkriterium, dass \\(g\\circ f\\) an \\(x_0\\) stetig ist. Wofür brauchst du die Inklusion?",
       "hints": [
