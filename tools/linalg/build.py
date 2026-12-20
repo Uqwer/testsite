@@ -399,7 +399,7 @@ hero = f'''<article class="doc">
     <span style="border-color:var(--lb-c);background:var(--lb-b)">Beispiele</span>
   </div>
   <details class="vz"><summary>Vorlesungsverzeichnis</summary><ol class="vzl">{''.join(vorlesungen)}</ol>
-  <p class="note">Für die 13. Vorlesung ist nur ein Name überliefert. Die Nummerierung der Mitschrift springt von 4.25 zu 4.37 und von 4.38 zu 4.41.</p></details>
+  <p class="note">Die 13. Vorlesung (Lemma 4.26 bis Korollar 4.36) stammt aus einer zweiten Mitschrift. Die Nummer 4.39 kommt in den Mitschriften nicht vor.</p></details>
 </header>
 '''
 extra_css = '''<style>
