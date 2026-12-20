@@ -4,7 +4,7 @@
     "voSection": "6.5",
     "type": "proof",
     "title": "Eulersche Formel und trigonometrischer Pythagoras",
-    "source": "bem-33",
+    "source": "winkelfunktionen",
     "sourceLabel": "§ 6.5 der VO-Mitschrift",
     "question": "Leite die Eulersche Formel aus der Exponentialreihe her und zeige daraus \\(\\cos^2x+\\sin^2x=1\\).",
     "hints": [
@@ -13,7 +13,7 @@
     "solution": [
       "Da die Exponentialreihe absolut konvergiert, darf man sie nach geradem und ungeradem Index aufteilen. Mit \\(i^{2n}=(-1)^n\\) und \\(i^{2n+1}=i(-1)^n\\) ergibt sich",
       "\\[e^{ix}=\\sum_{n=0}^\\infty(-1)^n\\frac{x^{2n}}{(2n)!}+i\\sum_{n=0}^\\infty(-1)^n\\frac{x^{2n+1}}{(2n+1)!}=\\cos x+i\\sin x.\\]",
-      "In der ersten Reihe kommen nur gerade, in der zweiten nur ungerade Potenzen vor. Deshalb gilt \\(1=e^{ix}e^{-ix}=(\\cos x+i\\sin x)(\\cos x-i\\sin x)=\\cos^2x+\\sin^2x\\). Insbesondere liegt jeder der beiden reellen Funktionswerte in \\([-1,1]\\)."
+      "In der ersten Reihe kommen nur gerade, in der zweiten nur ungerade Potenzen vor. Daher ist \\(\\cos(-x)=\\cos x\\), \\(\\sin(-x)=-\\sin x\\) und \\(e^{-ix}=\\cos x-i\\sin x\\). Mit der Funktionalgleichung folgt \\(1=e^0=e^{ix}e^{-ix}=(\\cos x+i\\sin x)(\\cos x-i\\sin x)=\\cos^2x+\\sin^2x\\). Insbesondere liegen beide (reellen) Funktionswerte in \\([-1,1]\\)."
     ],
     "checks": [
       "Absolute Konvergenz begründet die Aufteilung.",
@@ -25,8 +25,8 @@
     "voSection": "6.5",
     "type": "proof",
     "title": "Additionstheoreme aus der Exponentialfunktion",
-    "source": "bem-33",
-    "sourceLabel": "Additionstheoreme und Formelübersicht",
+    "source": "winkelfunktionen",
+    "sourceLabel": "§ 6.5 der VO-Mitschrift",
     "question": "Nutze für reelle \\(s,t\\) die Eulersche Formel \\(e^{ix}=\\cos x+i\\sin x\\) und \\(e^{i(s+t)}=e^{is}e^{it}\\). Leite die Formeln für \\(\\cos(s+t)\\) und \\(\\sin(s+t)\\) her. Was ergibt sich für \\(s-t\\)?",
     "hints": [
       "Multipliziere \\((\\cos s+i\\sin s)(\\cos t+i\\sin t)\\) aus. Welcher Beitrag enthält \\(i^2\\)?",
@@ -47,7 +47,7 @@
   {
     "id": "vo-6-5-doppelwinkel-produkt-summe",
     "voSection": "6.5",
-    "type": "card",
+    "type": "proof",
     "title": "Von Additionstheoremen zu Summenformeln",
     "source": "bem-33",
     "sourceLabel": "§ 6.5 der VO-Mitschrift",
@@ -122,7 +122,7 @@
       "Vereinfache die untere Schranke für den Sinus. Schreibe \\(\\cos x-\\cos y\\) als Produkt."
     ],
     "solution": [
-      "Für \\(0<x\\le2\\) gilt \\(\\sin x\\ge x(1-x^2/6)\\ge x/3>0\\).",
+      "Für \\(0<x\\le2\\) ist \\(x^2\\le4\\), also \\(1-x^2/6\\ge1/3\\) und damit \\(\\sin x\\ge x(1-x^2/6)\\ge x/3>0\\).",
       "Sind \\(0\\le x<y\\le2\\), ergibt die Summenformel mit der Ungeradheit des Sinus",
       "\\[\\cos x-\\cos y=2\\sin\\tfrac{x+y}2\\sin\\tfrac{y-x}2>0.\\]",
       "Beide Argumente liegen in \\((0,2]\\), also sind beide Sinusfaktoren positiv."
@@ -270,7 +270,7 @@
       "Benutze die beiden Verschiebungsformeln mit \\(x-\\pi/2\\)."
     ],
     "solution": [
-      "Weil \\(\\sin(x-\\pi/2)=-\\cos x\\) und \\(\\cos(x-\\pi/2)=\\sin x\\) gilt \\(\\cot x=-\\tan(x-\\pi/2)\\). Deshalb ist \\(\\cot:(0,\\pi)\\to\\mathbb R\\) streng fallend, stetig und bijektiv, hat bei \\(\\pi/2\\) die Nullstelle und strebt bei \\(0^+\\) gegen \\(+\\infty\\), bei \\(\\pi^-\\) gegen \\(-\\infty\\).",
+      "Weil \\(\\sin(x-\\pi/2)=-\\cos x\\) und \\(\\cos(x-\\pi/2)=\\sin x\\) gilt, ist \\(\\cot x=\\frac{\\cos x}{\\sin x}=-\\tan(x-\\pi/2)\\), und für \\(0<x<\\pi\\) liegt \\(x-\\pi/2\\) in \\((-\\pi/2,\\pi/2)\\). Deshalb ist \\(\\cot:(0,\\pi)\\to\\mathbb R\\) streng fallend, stetig und bijektiv, hat bei \\(\\pi/2\\) die Nullstelle und strebt bei \\(0^+\\) gegen \\(+\\infty\\), bei \\(\\pi^-\\) gegen \\(-\\infty\\).",
       "\\(\\operatorname{arccot}:\\mathbb R\\to(0,\\pi)\\) ist stetig und streng fallend. Seine Grenzwerte bei \\(-\\infty\\) und \\(+\\infty\\) sind \\(\\pi\\) und \\(0\\)."
     ],
     "checks": [
@@ -295,7 +295,7 @@
       "Bei der zweiten Gleichheit wurde durch \\(\\cos x\\cos y\\ne0\\) geteilt. Der neue Nenner ist \\(\\cos(x+y)/(\\cos x\\cos y)\\) und daher ebenfalls ungleich \\(0\\)."
     ],
     "checks": [
-      "Die drei Werte des Kosinus müssen von Null verschieden sein.",
+      "Die drei Werte des Kosinus müssen von null verschieden sein.",
       "Die Umformung und der Nenner sind begründet."
     ]
   },
@@ -303,7 +303,7 @@
     "id": "vo-6-8-arctan-addition",
     "voSection": "6.8",
     "type": "proof",
-    "title": "Wann sich Arcus-Tangens-Werte direkt addieren lassen",
+    "title": "Wann sich Arcus-tangens-Werte direkt addieren lassen",
     "source": "bem-44",
     "sourceLabel": "§ 6.8 der VO-Mitschrift",
     "question": "Beweise für \\(s,t\\in\\mathbb R\\) mit \\(st<1\\) die Formel \\(\\arctan s+\\arctan t=\\arctan((s+t)/(1-st))\\). Welche Rolle spielt das Hauptintervall?",
@@ -311,12 +311,35 @@
       "Setze \\(x=\\arctan s\\) und \\(y=\\arctan t\\). Für zwei positive Winkel vergleiche \\(y\\) mit \\(\\pi/2-x\\)."
     ],
     "solution": [
-      "Setze \\(x=\\arctan s\\) und \\(y=\\arctan t\\). Bei verschiedenen Vorzeichen oder wenn einer der Winkel Null ist, liegt \\(x+y\\) sicher im Intervall \\((-\\pi/2,\\pi/2)\\). Sind beide positiv, gilt \\(x+y<\\pi/2\\) genau dann, wenn \\(y<\\pi/2-x\\). Nach der strengen Monotonie des Tangens und \\(\\tan(\\pi/2-x)=1/\\tan x\\) ist das äquivalent zu \\(st<1\\). Für zwei negative Winkel wendet man das Argument auf \\(-x,-y\\) an.",
+      "Setze \\(x=\\arctan s\\) und \\(y=\\arctan t\\). Bei verschiedenen Vorzeichen oder wenn einer der Winkel null ist, liegt \\(x+y\\) sicher im Intervall \\((-\\pi/2,\\pi/2)\\). Sind beide positiv, gilt \\(x+y<\\pi/2\\) genau dann, wenn \\(y<\\pi/2-x\\). Nach der strengen Monotonie des Tangens und \\(\\tan(\\pi/2-x)=1/\\tan x\\) ist das äquivalent zu \\(st<1\\). Für zwei negative Winkel wendet man das Argument auf \\(-x,-y\\) an.",
       "Das Tangensadditionstheorem gibt \\(\\tan(x+y)=(s+t)/(1-st)\\). Da die Summe im Hauptintervall liegt, stellt \\(\\arctan\\) genau diesen Winkel wieder her."
     ],
     "checks": [
       "Die Annahme \\(st<1\\) wird zur Wahl des Hauptintervalls verwendet.",
       "Das Tangensadditionstheorem liefert den Bruch, die Umkehrung liefert den Winkel."
+    ]
+  },
+  {
+    "id": "vo-6-8-arctan-summe-korrektur",
+    "voSection": "6.8",
+    "type": "proof",
+    "title": "Arcus-tangens-Summe bei st ≥ 1",
+    "source": "ng-11",
+    "sourceLabel": "§ 6.8 der VO-Mitschrift · Nebengedanken 11",
+    "question": "Seien \\(s,t>0\\). Was gilt für \\(\\arctan s+\\arctan t\\), wenn \\(st=1\\) bzw. \\(st>1\\)? Begründe die Korrektur um \\(\\pi\\) und prüfe sie für \\(s=t=2\\).",
+    "hints": [
+      "Mit \\(x=\\arctan s\\), \\(y=\\arctan t\\in(0,\\pi/2)\\) gilt wie im Beweis des Additionstheorems: \\(x+y<\\pi/2\\iff st<1\\).",
+      "Der Tangens hat die Periode \\(\\pi\\)."
+    ],
+    "solution": [
+      "Sei \\(x=\\arctan s\\), \\(y=\\arctan t\\in(0,\\tfrac\\pi2)\\). Wie im Beweis des Additionstheorems ist \\(y=\\tfrac\\pi2-x\\iff\\tan y=\\frac1{\\tan x}\\iff st=1\\). Für \\(st=1\\) ist also \\(\\arctan s+\\arctan t=\\tfrac\\pi2\\), z. B. \\(\\arctan s+\\arctan\\frac1s=\\frac\\pi2\\) für \\(s>0\\). Der Bruch \\(\\frac{s+t}{1-st}\\) ist dann nicht definiert.",
+      "Für \\(st>1\\) ist ebenso \\(x+y>\\tfrac\\pi2\\), also \\(x+y\\in(\\tfrac\\pi2,\\pi)\\) und \\(\\cos(x+y)\\ne0\\). Das Tangens-Additionstheorem gibt \\(\\tan(x+y)=\\frac{s+t}{1-st}\\). Wegen der Periode \\(\\pi\\) gilt auch \\(\\tan(x+y-\\pi)=\\frac{s+t}{1-st}\\), und \\(x+y-\\pi\\in(-\\tfrac\\pi2,0)\\) liegt im Hauptintervall. Daher \\[\\arctan s+\\arctan t=\\arctan\\Big(\\frac{s+t}{1-st}\\Big)+\\pi.\\]",
+      "Probe für \\(s=t=2\\): links \\(2\\arctan2\\approx2{,}21\\), rechts \\(\\arctan(-\\tfrac43)+\\pi\\approx-0{,}93+3{,}14=2{,}21\\)."
+    ],
+    "checks": [
+      "Der Fall \\(st=1\\) liefert die Summe \\(\\pi/2\\).",
+      "Für \\(st>1\\) wird die Korrektur um \\(\\pi\\) über das Hauptintervall und die Periode \\(\\pi\\) begründet.",
+      "Die Probe mit \\(s=t=2\\) ist richtig gerechnet."
     ]
   },
   {
@@ -371,7 +394,7 @@
       "Spiegle zunächst an der Stelle \\(\\pi/2\\). Gehe danach bei Sinus zur passenden Verschiebung des Kosinus über."
     ],
     "solution": [
-      "Weil \\(\\pi/2<2\\), ist \\(\\cos\\) auf \\([0,\\pi/2]\\) nach der Abschätzung auf \\([0,2]\\) streng fallend. Mit \\(\\cos(\\pi-x)=-\\cos x\\) folgt strenges Fallen auf \\([\\pi/2,\\pi]\\). Zusammen ergibt sich strenges Fallen auf \\([0,\\pi]\\).",
+      "Weil \\(\\pi/2<2\\), ist \\(\\cos\\) auf \\([0,\\pi/2]\\) nach der Monotonie des Kosinus auf \\([0,2]\\) (Bemerkung 36) streng fallend. Mit \\(\\cos(\\pi-x)=-\\cos x\\) folgt strenges Fallen auf \\([\\pi/2,\\pi]\\). Zusammen ergibt sich strenges Fallen auf \\([0,\\pi]\\).",
       "\\(\\cos(x+\\pi)=-\\cos x\\) kehrt die Monotonie auf \\([\\pi,2\\pi]\\) um. Aus Geradheit folgt strenges Wachstum von \\(\\cos\\) auf \\([-\\pi,0]\\). Die Verschiebung \\(\\sin x=\\cos(x-\\pi/2)\\) überträgt dieses Wachstum auf \\([-\\pi/2,\\pi/2]\\).",
       "Wegen \\(\\cos(2\\pi)=1\\) und \\(\\sin(2\\pi)=0\\) liefern die Additionstheoreme \\(\\cos(x+2\\pi)=\\cos x\\) und \\(\\sin(x+2\\pi)=\\sin x\\)."
     ],

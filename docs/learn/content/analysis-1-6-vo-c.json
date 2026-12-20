@@ -26,8 +26,8 @@
     "voSection": "6.10",
     "type": "card",
     "title": "Polarform und eindeutiges Argument",
-    "source": "bem-46",
-    "sourceLabel": "§ 6.10 der VO-Mitschrift",
+    "source": "ng-13",
+    "sourceLabel": "§ 6.10 der VO-Mitschrift · Polarkoordinaten",
     "question": "Wie schreibt man \\(z=x+iy\\ne0\\) in Polarform mit dem Argument in \\([0,2\\pi)\\)? Wann gilt \\(e^{ia}=e^{ib}\\) für \\(a,b\\in\\mathbb R\\)?",
     "hints": [
       "Normiere zuerst auf Betrag \\(1\\). Für die zweite Frage reduziere \\(a-b\\) auf das Intervall \\([0,2\\pi)\\)."
@@ -64,18 +64,42 @@
     ]
   },
   {
+    "id": "vo-6-10-wurzeln-minus-acht",
+    "voSection": "6.10",
+    "type": "proof",
+    "title": "Lernbeispiel: Alle Lösungen von z³ = −8",
+    "source": "bem-47",
+    "sourceLabel": "§ 6.10 der VO-Mitschrift · Lernbeispiel",
+    "question": "Bestimme mit der Formel für \\(n\\)-te Wurzeln komplexer Zahlen alle Lösungen von \\(z^3=-8\\), zuerst in Polarform und dann in der Form \\(x+iy\\). Mache für mindestens eine Lösung die Probe.",
+    "hints": [
+      "Schreibe \\(-8=|w|\\,e^{i\\Phi}\\) mit \\(|w|=8\\) und \\(\\Phi=\\operatorname{Arg}(-8)\\in[0,2\\pi)\\).",
+      "Die Lösungen sind \\(z_k=\\sqrt[3]{8}\\,e^{i\\Phi/3}\\,e^{2k\\pi i/3}\\) für \\(k=0,1,2\\)."
+    ],
+    "solution": [
+      "Es ist \\(w=-8=8\\,e^{i\\pi}\\), also \\(|w|=8\\), \\(\\Phi=\\pi\\) und \\(n=3\\). Der gemeinsame Betrag aller Lösungen ist \\(\\sqrt[3]{8}=2\\).",
+      "\\[z_0=2e^{i\\pi/3}=1+i\\sqrt3,\\qquad z_1=2e^{i\\pi}=-2,\\qquad z_2=2e^{i5\\pi/3}=1-i\\sqrt3.\\]",
+      "Probe für \\(z_1\\): \\((-2)^3=-8\\). Probe für \\(z_0\\): \\((1+i\\sqrt3)^2=-2+2i\\sqrt3\\) und \\((-2+2i\\sqrt3)(1+i\\sqrt3)=-2-6=-8\\).",
+      "Die drei Lösungen liegen auf dem Kreis mit Radius \\(2\\) und bilden ein gleichseitiges Dreieck. Von einer zur nächsten kommt man durch Multiplikation mit \\(e^{2\\pi i/3}\\)."
+    ],
+    "checks": [
+      "Betrag \\(2\\) und Argument \\(\\Phi=\\pi\\) sind richtig bestimmt.",
+      "Es werden genau drei verschiedene Lösungen mit Winkeln \\(\\pi/3\\), \\(\\pi\\) und \\(5\\pi/3\\) angegeben.",
+      "Mindestens eine Probe wird durchgerechnet."
+    ]
+  },
+  {
     "id": "vo-6-10-wurzel-fundamentalsatz",
     "voSection": "6.10",
     "type": "card",
     "title": "Welche Wurzel im Beweis des Fundamentalsatzes gebraucht wird",
     "source": "bem-48",
     "sourceLabel": "§ 6.10 der VO-Mitschrift",
-    "question": "Beim Beweis des Fundamentalsatzes ist der erste nichtkonstante Term eines normierten Polynoms \\(bz^k\\) mit \\(b\\ne0\\). Welche Gleichung muss die Richtung \\(\\alpha\\) erfüllen, damit bei \\(z=\\alpha t\\) der Term zu \\(-t^k\\) wird? Warum kann man diese Richtung wählen?",
+    "question": "Im Beweis des Fundamentalsatzes betrachtet man \\(p(w)=P(z_0+w)/P(z_0)\\) mit \\(p(0)=1\\), also \\(p(w)=1+bw^k+\\text{Terme höherer Ordnung}\\) mit \\(b\\ne0\\) und \\(k\\ge1\\). Welche Gleichung muss die Richtung \\(\\alpha\\) erfüllen, damit bei \\(w=\\alpha t\\) (mit \\(t>0\\)) der Term \\(bw^k\\) zu \\(-t^k\\) wird? Warum kann man diese Richtung wählen?",
     "hints": [
-      "Im normierten Polynom soll der erste nichtkonstante Term eine vorgegebene negative reelle Richtung erhalten."
+      "Der niedrigste nichtkonstante Term soll in Richtung \\(\\alpha\\) negativ reell werden, damit er die Konstante \\(1\\) verkleinert."
     ],
     "solution": [
-      "In der Notation der VO wählt man zu \\(b\\ne0\\) und dem ersten relevanten Grad \\(k\\ge1\\) ein \\(\\alpha\\) mit \\(b\\alpha^k=-1\\). Damit wird der führende Term in der gewählten Richtung negativ reell und kann den Betrag für hinreichend kleine Schritte verkleinern.",
+      "Man wählt zu \\(b\\ne0\\) ein \\(\\alpha\\) mit \\(b\\alpha^k=-1\\). Dann ist \\(p(\\alpha t)=1-t^k+R(t)\\), wobei \\(R(t)\\) nur höhere Potenzen von \\(t\\) enthält. Für hinreichend kleine \\(t\\in(0,1)\\) ist \\(|R(t)|<\\tfrac12t^k\\), also \\(|p(\\alpha t)|\\le1-\\tfrac12t^k<1=|p(0)|\\). Das widerspricht der Minimalität von \\(|P(z_0)|\\).",
       "Die Gleichung ist \\(\\alpha^k=-1/b\\). Die Formel für komplexe \\(k\\)-te Wurzeln in Polarform sichert ein solches \\(\\alpha\\)."
     ],
     "checks": [
@@ -116,7 +140,7 @@
       "Trenne die beiden positiven Beträge von den Exponentialfaktoren."
     ],
     "solution": [
-      "Für \\(z_j=r_j e^{i\\varphi_j}\\) ergibt die Funktionalgleichung \\(z_1z_2=r_1r_2 e^{i(\\varphi_1+\\varphi_2)}\\). Der Betrag ist \\(r_1r_2\\). Für den Winkel in \\([0,2\\pi)\\) zieht man nötigenfalls \\(2\\pi\\) von \\(\\varphi_1+\\varphi_2\\) ab.",
+      "Für \\(z_j=r_je^{i\\varphi_j}\\) mit \\(r_j>0\\) ergibt die Funktionalgleichung \\(z_1z_2=r_1r_2e^{i(\\varphi_1+\\varphi_2)}\\). Der Betrag ist \\(r_1r_2\\). Sind \\(\\varphi_j=\\operatorname{Arg}z_j\\in[0,2\\pi)\\), so ist \\(\\operatorname{Arg}(z_1z_2)=\\varphi_1+\\varphi_2\\) oder, falls \\(\\varphi_1+\\varphi_2\\ge2\\pi\\), \\(\\varphi_1+\\varphi_2-2\\pi\\). Allgemein gilt \\(\\operatorname{Arg}(z_1z_2)-(\\varphi_1+\\varphi_2)\\in2\\pi\\mathbb Z\\).",
       "Multiplikation mit \\(a\\ne0\\) dreht um den Ursprung um \\(\\operatorname{Arg}(a)\\) und streckt um \\(|a|\\). Der Ursprung bleibt fest."
     ],
     "checks": [
@@ -161,7 +185,7 @@
     ],
     "checks": [
       "Kreis und Strahl sind den Geraden richtig zugeordnet.",
-      "Die Halb-Offenheit des Streifens erhält ein eindeutiges Urbild."
+      "Weil der Streifen unten abgeschlossen und oben offen ist, hat jeder Bildpunkt darin genau ein Urbild."
     ]
   },
   {
@@ -189,8 +213,8 @@
     "voSection": "6.13",
     "type": "card",
     "title": "Hauptzweig des komplexen Logarithmus",
-    "source": "der-komplexe-logarithmus",
-    "sourceLabel": "§ 6.13 der VO-Mitschrift",
+    "source": "txt:hauptzweig",
+    "sourceLabel": "§ 6.13 der VO-Mitschrift · Hauptzweig des Logarithmus",
     "question": "Definiere den Hauptzweig des komplexen Logarithmus über Betrag und Argument. Welcher Bereich für das Argument gehört dazu, warum wird die nichtpositive reelle Achse entfernt und wann gilt \\(\\log(e^z)=z\\)?",
     "hints": [
       "Verfolge das Argument beim Überqueren der negativen reellen Achse."
@@ -237,13 +261,13 @@
       "Vergleiche die beiden Lösungswerte zunächst auf der Strecke von \\(0\\) nach \\(z\\). Wie unterscheiden sich die Urbilder derselben Zahl unter der Exponentialfunktion?"
     ],
     "solution": [
-      "Nach Voraussetzung gilt \\(e^{l(tz)}=1+tz\\) für jedes \\(0\\le t\\le1\\). Wegen \\(\\operatorname{Re}(1+tz)>0\\) ist \\(\\log(1+tz)\\) auf der ganzen Strecke definiert und es gilt ebenfalls \\(e^{\\log(1+tz)}=1+tz\\).",
-      "Die zwei Werte \\(l(tz)\\) und \\(\\log(1+tz)\\) unterscheiden sich als Urbilder derselben Zahl um \\(2\\pi i\\) mal eine ganze Zahl. Die Funktion \\(f(t)=\\operatorname{Im}(l(tz)-\\log(1+tz))/(2\\pi)\\) ist stetig. Die Reihe ist auf dieser Strecke stetig, und in der rechten Halbebene ist der Hauptwinkel durch \\(\\arctan(\\operatorname{Im}(1+tz)/\\operatorname{Re}(1+tz))\\) gegeben.",
+      "Nach Voraussetzung gilt \\(e^{l(tz)}=1+tz\\) für jedes \\(0\\le t\\le1\\). Wegen \\(|tz|<1\\) ist \\(\\operatorname{Re}(1+tz)\\ge1-|tz|>0\\). Daher ist \\(\\log(1+tz)\\) auf der ganzen Strecke definiert, und es gilt ebenfalls \\(e^{\\log(1+tz)}=1+tz\\).",
+      "Als Urbilder derselben Zahl unter \\(\\exp\\) unterscheiden sich \\(l(tz)\\) und \\(\\log(1+tz)\\) um \\(2\\pi i\\) mal eine ganze Zahl. Also ist \\(f(t)=\\operatorname{Im}(l(tz)-\\log(1+tz))/(2\\pi)\\) für jedes \\(t\\) eine ganze Zahl. \\(f\\) ist stetig in \\(t\\): Die Potenzreihe \\(l\\) ist stetig, und in der rechten Halbebene ist der Hauptwinkel durch \\(\\arctan(\\operatorname{Im}(1+tz)/\\operatorname{Re}(1+tz))\\) gegeben, also ebenfalls stetig in \\(t\\).",
       "Nach dem Zwischenwertsatz ist eine stetige ganzzahlige Funktion auf dem Intervall konstant. Weil \\(f(0)=0\\), gilt auch \\(f(1)=0\\), also stimmen die beiden Werte überein."
     ],
     "checks": [
       "Die rechte Halbebene hält die ganze Strecke im Definitionsbereich.",
-      "Der ganzzahlige Unterschied wird mittels Stetigkeit und Normierung auf Null festgelegt."
+      "Der ganzzahlige Unterschied wird mittels Stetigkeit und Normierung bei \\(t=0\\) auf null festgelegt."
     ]
   },
   {
@@ -280,7 +304,7 @@
     ],
     "solution": [
       "Für \\(0<x<1\\) liefert Leibniz für die Summe bis \\(n=N\\) die Restschranke \\(x^{2N+3}/(2N+3)\\). Bei festem \\(N\\) bringt der Grenzübergang \\(x\\to1^-\\) durch Stetigkeit eine Restschranke \\(1/(2N+3)\\) bei \\(x=1\\). Lässt man dann \\(N\\to\\infty\\), folgt \\(\\arctan 1=\\sum_{n=0}^\\infty(-1)^n/(2n+1)\\).",
-      "Wegen der Verschiebungsformel und der Geradheit des Kosinus gilt \\(\\sin(\\pi/4)=\\cos(\\pi/4)\\). Damit ist \\(\\tan(\\pi/4)=1\\) im Hauptintervall, also \\(\\arctan 1=\\pi/4\\)."
+      "Mit \\(\\sin x=\\cos(x-\\pi/2)\\) und der Geradheit des Kosinus gilt \\(\\sin(\\pi/4)=\\cos(-\\pi/4)=\\cos(\\pi/4)\\). Dieser Wert ist positiv, weil \\(\\cos\\) auf \\([0,\\pi/2]\\) streng fällt und \\(\\cos(\\pi/2)=0\\) ist. Also ist \\(\\tan(\\pi/4)=1\\). Da \\(\\pi/4\\) im Hauptintervall \\((-\\pi/2,\\pi/2)\\) liegt, folgt \\(\\arctan1=\\pi/4\\)."
     ],
     "checks": [
       "Die Reihenfolge der beiden Grenzübergänge ist erklärt.",
@@ -319,9 +343,10 @@
       "Verdopple den ersten Winkel zweimal. Nutze anschließend die Differenzformel des Arcus tangens mit dem kleinen Korrekturwinkel."
     ],
     "solution": [
-      "Die Additionsformel mit den Paaren \\((1/5,1/5)\\) und \\((5/12,5/12)\\) liefert \\(2\\arctan(1/5)=\\arctan(5/12)\\) und \\(4\\arctan(1/5)=\\arctan(120/119)\\). Beide Produkte sind kleiner als \\(1\\).",
+      "Die Additionsformel \\(\\arctan s+\\arctan t=\\arctan\\frac{s+t}{1-st}\\) für \\(st<1\\) liefert mit \\(s=t=1/5\\): \\(2\\arctan\\frac15=\\arctan\\frac{2/5}{1-1/25}=\\arctan\\frac5{12}\\). Erneut mit \\(s=t=5/12\\): \\(4\\arctan\\frac15=\\arctan\\frac{10/12}{1-25/144}=\\arctan\\frac{120}{119}\\). Beide Produkte \\(1/25\\) und \\(25/144\\) sind kleiner als \\(1\\).",
       "Die Differenzformel \\(\\arctan s-\\arctan t=\\arctan((s-t)/(1+st))\\) gilt für \\(st>-1\\). Setze \\(s=120/119,\\ t=1/239\\). Dann ist \\((s-t)/(1+st)=(120\\cdot239-119)/(119\\cdot239+120)=1\\). Damit ergibt sich \\(\\arctan1=\\pi/4\\).",
-      "Die Arcus-tangens-Reihen an \\(1/5\\) und \\(1/239\\) haben Beträge \\(x^{2n+1}/(2n+1)\\), deren Verhältnis aufeinanderfolgender Glieder kleiner als \\(x^2\\) ist. Damit fällt der Fehler geometrisch, während die Leibniz-Restschranke an \\(1\\) nur wie \\(1/(2N+3)\\) abnimmt."
+      "Einsetzen der Arcus-tangens-Reihe bei \\(x=1/5\\) und \\(x=1/239\\) (beide \\(|x|<1\\)) und gliedweises Zusammenfassen ergibt \\[\\frac\\pi4=\\sum_{n=0}^\\infty\\frac{(-1)^n}{2n+1}\\left(\\frac{4}{5^{2n+1}}-\\frac{1}{239^{2n+1}}\\right).\\]",
+      "Die Arcus-tangens-Reihen an \\(1/5\\) und \\(1/239\\) haben Beträge \\(x^{2n+1}/(2n+1)\\), deren Verhältnis aufeinanderfolgender Glieder kleiner als \\(x^2\\) ist. Damit fällt der Fehler geometrisch, während die Leibniz-Restschranke an \\(1\\) nur wie \\(1/(2N+3)\\) abnimmt. Bei \\(x=1/5\\) gewinnt man pro Summand etwa \\(\\log_{10}25\\approx1{,}4\\) Dezimalstellen."
     ],
     "checks": [
       "Die doppelten Winkel und die Differenz ergeben exakt \\(\\arctan 1\\).",

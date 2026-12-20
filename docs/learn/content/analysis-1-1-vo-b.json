@@ -12,12 +12,12 @@
     ],
     "solution": [
       "\\(\\mathbb C=\\{a+bi:a,b\\in\\mathbb R\\}\\) mit \\(i^2=-1\\). Real- und Imaginärteil sind \\(a,b\\). Man addiert komponentenweise und multipliziert nach \\((a+bi)(c+di)=(ac-bd)+(ad+bc)i\\). Die Konjugierte ist \\(\\overline z=a-bi\\).",
-      "\\(z\\overline z=a^2+b^2>0\\) für \\(z\\ne0\\). Somit erfüllt \\(z^{-1}=\\overline z/(a^2+b^2)\\) die Gleichung \\(zz^{-1}=1\\). Konjugation respektiert Addition und Multiplikation, ist ihre eigene Umkehrung und lässt genau die reellen Zahlen fest.",
-      "In einer Körperordnung wäre \\(1=1^2>0\\) und damit \\(-1<0\\), während \\(i^2=-1\\) als Quadrat eines von Null verschiedenen Elements positiv sein müsste. Das ist ein Widerspruch."
+      "Es ist \\(z\\overline z=a^2+b^2>0\\) für \\(z\\ne0\\). Aus \\(wz=1\\) folgt durch Multiplikation mit \\(\\overline z\\) die Gleichung \\(w(a^2+b^2)=\\overline z\\), also \\(z^{-1}=\\frac{\\overline z}{a^2+b^2}=\\frac a{a^2+b^2}-\\frac b{a^2+b^2}\\,i\\). Konjugation respektiert Addition und Multiplikation, ist ihre eigene Umkehrung und lässt genau die reellen Zahlen fest.",
+      "In einer Körperordnung wäre \\(1=1^2>0\\) und damit \\(-1<0\\), während \\(i^2=-1\\) als Quadrat eines von null verschiedenen Elements positiv sein müsste. Das ist ein Widerspruch."
     ],
     "checks": [
       "Addition, Produkt und Konjugation sind korrekt.",
-      "Das Inverse wird überprüft und der Widerspruch zur Anordnung aus Körperaxiomen hergeleitet."
+      "Das Inverse wird aus \\(z\\overline z=a^2+b^2\\) hergeleitet, und der Widerspruch folgt aus den Anordnungsaxiomen."
     ]
   },
   {
@@ -34,12 +34,52 @@
     "solution": [
       "Es gilt \\(x^2-y^2=a\\) und \\(2xy=b\\). Aus \\(z^2\\overline z^{\\,2}=w\\overline w\\) folgt \\(x^2+y^2=\\sqrt{a^2+b^2}\\). Damit sind",
       "\\[x^2=\\frac{\\sqrt{a^2+b^2}+a}{2},\\qquad y^2=\\frac{\\sqrt{a^2+b^2}-a}{2}.\\]",
-      "Beide rechten Seiten sind nichtnegativ. Für \\(b\\ne0\\) wähle die beiden Vorzeichenpaare mit \\(2xy=b\\), was wegen \\(4x^2y^2=b^2\\) möglich ist. Bei \\(b=0\\) und \\(a\\ne0\\) ist eine Komponente Null, und die andere hat beide Vorzeichen. Bei \\(w=0\\) ist \\(z=0\\) die einzige Lösung.",
-      "Die vollständig reelle quadratische Ergänzung lässt sich damit auch bei negativer Diskriminante in \\(\\mathbb C\\) fortsetzen."
+      "Beide rechten Seiten sind nichtnegativ. Für \\(b\\ne0\\) wähle die beiden Vorzeichenpaare mit \\(2xy=b\\), was wegen \\(4x^2y^2=b^2\\) möglich ist. Bei \\(b=0\\) und \\(a\\ne0\\) ist eine Komponente null, und die andere hat beide Vorzeichen. Bei \\(w=0\\) ist \\(z=0\\) die einzige Lösung.",
+      "Damit lässt sich die Lösungsformel für \\(z^2+pz+q=0\\) auch bei \\(p^2/4-q<0\\) anwenden: Man zieht eine komplexe Quadratwurzel aus \\(p^2/4-q\\) und erhält zwei komplexe Lösungen, mit Vielfachheit gezählt."
     ],
     "checks": [
       "Die Formel entsteht aus Summe und Differenz der Quadrate.",
       "Die Vorzeichenbedingung und die reellen Sonderfälle sind berücksichtigt."
+    ]
+  },
+  {
+    "id": "vo-1-4-wurzel-3-4i",
+    "voSection": "1.4",
+    "type": "quiz",
+    "title": "Die Quadratwurzeln von 3+4i",
+    "source": "komplexe-zahlen",
+    "sourceLabel": "§ 1.4 der VO-Mitschrift",
+    "question": "Bestimme mit den Formeln der VO alle \\(z=x+iy\\) mit \\(z^2=3+4i\\).",
+    "options": [
+      {
+        "label": "\\(z=\\pm(2-i)\\)",
+        "feedback": "Hier haben \\(x,y\\) verschiedene Vorzeichen, also \\(2xy=-4\\). Tatsächlich ist \\((2-i)^2=3-4i\\)."
+      },
+      {
+        "label": "\\(z=\\pm2\\) und \\(z=\\pm i\\)",
+        "feedback": "Aus \\(x^2=4\\) und \\(y^2=1\\) folgen nur die Beträge der Komponenten. Beide gehören zur selben Zahl \\(z=x+iy\\), gekoppelt durch \\(2xy=4\\)."
+      },
+      {
+        "label": "\\(z=\\pm(2+i)\\)",
+        "feedback": "Richtig. \\(x^2=(5+3)/2=4\\), \\(y^2=(5-3)/2=1\\), und \\(2xy=4>0\\) verlangt gleiche Vorzeichen. Probe: \\((2+i)^2=4-1+4i\\)."
+      },
+      {
+        "label": "\\(z=\\pm(1+2i)\\)",
+        "feedback": "\\((1+2i)^2=1-4+4i=-3+4i\\). Real- und Imaginärteil sind vertauscht."
+      }
+    ],
+    "correct": 2,
+    "hints": [
+      "Berechne zuerst \\(\\sqrt{a^2+b^2}\\) für \\(a=3,\\ b=4\\).",
+      "Es gilt \\(x^2=\\frac{a+\\sqrt{a^2+b^2}}2\\), \\(y^2=\\frac{-a+\\sqrt{a^2+b^2}}2\\). Die Vorzeichen legt \\(2xy=b\\) fest."
+    ],
+    "solution": [
+      "\\(\\sqrt{3^2+4^2}=5\\), also \\(x^2=(5+3)/2=4\\) und \\(y^2=(5-3)/2=1\\).",
+      "Aus \\(2xy=4>0\\) haben \\(x\\) und \\(y\\) dasselbe Vorzeichen. Die Wurzeln sind \\(2+i\\) und \\(-2-i\\), denn \\((2+i)^2=4-1+4i=3+4i\\)."
+    ],
+    "checks": [
+      "\\(x^2\\) und \\(y^2\\) sind aus Summe und Differenz richtig bestimmt.",
+      "Die Vorzeichenkopplung über \\(2xy=b\\) wird benutzt und mit einer Probe bestätigt."
     ]
   },
   {
@@ -74,7 +114,7 @@
       "Klammere \\(z-1\\) aus und vervollständige im quadratischen Faktor das Quadrat."
     ],
     "solution": [
-      "Aus \\(z^3-1=(z-1)(z^2+z+1)\\) folgt zuerst \\(z=1\\). Die anderen Lösungen sind \\(\\zeta=(-1+i\\sqrt3)/2\\) und \\(\\overline\\zeta=(-1-i\\sqrt3)/2\\).",
+      "Aus \\(z^3-1=(z-1)(z^2+z+1)\\) folgt zuerst \\(z=1\\). Weiter ist \\(z^2+z+1=\\bigl(z+\\tfrac12\\bigr)^2+\\tfrac34=0\\) genau für \\(z+\\tfrac12=\\pm\\tfrac{\\sqrt3}2\\,i\\). Die anderen Lösungen sind \\(\\zeta=(-1+i\\sqrt3)/2\\) und \\(\\overline\\zeta=(-1-i\\sqrt3)/2\\).",
       "Weil \\(|\\zeta|=1\\) und \\(\\zeta^3=1\\), gilt \\(\\overline\\zeta=\\zeta^{-1}=\\zeta^2\\)."
     ],
     "checks": [
@@ -96,12 +136,35 @@
     "solution": [
       "Die Substitution \\(x=y-a/3\\) ergibt \\(y^3+py+q=0\\) mit \\(p=b-a^2/3,\\ q=2a^3/27-ab/3+c\\). Nach \\(y=u+v\\) wird die Gleichung zu \\(u^3+v^3+(3uv+p)(u+v)+q=0\\).",
       "Wähle \\(uv=-p/3\\) und \\(u^3+v^3=-q\\). Damit sind \\(u^3,v^3\\) die Wurzeln von \\(X^2+qX-(p/3)^3=0\\), also \\(-q/2\\pm\\sqrt{(q/2)^2+(p/3)^3}\\).",
-      "Bei \\(u\\ne0\\) setze nach Wahl einer Kubikwurzel \\(u\\) den Wert \\(v=-p/(3u)\\). So gilt auch wirklich \\(uv=-p/3\\). Für eine verschwindende Kubikgröße wählt man die andere entsprechend, und wenn beide Null sind, erhält man die dreifache Wurzel \\(y=0\\). Die anderen kompatiblen Paare sind \\((\\zeta u,\\overline\\zeta v)\\) und \\((\\overline\\zeta u,\\zeta v)\\) mit einer nichttrivialen dritten Einheitswurzel \\(\\zeta\\).",
-      "Für reelle Koeffizienten und negative Diskriminante \\((q/2)^2+(p/3)^3\\) treten nach der Mitschrift komplexe Zwischenwerte auf, obwohl die drei Nullstellen reell und verschieden sind."
+      "Aus \\(u^3v^3=-(p/3)^3\\) folgt nur \\((uv)^3=(-p/3)^3\\), also \\(uv=-\\tfrac p3\\) bis auf einen Faktor \\(1,\\zeta,\\overline\\zeta\\). Wählt man die Kubikwurzeln unabhängig, kann \\(3uv+p\\ne0\\) sein, und \\(u+v\\) ist dann keine Lösung. Deshalb wählt man bei \\(u^3\\ne0\\) eine Kubikwurzel \\(u\\) und setzt \\(v=-p/(3u)\\). Dann ist \\(v^3=-(p/3)^3/u^3\\) die zweite Wurzel der quadratischen Gleichung. Ist \\(u^3=0\\ne v^3\\), so ist \\(p=0\\); setze \\(u=0\\) und wähle eine Kubikwurzel \\(v\\) von \\(v^3\\). Sind beide null, gilt \\(p=q=0\\), und \\(y=0\\) ist dreifache Wurzel. Die drei Lösungen sind \\(y_1=u+v\\), \\(y_2=\\zeta u+\\overline\\zeta v\\), \\(y_3=\\overline\\zeta u+\\zeta v\\) mit \\(\\zeta=(-1+i\\sqrt3)/2\\), und \\(x_j=y_j-a/3\\).",
+      "Für reelle Koeffizienten und negative Diskriminante \\((q/2)^2+(p/3)^3\\) treten komplexe Zwischenwerte auf, obwohl die drei Nullstellen reell und verschieden sind (casus irreducibilis)."
     ],
     "checks": [
       "Die beiden Bedingungen kommen aus der Entwicklung von \\((u+v)^3\\).",
       "Die quadratische Gleichung und die Bindung der Kubikwurzeln stimmen."
+    ]
+  },
+  {
+    "id": "vo-1-4-cardano-beispiel",
+    "voSection": "1.4",
+    "type": "proof",
+    "title": "Cardano an einem Beispiel",
+    "source": "komplexe-zahlen",
+    "sourceLabel": "§ 1.4 der VO-Mitschrift",
+    "question": "Wende die Cardano-Formel auf \\(y^3+3y-4=0\\) an. Zeige, dass \\(y=\\sqrt[3]{2+\\sqrt5}+\\sqrt[3]{2-\\sqrt5}\\) eine Lösung ist, und bestimme diesen Wert durch Vergleich mit einer erratenen Nullstelle.",
+    "hints": [
+      "Lies \\(p\\) und \\(q\\) ab und berechne \\(\\Delta=(q/2)^2+(p/3)^3\\).",
+      "Prüfe \\(uv=-p/3\\) mit \\((2+\\sqrt5)(2-\\sqrt5)=-1\\). Rate danach eine ganzzahlige Nullstelle und spalte sie ab."
+    ],
+    "solution": [
+      "Hier ist \\(p=3\\), \\(q=-4\\) und \\(\\Delta=2^2+1^3=5\\). Also \\(u^3=-\\frac q2+\\sqrt\\Delta=2+\\sqrt5\\) und \\(v^3=2-\\sqrt5\\).",
+      "Mit den reellen Kubikwurzeln gilt \\(uv=\\sqrt[3]{(2+\\sqrt5)(2-\\sqrt5)}=\\sqrt[3]{-1}=-1=-p/3\\) und \\(u^3+v^3=4=-q\\). Damit erfüllt \\(y=u+v\\) die Gleichung.",
+      "Einsetzen zeigt, dass \\(y=1\\) eine Lösung ist. Polynomdivision gibt \\(y^3+3y-4=(y-1)(y^2+y+4)\\). Der quadratische Faktor hat die Diskriminante \\(1-16<0\\) und keine reelle Nullstelle. Also ist \\(1\\) die einzige reelle Lösung und \\(\\sqrt[3]{2+\\sqrt5}+\\sqrt[3]{2-\\sqrt5}=1\\)."
+    ],
+    "checks": [
+      "\\(p,q,\\Delta\\) und die beiden Kuben sind richtig.",
+      "Die Kopplung \\(uv=-p/3\\) wird für die gewählten reellen Kubikwurzeln geprüft.",
+      "Die Eindeutigkeit der reellen Lösung folgt aus der Abspaltung von \\(y-1\\)."
     ]
   },
   {
@@ -111,16 +174,18 @@
     "title": "Polynomring und Koeffizienten im Produkt",
     "source": "polynome-und-der-binomische-lehrsatz",
     "sourceLabel": "§ 1.5 der VO-Mitschrift",
-    "question": "Definiere Grad und Produkt zweier Polynome über ihre Koeffizienten. Was besagt der Einsetzhomomorphismus?",
+    "question": "Definiere Grad und Produkt zweier Polynome über ihre Koeffizienten. Welche Körperaxiome gelten in \\(\\mathbb R[x]\\)? Was besagt der Einsetzhomomorphismus?",
     "hints": [
       "Sammle im Produkt alle Paare von Potenzen mit derselben Summe der Indizes."
     ],
     "solution": [
       "Ein Polynom ist eine endliche Summe \\(p(x)=\\sum_{j=0}^n a_jx^j\\). Sein Grad ist \\(n\\), wenn \\(a_n\\ne0\\). Der Koeffizient von \\(x^k\\) in \\(pq\\) ist \\(\\sum_{j+\\ell=k}a_jb_\\ell\\), zum Beispiel \\(a_0b_2+a_1b_1+a_2b_0\\) bei \\(k=2\\).",
+      "\\(\\mathbb R[x]\\) entsteht aus \\(\\mathbb R\\) und der Unbestimmten \\(x\\) durch \\(+,-,\\cdot\\). Es gelten A1–A4, M1–M3 und D, aber nicht M4: \\(x\\) hat kein multiplikatives Inverses in \\(\\mathbb R[x]\\), denn \\(\\deg(xq)\\ge1\\) für jedes \\(q\\ne0\\). Also ist \\(\\mathbb R[x]\\) ein Ring, kein Körper.",
       "Einsetzen von \\(\\alpha\\) erhält Summe, Differenz und Produkt, also etwa \\((pq)(\\alpha)=p(\\alpha)q(\\alpha)\\). Man darf auch eine komplexe Zahl in ein Polynom mit reellen Koeffizienten einsetzen."
     ],
     "checks": [
       "Die Summationsbedingung im Produkt ist \\(j+\\ell=k\\).",
+      "Es wird gesagt, welche Körperaxiome im Polynomring gelten und dass M4 fehlt.",
       "Einsetzen verträgt sich mit den Rechenoperationen im Ring."
     ]
   },
@@ -136,12 +201,35 @@
       "Subtrahiere im Existenzbeweis das Vielfache von \\(q\\), das den führenden Term von \\(p\\) auslöscht."
     ],
     "solution": [
-      "Falls \\(p=0\\) oder \\(\\deg p<\\deg q=m\\), wähle \\(d=0,r=p\\). Sonst sei \\(n=\\deg p\\ge m\\). Haben die führenden Terme die Koeffizienten \\(a_n,b_m\\), so ist \\(p_1=p-(a_n/b_m)x^{n-m}q\\) vom Grad kleiner als \\(n\\) oder Null. Nach Induktion über den Grad ergibt sich eine Zerlegung für \\(p_1\\) und damit durch Addition des subtrahierten Vielfachen für \\(p\\).",
-      "Bei zwei Zerlegungen gilt \\((d-d')q=r'-r\\). Falls \\(d\\ne d'\\), ist links der Grad mindestens \\(m\\), während rechts der Grad kleiner als \\(m\\) ist oder Null vorliegt. Also sind \\(d=d'\\) und \\(r=r'\\)."
+      "Falls \\(p=0\\) oder \\(\\deg p<\\deg q=m\\), wähle \\(d=0,r=p\\). Sonst sei \\(n=\\deg p\\ge m\\). Haben die führenden Terme die Koeffizienten \\(a_n,b_m\\), so ist \\(p_1=p-(a_n/b_m)x^{n-m}q\\) vom Grad kleiner als \\(n\\) oder null. Nach Induktionsannahme ist \\(p_1=\\tilde dq+r\\) mit \\(r=0\\) oder \\(\\deg r<m\\). Dann ist \\(p=\\bigl(\\tilde d+(a_n/b_m)x^{n-m}\\bigr)q+r\\) die gesuchte Zerlegung.",
+      "Bei zwei Zerlegungen gilt \\((d-d')q=r'-r\\). Falls \\(d\\ne d'\\), ist links der Grad mindestens \\(m\\), während rechts der Grad kleiner als \\(m\\) ist oder die Seite null ist. Also sind \\(d=d'\\) und \\(r=r'\\)."
     ],
     "checks": [
       "Der auszuschaltende führende Term und der Gradabstieg sind erklärt.",
       "Die Eindeutigkeit entsteht aus dem Gradvergleich."
+    ]
+  },
+  {
+    "id": "vo-1-5-polynomdivision-rechnen",
+    "voSection": "1.5",
+    "type": "proof",
+    "title": "Schriftliche Polynomdivision",
+    "source": "polynome-und-der-binomische-lehrsatz",
+    "sourceLabel": "§ 1.5 der VO-Mitschrift",
+    "question": "Dividiere \\(p=5x^4+7x^3-2x+5\\) mit Rest durch \\(q=x^2-7x+3\\). Gib \\(d\\) und \\(r\\) mit \\(p=dq+r\\) und \\(\\deg r<\\deg q\\) an.",
+    "hints": [
+      "Teile jeweils den führenden Term des aktuellen Rests durch \\(x^2\\) und ziehe das entsprechende Vielfache von \\(q\\) ab.",
+      "Der erste Schritt ist \\(5x^4/x^2=5x^2\\) mit \\(p-5x^2q=42x^3-15x^2-2x+5\\)."
+    ],
+    "solution": [
+      "\\(5x^2q=5x^4-35x^3+15x^2\\) und \\(p-5x^2q=42x^3-15x^2-2x+5\\).",
+      "\\(42xq=42x^3-294x^2+126x\\), also bleibt \\(279x^2-128x+5\\).",
+      "\\(279q=279x^2-1953x+837\\), also bleibt \\(1825x-832\\).",
+      "Damit ist \\(d=5x^2+42x+279\\) und \\(r=1825x-832\\) mit \\(\\deg r=1<2=\\deg q\\). Das ist die Analogie zu \\(23=5\\cdot4+3\\)."
+    ],
+    "checks": [
+      "Jeder Schritt beseitigt den führenden Term des aktuellen Rests.",
+      "Quotient und Rest stimmen, und der Rest hat kleineren Grad als \\(q\\)."
     ]
   },
   {
@@ -156,12 +244,50 @@
       "Dividiere durch \\(x-\\alpha\\) und setze \\(x=\\alpha\\)."
     ],
     "solution": [
-      "Polynomdivision liefert \\(p=(x-\\alpha)q+r\\) mit konstantem Rest \\(r=p(\\alpha)\\). Also ist der Rest genau bei einer Nullstelle gleich Null. Die Vielfachheit \\(k\\) einer Nullstelle bedeutet \\(p=(x-\\alpha)^k q\\) mit \\(q(\\alpha)\\ne0\\).",
-      "Jede Abspaltung senkt den Grad um eins. Ein von Null verschiedenes Polynom vom Grad \\(n\\) hat daher höchstens \\(n\\) Nullstellen mit Vielfachheit. Stimmen zwei Polynome vom Grad höchstens \\(n\\) an \\(n+1\\) verschiedenen Stellen überein, hat ihre Differenz zu viele Nullstellen für ein von Null verschiedenes Polynom."
+      "Polynomdivision liefert \\(p=(x-\\alpha)q+r\\) mit konstantem Rest \\(r=p(\\alpha)\\). Also ist der Rest genau bei einer Nullstelle gleich null. Die Vielfachheit \\(k\\) einer Nullstelle bedeutet \\(p=(x-\\alpha)^k q\\) mit \\(q(\\alpha)\\ne0\\).",
+      "Ist \\(\\beta\\ne\\alpha\\) eine weitere Nullstelle von \\(p=(x-\\alpha)q\\), so folgt aus \\(0=p(\\beta)=(\\beta-\\alpha)q(\\beta)\\) und \\(\\beta-\\alpha\\ne0\\), dass \\(q(\\beta)=0\\). Jede Abspaltung senkt den Grad um eins. Induktion über den Grad zeigt daher, dass ein von null verschiedenes Polynom vom Grad \\(n\\) höchstens \\(n\\) Nullstellen mit Vielfachheit hat. Stimmen zwei Polynome vom Grad höchstens \\(n\\) an \\(n+1\\) verschiedenen Stellen überein, ist ihre Differenz null oder hat Grad höchstens \\(n\\) und \\(n+1\\) Nullstellen, also ist sie das Nullpolynom."
     ],
     "checks": [
       "Der Rest wird am Einsetzpunkt berechnet.",
       "Gradabstieg liefert beide Folgerungen."
+    ]
+  },
+  {
+    "id": "vo-1-5-doppelte-nullstelle",
+    "voSection": "1.5",
+    "type": "quiz",
+    "title": "Eine doppelte Nullstelle erkennen",
+    "source": "polynome-und-der-binomische-lehrsatz",
+    "sourceLabel": "§ 1.5 der VO-Mitschrift",
+    "question": "Welche Nullstellen mit welcher Vielfachheit hat \\(x^3-3x+2\\)?",
+    "options": [
+      {
+        "label": "\\(1\\) doppelt und \\(-2\\) einfach",
+        "feedback": "Richtig. \\(x^3-3x+2=(x-1)(x^2+x-2)=(x-1)^2(x+2)\\)."
+      },
+      {
+        "label": "\\(1\\) einfach und \\(-2\\) doppelt",
+        "feedback": "Nach dem ersten Abspalten bleibt \\(x^2+x-2\\), und dieser Faktor verschwindet erneut bei \\(1\\)."
+      },
+      {
+        "label": "\\(1\\), \\(-1\\) und \\(2\\) jeweils einfach",
+        "feedback": "Einsetzen: \\(p(-1)=-1+3+2=4\\ne0\\) und \\(p(2)=8-6+2=4\\ne0\\)."
+      },
+      {
+        "label": "\\(1\\) dreifach",
+        "feedback": "Dann wäre \\(p=(x-1)^3=x^3-3x^2+3x-1\\). Das ist ein anderes Polynom."
+      }
+    ],
+    "correct": 0,
+    "hints": [
+      "Prüfe \\(p(1)\\) und spalte \\(x-1\\) ab. Untersuche den quadratischen Rest erneut bei \\(1\\)."
+    ],
+    "solution": [
+      "\\(p(1)=0\\), und Division liefert \\(x^3-3x+2=(x-1)(x^2+x-2)\\). Wieder ist \\(1\\) Nullstelle: \\(x^2+x-2=(x-1)(x+2)\\).",
+      "Also \\(p=(x-1)^2(x+2)\\). \\(\\alpha=1\\) kann zweimal abgespalten werden, \\(\\alpha=-2\\) einmal. Die Vielfachheiten summieren sich zum Grad \\(3\\)."
+    ],
+    "checks": [
+      "Die Vielfachheit wird als Anzahl der möglichen Abspaltungen bestimmt."
     ]
   },
   {
@@ -181,7 +307,7 @@
     ],
     "checks": [
       "Die Faktorisierung zählt Nullstellen mit Vielfachheit.",
-      "Die exakte Vielfachheit bleibt wegen des von Null verschiedenen Restfaktors erhalten."
+      "Die exakte Vielfachheit bleibt wegen des von null verschiedenen Restfaktors erhalten."
     ]
   },
   {
@@ -196,8 +322,8 @@
       "Ein Term \\(x^k\\) entsteht durch Auswahl von genau \\(k\\) der \\(n\\) Faktoren für den \\(x\\)-Beitrag."
     ],
     "solution": [
-      "In \\((1+x)^n\\) hat \\(x^k\\) den Koeffizienten \\(\\binom nk=n!/(k!(n-k)!)\\), da \\(n(n-1)\\cdots(n-k+1)\\) geordnete Auswahlen jeweils \\(k!\\) Anordnungen der gleichen Teilmenge enthalten.",
-      "Bei Induktion ist \\(n=0\\) unmittelbar. Multipliziert man die Summe bis \\(n\\) mit \\(1+x\\), liefert der Koeffizient von \\(x^k\\) für \\(1\\le k\\le n\\) die beiden Beiträge \\(\\binom nk\\) und \\(\\binom n{k-1}\\). Ihre Summe ist \\(\\binom{n+1}k\\), weil sich die \\(k\\)-Auswahlen daraus unterscheiden, ob das letzte Element gewählt wurde. Die Randkoeffizienten bei \\(0\\) und \\(n+1\\) sind \\(1\\)."
+      "In \\((1+x)^n\\) entsteht \\(x^k\\), indem man aus \\(k\\) der \\(n\\) Faktoren \\(x\\) und aus den übrigen \\(1\\) nimmt. Es gibt \\(n(n-1)\\cdots(n-k+1)\\) geordnete Auswahlen von \\(k\\) Faktoren, und je \\(k!\\) davon liefern dieselbe Teilmenge. Also ist der Koeffizient \\(\\binom nk=\\frac{n!}{k!(n-k)!}\\).",
+      "Bei Induktion ist \\(n=0\\) unmittelbar. Multipliziert man die Summe bis \\(n\\) mit \\(1+x\\) und indiziert die zweite Summe mit \\(\\ell=k+1\\) um, liefert der Koeffizient von \\(x^\\ell\\) für \\(1\\le\\ell\\le n\\) die Beiträge \\(\\binom n\\ell\\) und \\(\\binom n{\\ell-1}\\). Ausklammern ergibt \\(\\binom n\\ell+\\binom n{\\ell-1}=\\frac{n(n-1)\\cdots(n-\\ell+2)}{(\\ell-1)!}\\Bigl(\\frac{n-\\ell+1}\\ell+1\\Bigr)=\\frac{(n+1)n\\cdots(n-\\ell+2)}{\\ell!}=\\binom{n+1}\\ell\\). Kombinatorisch zerfallen die \\(\\ell\\)-Teilmengen von \\(\\{1,\\ldots,n+1\\}\\) danach, ob \\(n+1\\) gewählt wird. Die Randkoeffizienten bei \\(x^0\\) und \\(x^{n+1}\\) sind \\(1\\)."
     ],
     "checks": [
       "Der Koeffizient erfasst ungeordnete Auswahlen.",
@@ -211,17 +337,55 @@
     "title": "Vandermonde für natürliche und komplexe Parameter",
     "source": "def-9",
     "sourceLabel": "§ 1.5 der VO-Mitschrift",
-    "question": "Formuliere und beweise die Vandermonde-Identität für natürliche Parameter. Warum gilt dieselbe Identität auch für das Binomialprodukt mit komplexen Parametern?",
+    "question": "Formuliere und beweise die Vandermonde-Identität für natürliche Parameter. Warum gilt \\(\\binom{s+t}k=\\sum_{\\ell=0}^k\\binom s\\ell\\binom t{k-\\ell}\\) auch für komplexe \\(s,t\\), mit den Binomialkoeffizienten aus Definition 9?",
     "hints": [
       "Vergleiche einen Koeffizienten im Produkt zweier binomischer Ausdrücke. Fixiere anschließend jeweils einen Parameter."
     ],
     "solution": [
       "Für \\(m,n,k\\in\\mathbb N_0\\) ergibt der Koeffizient von \\(x^k\\) in \\((1+x)^m(1+x)^n=(1+x)^{m+n}\\) die Formel \\(\\binom{m+n}k=\\sum_{\\ell=0}^k\\binom m\\ell\\binom n{k-\\ell}\\), wobei unzulässige Auswahlen \\(0\\) ergeben.",
-      "Für \\(s\\in\\mathbb C\\) definiert man \\(\\binom s0=1\\) und \\(\\binom sk=s(s-1)\\cdots(s-k+1)/k!\\) für \\(k\\ge1\\). Bei festem natürlichem \\(m\\) sind beide Seiten Polynome im anderen Parameter. Ihre Differenz verschwindet an allen natürlichen Zahlen, also identisch. Fixiere nun einen beliebigen komplexen zweiten Parameter. Nach dem ersten Schritt gilt die Gleichheit für alle natürlichen ersten Parameter. Erneut folgt, dass die Differenz identisch Null ist."
+      "Für \\(s\\in\\mathbb C\\) definiert man \\(\\binom s0=1\\) und \\(\\binom sk=s(s-1)\\cdots(s-k+1)/k!\\) für \\(k\\ge1\\). Bei festem natürlichem \\(m\\) sind beide Seiten Polynome vom Grad höchstens \\(k\\) im anderen Parameter. Ihre Differenz verschwindet an allen natürlichen Zahlen, also identisch. Fixiere nun einen beliebigen komplexen zweiten Parameter. Nach dem ersten Schritt gilt die Gleichheit für alle natürlichen ersten Parameter. Erneut folgt, dass die Differenz identisch null ist. Also gilt \\(\\binom{s+t}k=\\sum_{\\ell=0}^k\\binom s\\ell\\binom t{k-\\ell}\\) für alle \\(s,t\\in\\mathbb C\\)."
     ],
     "checks": [
       "Der Koeffizientenvergleich summiert über die passenden Indexpaare.",
       "Die Erweiterung auf komplexe Zahlen verwendet zweimal die Endlichkeit der Nullstellen eines Nichtnullpolynoms."
+    ]
+  },
+  {
+    "id": "vo-1-5-vandermonde-beispiel",
+    "voSection": "1.5",
+    "type": "quiz",
+    "title": "Vandermonde mit zwei Gruppen",
+    "source": "def-9",
+    "sourceLabel": "§ 1.5 der VO-Mitschrift",
+    "question": "Werte \\(\\sum_{\\ell=0}^{2}\\binom2\\ell\\binom3{2-\\ell}\\) aus. Welche Zahl ergibt sich, und was zählen die Summanden?",
+    "options": [
+      {
+        "label": "\\(10=\\binom52\\); die Summanden \\(1,6,3\\) zählen Auswahlen mit null, einer bzw. zwei Kugeln aus der ersten Gruppe.",
+        "feedback": "Bei null Kugeln aus der ersten Gruppe kommen beide Kugeln aus der zweiten Gruppe mit drei Kugeln: \\(\\binom32=3\\)."
+      },
+      {
+        "label": "\\(6=\\binom42\\)",
+        "feedback": "Die Gesamtzahl der Kugeln ist \\(m+n=5\\), also \\(\\binom52\\)."
+      },
+      {
+        "label": "\\(3\\cdot6\\cdot1=18\\)",
+        "feedback": "Die Summanden werden addiert, nicht multipliziert: \\(3+6+1=10\\)."
+      },
+      {
+        "label": "\\(10=\\binom52\\); die Summanden \\(3,6,1\\) zählen Auswahlen mit null, einer bzw. zwei Kugeln aus der ersten Gruppe.",
+        "feedback": "Richtig. \\(\\binom20\\binom32+\\binom21\\binom31+\\binom22\\binom30=3+6+1\\)."
+      }
+    ],
+    "correct": 3,
+    "hints": [
+      "Setze \\(m=2\\), \\(n=3\\), \\(k=2\\) in die Vandermonde-Identität ein."
+    ],
+    "solution": [
+      "\\(\\binom20\\binom32+\\binom21\\binom31+\\binom22\\binom30=3+6+1=10=\\binom52\\).",
+      "Die drei Beiträge zählen die Auswahlen von zwei Kugeln mit null, einer bzw. zwei Kugeln aus der ersten Gruppe."
+    ],
+    "checks": [
+      "Die kombinatorische Deutung der Summanden stimmt."
     ]
   },
   {
@@ -257,12 +421,35 @@
     ],
     "solution": [
       "Für \\(\\deg q=1\\) ist der Zähler des echten Bruchs konstant. Für höheren Grad setze \\(C=p(\\beta)/\\widetilde q(\\beta)\\), was wegen \\(\\widetilde q(\\beta)\\ne0\\) möglich ist. Dann gilt \\(p-C\\widetilde q=(x-\\beta)p_1\\).",
-      "Nach Abspalten von \\(C/(x-\\beta)^k\\) bleibt der echte Bruch \\(p_1/((x-\\beta)^{k-1}\\widetilde q)\\), dessen Nennergrad um eins kleiner ist. Induktion liefert die restlichen Terme.",
-      "Zur Eindeutigkeit multipliziere mit \\((x-\\beta)^k\\) und werte nach der Kürzung bei \\(x=\\beta\\) aus. Alle anderen Terme verschwinden dort, sodass \\(C\\) eindeutig ist. Wiederhole für den verbleibenden Bruch. Für reelle Ausgangskoeffizienten folgt aus Konjugation und Eindeutigkeit, dass konjugierte Nennernullstellen konjugierte Koeffizienten derselben Potenz haben."
+      "Sei \\(n=\\deg q\\). Wegen \\(\\deg p<n\\) und \\(\\deg\\widetilde q=n-k<n\\) ist \\(p-C\\widetilde q=0\\) oder \\(\\deg(p-C\\widetilde q)<n\\), also \\(p_1=0\\) oder \\(\\deg p_1<n-1\\). Nach Abspalten von \\(C/(x-\\beta)^k\\) bleibt daher der echte Bruch \\(p_1/((x-\\beta)^{k-1}\\widetilde q)\\) mit Nennergrad \\(n-1\\). Induktion liefert die restlichen Terme.",
+      "Zur Eindeutigkeit multipliziere mit \\((x-\\beta)^k\\) und werte nach der Kürzung bei \\(x=\\beta\\) aus. Alle anderen Terme verschwinden dort, sodass \\(C\\) eindeutig ist. Wiederhole für den verbleibenden Bruch. Für reelle Ausgangskoeffizienten folgt aus Konjugation und Eindeutigkeit: An reellen Polen sind die Koeffizienten reell, und an konjugierten Polen gehören zu gleicher Potenz konjugierte Koeffizienten."
     ],
     "checks": [
       "\\(C\\) wird so gewählt, dass der Restzähler den gewünschten Linearfaktor hat.",
       "Der neue Bruch bleibt echt und die Auswertung begründet die Eindeutigkeit."
+    ]
+  },
+  {
+    "id": "vo-1-6-partialbruch-beispiele",
+    "voSection": "1.6",
+    "type": "proof",
+    "title": "Partialbruchzerlegung an den Beispielen der VO",
+    "source": "satz-1.9",
+    "sourceLabel": "§ 1.6 der VO-Mitschrift",
+    "question": "Zerlege in Partialbrüche: (a) \\(\\dfrac{x+3}{(x-1)(x-2)}\\), (b) \\(\\dfrac{3x^2-7x+5}{(x+1)(x-2)(x+3)}\\), (c) \\(\\dfrac{3x+2}{(x+1)^2}\\).",
+    "hints": [
+      "Alle drei Brüche sind echt. Multipliziere mit dem Nenner und vergleiche Koeffizienten oder setze die Nullstellen des Nenners ein.",
+      "Beim doppelten Faktor schreibe den Zähler als Vielfaches von \\(x+1\\) plus eine Konstante."
+    ],
+    "solution": [
+      "(a) Der Ansatz \\(\\frac{x+3}{(x-1)(x-2)}=\\frac A{x-1}+\\frac B{x-2}\\) gibt \\(x+3=A(x-2)+B(x-1)=(A+B)x-2A-B\\). Aus \\(A+B=1\\) und \\(-2A-B=3\\) folgt \\(A=-4\\), \\(B=5\\).",
+      "(b) Aus \\(3x^2-7x+5=A(x-2)(x+3)+B(x+1)(x+3)+D(x+1)(x-2)\\) folgt durch Einsetzen: \\(x=-1\\) gibt \\(15=-6A\\), also \\(A=-\\tfrac52\\); \\(x=2\\) gibt \\(3=15B\\), also \\(B=\\tfrac15\\); \\(x=-3\\) gibt \\(53=10D\\), also \\(D=\\tfrac{53}{10}\\).",
+      "(c) Wegen \\(3x+2=3(x+1)-1\\) ist \\(\\frac{3x+2}{(x+1)^2}=\\frac3{x+1}-\\frac1{(x+1)^2}\\)."
+    ],
+    "checks": [
+      "Es gibt keinen Polynomanteil, weil alle Brüche echt sind.",
+      "In (b) stimmt die Probe \\(A+B+D=3\\) mit dem Koeffizienten von \\(x^2\\) überein.",
+      "Beim doppelten Pol treten beide Potenzen \\((x+1)^{-1}\\) und \\((x+1)^{-2}\\) auf."
     ]
   }
 ]

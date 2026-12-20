@@ -30,8 +30,8 @@
     "type": "proof",
     "title": "1b · Wohlordnung",
     "points": 3,
-    "source": "natürliche-ganze-und-rationale-zahlen",
-    "sourceLabel": "§ 1.1 der VO-Mitschrift",
+    "source": "satz-1.1",
+    "sourceLabel": "§ 1.1 der VO-Mitschrift · Satz 1.1",
     "question": "Zeige durch Induktion, dass jede nichtleere Teilmenge der natürlichen Zahlen ein kleinstes Element hat.",
     "solution": [
       "Sei \\(A \\subseteq \\mathbb{N}\\) nichtleer. Angenommen, A hat kein kleinstes Element. Dann ist 1 nicht in A.",
@@ -39,7 +39,7 @@
       "Damit liegt überhaupt keine natürliche Zahl in A. Das widerspricht der Nichtleerheit."
     ],
     "checks": [
-      "Der Induktionssatz schließt alle Zahlen bis n aus.",
+      "Die Induktionsbehauptung \\(\\{1,\\ldots,n\\}\\cap A=\\emptyset\\) wird mit Anfang und Schritt bewiesen.",
       "Der Schritt benutzt, dass \\(n + 1\\) sonst das kleinste Element wäre.",
       "Der Widerspruch zur Nichtleerheit wird ausgesprochen."
     ],
@@ -62,8 +62,9 @@
       "Supremumseigenschaft. Jede nichtleere, nach oben beschränkte Teilmenge von \\(\\mathbb{R}\\) hat ein Supremum. Entsprechend gibt es bei unterer Beschränktheit ein Infimum.",
       "Intervallschachtelung. Verschachtelte, nichtleere abgeschlossene Intervalle mit Längen gegen 0 haben genau einen gemeinsamen Punkt.",
       "Häufungsgrenzen. Jede beschränkte reelle Folge hat einen größten und einen kleinsten Häufungspunkt, ihren \\(\\limsup\\) und \\(\\liminf\\).",
-      "Bolzano-Weierstraß. Jede beschränkte reelle Folge hat eine konvergente Teilfolge. Cauchy-Vollständigkeit. Jede reelle Cauchyfolge konvergiert.",
-      "Die Schlusskette lautet. Intervallschachtelung \\(\\to\\) Supremum und Infimum \\(\\to \\limsup\\) und \\(\\liminf \\to\\) Bolzano-Weierstraß \\(\\to\\) Cauchy-Kriterium \\(\\to\\) Intervallschachtelung. Beispielsweise liefert ein größter Häufungspunkt bereits den Häufungspunkt für Bolzano-Weierstraß. Eine Cauchyfolge ist beschränkt und hat daher eine konvergente Teilfolge. Wegen ihrer Cauchy-Eigenschaft konvergiert die ganze Folge zum selben Grenzwert."
+      "Bolzano–Weierstraß: Jede beschränkte reelle Folge hat eine konvergente Teilfolge.",
+      "Cauchy-Vollständigkeit: Jede reelle Cauchy-Folge konvergiert.",
+      "Die Schlusskette lautet: Intervallschachtelung \\(\\to\\) Supremum und Infimum \\(\\to\\) \\(\\limsup\\) und \\(\\liminf\\) \\(\\to\\) Bolzano–Weierstraß \\(\\to\\) Cauchy-Kriterium \\(\\to\\) Intervallschachtelung. Beispielsweise ist \\(\\limsup a_n\\) ein Häufungspunkt, und zu jedem Häufungspunkt gibt es eine gegen ihn konvergente Teilfolge; das ist Bolzano–Weierstraß. Eine Cauchy-Folge ist beschränkt und hat daher eine konvergente Teilfolge. Wegen der Cauchy-Eigenschaft konvergiert dann die ganze Folge gegen denselben Grenzwert."
     ],
     "checks": [
       "Nichtleerheit und passende Beschränktheit sind genannt.",
@@ -87,7 +88,7 @@
     "question": "Beweise mindestens zwei Implikationen zwischen den Vollständigkeitsprinzipien für \\(\\mathbb R\\), etwa Intervallschachtelung, Supremumsprinzip, Bolzano–Weierstraß oder Cauchy-Kriterium.",
     "solution": [
       "Erster möglicher Beweis, Intervallschachtelung \\(\\to\\) Supremum. Sei A nichtleer und nach oben beschränkt. Wähle eine linke Grenze, die keine obere Schranke ist, und rechts eine obere Schranke. Halbiere wiederholt und behalte links eine Nichtschranke und rechts eine obere Schranke. Beide Grenzen konvergieren zum gemeinsamen Schachtelungspunkt s. Jedes Element aus A liegt unter allen rechten Grenzen, also unter oder gleich s. Jede Zahl \\(t < s\\) liegt irgendwann unter einer linken Nichtschranke und ist daher selbst keine obere Schranke. Somit ist s das Supremum. Für das Infimum wendet man das Argument auf \\(-A\\) an.",
-      "Zweiter möglicher Beweis. Seien \\([a_{n}, b_{n}]\\) nichtleere geschachtelte Intervalle mit Längen gegen 0. Zu \\(\\varepsilon>0\\) wähle \\(N\\) mit \\(b_N-a_N<\\varepsilon\\). Für \\(m,n\\ge N\\) liegen die Endpunkte in \\([a_N,b_N]\\); beide Endpunktabstände sind daher kleiner als \\(\\varepsilon\\). Beide Endpunktfolgen sind Cauchyfolgen und konvergieren nach der angenommenen Cauchy-Vollständigkeit. Weil \\(b_{n} - a_{n} \\to 0\\), ist ihr Grenzwert derselbe. Er liegt in jedem Intervall, da die Endpunkte aller späteren Intervalle im jeweiligen abgeschlossenen Intervall liegen. Zwei verschiedene gemeinsame Punkte wären durch jede Intervalllänge voneinander beschränkt. Also ist der gemeinsame Punkt eindeutig."
+      "Zweiter möglicher Beweis, Cauchy-Kriterium \\(\\to\\) Intervallschachtelung. Seien \\([a_{n}, b_{n}]\\) nichtleere geschachtelte Intervalle mit Längen gegen 0. Zu \\(\\varepsilon>0\\) wähle \\(N\\) mit \\(b_N-a_N<\\varepsilon\\). Für \\(m,n\\ge N\\) liegen die Endpunkte in \\([a_N,b_N]\\); beide Endpunktabstände sind daher kleiner als \\(\\varepsilon\\). Beide Endpunktfolgen sind Cauchy-Folgen und konvergieren nach der angenommenen Cauchy-Vollständigkeit. Weil \\(b_{n} - a_{n} \\to 0\\), ist ihr Grenzwert derselbe. Er liegt in jedem Intervall, da die Endpunkte aller späteren Intervalle im jeweiligen abgeschlossenen Intervall liegen. Zwei gemeinsame Punkte haben für jedes \\(n\\) höchstens den Abstand \\(b_n-a_n\\), also den Abstand null. Der gemeinsame Punkt ist daher eindeutig."
     ],
     "checks": [
       "Zwei verschiedene Implikationen mit klarer Annahme und Folgerung.",
@@ -106,14 +107,14 @@
     "type": "card",
     "title": "3a · Folgenkonvergenz",
     "points": 1,
-    "source": "konvergenz-umgebungen-und-offene-mengen",
+    "source": "def-10",
     "sourceLabel": "§ 2.1 der VO-Mitschrift",
     "question": "Gib die Definition der Konvergenz einer Folge \\((a_{n})\\) gegen den Grenzwert a an.",
     "solution": [
       "Für jedes \\(\\varepsilon > 0\\) gibt es ein \\(N \\in \\mathbb{N}\\), sodass für alle \\(n \\ge N\\) gilt: \\(|a_{n} - a| < \\varepsilon\\)."
     ],
     "checks": [
-      "Die Reihenfolge der Quantoren und die strikte Ungleichung stimmen."
+      "Die Reihenfolge der Quantoren stimmt (erst \\(\\varepsilon\\), dann \\(N\\), dann alle \\(n\\ge N\\))."
     ],
     "voSection": "2.1",
     "coursePart": "analysis-1a",
@@ -127,11 +128,11 @@
     "type": "card",
     "title": "3b · Häufungspunkt",
     "points": 1,
-    "source": "einzwicksatz-und-häufungspunkte",
+    "source": "def-14",
     "sourceLabel": "§ 2.5 der VO-Mitschrift",
     "question": "Gib die Definition eines Häufungspunkts einer Folge \\((a_{n})\\) an.",
     "solution": [
-      "h ist ein Häufungspunkt, wenn jede \\(\\varepsilon\\)-Umgebung von h unendlich viele Folgenglieder nach ihren Indizes enthält. Das heißt: Für jedes \\(\\varepsilon > 0\\) und jede Indexschranke N gibt es ein \\(n \\ge N\\) mit \\(|a_{n} - h| < \\varepsilon\\)."
+      "\\(h\\) ist ein Häufungspunkt, wenn jede \\(\\varepsilon\\)-Umgebung von \\(h\\) Folgenglieder \\(a_n\\) zu unendlich vielen verschiedenen Indizes \\(n\\) enthält. Das heißt: Für jedes \\(\\varepsilon > 0\\) und jede Indexschranke \\(N\\) gibt es ein \\(n \\ge N\\) mit \\(|a_{n} - h| < \\varepsilon\\)."
     ],
     "checks": [
       "Für jede Umgebung müssen beliebig späte Indizes vorkommen, auch wenn sich ihre Werte wiederholen."
@@ -159,7 +160,7 @@
       "Die Wahl von \\(n_{k}\\) erzwingt gleichzeitig Nähe und streng wachsende Indizes.",
       "Die Abschätzung mit \\(1/k\\) begründet die Konvergenz."
     ],
-    "voSection": "2.5",
+    "voSection": "2.7",
     "coursePart": "analysis-1a",
     "hints": [
       "Wähle zu jeder engeren Umgebung einen Index, der größer ist als der zuletzt gewählte."
@@ -171,11 +172,11 @@
     "type": "card",
     "title": "3d · Limes superior und inferior",
     "points": 3,
-    "source": "limes-superior-und-limes-inferior",
+    "source": "satz-2.5",
     "sourceLabel": "§ 2.6 der VO-Mitschrift",
     "question": "Gib die Definitionen und die Charakterisierungen von \\(\\limsup\\) und \\(\\liminf\\) einer beschränkten reellen Folge an.",
     "solution": [
-      "Der Limes superior s ist der größte Häufungspunkt, der Limes inferior t der kleinste. Äquivalent gilt \\(s = \\inf _N \\sup _{n\\ge N} a_{n}\\) und \\(t = \\sup _N \\inf _{n\\ge N} a_{n}\\).",
+      "Der Limes superior s ist der größte Häufungspunkt, der Limes inferior t der kleinste. Äquivalent gilt (§ 2.9) \\(s = \\inf _N \\sup _{n\\ge N} a_{n}\\) und \\(t = \\sup _N \\inf _{n\\ge N} a_{n}\\).",
       "Für jedes \\(\\varepsilon > 0\\) liegen ab einer Schwelle alle Glieder unter \\(s + \\varepsilon\\), während unendlich viele über \\(s - \\varepsilon\\) liegen.",
       "Für jedes \\(\\varepsilon > 0\\) liegen ab einer Schwelle alle Glieder über \\(t - \\varepsilon\\), während unendlich viele unter \\(t + \\varepsilon\\) liegen."
     ],
@@ -217,7 +218,7 @@
     "type": "proof",
     "title": "4b · Nichtnegative Reihen",
     "points": 3,
-    "source": "partialsummen-teleskopreihen-und-harmonische-reihe",
+    "source": "satz-2.11",
     "sourceLabel": "§ 3.1 der VO-Mitschrift",
     "question": "Zeige, dass eine Reihe mit nichtnegativen Gliedern genau dann konvergiert, wenn ihre Partialsummen beschränkt sind.",
     "solution": [
@@ -239,7 +240,7 @@
     "type": "card",
     "title": "4c · Cauchy-Kriterium für Reihen",
     "points": 2,
-    "source": "cauchy-kriterium-und-absolute-konvergenz",
+    "source": "satz-2.16",
     "sourceLabel": "§ 3.5 der VO-Mitschrift",
     "question": "Formuliere das Cauchy-Kriterium für die Konvergenz einer Reihe.",
     "solution": [
@@ -247,7 +248,7 @@
     ],
     "checks": [
       "Es ist eine Äquivalenz.",
-      "Die Schranke gilt für alle ausreichend weit hinten liegenden Teilsummen, mit Betrag um die gesamte Summe."
+      "Die Abschätzung gilt für alle Blocksummen \\(a_{m+1}+\\cdots+a_n\\) mit \\(n>m\\ge N\\); der Betrag steht um die ganze Blocksumme, nicht um die einzelnen Glieder."
     ],
     "voSection": "3.5",
     "coursePart": "analysis-1a",
@@ -266,8 +267,8 @@
     "question": "Untersuche die folgende Reihe auf Konvergenz.\n\\[\\sum_{n=1}^{\\infty}(-1)^{n-1}\\,\\frac{n+3}{n(n+1)(n+2)}\\]",
     "solution": [
       "Für \\(n\\ge 1\\) gilt \\(n+3\\le 4n\\) und \\(n(n+1)(n+2)\\ge n^3\\). Damit ist der Betrag des Glieds nach oben beschränkt.",
-      "\\[\\begin{aligned}&\\left|(-1)^{n-1}\\,\\frac{n+3}{n(n+1)(n+2)}\\right|\\\\&\\le\\frac{4}{n^2}.\\end{aligned}\\]",
-      "Die Majorante \\(\\sum_{n=1}^{\\infty}\\frac{4}{n^2}\\) konvergiert. Nach dem Majorantenkriterium konvergiert die gegebene Reihe absolut."
+      "\\[\\left|(-1)^{n-1}\\frac{n+3}{n(n+1)(n+2)}\\right|\\le\\frac{4n}{n^3}=\\frac{4}{n^2}.\\]",
+      "Die Majorante \\(\\sum_{n=1}^{\\infty}\\frac{4}{n^2}\\) konvergiert (verallgemeinerte harmonische Reihe mit Exponent \\(2>1\\)). Nach dem Majorantenkriterium (Satz 2.12) konvergiert die gegebene Reihe absolut, nach Satz 2.17 also auch im gewöhnlichen Sinn."
     ],
     "checks": [
       "Eine gültige summierbare Majorante oder ein anderes vollständiges Konvergenzargument.",
@@ -305,8 +306,10 @@
     "type": "card",
     "title": "5b · Hauptsatz über summierbare Familien",
     "points": 2,
+    "source": "satz-2.21",
+    "sourceLabel": "§ 3.9 der VO-Mitschrift · Umordnung absolut konvergenter Reihen",
     "voCheck": "Der genaue Wortlaut des in der historischen Klausur gemeinten Hauptsatzes ist in der vorliegenden Mitschrift nicht belegt.",
-    "question": "Welche Beziehung besteht zwischen der Summierbarkeit einer Familie komplexer Zahlen und der Summierbarkeit ihrer Beträge? Was folgt für die Menge der von Null verschiedenen Glieder und die Reihenfolge ihrer Summation?",
+    "question": "Welche Beziehung besteht zwischen der Summierbarkeit einer Familie komplexer Zahlen und der Summierbarkeit ihrer Beträge? Was folgt für die Menge der von null verschiedenen Glieder und die Reihenfolge ihrer Summation?",
     "solution": [
       "Eine Familie komplexer Zahlen ist genau dann summierbar, wenn die Familie ihrer Beträge summierbar ist. Das ist äquivalent zur gleichmäßigen Beschränktheit aller endlichen Summen der Beträge.",
       "Bei einer summierbaren Familie sind höchstens abzählbar viele Glieder ungleich null. Die Reihe über diese Glieder ist in jeder Aufzählung absolut konvergent und hat immer dieselbe Summe."
@@ -332,7 +335,7 @@
     "question": "Entscheide, ob die Familien \\((i^n/n)_{n\\ge1}\\) und \\((1/n^2)_{n\\ge1}\\) summierbar sind. Begründe beide Entscheidungen.",
     "solution": [
       "Für die imaginäre Einheit i gilt \\(|i^{n}| = 1\\). Die Beträge der Glieder \\(\\frac{i^n}{n}\\) ergeben daher die divergente harmonische Reihe. Die erste Familie ist nicht summierbar, unabhängig vom Verhalten der Reihe in ihrer gewöhnlichen Reihenfolge.",
-      "\\(\\sum \\frac{1}{n^2}\\) ist eine konvergente p-Reihe mit \\(p = 2\\). Die Beträge stimmen mit den Gliedern überein. Damit ist die zweite Familie summierbar."
+      "\\(\\sum \\frac{1}{n^2}\\) ist eine konvergente verallgemeinerte harmonische Reihe \\(\\sum 1/n^p\\) mit \\(p=2>1\\). Die Beträge stimmen mit den Gliedern überein. Damit ist die zweite Familie summierbar."
     ],
     "checks": [
       "Bei \\(\\frac{i^n}{n}\\) wird die fehlende absolute Konvergenz mit der harmonischen Reihe begründet.",

@@ -11,8 +11,8 @@
       "Füge \\(g(z_n)\\) ein. Welcher Fehler braucht eine Abschätzung für alle Punkte von \\(U\\)?"
     ],
     "solution": [
-      "Der gleichmäßige Grenzwert \\(g\\) ist stetig auf \\(U\\). Daher wird \\(|g(z_n)-g(z)|\\) für hinreichend große \\(n\\) kleiner als \\(\\varepsilon/2\\).",
-      "Aus der gleichmäßigen Konvergenz gibt es einen Index, ab dem \\(|g_n(w)-g(w)|<\\varepsilon/2\\) für alle \\(w\\in U\\) gilt. Insbesondere geht das mit \\(w=z_n\\). Für \\(n\\) ab dem größeren der beiden Indizes liefert die Dreiecksungleichung \\(|g_n(z_n)-g(z)|<\\varepsilon\\)."
+      "Sei \\(\\varepsilon>0\\). Nach der Dreiecksungleichung gilt \\(|g_n(z_n)-g(z)|\\le|g_n(z_n)-g(z_n)|+|g(z_n)-g(z)|\\). Als gleichmäßiger Grenzwert stetiger Funktionen ist \\(g\\) stetig (Satz 3.3). Wegen \\(z_n\\to z\\) gibt es daher \\(N_1\\) mit \\(|g(z_n)-g(z)|<\\varepsilon/2\\) für \\(n\\ge N_1\\).",
+      "Wegen der gleichmäßigen Konvergenz gibt es \\(N_2\\) mit \\(|g_n(w)-g(w)|<\\varepsilon/2\\) für alle \\(n\\ge N_2\\) und alle \\(w\\in U\\), insbesondere für \\(w=z_n\\). Für \\(n\\ge\\max(N_1,N_2)\\) folgt \\(|g_n(z_n)-g(z)|<\\varepsilon\\)."
     ],
     "checks": [
       "Die Stetigkeit der Grenzfunktion wird begründet.",
@@ -26,14 +26,14 @@
     "title": "Produktabschätzung per Induktion",
     "source": "lem-8",
     "sourceLabel": "§ 6.1 der VO-Mitschrift",
-    "question": "Zeige für \\(x_1,\\ldots,x_n\\in[0,1]\\), dass \\(\\prod_{j=1}^n(1-x_j)\\ge 1-\\sum_{j=1}^n x_j\\).",
+    "question": "Zeige durch Induktion nach \\(n\\): Für \\(x_1,\\ldots,x_n\\in[0,1]\\) gilt \\(\\prod_{j=1}^n(1-x_j)\\ge 1-\\sum_{j=1}^n x_j\\).",
     "hints": [
       "Multipliziere im Induktionsschritt mit \\(1-x_{n+1}\\) und rechne die rechte Seite aus."
     ],
     "solution": [
-      "Bei \\(n=1\\) gilt Gleichheit. Wegen \\(1-x_{n+1}\\ge0\\) darf die Induktionsschranke mit diesem Faktor multipliziert werden. Es folgt",
+      "Induktionsanfang \\(n=1\\): Es gilt Gleichheit. Induktionsschritt: Wegen \\(1-x_{n+1}\\ge0\\) darf man die Ungleichung aus der Induktionsvoraussetzung mit diesem Faktor multiplizieren. Es folgt",
       "\\[\\prod_{j=1}^{n+1}(1-x_j)\\ge \\left(1-\\sum_{j=1}^n x_j\\right)(1-x_{n+1})=1-\\sum_{j=1}^{n+1}x_j+x_{n+1}\\sum_{j=1}^n x_j.\\]",
-      "Der letzte Summand ist nichtnegativ."
+      "Der letzte Summand ist als Produkt nichtnegativer Zahlen nichtnegativ. Damit gilt die Behauptung für \\(n+1\\)."
     ],
     "checks": [
       "Das Vorzeichen des Multiplikators ist genannt.",
@@ -52,9 +52,9 @@
       "Entwickle binomisch und ersetze die Faktoren \\(P_{n,k}=\\prod_{j=1}^{k-1}(1-j/n)\\) zunächst durch \\(1\\). Schätze diesen Fehler getrennt vom Fehler der Partialsumme ab."
     ],
     "solution": [
-      "Wähle \\(M>0\\) mit \\(|w_n|,|\\zeta|\\le M\\). Der \\(k\\)-te Summand der binomischen Entwicklung ist \\(w_n^k P_{n,k}/k!\\), wobei \\(P_{n,0}=P_{n,1}=1\\) und \\(P_{n,k}=\\prod_{j=1}^{k-1}(1-j/n)\\) für \\(2\\le k\\le n\\). Die Produktabschätzung für Faktoren zwischen null und eins liefert \\(0\\le1-P_{n,k}\\le k(k-1)/(2n)\\). Der Betrag des Fehlers beim Ersetzen der Faktoren durch \\(1\\) ist somit höchstens \\(\\frac{M^2}{2n}\\sum_{\\ell=0}^\\infty M^\\ell/\\ell!\\) und geht gegen null.",
+      "Konvergente Folgen sind beschränkt; wähle daher \\(M>0\\) mit \\(|w_n|\\le M\\) für alle \\(n\\) und \\(|\\zeta|\\le M\\). Der \\(k\\)-te Summand der binomischen Entwicklung ist \\(w_n^k P_{n,k}/k!\\), wobei \\(P_{n,0}=P_{n,1}=1\\) und \\(P_{n,k}=\\prod_{j=1}^{k-1}(1-j/n)\\) für \\(2\\le k\\le n\\). Die Produktabschätzung für Faktoren zwischen null und eins liefert \\(0\\le1-P_{n,k}\\le k(k-1)/(2n)\\). Der Betrag des Fehlers beim Ersetzen der Faktoren durch \\(1\\) ist somit höchstens \\(\\sum_{k=2}^n\\frac{M^k}{k!}\\cdot\\frac{k(k-1)}{2n}=\\frac{M^2}{2n}\\sum_{k=2}^n\\frac{M^{k-2}}{(k-2)!}\\le\\frac{M^2}{2n}\\sum_{\\ell=0}^\\infty\\frac{M^\\ell}{\\ell!}\\) und geht gegen null.",
       "Die Polynome \\(S_n(w)=\\sum_{k=0}^n w^k/k!\\) konvergieren auf \\(|w|\\le M\\) gleichmäßig gegen \\(S(w)=\\sum_{k\\ge0}w^k/k!\\). Aus gleichmäßiger Konvergenz und Stetigkeit der Grenzfunktion folgt \\(S_n(w_n)\\to S(\\zeta)\\). Die beiden Fehler zusammen liefern die Behauptung.",
-      "Für \\(z\\ne0\\) ist \\(w_n=n(f(z/n)-1)=z(f(z/n)-1)/(z/n)\\to cz\\), und die Funktionalgleichung ergibt \\(f(z)=f(z/n)^n=(1+w_n/n)^n\\). Der Grenzübergang liefert \\(f(z)=\\sum_{k\\ge0}(cz)^k/k!\\). Die Grenzwertbedingung schließt die Nullfunktion aus, sodass aus der Funktionalgleichung \\(f(0)=1\\) folgt. Die Reihe stimmt daher auch bei \\(z=0\\)."
+      "Für \\(z\\ne0\\) ist \\(w_n=n(f(z/n)-1)=z(f(z/n)-1)/(z/n)\\to cz\\). Dabei wird nicht durch \\(c\\) geteilt, das Argument gilt also auch für \\(c=0\\). Die Funktionalgleichung ergibt \\(f(z)=f(z/n)^n=(1+w_n/n)^n\\). Der Grenzübergang liefert \\(f(z)=\\sum_{k\\ge0}(cz)^k/k!\\). Die Grenzwertbedingung schließt die Nullfunktion aus, sodass aus der Funktionalgleichung \\(f(0)=1\\) folgt. Die Reihe stimmt daher auch bei \\(z=0\\)."
     ],
     "checks": [
       "Die Produktfehler werden durch eine konvergente Reihe mal \\(1/n\\) abgeschätzt.",
@@ -66,10 +66,10 @@
     "id": "vo-6-2-exp-und-e",
     "voSection": "6.2",
     "type": "card",
-    "title": "Exponentialreihe und Euler’sche Zahl",
+    "title": "Exponentialreihe und Eulersche Zahl",
     "source": "def-33",
     "sourceLabel": "§ 6.2 der VO-Mitschrift",
-    "question": "Wie definiert die VO \\(\\exp(z)\\) für \\(z\\in\\mathbb C\\)? Gib die drei Darstellungen der Euler’schen Zahl aus der Mitschrift an.",
+    "question": "Wie definiert die VO \\(\\exp(z)\\) für \\(z\\in\\mathbb C\\)? Gib die drei Darstellungen der Eulerschen Zahl aus der Mitschrift an.",
     "hints": [
       "Setze \\(z=1\\) sowohl in die Reihe als auch in den Grenzwert der binomischen Potenzen ein."
     ],
@@ -89,12 +89,12 @@
     "title": "Warum ist e irrational?",
     "source": "bem-23",
     "sourceLabel": "§ 6.2 der VO-Mitschrift",
-    "question": "Beweise, dass die Euler’sche Zahl \\(e=\\sum_{n\\ge0}1/n!\\) irrational ist. Angenommen, \\(e=p/q\\) mit \\(p,q\\in\\mathbb N\\). Was lässt sich über den Reihenrest nach Multiplikation mit \\(q!\\) zeigen?",
+    "question": "Beweise, dass die Eulersche Zahl \\(e=\\sum_{n\\ge0}1/n!\\) irrational ist. Angenommen, \\(e=p/q\\) mit \\(p,q\\in\\mathbb N\\). Was lässt sich über den Reihenrest nach Multiplikation mit \\(q!\\) zeigen?",
     "hints": [
       "Unter der Annahme \\(e=p/q\\) betrachte die Summe ab \\(k=q+1\\). Vergleiche jeden Nennerfaktor mit \\(q+1\\)."
     ],
     "solution": [
-      "Sei \\(e=p/q\\) mit \\(p,q\\in\\mathbb N\\). Aus der Reihe für \\(e\\) folgt \\(p(q-1)!=\\sum_{k=0}^{q}q!/k!+R\\) mit \\(R=\\sum_{k=q+1}^\\infty q!/k!\\). Links und in der endlichen Summe stehen ganze Zahlen, also ist \\(R\\) ganz.",
+      "Sei \\(e=p/q\\) mit \\(p,q\\in\\mathbb N\\). Multipliziere \\(e=\\sum_{k\\ge0}1/k!\\) mit \\(q!\\): Links steht \\(q!\\,p/q=p\\,(q-1)!\\), rechts \\(\\sum_{k=0}^{q}q!/k!+R\\) mit \\(R=\\sum_{k=q+1}^\\infty q!/k!\\). Die linke Seite und jede Zahl \\(q!/k!\\) mit \\(k\\le q\\) sind ganz, also ist auch \\(R\\) eine ganze Zahl.",
       "Für \\(k\\ge q+1\\) gilt \\(q!/k!\\le(q+1)^{-(k-q)}\\), strikt ab \\(k=q+2\\). Die geometrische Reihe liefert \\(0<R<\\sum_{\\ell=1}^\\infty(q+1)^{-\\ell}=1/q\\le1\\). Widerspruch."
     ],
     "checks": [
@@ -111,11 +111,11 @@
     "sourceLabel": "§ 6.2 der VO-Mitschrift",
     "question": "Warum legt \\(f(1)=e\\) eine stetige reellwertige Lösung von \\(f(x+y)=f(x)f(y)\\) auf \\(\\mathbb R\\) eindeutig fest? Bestimme insbesondere \\(f(p/q)\\).",
     "hints": [
-      "Werte \\(f(x)\\) an zwei Halben aus. Nutze anschließend die Dichtheit von \\(\\mathbb Q\\)."
+      "Schreibe \\(x=\\tfrac x2+\\tfrac x2\\), um das Vorzeichen von \\(f\\) zu bestimmen. Berechne dann \\(f\\) auf \\(\\mathbb Z\\) und auf \\(\\mathbb Q\\), und nutze zum Schluss, dass \\(\\mathbb Q\\) dicht in \\(\\mathbb R\\) liegt."
     ],
     "solution": [
-      "Aus \\(f(1)=f(1)f(0)\\) folgt \\(f(0)=1\\). Damit ist \\(f(x)f(-x)=1\\) und \\(f(x)=f(x/2)^2>0\\). Wiederholte Anwendung der Funktionalgleichung gibt \\(f(p)=e^p\\) für \\(p\\in\\mathbb Z\\), bei negativen \\(p\\) über den Kehrwert.",
-      "Für \\(q\\in\\mathbb N\\) gilt \\(f(p/q)^q=f(p)=e^p\\), also \\(f(p/q)=\\sqrt[q]{e^p}\\) durch Positivität. Die stetige Funktion \\(\\exp\\) erfüllt dieselben Bedingungen. Zwei stetige Funktionen, die auf dem dichten \\(\\mathbb Q\\) übereinstimmen, stimmen auf \\(\\mathbb R\\) überein."
+      "Aus \\(e=f(1)=f(1+0)=f(1)f(0)\\) und \\(e\\ne0\\) folgt \\(f(0)=1\\). Damit ist \\(f(x)f(-x)=1\\) und \\(f(x)=f(x/2)^2>0\\). Wiederholte Anwendung der Funktionalgleichung gibt \\(f(p)=e^p\\) für \\(p\\in\\mathbb Z\\), bei negativen \\(p\\) über den Kehrwert.",
+      "Für \\(q\\in\\mathbb N\\) gilt \\(f(p/q)^q=f(p)=e^p\\), also \\(f(p/q)=\\sqrt[q]{e^p}\\) durch Positivität. Die stetige Funktion \\(\\exp\\) erfüllt dieselben Bedingungen. Zwei stetige Funktionen, die auf \\(\\mathbb Q\\) übereinstimmen, stimmen auf \\(\\mathbb R\\) überein: Zu \\(x\\in\\mathbb R\\) wähle rationale \\(r_n\\to x\\); nach dem Folgenkriterium gilt \\(f(x)=\\lim f(r_n)=\\lim\\exp(r_n)=\\exp(x)\\)."
     ],
     "checks": [
       "Die Positivität begründet die Wahl der positiven Wurzel.",
@@ -155,7 +155,7 @@
     ],
     "solution": [
       "Monoton wachsend bedeutet \\(f(x)\\le f(y)\\) für alle \\(x\\le y\\) im Intervall. Streng monoton wachsend bedeutet \\(f(x)<f(y)\\) für alle \\(x<y\\). Beim monotonen oder streng monotonen Fallen stehen rechts entsprechend \\(f(x)\\ge f(y)\\) oder \\(f(x)>f(y)\\).",
-      "Bei strenger Monotonie haben zwei verschiedene Stellen verschiedene Werte. Eine konstante Funktion auf einem Intervall mit zwei Punkten zeigt, warum schwache Monotonie allein nicht genügt."
+      "Bei strenger Monotonie haben zwei verschiedene Stellen verschiedene Werte. Eine konstante Funktion auf einem Intervall, das mehr als einen Punkt enthält, ist monoton wachsend, aber nicht injektiv. Schwache Monotonie allein genügt also nicht."
     ],
     "checks": [
       "Alle vier Vergleichspaare sind richtig.",
@@ -176,7 +176,7 @@
     ],
     "solution": [
       "Sind \\(I,J\\) reelle Intervalle und \\(f:I\\to J\\) stetig, streng monoton und surjektiv, dann ist \\(g=f^{-1}:J\\to I\\) stetig. Im wachsenden Fall ist auch \\(g\\) streng wachsend, wie man durch Anwenden von \\(f\\) auf die Vergleichsungleichung sieht.",
-      "Sei \\(x_0=g(y_0)\\) innerer Punkt. Zu \\(\\varepsilon>0\\) wähle \\(0<\\eta<\\varepsilon\\) so klein, dass \\(x_0\\pm\\eta\\in I\\). Die Differenzen \\(y_0-f(x_0-\\eta)\\) und \\(f(x_0+\\eta)-y_0\\) sind positiv. Wähle \\(\\delta\\) als ihr Minimum. Aus \\(|y-y_0|<\\delta\\) folgt \\(f(x_0-\\eta)<y<f(x_0+\\eta)\\), also \\(|g(y)-x_0|<\\eta<\\varepsilon\\).",
+      "Sei \\(f\\) streng wachsend, \\(y_0\\in J\\) und \\(x_0=g(y_0)\\) ein innerer Punkt von \\(I\\). Zu \\(\\varepsilon>0\\) wähle \\(0<\\eta<\\varepsilon\\) so klein, dass \\(x_0\\pm\\eta\\in I\\). Wegen der strengen Monotonie sind \\(y_0-f(x_0-\\eta)\\) und \\(f(x_0+\\eta)-y_0\\) positiv; wähle \\(\\delta\\) als ihr Minimum. Aus \\(y\\in J\\) und \\(|y-y_0|<\\delta\\) folgt \\(f(x_0-\\eta)<y<f(x_0+\\eta)\\). Da \\(g\\) streng wächst, folgt \\(x_0-\\eta<g(y)<x_0+\\eta\\), also \\(|g(y)-x_0|<\\eta<\\varepsilon\\).",
       "Ist \\(x_0\\) der linke Randpunkt, hat man stets \\(g(y)\\ge x_0\\) und verwendet nur die rechte Differenz. Am rechten Rand verfährt man spiegelbildlich. Bei einem Einpunktintervall ist die Stetigkeit unmittelbar.",
       "Für streng fallendes \\(f\\) ist \\(h=-f:I\\to -J\\) streng wachsend. Dann ist \\(h^{-1}\\) nach dem wachsenden Fall stetig und streng wachsend. Aus \\(g(y)=h^{-1}(-y)\\) folgt daher, dass \\(g\\) stetig und streng fallend ist."
     ],
@@ -233,13 +233,13 @@
     "type": "proof",
     "title": "Exponentielles und logarithmisches Wachstum",
     "source": "bem-25",
-    "sourceLabel": "§ 6.3 der VO-Mitschrift",
+    "sourceLabel": "§ 6.3 der VO-Mitschrift · Bemerkungen 25 und 30",
     "question": "Beweise \\(e^x/x^m\\to\\infty\\) für \\(x\\to\\infty\\) und festes \\(m\\in\\mathbb N\\). Leite die beiden logarithmischen Grenzwerte \\((\\ln x)/x^\\alpha\\to0\\) bei \\(\\infty\\) und \\(x^\\alpha\\ln x\\to0\\) bei \\(0^+\\) für \\(\\alpha>0\\) ab.",
     "hints": [
       "Hebe das Glied mit Index \\(m+1\\) hervor. Setze bei den logarithmischen Grenzwerten \\(t=\\alpha\\ln x\\) beziehungsweise \\(t=-\\alpha\\ln x\\)."
     ],
     "solution": [
-      "Bei \\(x>0\\) sind alle Reihenglieder positiv, also gilt \\(e^x/x^m>x/(m+1)!\\to\\infty\\). Der Kehrwert \\(x^m/e^x\\) geht gegen \\(0\\). Mit \\(t=-x\\) erhält man ferner \\(e^x x^m\\to0\\) bei \\(x\\to-\\infty\\).",
+      "Für \\(x>0\\) sind alle Glieder der Exponentialreihe positiv, also ist \\(e^x>\\frac{x^{m+1}}{(m+1)!}\\) und damit \\(e^x/x^m>x/(m+1)!\\to\\infty\\). Der Kehrwert \\(x^m/e^x\\) geht gegen \\(0\\). Mit \\(t=-x\\) erhält man ferner \\(e^x x^m\\to0\\) bei \\(x\\to-\\infty\\).",
       "Für \\(x\\to\\infty\\) und \\(t=\\alpha\\ln x\\) wird \\((\\ln x)/x^\\alpha=t/(\\alpha e^t)\\). Für \\(x\\to0^+\\) und \\(t=-\\alpha\\ln x\\) wird \\(x^\\alpha\\ln x=-t/(\\alpha e^t)\\). Beide Ausdrücke gehen für \\(t\\to\\infty\\) nach dem ersten Resultat mit \\(m=1\\) gegen \\(0\\)."
     ],
     "checks": [
@@ -276,14 +276,15 @@
     "title": "Die alternierende harmonische Reihe ergibt ln 2",
     "source": "bem-31",
     "sourceLabel": "§ 6.4 der VO-Mitschrift",
-    "question": "Leite den Wert der alternierenden harmonischen Reihe mit der Leibniz-Restschranke aus der logarithmischen Reihe her.",
+    "question": "Zeige \\(\\sum_{k=1}^\\infty(-1)^{k-1}\\frac1k=\\ln2\\). Verwende dazu die logarithmische Reihe \\(\\ln(1+x)=\\sum_{k\\ge1}(-1)^{k-1}x^k/k\\) für \\(|x|<1\\) und die Restschranke des Leibniz-Kriteriums. Warum darf man nicht einfach \\(x=1\\) einsetzen?",
     "hints": [
       "Halte die Partialsummenlänge zuerst fest. Lass erst \\(x\\) gegen \\(1\\) und danach die Partialsummenlänge gegen unendlich gehen."
     ],
     "solution": [
       "Für \\(0<x<1\\) sind \\(x^k/k\\) monoton fallende Nullfolgenglieder. Für jedes \\(n\\) liefert das Leibniz-Kriterium",
       "\\[\\left|\\ln(1+x)-\\sum_{k=1}^n(-1)^{k-1}\\frac{x^k}{k}\\right|\\le\\frac{x^{n+1}}{n+1}.\\]",
-      "Bei festem \\(n\\) sind beide Seiten bei \\(x=1\\) stetig. Aus \\(x\\to1^-\\) folgt die entsprechende Schranke bei \\(1\\), deren rechte Seite \\(1/(n+1)\\) ist. Für \\(n\\to\\infty\\) konvergieren die Partialsummen somit gegen \\(\\ln2\\)."
+      "Bei festem \\(n\\) sind beide Seiten bei \\(x=1\\) stetig. Aus \\(x\\to1^-\\) folgt die entsprechende Schranke bei \\(1\\), deren rechte Seite \\(1/(n+1)\\) ist. Für \\(n\\to\\infty\\) konvergieren die Partialsummen somit gegen \\(\\ln2\\).",
+      "Einfaches Einsetzen von \\(x=1\\) ist nicht erlaubt: Die logarithmische Reihe ist nur für \\(|x|<1\\) hergeleitet, und dass ihre Summe bis zum Randpunkt stetig bleibt, ist nicht gezeigt. Der Umweg über die Restschranke bei festem \\(n\\) ersetzt dieses Argument."
     ],
     "checks": [
       "Die Restschranke wird für \\(0<x<1\\) begründet.",
@@ -304,7 +305,7 @@
     "solution": [
       "Für \\(x\\in(-1,1)\\) ist \\(\\ln(1-x)=-\\sum_{n=1}^\\infty x^n/n\\). In der Differenz \\(\\ln(1+x)-\\ln(1-x)\\) fallen die geraden Potenzen weg. Es folgt",
       "\\[\\ln\\left(\\frac{1+x}{1-x}\\right)=2\\sum_{n=0}^\\infty\\frac{x^{2n+1}}{2n+1}.\\]",
-      "Zu jedem \\(y>0\\) liefert \\(x=(y-1)/(y+1)\\in(-1,1)\\) die gewünschte Darstellung."
+      "Zu jedem \\(y>0\\) liegt \\(x=(y-1)/(y+1)\\) in \\((-1,1)\\), und es gilt \\((1+x)/(1-x)=y\\). Also ist \\[\\ln y=2\\sum_{n=0}^\\infty\\frac{1}{2n+1}\\left(\\frac{y-1}{y+1}\\right)^{2n+1}\\qquad(y>0).\\]"
     ],
     "checks": [
       "Der Vorzeichenwechsel und der Wegfall der geraden Potenzen stimmen.",
