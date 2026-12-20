@@ -9,14 +9,14 @@
 <meta property="og:site_name" content="math.grazer.net">
 <meta property="og:locale" content="de_AT">
 <meta property="og:title" content="math.grazer.net – Mathematik">
-<meta property="og:description" content="Skripten zum Lesen im Browser, als PDF und LaTeX-Quellen – zuerst Analysis 1 – interaktive Modelle wie die Dandelin&#x27;schen Kugeln in 3D und Videos zu den Übungsaufgaben.">
+<meta property="og:description" content="Skripten zum Lesen im Browser, als PDF und LaTeX-Quellen – Analysis 1 und Lineare Algebra 1 – interaktive Modelle wie die Dandelin&#x27;schen Kugeln in 3D und Videos zu den Übungsaufgaben.">
 <meta property="og:url" content="https://math.grazer.net/">
 <meta property="og:image" content="https://media.grazer.net/og/home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Startseite von math.grazer.net im Stil einer Manim-Animation: schwarzer Hintergrund, ein Koordinatengitter, auf dem sich Taylorpolynome an den Kosinus anschmiegen. Darunter die Einheiten mit dem Analysis-1-Skriptum (ansehen, PDF und LaTeX-Quellen herunterladen) einer interaktiven 3D-Darstellung der Dandelin'schen Kugeln und Manim-Videos zu den Übungsblättern (Playlist Analysis 1).">
-<meta name="description" content="Mathematik-Skripten zum Lesen im Browser, als PDF und LaTeX-Quellen – zuerst Analysis 1 (Mitschrift Grabner, WiSe 2026) – interaktive Modelle wie die Dandelin'schen Kugeln in 3D und Videos zu den Übungsaufgaben.">
+<meta name="description" content="Mathematik-Skripten zum Lesen im Browser, als PDF und LaTeX-Quellen – Analysis 1 (Mitschrift Grabner) und Lineare Algebra 1 (Mitschrift Faber), WiSe 2026 – interaktive Modelle wie die Dandelin'schen Kugeln in 3D und Videos zu den Übungsaufgaben.">
 <meta name="theme-color" content="#000000">
 <script>(function(){try{var t=localStorage.getItem('mgn-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script>if(location.hash&&!["einheiten","modelle","videos"].includes(location.hash.slice(1)))location.replace("analysis-1/"+location.hash)</script>
@@ -69,6 +69,12 @@ a{color:var(--link)}
 .ty-go{align-self:flex-start;animation:fade 1s 1.6s both}
 .ty.on .ty-go{border-color:var(--hl)}
 .ty-ctl[hidden]{display:none}
+.sc-tabs{position:absolute;right:0;bottom:-2px;display:flex;gap:6px;z-index:2;animation:fade 1s 1.6s both}
+.sc-tab{min-height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,transparent);color:var(--mute);font:500 13px "Fira Sans",sans-serif;cursor:pointer}
+.sc-tab:hover{border-color:var(--hl)}.sc-tab[aria-pressed=true]{border-color:var(--c1);color:var(--c1)}
+#la{position:absolute;inset:0;width:100%;height:100%}#la[hidden],#lalbl[hidden]{display:none}
+.ty.la .ty-go,.ty.la .ty-ctl{visibility:hidden}
+@media(max-width:620px){.sc-x{display:none}}
 @media(min-width:861px){.hero{row-gap:12px}.ty{display:contents}.hero>div:first-child{grid-column:1;grid-row:1}.scene{grid-column:2;grid-row:1}.ty-go{grid-column:2;grid-row:2;justify-self:start}.ty-ctl{grid-column:2;grid-row:3}}
 .scene svg:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:6px}
 .scene svg.ptr:focus-visible{outline:none}
@@ -111,9 +117,10 @@ a{color:var(--link)}
 <section class="hero">
   <div>
     <h1 class="cm"><span>Mathematik.</span></h1>
-    <p class="lead">Mitschriften zu den Vorlesungen, sauber gesetzt und mit interaktiven Abbildungen. Online lesen oder als PDF und LaTeX-Quellen herunterladen.</p>
+    <p class="lead">Mitschriften zu Analysis 1 und Lineare Algebra 1, sauber gesetzt und mit interaktiven Abbildungen. Online lesen, durchsuchen oder als PDF und LaTeX-Quellen herunterladen.</p>
     <div class="cta">
-      <a class="btn pri" href="analysis-1/">Skriptum Analysis 1 öffnen</a>
+      <a class="btn pri" href="analysis-1/">Analysis 1 öffnen</a>
+      <a class="btn pri" href="lineare-algebra-1/">Lineare Algebra 1 öffnen</a>
       <a class="btn" href="#modelle">Interaktive Modelle ↓</a>
     </div>
   </div>
@@ -123,6 +130,12 @@ a{color:var(--link)}
     <div class="tex" id="lbl"></div>
     <div class="tex" id="nlbl"></div>
     <div class="tex" id="clbl"></div>
+    <svg id="la" viewBox="0 0 800 500" aria-hidden="true" hidden></svg>
+    <div class="tex" id="lalbl" hidden></div>
+    <div class="sc-tabs" role="group" aria-label="Animation wählen">
+      <button type="button" class="sc-tab" data-sc="ana" aria-pressed="true">Analysis 1<span class="sc-x"> · Taylorreihe</span></button>
+      <button type="button" class="sc-tab" data-sc="la" aria-pressed="false">Lineare Algebra 1<span class="sc-x"> · lineare Abbildung</span></button>
+    </div>
   </div>
   <button type="button" class="btn ty-go" id="tygo" aria-expanded="false" aria-controls="tyctl"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Selbst ausprobieren</span></button>
   <div class="ty-ctl" id="tyctl" hidden>
@@ -395,6 +408,59 @@ else{
 }
 </script>
 <script>{const d=document.documentElement,DEF='dark',M={"light": "#f7f7f4", "dark": "#000000"};const cur=()=>d.getAttribute('data-theme')||DEF;const sync=()=>{const c=cur(),lab=c==='dark'?'Zu hellem Design wechseln':'Zu dunklem Design wechseln';document.querySelectorAll('.theme-btn').forEach(b=>{b.setAttribute('aria-label',lab);b.title=lab;b.setAttribute('aria-pressed',c==='dark');});const m=document.querySelector('meta[name=theme-color]');if(m)m.content=M[c];};document.querySelectorAll('.theme-btn').forEach(b=>b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';try{localStorage.setItem('mgn-theme',n);}catch(e){}d.setAttribute('data-theme',n);}));new MutationObserver(()=>{sync();dispatchEvent(new CustomEvent('themechange',{detail:cur()}));}).observe(d,{attributes:true,attributeFilter:['data-theme']});sync();}</script>
+<script>
+{
+/* ---------- Zweite Animation: lineare Abbildung (Lineare Algebra 1) und Umschalten ---------- */
+const NS='http://www.w3.org/2000/svg',la=document.getElementById('la'),lbl=document.getElementById('lalbl');
+const ty=document.querySelector('.ty'),plotEls=['plot','lbl','nlbl','clbl'].map(i=>document.getElementById(i));
+const tabs=[...document.querySelectorAll('.sc-tab')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const W=800,H=500,U=70,O=[400,250];
+const mk=(t,a,p=la)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e;};
+const cp=mk('clipPath',{id:'clipla'},mk('defs',{}));mk('rect',{x:0,y:0,width:W,height:H},cp);
+const g0=mk('g',{'stroke-opacity':.16,'class':'g-grid','stroke-width':1});
+const g1=mk('g',{'clip-path':'url(#clipla)','class':'g-grid','stroke-width':1.6,'stroke-opacity':.6});
+for(let k=-6;k<=6;k++)mk('line',{x1:O[0]+k*U,y1:0,x2:O[0]+k*U,y2:H},g0);
+for(let k=-4;k<=4;k++)mk('line',{x1:0,y1:O[1]-k*U,x2:W,y2:O[1]-k*U},g0);
+const L=[];for(let k=-14;k<=14;k++){L.push({v:1,k,e:mk('line',{},g1)});L.push({v:0,k,e:mk('line',{},g1)});}
+mk('line',{x1:0,y1:O[1],x2:W,y2:O[1],'class':'g-ax','stroke-width':2,'stroke-opacity':.55});
+mk('line',{x1:O[0],y1:0,x2:O[0],y2:H,'class':'g-ax','stroke-width':2,'stroke-opacity':.55});
+const arrow=(cls)=>{const g=mk('g',{});const l=mk('line',{'stroke-width':5,'stroke-linecap':'round',style:`stroke:var(${cls})`},g);const h=mk('path',{style:`fill:var(${cls})`},g);return{l,h};};
+const e1=arrow('--green'),e2=arrow('--red');
+const P=(m,x,y)=>[O[0]+(m[0]*x+m[1]*y)*U,O[1]-(m[2]*x+m[3]*y)*U];
+function setArrow(a,m,x,y){const[px,py]=P(m,x,y),dx=px-O[0],dy=py-O[1],len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len,bx=px-ux*16,by=py-uy*16;
+  a.l.setAttribute('x1',O[0]);a.l.setAttribute('y1',O[1]);a.l.setAttribute('x2',bx);a.l.setAttribute('y2',by);
+  a.h.setAttribute('d',`M${px} ${py}L${bx-uy*9} ${by+ux*9}L${bx+uy*9} ${by-ux*9}Z`);}
+function draw(m){const R=14;for(const{v,k,e}of L){const[a,b]=v?[P(m,k,-R),P(m,k,R)]:[P(m,-R,k),P(m,R,k)];
+  e.setAttribute('x1',a[0]);e.setAttribute('y1',a[1]);e.setAttribute('x2',b[0]);e.setAttribute('y2',b[1]);}
+  setArrow(e1,m,1,0);setArrow(e2,m,0,1);}
+const SEQ=[{m:[1,0,0,1],t:'A=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}',p:'Einheitsmatrix'},
+  {m:[1,1,0,1],t:'A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}',p:'Scherung'},
+  {m:[0,-1,1,0],t:'A=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}',p:'Drehung um 90°'},
+  {m:[1.5,.5,.5,1.5],t:'A=\\begin{pmatrix}3/2&1/2\\\\1/2&3/2\\end{pmatrix}',p:'Streckung längs der Diagonalen'},
+  {m:[1,0,0,-1],t:'A=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}',p:'Spiegelung an der x-Achse'}];
+const tex=(t,plain)=>{const cap=plain;if(window.katex){try{katex.render(t+'\\quad\\text{'+cap+'}',lbl,{throwOnError:false});return;}catch(e){}}lbl.textContent=plain;};
+Object.assign(lbl.style,{position:'absolute',left:'8px',top:'8px',fontSize:'15px'});
+let step=0,t0=performance.now(),cur=SEQ[0].m,shown=-1;
+const ease=x=>x<.5?2*x*x:1-2*(1-x)**2,DUR=1800,HOLD=1700;
+let laOn=false;
+function frame(now){if(laOn){const i=step%SEQ.length,j=(step+1)%SEQ.length,el=now-t0;
+  const lab=el<HOLD?i:j;if(shown!==lab){shown=lab;tex(SEQ[lab].t,SEQ[lab].p);}
+  if(reduce){draw(SEQ[i].m);if(el>DUR+HOLD){step++;t0=now;}}
+  else if(el<HOLD)draw(SEQ[i].m);
+  else if(el<HOLD+DUR){const s=ease((el-HOLD)/DUR),a=SEQ[i].m,b=SEQ[j].m;draw(a.map((x,k)=>x+(b[k]-x)*s));}
+  else{step++;t0=now;}}
+  requestAnimationFrame(frame);}
+draw(cur);requestAnimationFrame(frame);
+let auto=!reduce,timer;
+function show(k){const isLa=k==='la';laOn=isLa;la.toggleAttribute('hidden',!isLa);lbl.toggleAttribute('hidden',!isLa);plotEls.forEach(e=>e&&(e.style.visibility=isLa?'hidden':''));
+  ty.classList.toggle('la',isLa);tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===k));if(isLa){step=0;shown=-1;t0=performance.now();}}
+tabs.forEach(b=>b.onclick=()=>{auto=false;clearTimeout(timer);show(b.dataset.sc);});
+document.getElementById('tygo')?.addEventListener('click',()=>{auto=false;clearTimeout(timer);show('ana');});
+const cycle=k=>{if(!auto)return;show(k);timer=setTimeout(()=>cycle(k==='ana'?'la':'ana'),k==='ana'?14000:SEQ.length*(DUR+HOLD));};
+timer=setTimeout(()=>cycle('la'),14000);
+}
+</script>
 <script src="https://media.grazer.net/assets/sitenav.js" defer></script>
 </body>
 </html>
