@@ -32,7 +32,7 @@
     ],
     "solution": [
       "Induktionsanfang \\(n=1\\): Es gilt Gleichheit. Induktionsschritt: Wegen \\(1-x_{n+1}\\ge0\\) darf man die Ungleichung aus der Induktionsvoraussetzung mit diesem Faktor multiplizieren. Es folgt",
-      "\\[\\prod_{j=1}^{n+1}(1-x_j)\\ge \\left(1-\\sum_{j=1}^n x_j\\right)(1-x_{n+1})=1-\\sum_{j=1}^{n+1}x_j+x_{n+1}\\sum_{j=1}^n x_j.\\]",
+      "\\[\\begin{aligned}&\\prod_{j=1}^{n+1}(1-x_j)\\\\&\\ge \\left(1-\\sum_{j=1}^n x_j\\right)(1-x_{n+1})\\\\&=1-\\sum_{j=1}^{n+1}x_j+x_{n+1}\\sum_{j=1}^n x_j.\\end{aligned}\\]",
       "Der letzte Summand ist als Produkt nichtnegativer Zahlen nichtnegativ. Damit gilt die Behauptung für \\(n+1\\)."
     ],
     "checks": [
@@ -95,7 +95,7 @@
     ],
     "solution": [
       "Sei \\(e=p/q\\) mit \\(p,q\\in\\mathbb N\\). Multipliziere \\(e=\\sum_{k\\ge0}1/k!\\) mit \\(q!\\): Links steht \\(q!\\,p/q=p\\,(q-1)!\\), rechts \\(\\sum_{k=0}^{q}q!/k!+R\\) mit \\(R=\\sum_{k=q+1}^\\infty q!/k!\\). Die linke Seite und jede Zahl \\(q!/k!\\) mit \\(k\\le q\\) sind ganz, also ist auch \\(R\\) eine ganze Zahl.",
-      "Für \\(k\\ge q+1\\) gilt \\(q!/k!\\le(q+1)^{-(k-q)}\\), strikt ab \\(k=q+2\\). Die geometrische Reihe liefert \\(0<R<\\sum_{\\ell=1}^\\infty(q+1)^{-\\ell}=1/q\\le1\\). Widerspruch."
+      "Für \\(k\\ge q+1\\) gilt \\(q!/k!\\le(q+1)^{-(k-q)}\\), strikt ab \\(k=q+2\\). Die geometrische Reihe liefert \\(0<R<\\sum_{\\ell=1}^\\infty(q+1)^{-\\ell}=1/q\\le1\\). Eine ganze Zahl \\(R\\) mit \\(0<R<1\\) gibt es nicht. Dieser Widerspruch zeigt, dass \\(e\\) irrational ist."
     ],
     "checks": [
       "Die Ganzzahligkeit des Restes wird aus der rationalen Annahme hergeleitet.",
@@ -111,7 +111,9 @@
     "sourceLabel": "§ 6.2 der VO-Mitschrift",
     "question": "Warum legt \\(f(1)=e\\) eine stetige reellwertige Lösung von \\(f(x+y)=f(x)f(y)\\) auf \\(\\mathbb R\\) eindeutig fest? Bestimme insbesondere \\(f(p/q)\\).",
     "hints": [
-      "Schreibe \\(x=\\tfrac x2+\\tfrac x2\\), um das Vorzeichen von \\(f\\) zu bestimmen. Berechne dann \\(f\\) auf \\(\\mathbb Z\\) und auf \\(\\mathbb Q\\), und nutze zum Schluss, dass \\(\\mathbb Q\\) dicht in \\(\\mathbb R\\) liegt."
+      "Schreibe \\(x=\\tfrac x2+\\tfrac x2\\). Was folgt daraus für das Vorzeichen von \\(f\\)?",
+      "Berechne \\(f\\) zuerst auf \\(\\mathbb Z\\), dann auf \\(\\mathbb Q\\) über \\(f(p/q)^q=f(p)\\).",
+      "Zwei stetige Funktionen, die auf \\(\\mathbb Q\\) übereinstimmen: Nutze, dass \\(\\mathbb Q\\) dicht in \\(\\mathbb R\\) liegt."
     ],
     "solution": [
       "Aus \\(e=f(1)=f(1+0)=f(1)f(0)\\) und \\(e\\ne0\\) folgt \\(f(0)=1\\). Damit ist \\(f(x)f(-x)=1\\) und \\(f(x)=f(x/2)^2>0\\). Wiederholte Anwendung der Funktionalgleichung gibt \\(f(p)=e^p\\) für \\(p\\in\\mathbb Z\\), bei negativen \\(p\\) über den Kehrwert.",
@@ -175,7 +177,7 @@
       "Wie lässt sich eine streng fallende Funktion mit einem Vorzeichenwechsel in eine streng wachsende verwandeln?"
     ],
     "solution": [
-      "Sind \\(I,J\\) reelle Intervalle und \\(f:I\\to J\\) stetig, streng monoton und surjektiv, dann ist \\(g=f^{-1}:J\\to I\\) stetig. Im wachsenden Fall ist auch \\(g\\) streng wachsend, wie man durch Anwenden von \\(f\\) auf die Vergleichsungleichung sieht.",
+      "Sind \\(I,J\\) reelle Intervalle und \\(f:I\\to J\\) stetig, streng monoton und surjektiv, dann ist \\(g=f^{-1}:J\\to I\\) stetig. Im wachsenden Fall ist auch \\(g\\) streng wachsend: Aus \\(y_1<y_2\\) und \\(g(y_1)\\ge g(y_2)\\) folgte durch Anwenden von \\(f\\) der Widerspruch \\(y_1\\ge y_2\\).",
       "Sei \\(f\\) streng wachsend, \\(y_0\\in J\\) und \\(x_0=g(y_0)\\) ein innerer Punkt von \\(I\\). Zu \\(\\varepsilon>0\\) wähle \\(0<\\eta<\\varepsilon\\) so klein, dass \\(x_0\\pm\\eta\\in I\\). Wegen der strengen Monotonie sind \\(y_0-f(x_0-\\eta)\\) und \\(f(x_0+\\eta)-y_0\\) positiv; wähle \\(\\delta\\) als ihr Minimum. Aus \\(y\\in J\\) und \\(|y-y_0|<\\delta\\) folgt \\(f(x_0-\\eta)<y<f(x_0+\\eta)\\). Da \\(g\\) streng wächst, folgt \\(x_0-\\eta<g(y)<x_0+\\eta\\), also \\(|g(y)-x_0|<\\eta<\\varepsilon\\).",
       "Ist \\(x_0\\) der linke Randpunkt, hat man stets \\(g(y)\\ge x_0\\) und verwendet nur die rechte Differenz. Am rechten Rand verfährt man spiegelbildlich. Bei einem Einpunktintervall ist die Stetigkeit unmittelbar.",
       "Für streng fallendes \\(f\\) ist \\(h=-f:I\\to -J\\) streng wachsend. Dann ist \\(h^{-1}\\) nach dem wachsenden Fall stetig und streng wachsend. Aus \\(g(y)=h^{-1}(-y)\\) folgt daher, dass \\(g\\) stetig und streng fallend ist."
@@ -305,7 +307,7 @@
     "solution": [
       "Für \\(x\\in(-1,1)\\) ist \\(\\ln(1-x)=-\\sum_{n=1}^\\infty x^n/n\\). In der Differenz \\(\\ln(1+x)-\\ln(1-x)\\) fallen die geraden Potenzen weg. Es folgt",
       "\\[\\ln\\left(\\frac{1+x}{1-x}\\right)=2\\sum_{n=0}^\\infty\\frac{x^{2n+1}}{2n+1}.\\]",
-      "Zu jedem \\(y>0\\) liegt \\(x=(y-1)/(y+1)\\) in \\((-1,1)\\), und es gilt \\((1+x)/(1-x)=y\\). Also ist \\[\\ln y=2\\sum_{n=0}^\\infty\\frac{1}{2n+1}\\left(\\frac{y-1}{y+1}\\right)^{2n+1}\\qquad(y>0).\\]"
+      "Zu jedem \\(y>0\\) liegt \\(x=(y-1)/(y+1)\\) in \\((-1,1)\\), und es gilt \\((1+x)/(1-x)=y\\). Also ist \\[\\ln y=2\\sum_{n=0}^\\infty\\frac{1}{2n+1}\\left(\\frac{y-1}{y+1}\\right)^{2n+1}.\\]"
     ],
     "checks": [
       "Der Vorzeichenwechsel und der Wegfall der geraden Potenzen stimmen.",

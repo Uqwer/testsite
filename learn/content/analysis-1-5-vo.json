@@ -89,13 +89,13 @@
     "sourceLabel": "§ 5.1 der VO-Mitschrift",
     "question": "Sei \\(x_0\\) ein Häufungspunkt von \\(U\\) und \\(f:U\\to\\mathbb R\\) oder \\(f:U\\to\\mathbb C\\) stetig. Welche Bedingung an den Abstand \\(|f(x)-f(y)|\\) für zwei beliebige Punkte \\(x,y\\in U\\) nahe \\(x_0\\) ist gleichwertig dazu, dass \\(\\lim_{x\\to x_0}f(x)\\) existiert? Beweise beide Richtungen und erkläre, wo du die Vollständigkeit des Zielraums brauchst.",
     "hints": [
-      "Der Vergleich betrifft zwei Bildwerte aus derselben kleinen Umgebung von \\(x_0\\). Für die Rückrichtung: Wähle eine Folge in \\(U\\), die gegen \\(x_0\\) konvergiert. Warum gibt es eine solche Folge, und was sagt die Bedingung über ihre Bildfolge?",
+      "Der Vergleich betrifft zwei Bildwerte aus derselben kleinen Umgebung von \\(x_0\\). Für die Richtung „Bedingung \\(\\Rightarrow\\) Grenzwert existiert“: Wähle eine Folge in \\(U\\), die gegen \\(x_0\\) konvergiert. Warum gibt es eine solche Folge, und was sagt die Bedingung über ihre Bildfolge?",
       "Tausche danach eines der Folgenglieder gegen einen beliebigen Punkt in der gewählten Umgebung."
     ],
     "solution": [
       "Sei \\(x_0\\) ein Häufungspunkt von \\(U\\). Die Bedingung lautet: Zu jedem \\(\\varepsilon>0\\) gibt es \\(\\delta>0\\), sodass für alle \\(x,y\\in U\\) mit \\(|x-x_0|,|y-x_0|<\\delta\\) gilt \\(|f(x)-f(y)|<\\varepsilon\\).",
-      "Existiert ein Grenzwert \\(w_0\\), wähle den Radius so, dass beide Bildwerte weniger als \\(\\varepsilon/2\\) von \\(w_0\\) entfernt sind. Dann liefert die Dreiecksungleichung die Bedingung.",
-      "Gelte die Bedingung. Da \\(x_0\\) ein Häufungspunkt von \\(U\\) ist, gibt es eine Folge \\(x_n\\in U\\) mit \\(x_n\\to x_0\\). Zu \\(\\varepsilon>0\\) sei \\(\\delta\\) wie in der Bedingung und \\(N\\) so, dass \\(|x_n-x_0|<\\delta\\) für alle \\(n\\ge N\\). Für \\(m,n\\ge N\\) folgt \\(|f(x_m)-f(x_n)|<\\varepsilon\\). Also ist \\((f(x_n))\\) eine Cauchy-Folge. Sie konvergiert, weil \\(\\mathbb R\\) beziehungsweise \\(\\mathbb C\\) vollständig ist, gegen einen Wert \\(w_0\\).",
+      "„\\(\\Rightarrow\\)“: Existiert ein Grenzwert \\(w_0\\), wähle den Radius so, dass beide Bildwerte weniger als \\(\\varepsilon/2\\) von \\(w_0\\) entfernt sind. Dann liefert die Dreiecksungleichung die Bedingung.",
+      "„\\(\\Leftarrow\\)“: Gelte die Bedingung. Da \\(x_0\\) ein Häufungspunkt von \\(U\\) ist, gibt es eine Folge \\(x_n\\in U\\) mit \\(x_n\\to x_0\\). Zu \\(\\varepsilon>0\\) sei \\(\\delta\\) wie in der Bedingung und \\(N\\) so, dass \\(|x_n-x_0|<\\delta\\) für alle \\(n\\ge N\\). Für \\(m,n\\ge N\\) folgt \\(|f(x_m)-f(x_n)|<\\varepsilon\\). Also ist \\((f(x_n))\\) eine Cauchy-Folge. Sie konvergiert, weil \\(\\mathbb R\\) beziehungsweise \\(\\mathbb C\\) vollständig ist, gegen einen Wert \\(w_0\\).",
       "Verwende die Bedingung zu \\(\\varepsilon/2\\). Für jedes \\(x\\in U\\) in der so gewählten Umgebung und alle hinreichend großen \\(n\\) gilt \\(|f(x)-f(x_n)|<\\varepsilon/2\\). Der Grenzübergang liefert \\(|f(x)-w_0|\\le\\varepsilon/2<\\varepsilon\\), also die Grenzwertbedingung."
     ],
     "checks": [
@@ -109,8 +109,8 @@
     "voSection": "5.1",
     "type": "proof",
     "title": "Binomialreihe nach Abspalten der Konstanten",
-    "source": "funktionsgrenzwerte",
-    "sourceLabel": "§ 5.1 der VO-Mitschrift",
+    "source": "satz-3.11",
+    "sourceLabel": "§ 5.1 · Beispiel Binomialreihe nach Satz 3.11",
     "question": "Sei \\(s\\in\\mathbb C\\) fest und \\(B_s(x)=\\sum_{n\\ge0}\\binom{s}{n}x^n\\) für \\(x\\in\\mathbb C\\) mit \\(|x|<1\\). Bestimme \\(\\lim_{x\\to0}(B_s(x)-1)/x\\). Warum liefert die stetige Fortsetzung des Quotienten bei \\(x=0\\) den Grenzwert?",
     "hints": [
       "Entferne zuerst das konstante Glied. Verschiebe beim Teilen durch \\(x\\) den Index der Potenzreihe."
@@ -139,7 +139,7 @@
     ],
     "solution": [
       "Aus der Produktformel \\(B_uB_v=B_{u+v}\\) (Vandermonde-Identität) folgt \\(B_s(x)^q=B_{qs}(x)=B_p(x)\\). Für \\(p\\ge0\\) gilt der binomische Lehrsatz; für \\(p<0\\) liefert \\(B_p(x)B_{-p}(x)=B_0(x)=1\\) die reziproke ganzzahlige Potenz. Also ist \\(B_p(x)=(1+x)^p\\).",
-      "Die reelle Reihe \\(B_s(x)=B_{s/2}(x)^2\\) ist positiv, da \\(B_{s/2}(x)B_{-s/2}(x)=1\\) Nullstellen ausschließt. Somit ist \\(B_s(x)\\) die positive \\(q\\)-te Wurzel von \\((1+x)^p\\). Mit dem verschobenen Binomialquotienten folgt \\(\\lim_{x\\to0}((1+x)^s-1)/x=s\\)."
+      "Für gerades \\(q\\) hat \\((1+x)^p>0\\) zwei reelle \\(q\\)-te Wurzeln, \\(\\pm(1+x)^{p/q}\\); für ungerades \\(q\\) gibt es nur die positive. Welche davon \\(B_s(x)\\) ist, entscheidet das Vorzeichen: \\(B_s(x)=B_{s/2}(x)^2\\) ist positiv, da \\(B_{s/2}(x)B_{-s/2}(x)=1\\) die Null ausschließt. Somit ist \\(B_s(x)\\) die positive \\(q\\)-te Wurzel von \\((1+x)^p\\), also \\(B_s(x)=(1+x)^s\\). (Als Folgerung erhält man aus der Potenzreihe \\(\\sum_{n\\ge0}\\binom{s}{n+1}x^n\\) wie in Bemerkung 18 auch \\(\\lim_{x\\to0}((1+x)^s-1)/x=s\\).)"
     ],
     "checks": [
       "Das Argument behandelt auch negative ganzzahlige Zähler.",
@@ -151,8 +151,8 @@
     "voSection": "5.1",
     "type": "proof",
     "title": "Grenzwert des Binomialquotienten im Parameter",
-    "source": "funktionsgrenzwerte",
-    "sourceLabel": "§ 5.1 der VO-Mitschrift",
+    "source": "bem-18",
+    "sourceLabel": "§ 5.1 · Binomialreihe im Parameter, nach Bemerkung 18",
     "question": "Fixiere \\(|x|<1\\) und setze \\(B_s(x)=\\sum_{n\\ge0}\\binom{s}{n}x^n\\). Berechne \\(\\lim_{s\\to0}(B_s(x)-1)/s\\). Mit welcher Majorante begründest du den Grenzübergang in der Reihe?",
     "hints": [
       "Kürze den Faktor \\(s\\) aus \\(\\binom{s}{n}\\) und schätze auf \\(|s|\\le1\\) jeden Faktor \\(|s-j|\\) einzeln ab."
@@ -160,7 +160,7 @@
     "solution": [
       "Für \\(s\\ne0\\) kürzt man den Faktor \\(s\\) aus \\(\\binom{s}{n}=\\frac{s(s-1)\\cdots(s-n+1)}{n!}\\) und erhält die Reihe \\(\\sum_{n=1}^\\infty\\frac{\\prod_{j=1}^{n-1}(s-j)}{n!}x^n\\), mit leerem Produkt für \\(n=1\\). Für \\(|s|\\le1\\) gilt \\(|s-j|\\le j+1\\), also \\(\\bigl|\\prod_{j=1}^{n-1}(s-j)\\bigr|\\le2\\cdot3\\cdots n=n!\\). Deshalb ist der Betrag jedes Summanden höchstens \\(|x|^n\\).",
       "Die geometrische Majorante \\(\\sum|x|^n\\) ist summierbar und hängt nicht von \\(s\\) ab. Der Majorantentest (Satz 3.4) liefert gleichmäßige Konvergenz auf \\(|s|\\le1\\). Da die Partialsummen Polynome in \\(s\\) und damit stetig sind, ist die Summenfunktion \\(g(s)\\) der Reihe auf \\(|s|\\le1\\) stetig (Satz 3.3). Sie stimmt für \\(0<|s|\\le1\\) mit \\((B_s(x)-1)/s\\) überein. Daher gilt",
-      "\\[\\lim_{s\\to0}\\frac{B_s(x)-1}{s}=g(0)=\\sum_{n=1}^\\infty\\frac{(-1)(-2)\\cdots(-(n-1))}{n!}x^n=\\sum_{n=1}^\\infty(-1)^{n-1}\\frac{x^n}{n}.\\]",
+      "\\[\\begin{aligned}&\\lim_{s\\to0}\\frac{B_s(x)-1}{s}=g(0)\\\\&=\\sum_{n=1}^\\infty\\frac{(-1)(-2)\\cdots(-(n-1))}{n!}\\,x^n\\\\&=\\sum_{n=1}^\\infty(-1)^{n-1}\\frac{x^n}{n}.\\end{aligned}\\]",
       "Dabei ist \\(\\frac{(-1)(-2)\\cdots(-(n-1))}{n!}=\\frac{(-1)^{n-1}(n-1)!}{n!}=\\frac{(-1)^{n-1}}{n}\\)."
     ],
     "checks": [
@@ -201,8 +201,9 @@
       "Wenn links und rechts derselbe Wert entsteht, wähle den kleineren der beiden Radien."
     ],
     "solution": [
-      "Ein gemeinsamer Grenzwert erfüllt nach Einschränkung auf jede Seite beide einseitigen Bedingungen mit demselben Wert. Durch die Häufungspunkteigenschaft auf jeder Seite sind die Werte eindeutig.",
-      "Haben beide Seiten den Grenzwert \\(w\\), wähle zu \\(\\varepsilon>0\\) die Radien \\(\\delta_-\\) (links) und \\(\\delta_+\\) (rechts) und setze \\(\\delta=\\min(\\delta_-,\\delta_+)\\). Wegen \\(a\\notin U\\) liegt jeder Punkt \\(x\\in U\\) mit \\(|x-a|<\\delta\\) entweder in \\((a-\\delta,a)\\) oder in \\((a,a+\\delta)\\), also gilt \\(|f(x)-w|<\\varepsilon\\). Läge \\(a\\) in \\(U\\), müsste zusätzlich \\(|f(a)-w|<\\varepsilon\\) für jedes \\(\\varepsilon\\) gelten, also \\(f(a)=w\\). Unterschiedliche einseitige Werte schließen einen gemeinsamen Grenzwert aus, denn nach dem ersten Teil wäre dieser links und rechts zugleich der einseitige Grenzwert."
+      "Ein gemeinsamer Grenzwert erfüllt nach Einschränkung auf jede Seite beide einseitigen Bedingungen mit demselben Wert. Durch die Häufungspunkteigenschaft auf jeder Seite sind die Werte eindeutig. Unterschiedliche einseitige Werte schließen einen gemeinsamen Grenzwert aus, denn nach dem eben Gezeigten wäre dieser links und rechts zugleich der einseitige Grenzwert.",
+      "Haben beide Seiten den Grenzwert \\(w\\), wähle zu \\(\\varepsilon>0\\) die Radien \\(\\delta_-\\) (links) und \\(\\delta_+\\) (rechts) und setze \\(\\delta=\\min(\\delta_-,\\delta_+)\\). Wegen \\(a\\notin U\\) liegt jeder Punkt \\(x\\in U\\) mit \\(|x-a|<\\delta\\) entweder in \\((a-\\delta,a)\\) oder in \\((a,a+\\delta)\\), also gilt \\(|f(x)-w|<\\varepsilon\\).",
+      "Bemerkung: Läge \\(a\\) in \\(U\\), müsste zusätzlich \\(|f(a)-w|<\\varepsilon\\) für jedes \\(\\varepsilon\\) gelten, also \\(f(a)=w\\)."
     ],
     "checks": [
       "Der Beweis verwendet ausdrücklich \\(a\\notin U\\).",
@@ -348,10 +349,10 @@
       "Setze \\(w_n=n(f(z/n)-1)\\) und entwickle den Ausdruck binomisch. Teile anschließend in einen festen Anfangsblock und einen gemeinsam kleinen Reihenrest."
     ],
     "solution": [
-      "Für \\(z=0\\) gilt \\(f(0)=1\\), denn der Grenzwert schließt die Nullfunktion aus. Für \\(z\\ne0\\) liefert die Funktionalgleichung \\(f(z)=f(z/n)^n\\). Setze \\(w_n=n(f(z/n)-1)\\to Cz=\\zeta\\).",
+      "Für \\(z=0\\) gilt \\(f(0)=1\\), denn der Grenzwert schließt die Nullfunktion aus. Für \\(z\\ne0\\) liefert die Funktionalgleichung \\(f(z)=f(z/n)^n\\). Setze \\(w_n=n(f(z/n)-1)=z\\cdot\\frac{f(z/n)-1}{z/n}\\). Wegen \\(z/n\\to0\\) und \\(z/n\\ne0\\) folgt mit dem Folgenkriterium für Funktionsgrenzwerte (Bemerkung 17) \\(w_n\\to Cz=:\\zeta\\).",
       "Die binomische Entwicklung liefert \\(f(z)=\\sum_{k=0}^n P_{n,k}w_n^k/k!\\), wobei \\(P_{n,k}=\\prod_{j=0}^{k-1}(1-j/n)\\) für \\(k\\le n\\) in \\([0,1]\\) liegt und für jedes feste \\(k\\) gegen eins geht.",
-      "Sei \\(\\varepsilon>0\\) und \\(M=|\\zeta|+1\\). Wähle \\(N\\) so groß, dass gleichzeitig \\(\\sum_{k=N+1}^\\infty M^k/k!<\\varepsilon/4\\) und \\(|w_n|\\le M\\) für alle \\(n\\ge N\\) gilt; das zweite ist möglich wegen \\(w_n\\to\\zeta\\). Für \\(n\\ge N\\) zerlege \\[f(z)-\\sum_{k=0}^\\infty\\frac{\\zeta^k}{k!}=\\sum_{k=0}^{N}\\frac{P_{n,k}w_n^k-\\zeta^k}{k!}+\\sum_{k=N+1}^{n}\\frac{P_{n,k}w_n^k}{k!}-\\sum_{k=N+1}^\\infty\\frac{\\zeta^k}{k!}.\\] Wegen \\(0\\le P_{n,k}\\le1\\), \\(|w_n|\\le M\\) und \\(|\\zeta|\\le M\\) sind die beiden letzten Summen betragsmäßig jeweils kleiner als \\(\\varepsilon/4\\), zusammen also kleiner als \\(\\varepsilon/2\\).",
-      "Bei festem \\(N\\) gilt für die endlich vielen Indizes \\(k\\le N\\) die Konvergenz \\(P_{n,k}w_n^k\\to \\zeta^k\\), sodass ihr gesamter Fehler für hinreichend großes \\(n\\) ebenfalls kleiner als \\(\\varepsilon/2\\) wird. Die Differenz zwischen \\(f(z)\\) und \\(\\sum_{k=0}^\\infty(Cz)^k/k!\\) ist unabhängig von \\(n\\) und kleiner als jedes \\(\\varepsilon>0\\). Sie ist daher null."
+      "Sei \\(\\varepsilon>0\\) und \\(M=|\\zeta|+1\\). Wähle \\(N\\) so groß, dass gleichzeitig \\(\\sum_{k=N+1}^\\infty M^k/k!<\\varepsilon/4\\) und \\(|w_n|\\le M\\) für alle \\(n\\ge N\\) gilt; das zweite ist möglich wegen \\(w_n\\to\\zeta\\). Für \\(n\\ge N\\) zerlege \\[\\begin{aligned}&f(z)-\\sum_{k=0}^\\infty\\frac{\\zeta^k}{k!}\\\\&=\\sum_{k=0}^{N}\\frac{P_{n,k}w_n^k-\\zeta^k}{k!}\\\\&\\quad+\\sum_{k=N+1}^{n}\\frac{P_{n,k}w_n^k}{k!}\\\\&\\quad-\\sum_{k=N+1}^\\infty\\frac{\\zeta^k}{k!}.\\end{aligned}\\] Wegen \\(0\\le P_{n,k}\\le1\\), \\(|w_n|\\le M\\) und \\(|\\zeta|\\le M\\) sind die beiden letzten Summen betragsmäßig jeweils kleiner als \\(\\varepsilon/4\\), zusammen also kleiner als \\(\\varepsilon/2\\).",
+      "Bei festem \\(N\\) gilt für die endlich vielen Indizes \\(k\\le N\\) die Konvergenz \\(P_{n,k}w_n^k\\to \\zeta^k\\), sodass ihr gesamter Fehler für hinreichend großes \\(n\\) ebenfalls kleiner als \\(\\varepsilon/2\\) wird. Für diese \\(n\\) ist also \\(\\bigl|f(z)-\\sum_{k\\ge0}\\zeta^k/k!\\bigr|<\\varepsilon/2+\\varepsilon/2=\\varepsilon\\). Die Differenz zwischen \\(f(z)\\) und \\(\\sum_{k=0}^\\infty(Cz)^k/k!\\) ist unabhängig von \\(n\\) und kleiner als jedes \\(\\varepsilon>0\\). Sie ist daher null."
     ],
     "checks": [
       "Die Grenzwertbedingung liefert \\(w_n\\to Cz\\).",

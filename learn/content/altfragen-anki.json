@@ -138,7 +138,8 @@
     "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
     "question": "Wie findet man zwischen zwei verschiedenen Abszissen \\(a<b\\) eine Stelle, an der der Graph dieselbe Steigung hat wie seine Sekante? Formuliere den Mittelwertsatz für reelle Funktionen und beweise ihn mit einer Hilfsfunktion.",
     "solution": [
-      "Mittelwertsatz: Ist \\(f:[a,b]\\to\\mathbb R\\) stetig und auf \\((a,b)\\) differenzierbar, so gibt es \\(\\xi\\in(a,b)\\) mit \\(f'(\\xi)=\\frac{f(b)-f(a)}{b-a}\\). Beweis: Für stetiges \\(f:[a,b]\\to\\mathbb R\\), das im Inneren differenzierbar ist, setze \\(m=(f(b)-f(a))/(b-a)\\). Die Funktion \\(H(x)=f(x)-f(a)-m(x-a)\\) ist stetig, innen differenzierbar und erfüllt \\(H(a)=H(b)=0\\). Nach Rolle gibt es \\(\\xi\\in(a,b)\\) mit \\(0=H'(\\xi)=f'(\\xi)-m\\). Also ist \\(f'(\\xi)=m=\\frac{f(b)-f(a)}{b-a}\\)."
+      "Mittelwertsatz: Ist \\(f:[a,b]\\to\\mathbb R\\) stetig und auf \\((a,b)\\) differenzierbar, so gibt es \\(\\xi\\in(a,b)\\) mit \\(f'(\\xi)=\\frac{f(b)-f(a)}{b-a}\\).",
+      "Beweis: Setze \\(m=(f(b)-f(a))/(b-a)\\). Die Funktion \\(H(x)=f(x)-f(a)-m(x-a)\\) ist stetig, innen differenzierbar und erfüllt \\(H(a)=H(b)=0\\). Nach Rolle gibt es \\(\\xi\\in(a,b)\\) mit \\(0=H'(\\xi)=f'(\\xi)-m\\). Also ist \\(f'(\\xi)=m=\\frac{f(b)-f(a)}{b-a}\\)."
     ],
     "checks": [
       "Hilfsfunktion \\(H\\) mit \\(H(a)=H(b)\\) angegeben.",
@@ -194,11 +195,11 @@
     "bank": "anki-mixed",
     "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
     "question": "Die erste positive Nullstelle des Kosinus sei \\(c\\). Wie hängt \\(\\pi\\) mit \\(c\\) zusammen? Bestimme \\((\\cos t,\\sin t)\\) für \\(t=c,2c,3c,4c\\) und folgere daraus, dass Sinus und Kosinus die Periode \\(4c\\) haben.",
-    "source": "abschätzungen-für-sinus-und-kosinus-und-die-zahl-pi",
-    "sourceLabel": "§ 6.6 der VO-Mitschrift",
+    "source": "def-36",
+    "sourceLabel": "§ 6.6 der VO-Mitschrift · Definition 36",
     "voSection": "6.6",
     "solution": [
-      "Es gilt \\(\\pi=2c\\). Da \\(\\sin^2 c+\\cos^2 c=1\\) und \\(\\sin c>0\\), ist das Paar bei \\(c\\) gleich \\((0,1)\\). Die Additionstheoreme liefern durch weitere Schritte in der Länge \\(c\\) die Paare \\((-1,0)\\), \\((0,-1)\\) und \\((1,0)\\). Letzteres gehört zu \\(4c=2\\pi\\). Mit den Additionstheoremen folgt \\(\\cos(t+4c)=\\cos t\\cdot1-\\sin t\\cdot0=\\cos t\\) und \\(\\sin(t+4c)=\\sin t\\cdot1+\\cos t\\cdot0=\\sin t\\) für jedes reelle \\(t\\). Beide Funktionen haben also die Periode \\(4c=2\\pi\\)."
+      "Nach Definition 36 ist \\(c=\\pi/2\\) die einzige Nullstelle des Kosinus in \\([0,2]\\), also \\(\\pi=2c\\). Wegen \\(\\sin^2 c+\\cos^2 c=1\\) ist \\(\\sin c=\\pm1\\), und da \\(c\\in(0,2]\\), ist \\(\\sin c>0\\) (Positivität des Sinus, Bem. 34). Also ist das Paar bei \\(c\\) gleich \\((0,1)\\). Die Additionstheoreme liefern durch weitere Schritte in der Länge \\(c\\) die Paare \\((-1,0)\\), \\((0,-1)\\) und \\((1,0)\\). Letzteres gehört zu \\(4c=2\\pi\\). Mit den Additionstheoremen folgt \\(\\cos(t+4c)=\\cos t\\cdot1-\\sin t\\cdot0=\\cos t\\) und \\(\\sin(t+4c)=\\sin t\\cdot1+\\cos t\\cdot0=\\sin t\\) für jedes reelle \\(t\\). Beide Funktionen haben also die Periode \\(4c=2\\pi\\)."
     ],
     "checks": [
       "\\(\\pi=2c\\) und \\(\\sin c=1\\) über Pythagoras und \\(\\sin c>0\\) begründet.",
@@ -280,7 +281,8 @@
     "sourceLabel": "§ 2.8 der VO-Mitschrift",
     "voSection": "2.8",
     "solution": [
-      "Bei \\(a_n\\to a\\) liegen zwei hinreichend späte Glieder jeweils näher als \\(\\varepsilon/2\\) an \\(a\\). Ihr gegenseitiger Abstand ist dann kleiner als \\(\\varepsilon\\). Für eine Cauchy-Folge fixiere zu \\(\\varepsilon=1\\) eine Schwelle \\(N\\). Für \\(n\\ge N\\) folgt \\(|a_n|<1+|a_N|\\). Zusammen mit den endlich vielen Gliedern davor ist die Folge beschränkt, und Bolzano–Weierstraß (Satz 2.6') liefert \\(a_{n_k}\\to a\\). Für ein neues \\(\\varepsilon>0\\) wähle \\(n_k\\) hinter der Cauchy-Schwelle zu \\(\\varepsilon/2\\) mit \\(|a_{n_k}-a|<\\varepsilon/2\\). Jedes Glied hinter der Schwelle ist dann durch die Dreiecksungleichung näher als \\(\\varepsilon\\) an \\(a\\)."
+      "„Konvergent \\(\\Rightarrow\\) Cauchy“: Bei \\(a_n\\to a\\) liegen zwei hinreichend späte Glieder jeweils näher als \\(\\varepsilon/2\\) an \\(a\\). Ihr gegenseitiger Abstand ist dann kleiner als \\(\\varepsilon\\).",
+      "„Cauchy \\(\\Rightarrow\\) konvergent“: Für eine Cauchy-Folge fixiere zu \\(\\varepsilon=1\\) eine Schwelle \\(N\\). Für \\(n\\ge N\\) folgt \\(|a_n|<1+|a_N|\\). Zusammen mit den endlich vielen Gliedern davor ist die Folge beschränkt, und Bolzano–Weierstraß (Satz 2.6') liefert \\(a_{n_k}\\to a\\). Für ein neues \\(\\varepsilon>0\\) wähle \\(n_k\\) hinter der Cauchy-Schwelle zu \\(\\varepsilon/2\\) mit \\(|a_{n_k}-a|<\\varepsilon/2\\). Jedes Glied hinter der Schwelle ist dann durch die Dreiecksungleichung näher als \\(\\varepsilon\\) an \\(a\\)."
     ],
     "checks": [
       "Richtung Konvergenz \\(\\Rightarrow\\) Cauchy mit \\(\\varepsilon/2\\) und Dreiecksungleichung.",
@@ -298,11 +300,11 @@
     "bank": "anki-mixed",
     "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
     "question": "Zeige aus der Definition, dass \\(b_n=(2n^2+n+1)/(n^2+2n+3)\\) für \\(n\\ge1\\) gegen \\(2\\) konvergiert. Gib zu \\(\\varepsilon>0\\) eine passende Schwelle an.",
-    "source": "konvergenz-umgebungen-und-offene-mengen",
+    "source": "def-10",
     "sourceLabel": "§ 2.1 der VO-Mitschrift",
     "voSection": "2.1",
     "solution": [
-      "Es gilt \\(|b_n-2|=(3n+5)/(n^2+2n+3)\\le8/n\\) für \\(n\\ge1\\). Wähle eine natürliche Zahl \\(N>8/\\varepsilon\\). Für alle \\(n\\ge N\\) ist der Fehler kleiner als \\(\\varepsilon\\)."
+      "Es gilt \\(b_n-2=\\frac{2n^2+n+1-2(n^2+2n+3)}{n^2+2n+3}=-\\frac{3n+5}{n^2+2n+3}\\), also \\(|b_n-2|=\\frac{3n+5}{n^2+2n+3}\\). Für \\(n\\ge1\\) ist \\(3n+5\\le8n\\) und \\(n^2+2n+3>n^2\\), daher \\(|b_n-2|<\\frac{8n}{n^2}=\\frac8n\\). Wähle eine natürliche Zahl \\(N>8/\\varepsilon\\). Für alle \\(n\\ge N\\) gilt dann \\(|b_n-2|<8/n\\le8/N<\\varepsilon\\)."
     ],
     "checks": [
       "Die Differenz \\(|b_n-2|\\) wird exakt vereinfacht.",
@@ -348,7 +350,7 @@
       "Endlicher Anfangsteil ändert die Konvergenz nicht."
     ],
     "hints": [
-      "Betrachte die Partialsummen ab dem Index, ab dem beide Reihen nichtnegative Glieder haben."
+      "Betrachte die Partialsummen ab dem Index \\(N\\), ab dem die Abschätzung \\(0\\le a_n\\le b_n\\) gilt."
     ]
   },
   {
@@ -379,7 +381,7 @@
     "sourceLabel": "§ 3.5 der VO-Mitschrift",
     "voSection": "3.5",
     "solution": [
-      "Absolute Konvergenz bedeutet \\(\\sum |a_n|<\\infty\\). Für \\(m\\ge n\\) gilt \\(|\\sum_{k=n}^m a_k|\\le\\sum_{k=n}^m |a_k|\\). Weil die Betragsreihe konvergiert, ist die rechte Seite ab hinreichend großem \\(n\\) gleichmäßig in \\(m\\) kleiner als jedes vorgegebene \\(\\varepsilon>0\\). Das Cauchy-Kriterium liefert die Konvergenz von \\(\\sum a_n\\)."
+      "Absolute Konvergenz bedeutet \\(\\sum |a_n|<\\infty\\). Für \\(m\\ge n\\) gilt \\(|\\sum_{k=n}^m a_k|\\le\\sum_{k=n}^m |a_k|\\). Weil die Betragsreihe konvergiert, liefert das Cauchy-Kriterium (Satz 2.16) für sie zu jedem \\(\\varepsilon>0\\) ein \\(N\\), sodass \\(\\sum_{k=n}^m |a_k|<\\varepsilon\\) für alle \\(m\\ge n\\ge N\\). Dieselbe Schranke gilt dann für \\(|\\sum_{k=n}^m a_k|\\), und das Cauchy-Kriterium in der Rückrichtung liefert die Konvergenz von \\(\\sum a_n\\)."
     ],
     "checks": [
       "Blocksumme durch Dreiecksungleichung gegen Blocksumme der Beträge abgeschätzt.",
@@ -481,7 +483,7 @@
     "sourceLabel": "§ 2.7 der VO-Mitschrift",
     "voSection": "2.7",
     "solution": [
-      "Mindestens ein Teil enthält Glieder zu unendlich vielen Indizes, da es nur endlich viele Teile gibt. Wähle diesen Teil und wiederhole. Die geschachtelten Teile haben Durchmesser gegen null. Im reellen Fall liefert die Intervallschachtelung einen gemeinsamen Punkt. Im komplexen Fall wendet man sie auf beide Koordinatenintervalle an. Wähle aus jedem Teil einen größeren Index als zuvor. Der Abstand zum gemeinsamen Punkt ist durch den Durchmesser beschränkt und geht somit gegen null."
+      "Sei \\(|a_n|\\le M\\). Im reellen Fall startet man mit \\(I_0=[-M,M]\\) und halbiert, im komplexen Fall mit dem Quadrat \\([-M,M]\\times[-M,M]\\) und teilt es in vier abgeschlossene Teilquadrate. Mindestens ein Teil enthält Glieder zu unendlich vielen Indizes, da es nur endlich viele Teile gibt. Wähle diesen Teil und wiederhole. Die geschachtelten Teile haben Durchmesser gegen null. Im reellen Fall liefert die Intervallschachtelung einen gemeinsamen Punkt. Im komplexen Fall wendet man sie auf beide Koordinatenintervalle an. Wähle aus jedem Teil einen größeren Index als zuvor. Der Abstand zum gemeinsamen Punkt ist durch den Durchmesser beschränkt und geht somit gegen null."
     ],
     "checks": [
       "In jedem Schritt ein Teil mit Gliedern zu unendlich vielen Indizes gewählt.",
@@ -522,7 +524,7 @@
     "sourceLabel": "§ 2.9 der VO-Mitschrift",
     "voSection": "2.9",
     "solution": [
-      "Kleine Abstände zwischen späten Gliedern lassen zunächst offen, ob ein Grenzwert im betrachteten Raum liegt. In \\(\\mathbb R\\) liefert Beschränktheit einer Cauchy-Folge nach Bolzano–Weierstraß eine Teilfolge mit reellem Grenzwert. Für zwei ausreichend späte Glieder ist der Abstand beliebig klein. Vergleicht man mit einem späten Teilfolgenglied, konvergiert die ganze Folge zu demselben reellen Wert. Genau diese Garantie formuliert Cauchy-Vollständigkeit."
+      "Kleine Abstände zwischen späten Gliedern lassen zunächst offen, ob ein Grenzwert im betrachteten Raum liegt. In \\(\\mathbb R\\) liefert Beschränktheit einer Cauchy-Folge nach Bolzano–Weierstraß eine Teilfolge mit reellem Grenzwert. Für zwei ausreichend späte Glieder ist der Abstand beliebig klein. Vergleicht man mit einem späten Teilfolgenglied, konvergiert die ganze Folge gegen denselben reellen Wert. Genau diese Garantie formuliert Cauchy-Vollständigkeit."
     ],
     "checks": [
       "Cauchy-Folge beschränkt, Bolzano–Weierstraß liefert reellen Teilfolgengrenzwert.",
@@ -702,7 +704,7 @@
     "sourceLabel": "§ 4.3 der VO-Mitschrift",
     "voSection": "4.3",
     "solution": [
-      "Ist ein Mittelpunkt eine Nullstelle, ist der Beweis fertig. Ansonsten behalte die Hälfte mit einem negativen und einem positiven Wert. So entstehen geschachtelte Intervalle, deren Längen gegen null gehen. Beide Endpunktfolgen konvergieren zu ihrem gemeinsamen Punkt \\(c\\). Stetigkeit zeigt über die eine Folge \\(f(c)\\le0\\) und über die andere \\(f(c)\\ge0\\). Also ist \\(f(c)=0\\), und wegen der von null verschiedenen Randwerte liegt \\(c\\) im Inneren."
+      "Ist ein Mittelpunkt eine Nullstelle, ist der Beweis fertig. Ansonsten behalte die Hälfte mit einem negativen und einem positiven Wert. So entstehen geschachtelte Intervalle, deren Längen gegen null gehen. Beide Endpunktfolgen konvergieren gegen ihren gemeinsamen Punkt \\(c\\). Stetigkeit zeigt über die eine Folge \\(f(c)\\le0\\) und über die andere \\(f(c)\\ge0\\). Also ist \\(f(c)=0\\), und wegen der von null verschiedenen Randwerte liegt \\(c\\) im Inneren."
     ],
     "checks": [
       "Halbierung mit Erhalt der Vorzeichen an den Enden, Abbruch bei Nullstelle im Mittelpunkt.",
@@ -840,8 +842,8 @@
     "bank": "anki-mixed",
     "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
     "question": "Nach Abziehen des konstanten Terms der Exponentialreihe wird durch \\(x\\) geteilt. Welcher konstante Term entsteht dabei, und wie kontrollierst du den Rest für \\(x\\to0\\)?",
-    "source": "elementare-funktionen-die-exponentialfunktion",
-    "sourceLabel": "§ 5.3 der VO-Mitschrift",
+    "source": "satz-3.12",
+    "sourceLabel": "§ 5.3 der VO-Mitschrift · Satz 3.12",
     "voSection": "5.3",
     "solution": [
       "Für \\(x\\ne0\\) gilt \\((e^x-1)/x=1+\\sum_{k\\ge2}x^{k-1}/k!\\). Bei \\(|x|\\le1\\) ist der Rest höchstens \\(C|x|\\) im Betrag, wobei \\(C=\\sum_{k\\ge2}1/k!\\) endlich ist. Zu \\(\\varepsilon>0\\) liefert \\(\\delta=\\min\\{1,\\varepsilon/C\\}\\) die gewünschte Schranke für \\(0<|x|<\\delta\\). Der Grenzwert ist daher \\(1\\)."
@@ -1032,8 +1034,8 @@
     "bank": "anki-1a",
     "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
     "question": "Wie lässt sich aus \\(e^{2\\pi i}=1\\) ableiten, dass nach einer Drehung um \\(2\\pi\\) beide trigonometrischen Koordinaten dieselben Werte haben?",
-    "source": "periodizität-monotonie-und-arcusfunktionen",
-    "sourceLabel": "§ 6.7 der VO-Mitschrift",
+    "source": "bem-38",
+    "sourceLabel": "§ 6.7 der VO-Mitschrift · Bemerkung 38",
     "voSection": "6.7",
     "solution": [
       "\\(e^{i(t+2\\pi)}=e^{it}e^{2\\pi i}=e^{it}\\) für jedes reelle \\(t\\). Die Eulersche Formel identifiziert die Realteile mit den Kosinuswerten und die Imaginärteile mit den Sinuswerten. Also haben beide \\(2\\pi\\) als Periode."

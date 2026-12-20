@@ -54,9 +54,9 @@
     ],
     "solution": [
       "Setze \\(f(x)=x^\\ell-a\\). Als Polynom ist \\(f\\) stetig auf \\([0,1+a]\\). Es gilt \\(f(0)=-a<0\\), und nach der Bernoulli-Ungleichung ist",
-      "\\[f(1+a)=(1+a)^\\ell-a\\ge1+\\ell a-a=1+(\\ell-1)a\\ge1>0.\\]",
+      "\\[\\begin{aligned}f(1+a)&=(1+a)^\\ell-a\\\\&\\ge1+\\ell a-a\\\\&=1+(\\ell-1)a\\ge1>0.\\end{aligned}\\]",
       "Also liegt \\(0\\) zwischen \\(f(0)\\) und \\(f(1+a)\\). Der Zwischenwertsatz auf \\([0,1+a]\\) liefert ein \\(\\xi\\in[0,1+a]\\) mit \\(f(\\xi)=0\\), also \\(\\xi^\\ell=a\\) und \\(\\xi\\ge0\\).",
-      "Eindeutigkeit unter den \\(\\xi\\ge0\\): Gäbe es zwei Lösungen \\(0\\le\\xi_1<\\xi_2\\), so wäre wegen der strengen Monotonie von \\(x\\mapsto x^\\ell\\) auf \\([0,\\infty)\\) dann \\(a=\\xi_1^\\ell<\\xi_2^\\ell=a\\), ein Widerspruch."
+      "Eindeutigkeit unter den \\(\\xi\\ge0\\): Gäbe es zwei Lösungen \\(0\\le\\xi_1<\\xi_2\\), so wäre wegen der strengen Monotonie von \\(x\\mapsto x^\\ell\\) auf \\([0,\\infty)\\) \\(a=\\xi_1^\\ell<\\xi_2^\\ell=a\\), ein Widerspruch."
     ],
     "checks": [
       "Die Stetigkeit von \\(f\\) auf dem kompakten Intervall und die Vorzeichen an beiden Rändern werden begründet.",
@@ -71,7 +71,7 @@
     "title": "Kompaktheit und die Bolzano–Weierstraß-Eigenschaft",
     "source": "def-29",
     "sourceLabel": "§ 4.4 der VO-Mitschrift",
-    "question": "Wann heißt eine Teilmenge von \\(\\mathbb R\\) oder \\(\\mathbb C\\) kompakt? Welche Teilfolge muss jede Folge in einer kompakten Menge besitzen, und wo liegt deren Grenzwert? Begründe, wozu man die Abgeschlossenheit braucht. Zusatz (nicht im Skriptum): Beweise auch die Rückrichtung, wenn jede Folge eine Teilfolge mit Grenzwert in der Menge hat.",
+    "question": "Wann heißt eine Menge \\(K\\subseteq\\mathbb R\\) oder \\(K\\subseteq\\mathbb C\\) kompakt? Welche Teilfolge muss jede Folge in \\(K\\) besitzen, und wo liegt deren Grenzwert? Begründe, wozu man die Abgeschlossenheit braucht. Zusatz (nicht im Skriptum): Zeige auch die Umkehrung: Hat jede Folge in \\(K\\) eine Teilfolge mit Grenzwert in \\(K\\), so ist \\(K\\) kompakt.",
     "hints": [
       "Welche Eigenschaft liefert eine konvergente Teilfolge und welche Eigenschaft hält ihren Grenzwert in der Menge?"
     ],
@@ -118,7 +118,7 @@
     ],
     "solution": [
       "Es gibt \\(\\varepsilon_0>0\\), sodass für jedes \\(\\delta>0\\) Punkte \\(x,y\\in K\\) mit \\(|x-y|<\\delta\\) und \\(|f(x)-f(y)|\\ge\\varepsilon_0\\) existieren. Für \\(\\delta=1/n\\) erhält man Paare \\((x_n,y_n)\\).",
-      "Wähle durch Kompaktheit \\(x_{n_k}\\to\\xi\\in K\\). Für dieselben Indizes gilt \\(|y_{n_k}-\\xi|\\le 1/n_k+|x_{n_k}-\\xi|\\to0\\). Stetigkeit an \\(\\xi\\) lässt beide Wertefolgen gegen \\(f(\\xi)\\) konvergieren. Also gilt \\(|f(x_{n_k})-f(y_{n_k})|\\to0\\), im Widerspruch zu \\(|f(x_{n_k})-f(y_{n_k})|\\ge\\varepsilon_0>0\\) für alle \\(k\\)."
+      "Wähle durch Kompaktheit \\(x_{n_k}\\to\\xi\\in K\\). Für dieselben Indizes gilt \\(|y_{n_k}-\\xi|\\le 1/n_k+|x_{n_k}-\\xi|\\to0\\). Man muss für \\((y_n)\\) also keine weitere Teilfolge auswählen: Weil \\(|x_n-y_n|<1/n\\) ist, konvergiert \\(y_{n_k}\\) automatisch gegen denselben Punkt \\(\\xi\\). Stetigkeit an \\(\\xi\\) lässt beide Wertefolgen gegen \\(f(\\xi)\\) konvergieren. Also gilt \\(|f(x_{n_k})-f(y_{n_k})|\\to0\\), im Widerspruch zu \\(|f(x_{n_k})-f(y_{n_k})|\\ge\\varepsilon_0>0\\) für alle \\(k\\)."
     ],
     "checks": [
       "Die Negation enthält ein festes \\(\\varepsilon_0\\) und den Vergleich \\(\\ge\\varepsilon_0\\).",
@@ -132,16 +132,16 @@
     "title": "Fundamentalsatz der Algebra zusammenhängend beweisen",
     "source": "satz-3.10",
     "sourceLabel": "§ 4.5 der VO-Mitschrift",
-    "question": "Beweise, dass jedes nichtkonstante komplexe Polynom eine Nullstelle besitzt. Zeige, dass sein Betrag ein globales Minimum annimmt und warum dieses Minimum null sein muss.",
+    "question": "Beweise, dass jedes nichtkonstante komplexe Polynom eine Nullstelle besitzt. Zeige dazu, dass sein Betrag ein globales Minimum annimmt, und begründe, warum dieses Minimum null ist.",
     "hints": [
       "Schränke zuerst den Ort eines Minimums auf eine abgeschlossene Kreisscheibe ein; normiere danach im angenommenen Minimum.",
       "Der erste Term nach der Eins wird in einer geeigneten komplexen Richtung negativ reell."
     ],
     "solution": [
       "Ein komplexes Polynom \\(P(z)=a_n z^n+\\cdots+a_0\\) mit \\(a_n\\ne0\\) und \\(n\\ge1\\) hat eine Nullstelle in \\(\\mathbb C\\).",
-      "Für die Abschätzung des Betrags auswärts setze \\(R=\\max_{0\\le j<n}|a_j/a_n|\\). Für \\(R=0\\) ist \\(P(z)=a_n z^n\\), also ist \\(z=0\\) eine Nullstelle. Sei \\(R>0\\). Für \\(r=|z|\\ge2R+1\\) liefern Dreiecksungleichung und geometrische Summe",
-      "\\[\\begin{aligned}|P(z)|&\\ge |a_n|\\left(r^n-R\\,(r^{n-1}+\\cdots+r+1)\\right)\\\\ &= |a_n|\\left(r^n-R\\,\\frac{r^n-1}{r-1}\\right)\\\\ &\\ge |a_n|\\left(r^n-\\frac{r^n-1}{2}\\right)\\\\ &\\ge \\tfrac12|a_n|\\,r^n.\\end{aligned}\\]",
-      "Im dritten Schritt wurde \\(r-1\\ge2R\\) benutzt. Wähle nun \\(R'\\ge2R+1\\) so groß, dass \\(\\tfrac12|a_n|R'^n>|P(0)|\\). Für \\(|z|\\ge R'\\) gilt dann \\(|P(z)|>|P(0)|\\). Auf der kompakten Kreisscheibe \\(|z|\\le R'\\) nimmt die stetige reellwertige Funktion \\(|P|\\) nach dem Satz vom Minimum und Maximum ein Minimum an. Weil \\(0\\) in der Kreisscheibe liegt, ist dieses Minimum höchstens \\(|P(0)|\\) und damit kleiner oder gleich allen Werten \\(|P(z)|\\), \\(z\\in\\mathbb C\\).",
+      "Um \\(|P(z)|\\) für große \\(|z|\\) abzuschätzen, setze \\(R=\\max_{0\\le j<n}|a_j/a_n|\\). Für \\(R=0\\) ist \\(P(z)=a_n z^n\\), also ist \\(z=0\\) eine Nullstelle. Sei \\(R>0\\). Für \\(r=|z|\\ge2R+1\\) liefern Dreiecksungleichung und geometrische Summe",
+      "\\[\\begin{aligned}&|P(z)|\\\\ &\\ge |a_n|\\left(r^n-R\\,(r^{n-1}+\\cdots+r+1)\\right)\\\\ &= |a_n|\\left(r^n-R\\,\\frac{r^n-1}{r-1}\\right)\\\\ &\\ge |a_n|\\left(r^n-\\frac{r^n-1}{2}\\right)\\\\ &\\ge \\tfrac12|a_n|\\,r^n.\\end{aligned}\\]",
+      "Im dritten Schritt (vierte Zeile) wurde \\(r-1\\ge2R\\) benutzt. Wähle nun \\(R'\\ge2R+1\\) so groß, dass \\(\\tfrac12|a_n|R'^n>|P(0)|\\). Für \\(|z|\\ge R'\\) gilt dann \\(|P(z)|>|P(0)|\\). Auf der kompakten Kreisscheibe \\(|z|\\le R'\\) nimmt die stetige reellwertige Funktion \\(|P|\\) nach dem Satz vom Minimum und Maximum ein Minimum an. Weil \\(0\\) in der Kreisscheibe liegt, ist dieses Minimum höchstens \\(|P(0)|\\) und damit kleiner oder gleich allen Werten \\(|P(z)|\\), \\(z\\in\\mathbb C\\).",
       "Sei \\(z_0\\) eine globale Minimalstelle. Falls \\(P(z_0)\\ne0\\), hat \\(p(w)=P(z_0+w)/P(z_0)\\) den Wert \\(p(0)=1\\) und überall Betrag mindestens eins. Schreibe \\(p(w)=1+b w^k+\\text{höhere Terme}\\), wobei \\(k\\ge1\\) der erste nichtverschwindende Exponent und \\(b\\ne0\\) ist.",
       "Wähle mithilfe einer komplexen \\(k\\)-ten Wurzel von \\(-1/b\\) ein \\(\\alpha\\) mit \\(b\\alpha^k=-1\\). Für kleines \\(t>0\\) gilt \\(p(\\alpha t)=1-t^k+R(t)\\), wobei \\(R(t)\\) die Terme höherer Ordnung in \\(t\\) zusammenfasst, und \\(|R(t)|<t^k/2\\), da \\(R(t)/t^k\\to0\\). Für \\(t^k<1\\) folgt \\(|p(\\alpha t)|<1-t^k/2<1\\), ein Widerspruch. Also ist \\(P(z_0)=0\\)."
     ],
@@ -158,7 +158,7 @@
     "title": "Welche Richtung den Betrag eines Polynoms verkleinert",
     "source": "lem-6",
     "sourceLabel": "§ 4.5 der VO-Mitschrift",
-    "question": "Ein normiertes Polynom hat die Form \\(p(z)=1+bz^k+z^{k+1}q(z)\\) mit \\(b\\ne0\\), \\(k\\ge1\\) und einem Polynom \\(q\\). Warum liefert die Wahl \\(b\\alpha^k=-1\\) für hinreichend kleines \\(t>0\\) die Ungleichung \\(|p(\\alpha t)|<|p(0)|\\)?",
+    "question": "Wie im Beweis von Lemma 6 sei \\(p(w)=P(z_0+w)/P(z_0)\\), also \\(p(0)=1\\). Dann hat \\(p\\) die Form \\(p(z)=1+bz^k+z^{k+1}q(z)\\) mit \\(b\\ne0\\), \\(k\\ge1\\) und einem Polynom \\(q\\). Warum liefert die Wahl \\(b\\alpha^k=-1\\) für hinreichend kleines \\(t>0\\) die Ungleichung \\(|p(\\alpha t)|<|p(0)|\\)?",
     "hints": [
       "Vergleiche die Größenordnungen von \\(-t^k\\) und der Terme ab Grad \\(k+1\\)."
     ],

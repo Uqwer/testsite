@@ -35,7 +35,7 @@
       "sourceLabel": "Definition 27",
       "question": "Sei \\(f:U\\to\\mathbb R\\) oder \\(f:U\\to\\mathbb C\\), wobei \\(U\\) eine Teilmenge von \\(\\mathbb R\\) oder \\(\\mathbb C\\) ist und \\(x_0\\in U\\). Formuliere die Stetigkeit von \\(f\\) an \\(x_0\\) mit \\(\\varepsilon\\) und \\(\\delta\\). In welcher Reihenfolge werden diese Größen und der Punkt \\(x\\in U\\) gewählt?",
       "solution": [
-        "Sei \\(U\\subseteq\\mathbb R\\) oder \\(U\\subseteq\\mathbb C\\), \\(f\\) auf \\(U\\) definiert und \\(x_0\\in U\\). \\(f\\) heißt stetig in \\(x_0\\), wenn \\[\\forall\\varepsilon>0\\ \\exists\\delta>0\\ \\forall x\\in U:\\ |x-x_0|<\\delta\\ \\Rightarrow\\ |f(x)-f(x_0)|<\\varepsilon.\\]",
+        "Sei \\(U\\subseteq\\mathbb R\\) oder \\(U\\subseteq\\mathbb C\\), \\(f\\) auf \\(U\\) definiert und \\(x_0\\in U\\). \\(f\\) heißt stetig in \\(x_0\\), wenn \\[\\begin{aligned}&\\forall\\varepsilon>0\\ \\exists\\delta>0\\ \\forall x\\in U:\\\\&|x-x_0|<\\delta\\\\&\\quad\\Rightarrow\\ |f(x)-f(x_0)|<\\varepsilon.\\end{aligned}\\]",
         "Reihenfolge: Zuerst wird \\(\\varepsilon>0\\) beliebig vorgegeben, dann wird \\(\\delta>0\\) (abhängig von \\(\\varepsilon\\) und \\(x_0\\)) gewählt, erst danach wird ein beliebiges \\(x\\in U\\) betrachtet.",
         "Stetigkeit auf \\(U\\) bedeutet Stetigkeit in jedem Punkt \\(x_0\\in U\\)."
       ],
@@ -84,11 +84,11 @@
       "options": [
         {
           "label": "Ein eigenes \\(\\delta\\) für jedes \\(x\\) ist zulässig, wenn \\(f(x)\\) beliebig nah an \\(f(x_{0})\\) liegt.",
-          "feedback": "Die Definition verlangt eine gemeinsame Umgebung. Die Fehlergrenze muss darin für alle x zugleich gelten."
+          "feedback": "Die Definition verlangt eine gemeinsame Umgebung. Die Fehlergrenze muss darin für alle \\(x\\) zugleich gelten."
         },
         {
-          "label": "Man wählt nach \\(\\varepsilon\\) ein \\(\\delta\\), das für alle passenden \\(x \\in U\\) gilt.",
-          "feedback": "Richtig. Erst \\(\\varepsilon\\) vorgeben, dann \\(\\delta\\) wählen und anschließend ein beliebiges passendes x betrachten."
+          "label": "Man wählt nach \\(\\varepsilon\\) ein \\(\\delta\\), das für alle \\(x \\in U\\) mit \\(|x-x_0|<\\delta\\) gilt.",
+          "feedback": "Richtig. Erst \\(\\varepsilon\\) vorgeben, dann \\(\\delta\\) wählen und anschließend ein beliebiges \\(x\\in U\\) mit \\(|x-x_0|<\\delta\\) betrachten."
         },
         {
           "label": "Man braucht ein \\(\\delta\\), das für jedes \\(\\varepsilon > 0\\) unverändert gilt.",
@@ -97,7 +97,7 @@
       ],
       "correct": 1,
       "hints": [
-        "Vergleiche, wo „für alle passenden x“ und wo „es gibt \\(\\delta\\)“ in der Definition stehen."
+        "Vergleiche, wo „für alle \\(x\\in U\\)“ und wo „es gibt \\(\\delta\\)“ in der Definition stehen."
       ]
     },
     {
@@ -108,21 +108,22 @@
       "title": "Von Lipschitz-Stetigkeit zu Stetigkeit",
       "source": "def-27",
       "sourceLabel": "Definition 27 und Lernbeispiel",
-      "question": "Was bedeutet Lipschitz-Stetigkeit auf U? Wie leitest du daraus Stetigkeit in \\(x_{0}\\) her, auch wenn \\(L = 0\\) ist? Zeige außerdem, dass \\(f(x)=x^{2}\\) auf \\([-1, 1]\\) Lipschitz-stetig ist, und gib eine Konstante L an.",
+      "question": "Sei \\(U\\subseteq\\mathbb R\\) und \\(f:U\\to\\mathbb R\\). Wann heißt \\(f\\) Lipschitz-stetig auf \\(U\\)? Wie folgt daraus die Stetigkeit in jedem \\(x_{0}\\in U\\), auch im Fall \\(L = 0\\)? Zeige außerdem, dass \\(f(x)=x^{2}\\) auf \\([-1, 1]\\) Lipschitz-stetig ist, und gib eine Konstante \\(L\\) an.",
       "solution": [
         "Es gibt ein \\(L \\ge 0\\) mit \\(|f(x) - f(y)| \\le L|x - y|\\) für alle \\(x, y \\in U\\).",
-        "Setze \\(y = x_{0}\\). Für \\(L > 0\\) wähle \\(\\delta = \\varepsilon /L\\). Dann ist \\(L|x - x_{0}| < \\varepsilon\\), sobald \\(|x - x_{0}| < \\delta\\).",
+        "Setze \\(y = x_{0}\\). Dann gilt \\(|f(x) - f(x_{0})| \\le L|x - x_{0}|\\) für alle \\(x\\in U\\). Für \\(L > 0\\) wähle zu \\(\\varepsilon>0\\) das \\(\\delta = \\varepsilon /L\\). Aus \\(|x - x_{0}| < \\delta\\) folgt \\(|f(x) - f(x_{0})| \\le L|x - x_{0}| < L\\delta=\\varepsilon\\).",
         "Für \\(L = 0\\) verschwindet jeder Funktionswertunterschied. Dann genügt jedes \\(\\delta > 0\\).",
-        "Im VO-Beispiel \\(f(x) = x^{2}\\) auf \\([-1, 1]\\) gilt \\(|x + y| \\le |x| + |y| \\le 2\\), also \\(|x^{2} - y^{2}| = |x - y||x + y| \\le 2|x - y|\\). Damit ist f Lipschitz-stetig mit \\(L = 2\\) und folglich stetig."
+        "Im VO-Beispiel \\(f(x) = x^{2}\\) auf \\([-1, 1]\\) gilt \\(|x + y| \\le |x| + |y| \\le 2\\), also \\(|x^{2} - y^{2}| = |x - y||x + y| \\le 2|x - y|\\). Damit ist \\(f\\) Lipschitz-stetig mit \\(L = 2\\) und folglich stetig."
       ],
       "checks": [
         "Die Lipschitz-Schranke gilt für alle Paare \\(x,y\\in U\\) mit derselben Konstante \\(L\\).",
         "Der Fall \\(L = 0\\) wird gesondert behandelt.",
-        "Der letzte Fehler bleibt strikt unter \\(\\varepsilon\\).",
+        "Die Abschätzung endet strikt: \\(|f(x)-f(x_0)|\\le L|x-x_0|<\\varepsilon\\).",
         "Für \\(x^{2}\\) auf \\([-1, 1]\\) wird \\(|x + y| \\le 2\\) begründet und \\(L = 2\\) angegeben."
       ],
       "hints": [
-        "Setze in der Lipschitz-Ungleichung \\(y = x_{0}\\). Überlege gesondert, was bei \\(L = 0\\) aus der rechten Seite wird."
+        "Setze in der Lipschitz-Ungleichung \\(y = x_{0}\\). Überlege gesondert, was bei \\(L = 0\\) aus der rechten Seite wird.",
+        "Für \\(x^{2}\\): Faktorisiere \\(x^{2}-y^{2}\\) und schätze den Faktor \\(|x+y|\\) auf \\([-1,1]\\) ab."
       ]
     },
     {
@@ -383,8 +384,8 @@
       "goal": "L5",
       "type": "proof",
       "title": "Warum Polynome stetig sind",
-      "source": "stetigkeit-und-folgenkriterium",
-      "sourceLabel": "VO-Lernbeispiel zu Polynomen",
+      "source": "satz-3.2",
+      "sourceLabel": "§ 4.1 · Lernbeispiel nach Satz 3.2",
       "question": "Beweise die Stetigkeit eines reellen Polynoms \\(p\\) an \\(x_0\\) mit der \\(\\varepsilon\\)-\\(\\delta\\)-Definition. Faktorisiere dazu die Differenzen \\(x^j-x_0^j\\) und erkläre, warum \\(|x-x_0|\\le1\\) beim Abschätzen hilft.",
       "hints": [
         "Faktorisiere jede Differenz \\(x^{j} - x_{0}^{j}\\) mit dem Faktor \\(x - x_{0}\\).",
@@ -393,7 +394,7 @@
       "solution": [
         "Schreibe \\(p(x) = a_{0} + a_{1}x + \\cdots + a_{\\ell}x^{\\ell}\\). Für \\(j \\ge 2\\) gilt \\(x^{j} - x_{0}^{j} = (x - x_{0})(x^{j-1} + x^{j-2}x_{0} + \\cdots + x_{0}^{j-1})\\). Für \\(j = 1\\) ist der verbleibende Faktor einfach 1.",
         "Für \\(|x - x_{0}| \\le 1\\) ist \\(|x| \\le |x - x_{0}| + |x_{0}| \\le |x_{0}| + 1\\). Die Klammer zu \\(x^{j} - x_{0}^{j}\\) besteht aus \\(j\\) Summanden vom Betrag höchstens \\((|x_{0}| + 1)^{j-1}\\). Mit der Dreiecksungleichung folgt",
-        "\\[|p(x)-p(x_0)|\\le C\\,|x-x_0|,\\qquad C:=\\sum_{j=1}^{\\ell} j\\,|a_j|\\,(|x_0|+1)^{j-1}.\\]",
+        "\\[\\begin{aligned}&|p(x)-p(x_0)|\\le C\\,|x-x_0|,\\\\ &C:=\\sum_{j=1}^{\\ell} j\\,|a_j|\\,(|x_0|+1)^{j-1}.\\end{aligned}\\]",
         "Die Konstante \\(C \\ge 0\\) hängt nur von \\(p\\) und \\(x_{0}\\) ab, nicht von \\(x\\). Zu \\(\\varepsilon > 0\\) wähle \\(\\delta = \\min (1, \\varepsilon /(C + 1))\\). Für \\(|x - x_{0}| < \\delta\\) darf die Abschätzung angewendet werden und \\(C|x - x_{0}| \\le (C + 1)|x - x_{0}| < \\varepsilon\\). So funktioniert die Wahl auch für konstante Polynome."
       ],
       "checks": [
@@ -419,7 +420,7 @@
       "solution": [
         "Auf \\(\\mathbb{R}\\) gilt \\(f(0) = 0\\). Die Folge \\(x_{n}=-\\frac{1}{n}\\) konvergiert gegen 0, während \\(f(x_{n}) = 2\\) für alle n ist. Nach dem Folgenkriterium ist f in 0 nicht stetig.",
         "Für die Einschränkung auf \\([0, \\infty)\\) kommen nur \\(x \\ge 0\\) vor. Dort ist \\(|f(x) - f(0)| = |x|\\). Zu \\(\\varepsilon > 0\\) genügt \\(\\delta = \\varepsilon\\). Somit ist die Einschränkung in 0 stetig.",
-        "Beide Aussagen lassen sich auch mit derselben Methode begründen. Auf \\(\\mathbb{R}\\) scheitert die Definition etwa für \\(\\varepsilon = 1\\) an negativen Punkten beliebig nahe bei 0. Auf \\([0,\\infty)\\) gilt für jede Folge \\(x_n\\to0\\) in der Definitionsmenge \\(f(x_n)=x_n\\to0=f(0)\\); nach dem Folgenkriterium ist die Einschränkung stetig in 0."
+        "Man kann die Methoden auch tauschen. Auf \\(\\mathbb{R}\\) scheitert die \\(\\varepsilon\\)-\\(\\delta\\)-Definition etwa für \\(\\varepsilon = 1\\): Jede \\(\\delta\\)-Umgebung von 0 enthält negative Punkte \\(x\\) mit \\(|f(x)-f(0)|=2\\ge1\\). Auf \\([0,\\infty)\\) gilt für jede Folge \\(x_n\\to0\\) in der Definitionsmenge \\(f(x_n)=x_n\\to0=f(0)\\); nach dem Folgenkriterium ist die Einschränkung stetig in 0."
       ],
       "checks": [
         "Beide Definitionsmengen werden ausdrücklich berücksichtigt.",

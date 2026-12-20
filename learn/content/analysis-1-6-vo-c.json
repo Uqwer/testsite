@@ -77,7 +77,7 @@
     ],
     "solution": [
       "Es ist \\(w=-8=8\\,e^{i\\pi}\\), also \\(|w|=8\\), \\(\\Phi=\\pi\\) und \\(n=3\\). Der gemeinsame Betrag aller Lösungen ist \\(\\sqrt[3]{8}=2\\).",
-      "\\[z_0=2e^{i\\pi/3}=1+i\\sqrt3,\\qquad z_1=2e^{i\\pi}=-2,\\qquad z_2=2e^{i5\\pi/3}=1-i\\sqrt3.\\]",
+      "\\[\\begin{aligned}z_0&=2e^{i\\pi/3}=1+i\\sqrt3,\\\\ z_1&=2e^{i\\pi}=-2,\\\\ z_2&=2e^{i5\\pi/3}=1-i\\sqrt3.\\end{aligned}\\]",
       "Probe für \\(z_1\\): \\((-2)^3=-8\\). Probe für \\(z_0\\): \\((1+i\\sqrt3)^2=-2+2i\\sqrt3\\) und \\((-2+2i\\sqrt3)(1+i\\sqrt3)=-2-6=-8\\).",
       "Die drei Lösungen liegen auf dem Kreis mit Radius \\(2\\) und bilden ein gleichseitiges Dreieck. Von einer zur nächsten kommt man durch Multiplikation mit \\(e^{2\\pi i/3}\\)."
     ],
@@ -94,13 +94,13 @@
     "title": "Welche Wurzel im Beweis des Fundamentalsatzes gebraucht wird",
     "source": "bem-48",
     "sourceLabel": "§ 6.10 der VO-Mitschrift",
-    "question": "Im Beweis des Fundamentalsatzes betrachtet man \\(p(w)=P(z_0+w)/P(z_0)\\) mit \\(p(0)=1\\), also \\(p(w)=1+bw^k+\\text{Terme höherer Ordnung}\\) mit \\(b\\ne0\\) und \\(k\\ge1\\). Welche Gleichung muss die Richtung \\(\\alpha\\) erfüllen, damit bei \\(w=\\alpha t\\) (mit \\(t>0\\)) der Term \\(bw^k\\) zu \\(-t^k\\) wird? Warum kann man diese Richtung wählen?",
+    "question": "Im Beweis des Fundamentalsatzes betrachtet man zu einer Minimalstelle \\(z_0\\) von \\(|P|\\) mit \\(P(z_0)\\ne0\\) \\(p(w)=P(z_0+w)/P(z_0)\\) mit \\(p(0)=1\\), also \\(p(w)=1+bw^k+\\text{Terme höherer Ordnung}\\) mit \\(b\\ne0\\) und \\(k\\ge1\\). Welche Gleichung muss die Richtung \\(\\alpha\\) erfüllen, damit bei \\(w=\\alpha t\\) (mit \\(t>0\\)) der Term \\(bw^k\\) zu \\(-t^k\\) wird? Warum kann man diese Richtung wählen?",
     "hints": [
       "Der niedrigste nichtkonstante Term soll in Richtung \\(\\alpha\\) negativ reell werden, damit er die Konstante \\(1\\) verkleinert."
     ],
     "solution": [
-      "Man wählt zu \\(b\\ne0\\) ein \\(\\alpha\\) mit \\(b\\alpha^k=-1\\). Dann ist \\(p(\\alpha t)=1-t^k+R(t)\\), wobei \\(R(t)\\) nur höhere Potenzen von \\(t\\) enthält. Für hinreichend kleine \\(t\\in(0,1)\\) ist \\(|R(t)|<\\tfrac12t^k\\), also \\(|p(\\alpha t)|\\le1-\\tfrac12t^k<1=|p(0)|\\). Das widerspricht der Minimalität von \\(|P(z_0)|\\).",
-      "Die Gleichung ist \\(\\alpha^k=-1/b\\). Die Formel für komplexe \\(k\\)-te Wurzeln in Polarform sichert ein solches \\(\\alpha\\)."
+      "Die Gleichung ist \\(\\alpha^k=-1/b\\). Die Formel für komplexe \\(k\\)-te Wurzeln in Polarform sichert ein solches \\(\\alpha\\).",
+      "Mit \\(b\\alpha^k=-1\\) ist \\(p(\\alpha t)=1-t^k+R(t)\\), wobei \\(R(t)\\) nur höhere Potenzen von \\(t\\) enthält. Für hinreichend kleine \\(t\\in(0,1)\\) ist \\(|R(t)|<\\tfrac12t^k\\), also \\(|p(\\alpha t)|\\le1-\\tfrac12t^k<1=|p(0)|\\). Das widerspricht der Minimalität von \\(|P(z_0)|\\)."
     ],
     "checks": [
       "Der Zweck der Richtung im Widerspruchsbeweis ist genannt.",
@@ -161,7 +161,7 @@
     ],
     "solution": [
       "\\(e^{x+iy}=e^x(\\cos y+i\\sin y)\\), also \\(|e^{x+iy}|=e^x\\) und \\(\\operatorname{Arg}(e^{x+iy})-y\\in2\\pi\\mathbb Z\\). Für \\(w\\ne0\\) ist \\(e^{\\ln|w|+i\\operatorname{Arg}w}=w\\), und \\(0\\) liegt wegen \\(e^x>0\\) nicht im Bild.",
-      "Eine Periode \\(h\\) erfüllt \\(e^h=1\\), wie man bei \\(z=0\\) sieht. Umgekehrt genügt das nach der Funktionalgleichung. Betrag und Winkel geben \\(\\operatorname{Re}h=0,\\ \\operatorname{Im}h\\in2\\pi\\mathbb Z\\), also die Perioden \\(2\\pi i k\\), \\(k\\in\\mathbb Z\\)."
+      "Eine Periode \\(h\\) erfüllt \\(e^h=1\\), wie man bei \\(z=0\\) sieht. Umgekehrt genügt das nach der Funktionalgleichung. Betrag und Winkel geben \\(\\operatorname{Re}h=0,\\ \\operatorname{Im}h\\in2\\pi\\mathbb Z\\). Die von null verschiedenen Perioden sind also genau \\(2\\pi i k\\) mit \\(k\\in\\mathbb Z\\setminus\\{0\\}\\)."
     ],
     "checks": [
       "Realteil liefert den Betrag, Imaginärteil den Winkel modulo \\(2\\pi\\).",
@@ -185,7 +185,7 @@
     ],
     "checks": [
       "Kreis und Strahl sind den Geraden richtig zugeordnet.",
-      "Weil der Streifen unten abgeschlossen und oben offen ist, hat jeder Bildpunkt darin genau ein Urbild."
+      "Jeder Punkt von \\(\\mathbb C\\setminus\\{0\\}\\) hat genau ein Urbild im Streifen; dafür ist der Streifen unten abgeschlossen und oben offen."
     ]
   },
   {
@@ -220,7 +220,7 @@
       "Verfolge das Argument beim Überqueren der negativen reellen Achse."
     ],
     "solution": [
-      "Für \\(w\\in\\mathbb C\\setminus(-\\infty,0]\\) ist \\(\\log w=\\ln|w|+i\\operatorname{Arg}w\\) mit dem auf \\((-\\pi,\\pi)\\) festgelegten Hauptargument \\(\\operatorname{Arg}w\\). Dabei gilt \\(e^{\\log w}=w\\). Für \\(w>0\\) ist \\(\\log w=\\ln w\\).",
+      "Für \\(w\\in\\mathbb C\\setminus(-\\infty,0]\\) ist \\(\\log w=\\ln|w|+i\\operatorname{Arg}w\\) mit dem auf \\((-\\pi,\\pi)\\) festgelegten Argument \\(\\operatorname{Arg}w\\). Dabei gilt \\(e^{\\log w}=w\\). Für \\(w>0\\) ist \\(\\log w=\\ln w\\).",
       "Die Exponentialfunktion nimmt \\(0\\) nicht an. Beim Überqueren der negativen Achse springt der auf \\((-\\pi,\\pi)\\) festgelegte Winkel von einem Grenzwert \\(\\pi\\) zum anderen Grenzwert \\(-\\pi\\). Der Schnitt ermöglicht einen stetigen Hauptzweig.",
       "\\(\\log(e^z)=z\\) gilt für \\(-\\pi<\\operatorname{Im}z<\\pi\\). Auf den Linien mit Imaginärteil \\((2k+1)\\pi\\) ist \\(\\log(e^z)\\) undefiniert. Sonst liefert der Hauptzweig gegebenenfalls einen um ein Vielfaches von \\(2\\pi i\\) verschobenen Wert."
     ],
@@ -238,15 +238,17 @@
     "sourceLabel": "§ 6.13 der VO-Mitschrift",
     "question": "Für den Hauptzweig \\(\\log\\) liegt das Argument im Intervall \\((-\\pi,\\pi)\\). Seien \\(z_1,z_2\\) und \\(z_1z_2\\) alle im Definitionsbereich. Unter welcher Bedingung gilt \\(\\log(z_1z_2)=\\log z_1+\\log z_2\\)? Begründe die Bedingung.",
     "hints": [
-      "Die Beträge multiplizieren sich. Prüfe, wann die Summe zweier Hauptwinkel wieder im Hauptintervall liegt."
+      "Die Beträge multiplizieren sich. Prüfe, wann \\(\\operatorname{Arg}z_1+\\operatorname{Arg}z_2\\) wieder in \\((-\\pi,\\pi)\\) liegt."
     ],
     "solution": [
-      "Der Realteil erfüllt die Produktregel, denn \\(\\ln|z_1z_2|=\\ln|z_1|+\\ln|z_2|\\). Beim Imaginärteil ist der Hauptwinkel des Produkts die Summe der beiden Hauptwinkel modulo \\(2\\pi\\).",
-      "Die Produktregel gilt genau dann, wenn \\(\\operatorname{Arg}z_1+\\operatorname{Arg}z_2\\in(-\\pi,\\pi)\\). Dann liegt die Winkelsumme bereits im Hauptintervall. Andernfalls muss sie um \\(2\\pi\\) erhöht oder vermindert werden."
+      "Der Realteil erfüllt die Produktregel, denn \\(\\ln|z_1z_2|=\\ln|z_1|+\\ln|z_2|\\). Beim Imaginärteil ist \\(\\operatorname{Arg}(z_1z_2)\\) die Summe \\(\\operatorname{Arg}z_1+\\operatorname{Arg}z_2\\) modulo \\(2\\pi\\).",
+      "Die Produktregel gilt genau dann, wenn \\(\\operatorname{Arg}z_1+\\operatorname{Arg}z_2\\in(-\\pi,\\pi)\\). Dann liegt die Winkelsumme bereits in \\((-\\pi,\\pi)\\). Andernfalls muss sie um \\(2\\pi\\) erhöht oder vermindert werden.",
+      "Beispiel aus der VO: \\(z_1=z_2=e^{3\\pi i/4}\\). Dann ist \\(\\log z_1+\\log z_2=\\frac{3\\pi i}{2}\\), aber \\(z_1z_2=e^{3\\pi i/2}=e^{-\\pi i/2}\\), also \\(\\log(z_1z_2)=-\\frac{\\pi i}{2}\\). Die Winkelsumme \\(\\frac{3\\pi}{2}\\) liegt nicht in \\((-\\pi,\\pi)\\), und die beiden Werte unterscheiden sich um \\(2\\pi i\\)."
     ],
     "checks": [
       "Realteil und Imaginärteil werden getrennt begründet.",
-      "Das offene Hauptintervall ist korrekt angegeben."
+      "Das offene Hauptintervall ist korrekt angegeben.",
+      "Das Gegenbeispiel \\(z_1=z_2=e^{3\\pi i/4}\\) wird richtig ausgewertet."
     ]
   },
   {
@@ -262,11 +264,11 @@
     ],
     "solution": [
       "Nach Voraussetzung gilt \\(e^{l(tz)}=1+tz\\) für jedes \\(0\\le t\\le1\\). Wegen \\(|tz|<1\\) ist \\(\\operatorname{Re}(1+tz)\\ge1-|tz|>0\\). Daher ist \\(\\log(1+tz)\\) auf der ganzen Strecke definiert, und es gilt ebenfalls \\(e^{\\log(1+tz)}=1+tz\\).",
-      "Als Urbilder derselben Zahl unter \\(\\exp\\) unterscheiden sich \\(l(tz)\\) und \\(\\log(1+tz)\\) um \\(2\\pi i\\) mal eine ganze Zahl. Also ist \\(f(t)=\\operatorname{Im}(l(tz)-\\log(1+tz))/(2\\pi)\\) für jedes \\(t\\) eine ganze Zahl. \\(f\\) ist stetig in \\(t\\): Die Potenzreihe \\(l\\) ist stetig, und in der rechten Halbebene ist der Hauptwinkel durch \\(\\arctan(\\operatorname{Im}(1+tz)/\\operatorname{Re}(1+tz))\\) gegeben, also ebenfalls stetig in \\(t\\).",
+      "Als Urbilder derselben Zahl unter \\(\\exp\\) unterscheiden sich \\(l(tz)\\) und \\(\\log(1+tz)\\) um \\(2\\pi i\\) mal eine ganze Zahl. Also ist \\(f(t)=\\operatorname{Im}(l(tz)-\\log(1+tz))/(2\\pi)\\) für jedes \\(t\\) eine ganze Zahl. \\(f\\) ist stetig in \\(t\\): Die Potenzreihe \\(l\\) ist stetig, und in der rechten Halbebene ist \\(\\operatorname{Arg}(1+tz)\\) durch \\(\\arctan(\\operatorname{Im}(1+tz)/\\operatorname{Re}(1+tz))\\) gegeben, also ebenfalls stetig in \\(t\\).",
       "Nach dem Zwischenwertsatz ist eine stetige ganzzahlige Funktion auf dem Intervall konstant. Weil \\(f(0)=0\\), gilt auch \\(f(1)=0\\), also stimmen die beiden Werte überein."
     ],
     "checks": [
-      "Die rechte Halbebene hält die ganze Strecke im Definitionsbereich.",
+      "Es wird begründet, dass \\(1+tz\\) für alle \\(t\\in[0,1]\\) in der rechten Halbebene und damit im Definitionsbereich des Hauptzweigs liegt.",
       "Der ganzzahlige Unterschied wird mittels Stetigkeit und Normierung bei \\(t=0\\) auf null festgelegt."
     ]
   },
@@ -303,7 +305,7 @@
       "Verwende eine Leibniz-Restschranke, die bei \\(x\\to1^-\\) einen endlichen Grenzwert hat."
     ],
     "solution": [
-      "Für \\(0<x<1\\) liefert Leibniz für die Summe bis \\(n=N\\) die Restschranke \\(x^{2N+3}/(2N+3)\\). Bei festem \\(N\\) bringt der Grenzübergang \\(x\\to1^-\\) durch Stetigkeit eine Restschranke \\(1/(2N+3)\\) bei \\(x=1\\). Lässt man dann \\(N\\to\\infty\\), folgt \\(\\arctan 1=\\sum_{n=0}^\\infty(-1)^n/(2n+1)\\).",
+      "Für \\(0<x<1\\) liefert das Leibniz-Kriterium \\(\\bigl|\\arctan x-\\sum_{n=0}^N(-1)^n\\frac{x^{2n+1}}{2n+1}\\bigr|\\le\\frac{x^{2N+3}}{2N+3}\\). Bei festem \\(N\\) sind beide Seiten in \\(x=1\\) stetig; der Grenzübergang \\(x\\to1^-\\) gibt dieselbe Schranke mit rechter Seite \\(1/(2N+3)\\) bei \\(x=1\\). Lässt man dann \\(N\\to\\infty\\), folgt \\(\\arctan 1=\\sum_{n=0}^\\infty(-1)^n/(2n+1)\\).",
       "Mit \\(\\sin x=\\cos(x-\\pi/2)\\) und der Geradheit des Kosinus gilt \\(\\sin(\\pi/4)=\\cos(-\\pi/4)=\\cos(\\pi/4)\\). Dieser Wert ist positiv, weil \\(\\cos\\) auf \\([0,\\pi/2]\\) streng fällt und \\(\\cos(\\pi/2)=0\\) ist. Also ist \\(\\tan(\\pi/4)=1\\). Da \\(\\pi/4\\) im Hauptintervall \\((-\\pi/2,\\pi/2)\\) liegt, folgt \\(\\arctan1=\\pi/4\\)."
     ],
     "checks": [

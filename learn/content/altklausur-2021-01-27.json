@@ -34,7 +34,7 @@
     "sourceLabel": "§ 1.1 der VO-Mitschrift · Satz 1.1",
     "question": "Zeige durch Induktion, dass jede nichtleere Teilmenge der natürlichen Zahlen ein kleinstes Element hat.",
     "solution": [
-      "Sei \\(A \\subseteq \\mathbb{N}\\) nichtleer. Angenommen, A hat kein kleinstes Element. Dann ist 1 nicht in A.",
+      "Sei \\(A \\subseteq \\mathbb{N}\\) nichtleer. Angenommen, A hat kein kleinstes Element. Dann ist 1 nicht in A, denn sonst wäre 1 als kleinste natürliche Zahl das kleinste Element von A. Das ist der Induktionsanfang.",
       "Wir zeigen durch Induktion, dass \\(\\{1, \\ldots , n\\} \\cap A\\) leer ist. Trifft das für n zu und wäre \\(n + 1\\) in A, dann wäre \\(n + 1\\) das kleinste Element von A. Also ist auch \\(n + 1\\) nicht in A.",
       "Damit liegt überhaupt keine natürliche Zahl in A. Das widerspricht der Nichtleerheit."
     ],
@@ -87,8 +87,8 @@
     "sourceLabel": "§ 2.9 der VO-Mitschrift",
     "question": "Beweise mindestens zwei Implikationen zwischen den Vollständigkeitsprinzipien für \\(\\mathbb R\\), etwa Intervallschachtelung, Supremumsprinzip, Bolzano–Weierstraß oder Cauchy-Kriterium.",
     "solution": [
-      "Erster möglicher Beweis, Intervallschachtelung \\(\\to\\) Supremum. Sei A nichtleer und nach oben beschränkt. Wähle eine linke Grenze, die keine obere Schranke ist, und rechts eine obere Schranke. Halbiere wiederholt und behalte links eine Nichtschranke und rechts eine obere Schranke. Beide Grenzen konvergieren zum gemeinsamen Schachtelungspunkt s. Jedes Element aus A liegt unter allen rechten Grenzen, also unter oder gleich s. Jede Zahl \\(t < s\\) liegt irgendwann unter einer linken Nichtschranke und ist daher selbst keine obere Schranke. Somit ist s das Supremum. Für das Infimum wendet man das Argument auf \\(-A\\) an.",
-      "Zweiter möglicher Beweis, Cauchy-Kriterium \\(\\to\\) Intervallschachtelung. Seien \\([a_{n}, b_{n}]\\) nichtleere geschachtelte Intervalle mit Längen gegen 0. Zu \\(\\varepsilon>0\\) wähle \\(N\\) mit \\(b_N-a_N<\\varepsilon\\). Für \\(m,n\\ge N\\) liegen die Endpunkte in \\([a_N,b_N]\\); beide Endpunktabstände sind daher kleiner als \\(\\varepsilon\\). Beide Endpunktfolgen sind Cauchy-Folgen und konvergieren nach der angenommenen Cauchy-Vollständigkeit. Weil \\(b_{n} - a_{n} \\to 0\\), ist ihr Grenzwert derselbe. Er liegt in jedem Intervall, da die Endpunkte aller späteren Intervalle im jeweiligen abgeschlossenen Intervall liegen. Zwei gemeinsame Punkte haben für jedes \\(n\\) höchstens den Abstand \\(b_n-a_n\\), also den Abstand null. Der gemeinsame Punkt ist daher eindeutig."
+      "Erster möglicher Beweis, Intervallschachtelung \\(\\to\\) Supremum. Sei A nichtleer und nach oben beschränkt. Wähle eine linke Grenze, die keine obere Schranke ist, und rechts eine obere Schranke. Halbiere wiederholt und behalte links eine Nichtschranke und rechts eine obere Schranke. Beide Grenzen konvergieren gegen den gemeinsamen Schachtelungspunkt s. Jedes Element aus A liegt unter allen rechten Grenzen, also unter oder gleich s. Jede Zahl \\(t < s\\) liegt irgendwann unter einer linken Nichtschranke und ist daher selbst keine obere Schranke. Somit ist s das Supremum. Für das Infimum wendet man das Argument auf \\(-A\\) an.",
+      "Zweiter möglicher Beweis, Cauchy-Kriterium \\(\\to\\) Intervallschachtelung. Seien \\([a_{n}, b_{n}]\\) nichtleere geschachtelte Intervalle mit Längen gegen 0. Zu \\(\\varepsilon>0\\) wähle \\(N\\) mit \\(b_N-a_N<\\varepsilon\\). Für \\(m,n\\ge N\\) liegen \\(a_m,a_n,b_m,b_n\\) in \\([a_N,b_N]\\); daher gilt \\(|a_m-a_n|<\\varepsilon\\) und \\(|b_m-b_n|<\\varepsilon\\). Beide Endpunktfolgen sind Cauchy-Folgen und konvergieren nach der angenommenen Cauchy-Vollständigkeit. Weil \\(b_{n} - a_{n} \\to 0\\), ist ihr Grenzwert derselbe. Er liegt in jedem Intervall, da die Endpunkte aller späteren Intervalle im jeweiligen abgeschlossenen Intervall liegen. Zwei gemeinsame Punkte haben für jedes \\(n\\) höchstens den Abstand \\(b_n-a_n\\), also den Abstand null. Der gemeinsame Punkt ist daher eindeutig."
     ],
     "checks": [
       "Zwei verschiedene Implikationen mit klarer Annahme und Folgerung.",
@@ -196,8 +196,8 @@
     "type": "card",
     "title": "4a · Konvergenz und absolute Konvergenz",
     "points": 2,
-    "source": "cauchy-kriterium-und-absolute-konvergenz",
-    "sourceLabel": "§ 3.5 der VO-Mitschrift",
+    "source": "satz-2.17",
+    "sourceLabel": "§ 3.5 der VO-Mitschrift · Satz 2.17 (absolute Konvergenz); Konvergenz: Definition 20 in § 3.1",
     "question": "Definiere Konvergenz und absolute Konvergenz der Reihe \\(\\sum a_{n}\\) ab \\(n = 0\\).",
     "solution": [
       "Die Reihe konvergiert, wenn die Folge der Partialsummen \\(S_N = a_{0} + \\cdots + a_N\\) einen endlichen Grenzwert hat. Sie konvergiert absolut, wenn die Reihe \\(\\sum |a_{n}|\\) konvergiert."
@@ -266,8 +266,8 @@
     "sourceLabel": "§ 3.5 der VO-Mitschrift",
     "question": "Untersuche die folgende Reihe auf Konvergenz.\n\\[\\sum_{n=1}^{\\infty}(-1)^{n-1}\\,\\frac{n+3}{n(n+1)(n+2)}\\]",
     "solution": [
-      "Für \\(n\\ge 1\\) gilt \\(n+3\\le 4n\\) und \\(n(n+1)(n+2)\\ge n^3\\). Damit ist der Betrag des Glieds nach oben beschränkt.",
-      "\\[\\left|(-1)^{n-1}\\frac{n+3}{n(n+1)(n+2)}\\right|\\le\\frac{4n}{n^3}=\\frac{4}{n^2}.\\]",
+      "Für \\(n\\ge 1\\) gilt \\(n+3\\le 4n\\) und \\(n(n+1)(n+2)\\ge n^3\\). Der Betrag des Glieds ist \\(\\frac{n+3}{n(n+1)(n+2)}\\), da das Vorzeichen \\((-1)^{n-1}\\) wegfällt. Damit ist er nach oben beschränkt.",
+      "\\[\\frac{n+3}{n(n+1)(n+2)}\\le\\frac{4n}{n^3}=\\frac{4}{n^2}.\\]",
       "Die Majorante \\(\\sum_{n=1}^{\\infty}\\frac{4}{n^2}\\) konvergiert (verallgemeinerte harmonische Reihe mit Exponent \\(2>1\\)). Nach dem Majorantenkriterium (Satz 2.12) konvergiert die gegebene Reihe absolut, nach Satz 2.17 also auch im gewöhnlichen Sinn."
     ],
     "checks": [
@@ -316,6 +316,7 @@
     ],
     "checks": [
       "Äquivalenz zwischen Summierbarkeit und absoluter Summierbarkeit.",
+      "Höchstens abzählbar viele Glieder sind von null verschieden.",
       "Die Summe hängt bei einer Aufzählung nicht von deren Reihenfolge ab."
     ],
     "coursePart": "analysis-1a",
@@ -334,7 +335,7 @@
     "voCheck": "Die verlinkte Mitschrift belegt die Kriterien für Reihen. Der Zusammenhang zwischen Betragsreihen und summierbaren Familien gehört zum Stoff dieser historischen Klausur.",
     "question": "Entscheide, ob die Familien \\((i^n/n)_{n\\ge1}\\) und \\((1/n^2)_{n\\ge1}\\) summierbar sind. Begründe beide Entscheidungen.",
     "solution": [
-      "Für die imaginäre Einheit i gilt \\(|i^{n}| = 1\\). Die Beträge der Glieder \\(\\frac{i^n}{n}\\) ergeben daher die divergente harmonische Reihe. Die erste Familie ist nicht summierbar, unabhängig vom Verhalten der Reihe in ihrer gewöhnlichen Reihenfolge.",
+      "Für die imaginäre Einheit i gilt \\(|i^{n}| = 1\\). Die Beträge der Glieder \\(\\frac{i^n}{n}\\) ergeben daher die divergente harmonische Reihe. Die erste Familie ist nicht summierbar, unabhängig vom Verhalten der Reihe in ihrer gewöhnlichen Reihenfolge. In der gewöhnlichen Reihenfolge konvergiert die Reihe \\(\\sum i^n/n\\) dagegen: Real- und Imaginärteil \\(\\sum_{k\\ge1}(-1)^k/(2k)\\) und \\(\\sum_{k\\ge0}(-1)^k/(2k+1)\\) konvergieren nach dem Leibniz-Kriterium (Satz 2.23). Sie ist also bedingt, aber nicht absolut konvergent.",
       "\\(\\sum \\frac{1}{n^2}\\) ist eine konvergente verallgemeinerte harmonische Reihe \\(\\sum 1/n^p\\) mit \\(p=2>1\\). Die Beträge stimmen mit den Gliedern überein. Damit ist die zweite Familie summierbar."
     ],
     "checks": [

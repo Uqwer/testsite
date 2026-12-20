@@ -33,8 +33,9 @@
     "solution": [
       "Satz: Seien \\(f_n:U\\to\\mathbb R\\) (oder \\(\\mathbb C\\)) in \\(x_0\\in U\\) stetig und \\(f_n\\to f\\) gleichmäßig auf \\(U\\). Dann ist \\(f\\) in \\(x_0\\) stetig.",
       "Zu \\(\\varepsilon > 0\\) wähle N mit \\(|f_N(y) - f(y)| < \\varepsilon /3\\) für alle \\(y \\in U\\). Die Stetigkeit von \\(f_N\\) in \\(x_{0}\\) liefert \\(\\delta > 0\\) mit \\(|f_N(x) - f_N(x_{0})| < \\varepsilon /3\\) für \\(x \\in U\\) und \\(|x - x_{0}| < \\delta\\).",
-      "Für solche \\(x\\) zerlegen wir den Fehler mit der Dreiecksungleichung. Erster und dritter Summand sind nach Wahl von \\(N\\) kleiner als \\(\\varepsilon/3\\) (für \\(y=x\\) bzw. \\(y=x_0\\)), der zweite nach Wahl von \\(\\delta\\).",
-      "\\[\\begin{aligned}&|f(x)-f(x_0)|\\\\&\\le |f(x)-f_N(x)|\\\\&\\quad+ |f_N(x)-f_N(x_0)|\\\\&\\quad+ |f_N(x_0)-f(x_0)|\\\\&<\\tfrac\\varepsilon3+\\tfrac\\varepsilon3+\\tfrac\\varepsilon3=\\varepsilon.\\end{aligned}\\]"
+      "Für solche \\(x\\) zerlegen wir den Fehler mit der Dreiecksungleichung:",
+      "\\[\\begin{aligned}&|f(x)-f(x_0)|\\\\&\\le |f(x)-f_N(x)|\\\\&\\quad+ |f_N(x)-f_N(x_0)|\\\\&\\quad+ |f_N(x_0)-f(x_0)|\\\\&<\\tfrac\\varepsilon3+\\tfrac\\varepsilon3+\\tfrac\\varepsilon3=\\varepsilon.\\end{aligned}\\]",
+      "Erster und dritter Summand sind nach Wahl von \\(N\\) kleiner als \\(\\varepsilon/3\\) (für \\(y=x\\) bzw. \\(y=x_0\\)), der zweite nach Wahl von \\(\\delta\\)."
     ],
     "checks": [
       "Ein fixes N kontrolliert zugleich x und \\(x_{0}\\).",
@@ -140,7 +141,7 @@
       "Wegen Stetigkeit konvergiert \\(f(x_{n_{k}})\\) gegen \\(f(\\xi )\\) und ist damit beschränkt. Die Abschätzung \\(|f(x_{n_{k}})| \\ge n_{k}\\) widerspricht dem."
     ],
     "checks": [
-      "Die Teilfolge konvergiert zu einem Punkt in K.",
+      "Die Teilfolge konvergiert gegen einen Punkt in \\(K\\).",
       "Auf der Teilfolge gilt \\(|f(x_{n_k})|\\ge n_k\\to\\infty\\), im Widerspruch zur Beschränktheit der konvergenten Bildfolge."
     ],
     "hints": [
@@ -156,8 +157,8 @@
     "sourceLabel": "§ 4.4 · VO-Beweis zu Satz 3.8",
     "question": "Beweise, dass eine reellwertige stetige Funktion auf einer nichtleeren kompakten Menge ihr Minimum und Maximum annimmt.",
     "solution": [
-      "Wegen der Stetigkeit auf dem nichtleeren Kompaktum ist \\(f(K)\\) nichtleer und beschränkt. Setze \\(s = \\sup f(K)\\) und wähle \\(x_{n} \\in K\\) mit \\(s - 1/n < f(x_{n}) \\le s\\).",
-      "Eine Teilfolge konvergiert wegen der Kompaktheit zu \\(\\xi \\in K\\). Aus der Stetigkeit folgt \\(f(\\xi ) = \\lim f(x_{n_{k}}) = s\\). Für das Minimum wähle entsprechend Punkte nahe am Infimum."
+      "Nach Satz 3.7 ist \\(f(K)\\) beschränkt, wegen \\(K\\ne\\emptyset\\) nichtleer. Also existieren \\(s=\\sup f(K)\\) und \\(\\inf f(K)\\) in \\(\\mathbb R\\). Nach Definition des Supremums gibt es zu jedem \\(n\\) ein \\(x_{n} \\in K\\) mit \\(s - 1/n < f(x_{n}) \\le s\\).",
+      "Eine Teilfolge konvergiert wegen der Kompaktheit gegen ein \\(\\xi \\in K\\). Aus der Stetigkeit folgt \\(f(\\xi ) = \\lim f(x_{n_{k}}) = s\\). Für das Minimum wähle entsprechend Punkte nahe am Infimum."
     ],
     "checks": [
       "Die Existenz des Supremums wird begründet.",
@@ -218,7 +219,7 @@
     "question": "Sei \\(U\\subseteq\\mathbb R\\) oder \\(U\\subseteq\\mathbb C\\), \\(K\\subseteq U\\) kompakt und \\(f:U\\to\\mathbb R\\) (oder \\(\\mathbb C\\)) stetig. Zeige mit der Bolzano–Weierstraß-Eigenschaft, dass \\(f(K)\\) kompakt ist.",
     "solution": [
       "Sei \\((y_{n})\\) eine Folge in \\(f(K)\\). Wähle zu jedem \\(y_{n}\\) ein Urbild \\(x_{n} \\in K\\). Eine Teilfolge \\(x_{n_{k}}\\) konvergiert wegen Kompaktheit gegen \\(\\xi \\in K\\).",
-      "Stetigkeit liefert \\(y_{n_{k}} = f(x_{n_{k}}) \\to f(\\xi ) \\in f(K)\\). Damit hat jede Folge in \\(f(K)\\) eine Teilfolge, die in \\(f(K)\\) konvergiert. In \\(\\mathbb{R}\\) und \\(\\mathbb{C}\\) ist dies äquivalent zur Kompaktheit. (Die Rückrichtung BWE \\(\\Rightarrow\\) beschränkt und abgeschlossen: Unbeschränktheit liefert eine Folge mit \\(|y_n|\\ge n\\) ohne konvergente Teilfolge; Abgeschlossenheit folgt, weil jede konvergente Folge in \\(f(K)\\) eine Teilfolge mit Grenzwert in \\(f(K)\\) hat.)"
+      "Stetigkeit liefert \\(y_{n_{k}} = f(x_{n_{k}}) \\to f(\\xi ) \\in f(K)\\). Damit hat jede Folge in \\(f(K)\\) eine Teilfolge, die in \\(f(K)\\) konvergiert. In \\(\\mathbb{R}\\) und \\(\\mathbb{C}\\) ist dies äquivalent zur Kompaktheit. (Begründung der Äquivalenz in Richtung „BWE \\(\\Rightarrow\\) beschränkt und abgeschlossen“: Wäre die Menge unbeschränkt, gäbe es eine Folge mit \\(|y_n|\\ge n\\), und keine Teilfolge könnte konvergieren. Hat eine Folge in der Menge einen Grenzwert, so hat sie nach BWE eine Teilfolge mit Grenzwert in der Menge; dieser stimmt mit dem Grenzwert der ganzen Folge überein, also ist die Menge abgeschlossen.)"
     ],
     "checks": [
       "Die Urbilder werden in K gewählt.",
@@ -261,8 +262,8 @@
     ],
     "solution": [
       "Für \\(P(z)=\\sum_{j=0}^n a_jz^j\\) mit \\(a_n\\ne0\\) und \\(n\\ge1\\) setze \\(R=\\max_{0\\le j<n}|a_j/a_n|\\). Bei \\(R=0\\) gilt \\(P(z)=a_n z^n\\); dann nimmt \\(|P|\\) in \\(z=0\\) das Minimum \\(0\\) an. Für \\(R>0\\) und \\(r=|z|\\ge2R+1\\) liefern Dreiecksungleichung und geometrische Summe",
-      "\\[\\begin{aligned}|P(z)|&\\ge |a_n|\\left(r^n-R\\,(r^{n-1}+\\cdots+r+1)\\right)\\\\ &= |a_n|\\left(r^n-R\\,\\frac{r^n-1}{r-1}\\right)\\\\ &\\ge |a_n|\\left(r^n-\\frac{r^n-1}{2}\\right)\\\\ &\\ge \\tfrac12|a_n|\\,r^n.\\end{aligned}\\]",
-      "Im dritten Schritt wurde \\(r-1\\ge2R\\) benutzt. Wähle nun \\(R'\\ge2R+1\\) so groß, dass \\(\\tfrac12|a_n|R'^n>|P(0)|\\). Für \\(|z|\\ge R'\\) gilt dann \\(|P(z)|>|P(0)|\\). Auf der kompakten Kreisscheibe \\(|z|\\le R'\\) nimmt die stetige reellwertige Funktion \\(|P|\\) nach dem Satz vom Minimum und Maximum ein Minimum an. Weil \\(0\\) in der Kreisscheibe liegt, ist dieses Minimum höchstens \\(|P(0)|\\) und damit kleiner oder gleich allen Werten \\(|P(z)|\\), \\(z\\in\\mathbb C\\)."
+      "\\[\\begin{aligned}&|P(z)|\\\\ &\\ge |a_n|\\left(r^n-R\\,(r^{n-1}+\\cdots+r+1)\\right)\\\\ &= |a_n|\\left(r^n-R\\,\\frac{r^n-1}{r-1}\\right)\\\\ &\\ge |a_n|\\left(r^n-\\frac{r^n-1}{2}\\right)\\\\ &\\ge \\tfrac12|a_n|\\,r^n.\\end{aligned}\\]",
+      "Im dritten Schritt (vierte Zeile) wurde \\(r-1\\ge2R\\) benutzt. Wähle nun \\(R'\\ge2R+1\\) so groß, dass \\(\\tfrac12|a_n|R'^n>|P(0)|\\). Für \\(|z|\\ge R'\\) gilt dann \\(|P(z)|>|P(0)|\\). Auf der kompakten Kreisscheibe \\(|z|\\le R'\\) nimmt die stetige reellwertige Funktion \\(|P|\\) nach dem Satz vom Minimum und Maximum ein Minimum an. Weil \\(0\\) in der Kreisscheibe liegt, ist dieses Minimum höchstens \\(|P(0)|\\) und damit kleiner oder gleich allen Werten \\(|P(z)|\\), \\(z\\in\\mathbb C\\)."
     ],
     "checks": [
       "Das Wachstum im Unendlichen wird aus dem führenden Term begründet.",
