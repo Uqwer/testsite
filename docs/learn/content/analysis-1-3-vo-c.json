@@ -50,13 +50,13 @@
     "question": "Zeige mit dem Leibniz-Kriterium, dass \\(\\sum_{n=1}^\\infty\\frac{(-1)^{n-1}}n\\) und \\(\\sum_{n=0}^\\infty\\frac{(-1)^n}{2n+1}\\) konvergieren. Warum konvergieren beide nicht absolut? Die zweite Reihe hat die Summe \\(\\pi/4\\). Schließe \\(\\pi/4\\) mit den Partialsummen \\(S_2\\) und \\(S_3\\) ein und gib eine Fehlerschranke für \\(S_2\\) an.",
     "hints": [
       "Prüfe, ob die Beträge \\(1/(n+1)\\) bzw. \\(1/(2n+1)\\) monoton fallende Nullfolgen sind. Für die Betragsreihen hilft ein Vergleich mit der harmonischen Reihe.",
-      "Nach dem Leibniz-Beweis liegt die Summe zwischen einer ungeraden und der folgenden geraden Partialsumme, und es gilt \\(|S-S_n|\\le a_{n+1}\\)."
+      "Nach dem Leibniz-Beweis liegt die Summe zwischen je zwei aufeinanderfolgenden Partialsummen: die ungerade liegt darunter, die gerade darüber. Außerdem gilt \\(|S-S_n|\\le a_{n+1}\\)."
     ],
     "solution": [
-      "Schreibt man die erste Reihe als \\(\\sum_{n\\ge0}(-1)^n a_n\\) mit \\(a_n=1/(n+1)\\), so ist \\((a_n)\\) monoton fallend mit Grenzwert \\(0\\). Dasselbe gilt für \\(a_n=1/(2n+1)\\). Nach dem Leibniz-Kriterium konvergieren beide Reihen. Die Summenwerte \\(\\ln2\\) und \\(\\pi/4\\) stehen im Skriptum ohne Herleitung.",
+      "Schreibt man die erste Reihe als \\(\\sum_{n\\ge0}(-1)^n a_n\\) mit \\(a_n=1/(n+1)\\), so ist \\((a_n)\\) monoton fallend mit Grenzwert \\(0\\). Dasselbe gilt für \\(a_n=1/(2n+1)\\). Nach dem Leibniz-Kriterium konvergieren beide Reihen. Die Summenwerte \\(\\ln2\\) und \\(\\pi/4\\) stehen in der VO ohne Herleitung.",
       "Die Betragsreihe der ersten Reihe ist die harmonische Reihe und divergiert. Für die zweite gilt \\(1/(2n+1)\\ge1/(2n+2)\\), und \\(\\sum_{n\\ge0}1/(2n+2)\\) ist die halbe harmonische Reihe, also eine divergente Minorante. Beide Reihen sind daher bedingt konvergent.",
       "Für \\(a_n=1/(2n+1)\\) ist \\(S_2=1-\\frac13+\\frac15=\\frac{13}{15}\\) und \\(S_3=S_2-\\frac17=\\frac{76}{105}\\). Die ungeraden Partialsummen liegen unter, die geraden über dem Grenzwert. Also gilt \\(\\frac{76}{105}\\le\\frac\\pi4\\le\\frac{13}{15}\\).",
-      "Die Restgliedabschätzung gibt \\(\\bigl|\\frac\\pi4-\\frac{13}{15}\\bigr|\\le a_3=\\frac17\\), also höchstens den Betrag des ersten weggelassenen Glieds."
+      "Die Restgliedabschätzung gibt \\(\\bigl|\\frac\\pi4-\\frac{13}{15}\\bigr|\\le a_3=\\frac17\\). Der Fehler von \\(S_2\\) ist also höchstens der Betrag des ersten weggelassenen Glieds."
     ],
     "checks": [
       "Monotonie und Nullfolge der Beträge werden für beide Reihen geprüft.",
@@ -97,8 +97,8 @@
       "Verwende das Supremum der reellen Konvergenzstellen und die absolute Konvergenz bei kleinerem Betrag."
     ],
     "solution": [
-      "\\(R=\\sup\\{r\\ge0:\\sum a_n r^n\\text{ konvergiert}\\}\\). Die Menge enthält \\(0\\). Für \\(|z|<R\\) gibt es nach der Supremumsdefinition ein \\(r>|z|\\), an dem die Reihe konvergiert. Daraus folgt absolute Konvergenz bei \\(z\\).",
-      "Wäre die Reihe an einem \\(z\\) mit \\(|z|>R\\) konvergent, so wäre sie auch an einem reellen \\(r\\) zwischen \\(R\\) und \\(|z|\\) konvergent. Das widerspricht der Definition von \\(R\\).",
+      "\\(R=\\sup\\{r\\ge0:\\sum a_n r^n\\text{ konvergiert}\\}\\). Die Menge enthält \\(0\\). Für \\(|z|<R\\) gibt es nach der Supremumsdefinition ein \\(r>|z|\\), an dem die Reihe konvergiert. Nach dem Lemma über kleinere Beträge folgt daraus absolute Konvergenz bei \\(z\\): Die Glieder \\(a_nr^n\\) sind beschränkt, etwa durch \\(K\\), also ist \\(|a_nz^n|\\le K(|z|/r)^n\\) mit \\(|z|/r<1\\).",
+      "Wäre die Reihe an einem \\(z\\) mit \\(|z|>R\\) konvergent, so wäre sie nach demselben Lemma auch an einem reellen \\(r\\) zwischen \\(R\\) und \\(|z|\\) konvergent. Das widerspricht der Definition von \\(R\\).",
       "Bei \\(|z|=R\\) mit \\(0<R<\\infty\\) greift keines der beiden Argumente: Das Lemma braucht einen Konvergenzpunkt mit größerem Betrag, der Widerspruchsbeweis einen reellen Punkt strikt zwischen \\(R\\) und \\(|z|\\). Am Rand ist keine allgemeine Aussage möglich. Für \\(R=1\\) divergiert \\(\\sum z^n\\) auf dem ganzen Randkreis, \\(\\sum z^n/n^2\\) konvergiert dort überall absolut, und \\(\\sum z^n/n\\) divergiert bei \\(z=1\\) (harmonische Reihe), konvergiert aber bei \\(z=-1\\) (Leibniz). Bei \\(R=0\\) konvergiert die Reihe nur am Entwicklungspunkt. Bei \\(R=\\infty\\) konvergiert sie an jedem endlichen \\(z\\) absolut."
     ],
     "checks": [
@@ -120,7 +120,7 @@
     ],
     "solution": [
       "Für \\(z\\ne0\\) gilt \\(\\limsup |a_nz^n|^{1/n}=|z|L\\) mit \\(L=\\limsup |a_n|^{1/n}\\). Für \\(0<L<\\infty\\) liefert das Wurzelkriterium absolute Konvergenz für \\(|z|<1/L\\). Für \\(|z|>1/L\\) gilt \\(|a_nz^n|\\ge1\\) für unendlich viele \\(n\\) (Beweis des Wurzelkriteriums), also ist \\((a_nz^n)\\) keine Nullfolge und \\(\\sum a_nz^n\\) divergiert. Also ist \\(R=1/L\\).",
-      "Bei \\(L=0\\) konvergiert die Reihe an jedem endlichen \\(z\\) absolut, also ist \\(R=\\infty\\). Bei \\(L=\\infty\\) gilt für jedes \\(z\\ne0\\) unendlich oft \\(|a_nz^n|\\ge1\\), also divergiert sie dort, also ist \\(R=0\\). Am Entwicklungspunkt konvergiert sie stets."
+      "Bei \\(L=0\\) konvergiert die Reihe an jedem endlichen \\(z\\) absolut, also ist \\(R=\\infty\\). Bei \\(L=\\infty\\) gilt für jedes \\(z\\ne0\\) unendlich oft \\(|a_nz^n|\\ge1\\), sie divergiert dort. Also ist \\(R=0\\). Am Entwicklungspunkt konvergiert sie stets."
     ],
     "checks": [
       "Der Wurzeltest wird auf die Betragsglieder angewandt.",
@@ -243,8 +243,8 @@
     ],
     "solution": [
       "Nach dem binomischen Lehrsatz ist \\(z^n=((z-z_0)+z_0)^n=\\sum_{k=0}^n\\binom nk(z-z_0)^kz_0^{n-k}\\). Das ergibt die Terme \\(a_n\\binom nk(z-z_0)^kz_0^{n-k}\\) für \\(0\\le k\\le n\\). Ihre absolute Doppelsumme ist \\(\\sum_{n\\ge0}|a_n|(|z-z_0|+|z_0|)^n\\). Sie konvergiert, weil \\(|z-z_0|+|z_0|<R\\) ist und die Potenzreihe im Inneren des Konvergenzkreises absolut konvergiert.",
-      "Wähle \\(0<r<R-|z_0|\\). Für jedes feste \\(k\\) ist die Reihe \\(\\sum_{n\\ge k}|a_n|\\binom nk r^k |z_0|^{n-k}\\) durch die absolute Doppelsumme zur Wahl \\(|z-z_0|=r\\) beschränkt. Division durch \\(r^k>0\\) zeigt die absolute Konvergenz der Reihe für den Koeffizienten \\(b_k(z_0)\\).",
-      "Daher erlaubt der Doppelreihensatz das Sammeln nach Potenzen von \\(z-z_0\\). Es ergibt sich \\(A(z)=\\sum_{k\\ge0}b_k(z_0)(z-z_0)^k\\) mit \\(b_k(z_0)=\\sum_{n\\ge k}a_n\\binom nk z_0^{n-k}\\). Der Radius dieser Entwicklung ist mindestens \\(R-|z_0|\\) bei endlichem \\(R\\), und bei \\(R=\\infty\\) konvergiert sie für jedes endliche \\(z\\)."
+      "Für den späteren Koeffizienten setze \\(b_k(z_0)=\\sum_{n\\ge k}a_n\\binom nk z_0^{n-k}\\). Wähle \\(0<r<R-|z_0|\\). Für jedes feste \\(k\\) ist \\(\\sum_{n\\ge k}|a_n|\\binom nk r^k |z_0|^{n-k}\\) durch die absolute Doppelsumme zur Wahl \\(|z-z_0|=r\\) beschränkt. Division durch \\(r^k>0\\) zeigt, dass die Reihe für \\(b_k(z_0)\\) absolut konvergiert.",
+      "Daher erlaubt der Doppelreihensatz das Sammeln nach Potenzen von \\(z-z_0\\). Es ergibt sich \\(A(z)=\\sum_{k\\ge0}b_k(z_0)(z-z_0)^k\\). Der Radius dieser Entwicklung ist mindestens \\(R-|z_0|\\) bei endlichem \\(R\\), und bei \\(R=\\infty\\) konvergiert sie für jedes endliche \\(z\\)."
     ],
     "checks": [
       "Die Reihe für \\(b_k(z_0)\\) läuft über \\(n\\ge k\\).",

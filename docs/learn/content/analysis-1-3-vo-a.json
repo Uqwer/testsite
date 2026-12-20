@@ -219,7 +219,7 @@
       "Ist \\(\\limsup a_{n+1}/a_n<1\\), wähle \\(Q\\) strikt zwischen dieser Häufungsgrenze und \\(1\\). Ab \\(N\\) gilt \\(a_{n+1}/a_n\\le Q\\), also durch Multiplikation \\(a_{N+m}\\le a_N Q^m\\) für jedes \\(m\\ge0\\). Die geometrische Majorante konvergiert.",
       "Ist \\(\\liminf a_{n+1}/a_n>1\\), wähle \\(Q>1\\) unterhalb dieser Grenze. Dann gilt ab \\(N\\) die umgekehrte Schranke und \\(a_{N+m}\\ge a_N Q^m\\). Die geometrische Minorante divergiert.",
       "Für die geometrische Majorante muss \\(a_{n+1}/a_n\\le Q<1\\) für alle späten \\(n\\) gelten. Ein solches \\(Q\\) gibt es genau dann, wenn der Limes superior der Quotienten kleiner als \\(1\\) ist. Für die Minorante muss \\(a_{n+1}/a_n\\ge Q>1\\) für alle späten \\(n\\) gelten, und das kontrolliert der Limes inferior. Ist \\(\\liminf a_{n+1}/a_n\\le1\\le\\limsup a_{n+1}/a_n\\), gilt keine der beiden Schranken für alle späten \\(n\\).",
-      "Hat der Quotient den Grenzwert \\(1\\), entscheidet der Satz nicht. Beispielsweise gilt das sowohl für \\(a_n=1/n\\) als auch für \\(a_n=1/n^2\\)."
+      "Hat der Quotient den Grenzwert \\(1\\), entscheidet der Satz nicht. Beispielsweise gilt das sowohl für \\(a_n=1/n\\) als auch für \\(a_n=1/n^2\\). Allgemein gehen bei \\(a_n=n^{-s}\\) mit \\(s>0\\) die Quotienten \\((n/(n+1))^s\\) gegen \\(1\\). Auch das Wurzelkriterium entscheidet dort nicht, denn \\((n^{1/n})^{-s}\\to1\\). Hier entscheidet erst die Blockabschätzung aus 3.2."
     ],
     "checks": [
       "Oben wird Limes superior, unten Limes inferior verwendet.",
@@ -239,7 +239,7 @@
     ],
     "solution": [
       "Setze \\(q=\\limsup_{n\\to\\infty}a_n^{1/n}\\). Bei \\(q<1\\) wähle \\(Q\\) zwischen \\(q\\) und \\(1\\). Dann gilt ab einem Index \\(a_n^{1/n}\\le Q\\) und \\(a_n\\le Q^n\\). Die geometrische Majorante konvergiert. Bei \\(q>1\\) wähle \\(1<Q<q\\). Unendlich viele Glieder sind mindestens \\(Q^n\\), also geht \\(a_n\\) nicht gegen null und die Reihe divergiert.",
-      "Für gerade \\(n\\) setze \\(a_n=(1/2)^n\\), für ungerade \\(n\\) setze \\(a_n=(1/3)^n\\). Der Limes superior der Wurzeln ist \\(1/2\\). Die Quotienten gehen auf dem geraden Indexzweig gegen \\(0\\), auf dem ungeraden gegen \\(+\\infty\\). Wegen \\(\\liminf a_{n+1}/a_n=0<1<+\\infty=\\limsup a_{n+1}/a_n\\) bleibt das Quotientenkriterium offen. Von den beiden Tests zeigt nur das Wurzelkriterium die Konvergenz."
+      "Für gerade \\(n\\) setze \\(a_n=(1/2)^n\\), für ungerade \\(n\\) setze \\(a_n=(1/3)^n\\). Der Limes superior der Wurzeln ist \\(1/2\\). Die Quotienten \\(a_{n+1}/a_n\\) gehen für gerade \\(n\\) gegen \\(0\\) und für ungerade \\(n\\) gegen \\(+\\infty\\). Wegen \\(\\liminf a_{n+1}/a_n=0<1<+\\infty=\\limsup a_{n+1}/a_n\\) bleibt das Quotientenkriterium offen. Von den beiden Tests zeigt nur das Wurzelkriterium die Konvergenz."
     ],
     "checks": [
       "Ein fester geometrischer Faktor wird auf der richtigen Seite der Grenze \\(1\\) gewählt.",

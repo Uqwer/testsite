@@ -32,8 +32,7 @@
       "Schreibe \\(z=x+iy\\) und vergleiche zusätzlich die Beträge der beiden Seiten von \\(z^2=w\\)."
     ],
     "solution": [
-      "Es gilt \\(x^2-y^2=a\\) und \\(2xy=b\\). Aus \\(z^2\\overline z^{\\,2}=w\\overline w\\) folgt \\(x^2+y^2=\\sqrt{a^2+b^2}\\). Damit sind",
-      "\\[x^2=\\frac{\\sqrt{a^2+b^2}+a}{2},\\qquad y^2=\\frac{\\sqrt{a^2+b^2}-a}{2}.\\]",
+      "Es gilt \\(x^2-y^2=a\\) und \\(2xy=b\\). Aus \\(z^2\\overline z^{\\,2}=w\\overline w\\) folgt \\(x^2+y^2=\\sqrt{a^2+b^2}\\). Addieren und Subtrahieren ergibt \\[x^2=\\frac{\\sqrt{a^2+b^2}+a}{2},\\qquad y^2=\\frac{\\sqrt{a^2+b^2}-a}{2}.\\]",
       "Beide rechten Seiten sind nichtnegativ. Für \\(b\\ne0\\) wähle die beiden Vorzeichenpaare mit \\(2xy=b\\), was wegen \\(4x^2y^2=b^2\\) möglich ist. Bei \\(b=0\\) und \\(a\\ne0\\) ist eine Komponente null, und die andere hat beide Vorzeichen. Bei \\(w=0\\) ist \\(z=0\\) die einzige Lösung.",
       "Damit lässt sich die Lösungsformel für \\(z^2+pz+q=0\\) auch bei \\(p^2/4-q<0\\) anwenden: Man zieht eine komplexe Quadratwurzel aus \\(p^2/4-q\\) und erhält zwei komplexe Lösungen, mit Vielfachheit gezählt."
     ],
@@ -137,7 +136,7 @@
       "Die Substitution \\(x=y-a/3\\) ergibt \\(y^3+py+q=0\\) mit \\(p=b-a^2/3,\\ q=2a^3/27-ab/3+c\\). Nach \\(y=u+v\\) wird die Gleichung zu \\(u^3+v^3+(3uv+p)(u+v)+q=0\\).",
       "Wähle \\(uv=-p/3\\) und \\(u^3+v^3=-q\\). Damit sind \\(u^3,v^3\\) die Wurzeln von \\(X^2+qX-(p/3)^3=0\\), also \\(-q/2\\pm\\sqrt{(q/2)^2+(p/3)^3}\\).",
       "Aus \\(u^3v^3=-(p/3)^3\\) folgt nur \\((uv)^3=(-p/3)^3\\), also \\(uv=-\\tfrac p3\\) bis auf einen Faktor \\(1,\\zeta,\\overline\\zeta\\). Wählt man die Kubikwurzeln unabhängig, kann \\(3uv+p\\ne0\\) sein, und \\(u+v\\) ist dann keine Lösung. Deshalb wählt man bei \\(u^3\\ne0\\) eine Kubikwurzel \\(u\\) und setzt \\(v=-p/(3u)\\). Dann ist \\(v^3=-(p/3)^3/u^3\\) die zweite Wurzel der quadratischen Gleichung. Ist \\(u^3=0\\ne v^3\\), so ist \\(p=0\\); setze \\(u=0\\) und wähle eine Kubikwurzel \\(v\\) von \\(v^3\\). Sind beide null, gilt \\(p=q=0\\), und \\(y=0\\) ist dreifache Wurzel. Die drei Lösungen sind \\(y_1=u+v\\), \\(y_2=\\zeta u+\\overline\\zeta v\\), \\(y_3=\\overline\\zeta u+\\zeta v\\) mit \\(\\zeta=(-1+i\\sqrt3)/2\\), und \\(x_j=y_j-a/3\\).",
-      "Für reelle Koeffizienten und negative Diskriminante \\((q/2)^2+(p/3)^3\\) treten komplexe Zwischenwerte auf, obwohl die drei Nullstellen reell und verschieden sind (casus irreducibilis)."
+      "Sei \\(\\Delta=(q/2)^2+(p/3)^3\\). Bei reellen Koeffizienten und \\(\\Delta\\ge0\\) sind \\(u^3,v^3\\) reell. Wählt man die reellen Kubikwurzeln, ist \\(uv\\) die reelle Kubikwurzel von \\(-(p/3)^3\\), also gilt die Kopplung \\(uv=-p/3\\) von selbst. Für \\(\\Delta<0\\) treten komplexe Zwischenwerte auf, obwohl die drei Nullstellen reell und verschieden sind (casus irreducibilis)."
     ],
     "checks": [
       "Die beiden Bedingungen kommen aus der Entwicklung von \\((u+v)^3\\).",
@@ -225,7 +224,7 @@
       "\\(5x^2q=5x^4-35x^3+15x^2\\) und \\(p-5x^2q=42x^3-15x^2-2x+5\\).",
       "\\(42xq=42x^3-294x^2+126x\\), also bleibt \\(279x^2-128x+5\\).",
       "\\(279q=279x^2-1953x+837\\), also bleibt \\(1825x-832\\).",
-      "Damit ist \\(d=5x^2+42x+279\\) und \\(r=1825x-832\\) mit \\(\\deg r=1<2=\\deg q\\). Das ist die Analogie zu \\(23=5\\cdot4+3\\)."
+      "Damit ist \\(d=5x^2+42x+279\\) und \\(r=1825x-832\\) mit \\(\\deg r=1<2=\\deg q\\). Das entspricht der Division mit Rest bei ganzen Zahlen, etwa \\(23=5\\cdot4+3\\) mit Rest \\(3<4\\), so wie hier \\(\\deg r<\\deg q\\)."
     ],
     "checks": [
       "Jeder Schritt beseitigt den führenden Term des aktuellen Rests.",
@@ -337,13 +336,13 @@
     "title": "Vandermonde für natürliche und komplexe Parameter",
     "source": "def-9",
     "sourceLabel": "§ 1.5 der VO-Mitschrift",
-    "question": "Formuliere und beweise die Vandermonde-Identität für natürliche Parameter. Warum gilt \\(\\binom{s+t}k=\\sum_{\\ell=0}^k\\binom s\\ell\\binom t{k-\\ell}\\) auch für komplexe \\(s,t\\), mit den Binomialkoeffizienten aus Definition 9?",
+    "question": "Formuliere und beweise die Vandermonde-Identität für natürliche Parameter. Warum gilt \\(\\binom{s+t}k=\\sum_{\\ell=0}^k\\binom s\\ell\\binom t{k-\\ell}\\) auch für komplexe \\(s,t\\), mit \\(\\binom sk=s(s-1)\\cdots(s-k+1)/k!\\)?",
     "hints": [
       "Vergleiche einen Koeffizienten im Produkt zweier binomischer Ausdrücke. Fixiere anschließend jeweils einen Parameter."
     ],
     "solution": [
       "Für \\(m,n,k\\in\\mathbb N_0\\) ergibt der Koeffizient von \\(x^k\\) in \\((1+x)^m(1+x)^n=(1+x)^{m+n}\\) die Formel \\(\\binom{m+n}k=\\sum_{\\ell=0}^k\\binom m\\ell\\binom n{k-\\ell}\\), wobei unzulässige Auswahlen \\(0\\) ergeben.",
-      "Für \\(s\\in\\mathbb C\\) definiert man \\(\\binom s0=1\\) und \\(\\binom sk=s(s-1)\\cdots(s-k+1)/k!\\) für \\(k\\ge1\\). Bei festem natürlichem \\(m\\) sind beide Seiten Polynome vom Grad höchstens \\(k\\) im anderen Parameter. Ihre Differenz verschwindet an allen natürlichen Zahlen, also identisch. Fixiere nun einen beliebigen komplexen zweiten Parameter. Nach dem ersten Schritt gilt die Gleichheit für alle natürlichen ersten Parameter. Erneut folgt, dass die Differenz identisch null ist. Also gilt \\(\\binom{s+t}k=\\sum_{\\ell=0}^k\\binom s\\ell\\binom t{k-\\ell}\\) für alle \\(s,t\\in\\mathbb C\\)."
+      "Für \\(s\\in\\mathbb C\\) definiert man \\(\\binom s0=1\\) und \\(\\binom sk=s(s-1)\\cdots(s-k+1)/k!\\) für \\(k\\ge1\\). Halte zuerst \\(s=m\\in\\mathbb N_0\\) fest. Beide Seiten sind Polynome vom Grad höchstens \\(k\\) in \\(t\\) und stimmen für alle \\(t\\in\\mathbb N_0\\) überein. Ihre Differenz hat also unendlich viele Nullstellen und ist das Nullpolynom. Halte nun \\(t\\in\\mathbb C\\) beliebig fest. Beide Seiten sind Polynome vom Grad höchstens \\(k\\) in \\(s\\), und nach dem ersten Schritt stimmen sie für alle \\(s\\in\\mathbb N_0\\) überein. Also ist auch diese Differenz das Nullpolynom, und die Identität gilt für alle \\(s,t\\in\\mathbb C\\)."
     ],
     "checks": [
       "Der Koeffizientenvergleich summiert über die passenden Indexpaare.",
@@ -357,7 +356,7 @@
     "title": "Vandermonde mit zwei Gruppen",
     "source": "def-9",
     "sourceLabel": "§ 1.5 der VO-Mitschrift",
-    "question": "Werte \\(\\sum_{\\ell=0}^{2}\\binom2\\ell\\binom3{2-\\ell}\\) aus. Welche Zahl ergibt sich, und was zählen die Summanden?",
+    "question": "Aus einer ersten Gruppe von \\(2\\) Kugeln und einer zweiten Gruppe von \\(3\\) Kugeln werden zusammen \\(2\\) Kugeln ausgewählt. Werte \\(\\sum_{\\ell=0}^{2}\\binom2\\ell\\binom3{2-\\ell}\\) aus. Welche Zahl ergibt sich, und was zählt der Summand mit Index \\(\\ell\\)?",
     "options": [
       {
         "label": "\\(10=\\binom52\\); die Summanden \\(1,6,3\\) zählen Auswahlen mit null, einer bzw. zwei Kugeln aus der ersten Gruppe.",
@@ -442,8 +441,8 @@
       "Beim doppelten Faktor schreibe den Zähler als Vielfaches von \\(x+1\\) plus eine Konstante."
     ],
     "solution": [
-      "(a) Der Ansatz \\(\\frac{x+3}{(x-1)(x-2)}=\\frac A{x-1}+\\frac B{x-2}\\) gibt \\(x+3=A(x-2)+B(x-1)=(A+B)x-2A-B\\). Aus \\(A+B=1\\) und \\(-2A-B=3\\) folgt \\(A=-4\\), \\(B=5\\).",
-      "(b) Aus \\(3x^2-7x+5=A(x-2)(x+3)+B(x+1)(x+3)+D(x+1)(x-2)\\) folgt durch Einsetzen: \\(x=-1\\) gibt \\(15=-6A\\), also \\(A=-\\tfrac52\\); \\(x=2\\) gibt \\(3=15B\\), also \\(B=\\tfrac15\\); \\(x=-3\\) gibt \\(53=10D\\), also \\(D=\\tfrac{53}{10}\\).",
+      "(a) Der Ansatz \\(\\frac{x+3}{(x-1)(x-2)}=\\frac A{x-1}+\\frac B{x-2}\\) gibt \\(x+3=A(x-2)+B(x-1)=(A+B)x-2A-B\\). Aus \\(A+B=1\\) und \\(-2A-B=3\\) folgt \\(A=-4\\), \\(B=5\\). Also \\(\\frac{x+3}{(x-1)(x-2)}=-\\frac4{x-1}+\\frac5{x-2}\\).",
+      "(b) Aus \\(3x^2-7x+5=A(x-2)(x+3)+B(x+1)(x+3)+D(x+1)(x-2)\\) folgt durch Einsetzen: \\(x=-1\\) gibt \\(15=-6A\\), also \\(A=-\\tfrac52\\); \\(x=2\\) gibt \\(3=15B\\), also \\(B=\\tfrac15\\); \\(x=-3\\) gibt \\(53=10D\\), also \\(D=\\tfrac{53}{10}\\). Also \\(\\frac{3x^2-7x+5}{(x+1)(x-2)(x+3)}=-\\frac5{2(x+1)}+\\frac1{5(x-2)}+\\frac{53}{10(x+3)}\\).",
       "(c) Wegen \\(3x+2=3(x+1)-1\\) ist \\(\\frac{3x+2}{(x+1)^2}=\\frac3{x+1}-\\frac1{(x+1)^2}\\)."
     ],
     "checks": [

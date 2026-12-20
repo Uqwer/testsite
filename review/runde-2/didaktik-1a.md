@@ -1,7 +1,10 @@
 # Didaktik und Sprache · Analysis 1a (Kapitel 1–3) · Runde 2
 
-Geprüft: (in Arbeit)
-Ergebnis: (in Arbeit)
+Geprüft: analysis-1-1-vo-a.json, analysis-1-1-vo-b.json, analysis-1-2-vo-a.json, analysis-1-2-vo-b.json, analysis-1-2-vo-c.json,
+analysis-1-3-vo-a.json, analysis-1-3-vo-b.json, analysis-1-3-vo-c.json: alle 105 seit ae85cdd geänderten oder neuen Einträge
+(87 geändert, 18 neu, davon 7 Quiz), gegen Skriptum § 1.1–1.6, § 2.1–2.9, § 3.1–3.12 (review/skriptum/kapitel-1.md bis kapitel-3.md).
+Unveränderte Einträge wurden nicht erneut geprüft (Runde 1, review/runde-1/didaktik-1a.md).
+Ergebnis: 0 Fehler, 18 Verbesserungen, 10 Hinweise
 
 ## Befunde
 
@@ -86,3 +89,106 @@ An `solution[1]` anhängen:
 **Befund:** „Das ist die Analogie zu \(23=5\cdot4+3\).“ steht ohne Erklärung am Ende. Im Skriptum leitet der Satz das Beispiel ein („Die Analogie lautet \(23=5\cdot4+3\) mit den Rollen \(p=dq+r\)“).
 **Korrektur:** Satz ersetzen durch: „Das entspricht der Division mit Rest bei ganzen Zahlen, etwa \\(23=5\\cdot4+3\\) mit Rest \\(3<4\\).“
 
+### 12. [Verbesserung] analysis-1-2-vo-b.json · vo-2-6-vier-schwellen-beispiel · question, solution[2]
+**Befund:** Die neue Karte verlangt „Prüfe für \(\varepsilon=1/2\) die vier Schwellenaussagen aus Satz 2.5 und entscheide mit Bemerkung 6, ob die Folge konvergiert.“ und begründet in solution[2] „Nach Bemerkung 6 konvergiert sie nicht.“ Ohne Skriptum weiß man nicht, welche Aussagen gemeint sind. Der Inhalt passt in einen Satz (Skriptum [#bem-6]: „Eine beschränkte reelle Folge konvergiert genau dann, wenn \(b_*=b^*\).“).
+**Korrektur:** `question`:
+```json
+"Sei \\(a_n=4+(-1)^n\\). Bestimme die Menge \\(H\\) der Häufungspunkte sowie \\(b^*=\\limsup a_n\\) und \\(b_*=\\liminf a_n\\). Prüfe für \\(\\varepsilon=1/2\\), welche der Ungleichungen \\(a_n>b^*+\\varepsilon\\), \\(a_n>b^*-\\varepsilon\\), \\(a_n<b_*-\\varepsilon\\), \\(a_n<b_*+\\varepsilon\\) für unendlich viele und welche für höchstens endlich viele \\(n\\) gelten. Konvergiert die Folge?"
+```
+`solution[2]`:
+```json
+"Eine beschränkte reelle Folge konvergiert genau dann, wenn \\(b_*=b^*\\). Hier ist \\(b_*=3\\ne5=b^*\\), also konvergiert die Folge nicht."
+```
+
+### 13. [Verbesserung] analysis-1-2-vo-b.json · vo-2-7-offen-abgeschlossen-beispiele · hints[1], solution[1], solution[2], solution[4]
+**Befund:** (a) Nummernverweise statt Inhalt: hints[1] „genügt nach Satz 2.7 ein offenes Komplement“, solution[2] „nach Satz 2.7 ist \([a,b]\) abgeschlossen“, solution[4] „Nach Definition 16 ist sie kompakt.“ (b) solution[1] schreibt die imaginäre Einheit als \(\mathrm{i}\) („\(x+\mathrm{i}\,r/2\)“), alle anderen Einträge der Gruppe und das Skriptum (§ 1.4) schreiben \(i\).
+**Korrektur:**
+- `hints[1]`: `"Für Abgeschlossenheit genügt ein offenes Komplement, denn eine Menge ist genau dann abgeschlossen, wenn ihr Komplement offen ist. Um sie zu widerlegen, suche eine Folge aus der Menge, deren Grenzwert nicht in der Menge liegt."`
+- `solution[1]`: `\\(x+\\mathrm{i}\\,r/2\\)` → `\\(x+i\\,r/2\\)`.
+- `solution[2]`: „nach Satz 2.7 ist \\([a,b]\\) abgeschlossen“ → „also ist \\([a,b]\\) abgeschlossen (abgeschlossen genau dann, wenn das Komplement offen ist)“.
+- `solution[4]`: „Nach Definition 16 ist sie kompakt.“ → „Als abgeschlossene und beschränkte Menge ist sie kompakt.“
+
+### 14. [Verbesserung] analysis-1-2-vo-b.json · vo-2-6-limsup-schachtelung · solution[2]; analysis-1-2-vo-c.json · vo-2-9-restsuprema · solution[1]
+**Befund:** Beide Lösungen schließen mit „\(b^*=\max H\)“ bzw. „\(s=\max H=\limsup a_n\)“. \(H\) wird in keinem der beiden Einträge eingeführt (im Skriptum [#limes-superior-und-limes-inferior]: „die Menge \(H\) ihrer Häufungspunkte“).
+**Korrektur:** vo-2-6-limsup-schachtelung `solution[2]`:
+```json
+"Somit ist \\(b^*\\) der größte Häufungspunkt, \\(b^*=\\max H\\) mit der Menge \\(H\\) aller Häufungspunkte. Anwendung auf \\((-a_n)\\) und Negation liefern den kleinsten Häufungspunkt \\(b_*=\\min H\\) und die spiegelbildlichen unteren Schwellen."
+```
+vo-2-9-restsuprema `solution[1]`: „Daher ist \\(s=\\max H=\\limsup a_n\\).“ ersetzen durch „Daher ist \\(s\\) der größte Häufungspunkt, also \\(s=\\max H=\\limsup a_n\\) mit der Menge \\(H\\) der Häufungspunkte.“
+
+### 15. [Verbesserung] analysis-1-2-vo-b.json · vo-2-7-teilfolge-haeufungspunkt-aequivalenz · solution[3]
+**Befund:** Der neue Schlusssatz „Erst paarweise verschiedene Indizes \(n_K,n_{K+1},\dots\) liefern unendlich viele Indizes in jeder Kugel um \(a\).“ benutzt ein \(K\), das in der Lösung nicht vorkommt (gemeint ist die Schwelle aus der Teilfolgenkonvergenz).
+**Korrektur:** Satz ersetzen durch:
+```json
+"Erst weil die Indizes strikt wachsen, gehören die Teilfolgenglieder ab der Konvergenzschwelle \\(K\\) zu unendlich vielen verschiedenen Indizes \\(n_K<n_{K+1}<\\cdots\\), und genau das verlangt die Häufungspunktdefinition."
+```
+
+### 16. [Verbesserung] analysis-1-2-vo-c.json · vo-2-8-rekursion-cauchy · solution[0], solution[2]
+**Befund:** (a) solution[0] spricht von „den beiden Nennerfaktoren \(1+a_{n+k-1}\) und \(1+a_{n-1}\)“, ohne die Gleichung zu zeigen, in der diese Nenner stehen. Der zentrale Rechenschritt fehlt damit. (b) solution[2]: „Für \(n=6\) ist sie etwa \(512/59049<0{,}01\)“. \(\frac12(4/9)^5=512/59049\) gilt exakt, „etwa“ passt nicht.
+**Korrektur:** `solution[0]`:
+```json
+"\\(a_1=1\\), und \\(1/2\\le a_n\\le1\\) wird durch \\(a\\mapsto1/(1+a)\\) erhalten. Für \\(n\\ge1\\) gilt \\(a_{n+k}-a_n=\\frac1{1+a_{n+k-1}}-\\frac1{1+a_{n-1}}=\\frac{a_{n-1}-a_{n+k-1}}{(1+a_{n+k-1})(1+a_{n-1})}\\). Für \\(n\\ge2\\) sind beide Nennerfaktoren mindestens \\(3/2\\), also"
+```
+In `solution[2]`: „etwa \\(512/59049<0{,}01\\)“ → „\\(512/59049\\approx0{,}0087<0{,}01\\)“.
+
+### 17. [Verbesserung] analysis-1-2-vo-a.json · vo-2-3-wallis-produkt-konvergenz · solution[0]
+**Befund:** „das Quadrat von Vorgänger durch Nachfolger“ und „das Quadrat von Nachfolger durch Vorgänger“ sind grammatisch verkürzt und schwer zu lesen.
+**Korrektur:** „ist das Quadrat von Vorgänger durch Nachfolger“ → „ist das Quadrat des Quotienten aus Vorgänger und Nachfolger“; „ist das Quadrat von Nachfolger durch Vorgänger“ → „ist das Quadrat des Quotienten aus Nachfolger und Vorgänger“.
+
+### 18. [Verbesserung] analysis-1-3-vo-c.json · vo-3-11-konvergenzkreis-beweis · solution[0], solution[2]
+**Befund:** solution[0] sagt nur „Daraus folgt absolute Konvergenz bei \(z\).“ und solution[2] beruft sich dann auf „Das Lemma braucht einen Konvergenzpunkt mit größerem Betrag“. Welches Lemma gemeint ist, steht nirgends im Eintrag (Skriptum [#lem-3]: „Konvergiert die PR … für \(x=z_0\), so konvergiert sie für jedes \(z\) mit \(|z|<|z_0|\) absolut.“).
+**Korrektur:** In `solution[0]` „Daraus folgt absolute Konvergenz bei \\(z\\).“ ersetzen durch:
+```json
+"Nach dem Lemma über kleinere Beträge folgt daraus absolute Konvergenz bei \\(z\\): Die Glieder \\(a_nr^n\\) sind beschränkt, etwa durch \\(K\\), also ist \\(|a_nz^n|\\le K(|z|/r)^n\\) mit \\(|z|/r<1\\)."
+```
+
+### 19. [Verbesserung] analysis-1-3-vo-c.json · vo-3-12-umentwicklung · solution[1]
+**Befund:** solution[1] endet mit „zeigt die absolute Konvergenz der Reihe für den Koeffizienten \(b_k(z_0)\)“. \(b_k(z_0)\) wird aber erst in solution[2] definiert. Die Lösung ist so nicht linear lesbar.
+**Korrektur:** `solution[1]` mit der Definition beginnen:
+```json
+"Für den späteren Koeffizienten setze \\(b_k(z_0)=\\sum_{n\\ge k}a_n\\binom nk z_0^{n-k}\\). Wähle \\(0<r<R-|z_0|\\). Für jedes feste \\(k\\) ist \\(\\sum_{n\\ge k}|a_n|\\binom nk r^k |z_0|^{n-k}\\) durch die absolute Doppelsumme zur Wahl \\(|z-z_0|=r\\) beschränkt. Division durch \\(r^k>0\\) zeigt, dass die Reihe für \\(b_k(z_0)\\) absolut konvergiert."
+```
+In `solution[2]` dann „mit \\(b_k(z_0)=\\sum_{n\\ge k}a_n\\binom nk z_0^{n-k}\\)“ streichen.
+
+### 20. [Hinweis] analysis-1-3-vo-c.json · vo-3-10-leibniz-beispiele · solution[0], solution[3], hints[1]
+**Befund:** (a) „stehen im Skriptum ohne Herleitung“. Sonst sprechen die Einträge von „der VO“. (b) solution[3]: „gibt \(|\frac\pi4-\frac{13}{15}|\le a_3=\frac17\), also höchstens den Betrag des ersten weggelassenen Glieds“ ist grammatisch schief. (c) hints[1] „zwischen einer ungeraden und der folgenden geraden Partialsumme“: Bei \(S_2,S_3\) kommt die gerade zuerst.
+**Korrektur:** (a) „im Skriptum“ → „in der VO“. (b) solution[3]: `"Die Restgliedabschätzung gibt \\(\\bigl|\\frac\\pi4-\\frac{13}{15}\\bigr|\\le a_3=\\frac17\\). Der Fehler von \\(S_2\\) ist also höchstens der Betrag des ersten weggelassenen Glieds."` (c) hints[1]: „liegt die Summe zwischen zwei aufeinanderfolgenden Partialsummen“.
+
+### 21. [Hinweis] analysis-1-2-vo-c.json · vo-2-9-cauchy-schachtelung · solution[1]
+**Befund:** „Für festes \(n\) liegt \(a_m\le b_m\) für \(m\ge n\) in \(I_n\).“ Eine Ungleichung „liegt“ nicht in einem Intervall.
+**Korrektur:** „Für festes \\(n\\) liegen \\(a_m\\) und \\(b_m\\) für \\(m\\ge n\\) in \\(I_n\\), und es gilt \\(a_m\\le b_m\\).“
+
+### 22. [Hinweis] analysis-1-2-vo-a.json · vo-2-4-babylonisch-fehler · solution[1]
+**Befund:** Die Konstante „\(\frac4{\sqrt2}\)“ ist unnötig unvereinfacht.
+**Korrektur:** `\\frac4{\\sqrt2}\\,2^{-5\\cdot2^{n-1}}` → `2\\sqrt2\\cdot2^{-5\\cdot2^{n-1}}`.
+
+### 23. [Hinweis] analysis-1-3-vo-c.json · vo-3-11-cauchy-hadamard · solution[1]
+**Befund:** „also divergiert sie dort, also ist \(R=0\)“ (doppeltes „also“).
+**Korrektur:** „…, sie divergiert dort. Also ist \\(R=0\\).“
+
+### 24. [Hinweis] analysis-1-3-vo-a.json · vo-3-4-wurzelkriterium · solution[1]
+**Befund:** „auf dem geraden Indexzweig … auf dem ungeraden“ ist ungewohnt.
+**Korrektur:** „Die Quotienten \\(a_{n+1}/a_n\\) gehen für gerade \\(n\\) gegen \\(0\\) und für ungerade \\(n\\) gegen \\(+\\infty\\).“
+
+### 25. [Hinweis] analysis-1-2-vo-b.json · vo-2-7-bw-komplex · hints[0]
+**Befund:** Die Frage nennt jetzt schon die Teilung in vier abgeschlossene Teilquadrate. Der erste Satz des Hinweises wiederholt das.
+**Korrektur:** `hints[0]`: `"Wähle jeweils ein Teilquadrat, das Glieder zu unendlich vielen Indizes enthält. Was ergibt sich für die projizierten Intervalle der beiden Koordinaten?"`
+
+### 26. [Hinweis] analysis-1-1-vo-a.json · vo-1-3-kontinuum-kardinalitaeten · hints
+**Befund:** Die geänderte Frage fragt ausdrücklich auch nach der Injektion \(\mathbb R\to[0,1]\). Der einzige Hinweis behandelt nur Intervalle und Bitfolgen.
+**Korrektur:** Zweiten Hinweis voranstellen: `"Für \\(\\mathbb R\\to[0,1]\\) bilde \\([0,\\infty)\\) und \\((-\\infty,0)\\) mit zwei Brüchen auf disjunkte Teile von \\([0,1]\\) ab."`
+
+### 27. [Hinweis] analysis-1-1-vo-a.json · vo-1-2-positive-wurzel-schachtelungen · solution[0]
+**Befund:** „Trifft die Mittelpunktpotenz \(x\), ist die Lösung gefunden.“ ist sehr verdichtet.
+**Korrektur:** „Ist die \\(k\\)-te Potenz eines Mittelpunkts gleich \\(x\\), ist dieser Mittelpunkt die Lösung.“
+
+### 28. [Hinweis] analysis-1-3-vo-b.json · vo-3-9-riemann-beispiel-null · solution
+**Befund:** Die Begründung, dass der Umordnungssatz überhaupt anwendbar ist (solution[3], bedingte Konvergenz), steht erst am Ende nach der Rechnung.
+**Korrektur:** solution[3] an den Anfang stellen (Reihenfolge 3, 0, 1, 2).
+
+## Ohne Befund
+
+- Keine Fehler: Alle geänderten und neuen Einträge beantworten ihre Frage, die neuen Rechnungen (Halbierungen für \(\sqrt2\), Polynomdivision, Partialbrüche, Cardano-Beispiel, \(\sqrt{3+4i}\), Raabe, Riemann-Blöcke, Leibniz-Einschließung, Dezimalziffern von \(3/8\), Binärziffern von \(5/8\)) wurden nachgerechnet und stimmen.
+- Quiz (7 neue): Jede Option hat Feedback, die Distraktoren sind plausibel (typische Vorzeichen-, Reihenfolge- und Schrittfehler), die richtige Antwort steht an den Positionen 2, 1, 3, 1, 2, 0, 3.
+- Lange Formeln: Die einzige lange Display-Formel (vo-2-1-polynomiell-geometrische-nullfolge) ist mit `aligned` umbrochen. Lange Inline-Formeln haben Umbruchstellen an Relationszeichen, zu breite Display-Formeln scrollen in der App horizontal.
+- Die stichprobenartig verglichenen Befunde aus Runde 1 (zweite Hinweise, Erklärung von (V), VO-Verweise in den Fragen) sind umgesetzt. Neue Lücken sind in den Befunden 4, 5, 9, 12 und 13 notiert.

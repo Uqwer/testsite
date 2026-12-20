@@ -76,7 +76,7 @@
     "solution": [
       "Die Addition ist assoziativ und kommutativ, hat das neutrale Element \\(0\\) und zu jedem Element ein additives Inverses. Die Multiplikation ist assoziativ und kommutativ, hat ein neutrales \\(1\\ne0\\) und zu jedem \\(x\\ne0\\) ein multiplikatives Inverses. Das Distributivgesetz ist \\((x+y)z=xz+yz\\).",
       "Genau einer der Fälle \\(x<0,\\ x=0,\\ x>0\\) gilt. Summe und Produkt zweier positiver Elemente sind positiv.",
-      "Aus \\(x>0\\) folgt \\(-x<0\\). Für \\(x,y>0\\) ist \\(xy+(-x)y=(x-x)y=0\\), also \\((-x)y=-xy<0\\). Deshalb kehrt sich beim Multiplizieren einer Ungleichung mit einer negativen Zahl die Richtung um.",
+      "Aus \\(x>0\\) folgt \\(-x<0\\). Für \\(x,y>0\\) ist \\(xy+(-x)y=(x-x)y=0\\), also \\((-x)y=-xy<0\\). Ist \\(a<b\\) und \\(c<0\\), so sind \\(b-a>0\\) und \\(-c>0\\). Die Vorzeichenregel mit \\(x=-c\\) und \\(y=b-a\\) gibt \\(c(b-a)=(-x)y<0\\), also \\(cb<ca\\). Beim Multiplizieren einer Ungleichung mit einer negativen Zahl kehrt sich die Richtung also um.",
       "Ist \\(x>0\\), ist damit \\(x^2>0\\). Bei \\(x<0\\) ist \\(-x>0\\), und nach der Vorzeichenregel ist \\(x^2=(-x)^2>0\\)."
     ],
     "checks": [
@@ -100,7 +100,7 @@
     ],
     "solution": [
       "Das Axiom lautet \\(\\forall u\\in K\\ \\exists n\\in\\mathbb N:n>u\\). Für \\(u=p/q,\\ q\\in\\mathbb N\\) ist \\(u\\le p\\) bei \\(p\\ge0\\), und \\(u<0\\) bei \\(p<0\\). Es genügt \\(n=\\max\\{1,p+1\\}\\).",
-      "Wende das Axiom auf \\(y/x\\) an. Weil \\(x>0\\), ergibt \\(n>y/x\\) die Abschätzung \\(nx>y\\).",
+      "Wende das Axiom auf \\(y/x\\) an. Weil \\(x>0\\), ergibt \\(n>y/x\\) die Abschätzung \\(nx>y\\). Ebenso gibt es zu \\(x\\ne0\\) ein \\(n\\in\\mathbb N\\) mit \\(n|x|>1\\): Wende das Axiom auf \\(1/|x|\\) an.",
       "Für Polynome in der Unbestimmten \\(\\xi\\) mit rationalen Koeffizienten bildet man den Quotientenkörper \\(\\mathbb Q(\\xi)\\). Der Term \\(\\xi-n\\) hat den positiven führenden Koeffizienten \\(1\\). Damit gilt \\(\\xi>n\\) und \\(0<1/\\xi<1/n\\) für jedes \\(n\\in\\mathbb N\\), was dem Archimedischen Axiom widerspricht."
     ],
     "checks": [
@@ -136,7 +136,7 @@
     "title": "Bernoulli-Ungleichung und geometrische Nullfolge",
     "source": "lem-1",
     "sourceLabel": "§ 1.1 der VO-Mitschrift",
-    "question": "Beweise durch Induktion die Bernoulli-Ungleichung \\((1+x)^n\\ge1+nx\\) für \\(x>-1\\) und \\(n\\in\\mathbb N\\). Leite daraus ab, dass \\(q^n\\to0\\) für \\(|q|<1\\).",
+    "question": "Beweise durch Induktion die Bernoulli-Ungleichung \\((1+x)^n\\ge1+nx\\) für \\(x>-1\\) und \\(n\\in\\mathbb N\\). Leite daraus ab, dass \\(|q^n|\\) für \\(|q|<1\\) kleiner als jedes vorgegebene \\(\\varepsilon>0\\) wird, sobald \\(n\\) groß genug ist.",
     "hints": [
       "Im Induktionsschritt multiplizierst du mit \\(1+x\\). Warum dreht das die Ungleichung nicht um, und welcher zusätzliche Term entsteht?",
       "Für \\(0<|q|<1\\) schreibe \\(|q|=1/(1+x)\\) mit \\(x>0\\) und schätze \\((1+x)^n\\) mit der Ungleichung nach unten ab."
@@ -148,7 +148,7 @@
     ],
     "checks": [
       "Die Induktion nutzt \\(1+x>0\\) und \\(nx^2\\ge0\\).",
-      "Der Grenzübergang wird mit Archimedes und einem konkreten \\(N\\) begründet."
+      "Die Abschätzung \\(|q|^n<\\varepsilon\\) wird mit Archimedes und einem konkreten \\(N\\) begründet."
     ]
   },
   {
@@ -183,7 +183,7 @@
       "Halbiere zunächst \\([1,x]\\) für \\(x>1\\) so, dass die Potenzen der Endpunkte \\(x\\) weiter einschließen."
     ],
     "solution": [
-      "Für \\(k=1\\) oder \\(x=1\\) ist die Lösung unmittelbar. Sei \\(x>1,\\ k\\ge2\\). Beginne bei \\([1,x]\\) und behalte bei jedem Halbierungsschritt die abgeschlossene Hälfte, in der \\(a_n^k\\le x\\le b_n^k\\) erhalten bleibt. Trifft die Mittelpunktpotenz \\(x\\), ist die Lösung gefunden. Sonst liefert das Vollständigkeitsaxiom (V) wegen der Längen \\((x-1)2^{-n}\\) einen eindeutigen gemeinsamen Punkt \\(y\\).",
+      "Für \\(k=1\\) oder \\(x=1\\) ist die Lösung unmittelbar. Sei \\(x>1,\\ k\\ge2\\). Beginne bei \\([1,x]\\) und behalte bei jedem Halbierungsschritt die abgeschlossene Hälfte, in der \\(a_n^k\\le x\\le b_n^k\\) erhalten bleibt. Ist die \\(k\\)-te Potenz eines Mittelpunkts gleich \\(x\\), ist dieser Mittelpunkt die Lösung. Sonst liefert das Vollständigkeitsaxiom (V) wegen der Längen \\((x-1)2^{-n}\\) einen eindeutigen gemeinsamen Punkt \\(y\\).",
       "(V) liefert nur den gemeinsamen Punkt \\(y\\), aber nicht \\(y^k=x\\), denn Stetigkeit steht noch nicht zur Verfügung. Deshalb betrachtet man \\(J_n=[a_n^k,b_n^k]\\). Wegen der strengen Monotonie der \\(k\\)-ten Potenz sind sie ineinander geschachtelt, und aus \\(1\\le a_n\\le b_n\\le x\\) folgt \\(b_n^k-a_n^k=(b_n-a_n)(b_n^{k-1}+b_n^{k-2}a_n+\\dots+a_n^{k-1})\\le kx^{k-1}(b_n-a_n)\\). Ihr Schnitt besteht also aus einem Punkt. Er enthält \\(x\\) wegen \\(a_n^k\\le x\\le b_n^k\\) und \\(y^k\\) wegen \\(a_n\\le y\\le b_n\\). Also gilt \\(y^k=x\\).",
       "Die \\(k\\)-te Potenz ist auf positiven Zahlen streng wachsend, also ist \\(y\\) eindeutig. Für \\(0<x<1\\) wende die Konstruktion auf \\(1/x\\) an und bilde den Kehrwert der Lösung."
     ],
@@ -199,7 +199,7 @@
     "title": "Halbierungen für Wurzel zwei",
     "source": "satz-1.3",
     "sourceLabel": "§ 1.2 der VO-Mitschrift",
-    "question": "Im Beweis von Satz 1.3 mit \\(x=2\\), \\(k=2\\) und \\(I_0=[1,2]\\) wird viermal halbiert. Welches Intervall ist \\(I_4\\)?",
+    "question": "Im Halbierungsbeweis für positive Wurzeln (Satz 1.3) wird für \\(x=2\\), \\(k=2\\) mit \\(I_0=[1,2]\\) begonnen und jeweils die Hälfte behalten, in der \\(a_n^2\\le2\\le b_n^2\\) bleibt. Welches Intervall ist \\(I_4\\) nach vier Halbierungen?",
     "options": [
       {
         "label": "\\([23/16,\\,3/2]\\)",
@@ -303,17 +303,18 @@
     "title": "Von Supremum und Infimum zur Intervallschachtelung",
     "source": "satz-1.5",
     "sourceLabel": "§ 1.2 der VO-Mitschrift",
-    "question": "Setze voraus, dass jede nichtleere nach oben beschränkte Menge ein Supremum und jede nichtleere nach unten beschränkte Menge ein Infimum besitzt, aber nicht (V). Seien \\([a_n,b_n]\\), \\(n\\ge0\\), nichtleere, ineinander geschachtelte Intervalle, und zu jedem \\(\\varepsilon>0\\) gebe es ein \\(n\\) mit \\(b_n-a_n<\\varepsilon\\). Beweise, dass ihr Schnitt aus genau einem Punkt besteht.",
+    "question": "Setze voraus, dass jede nichtleere nach oben beschränkte Menge ein Supremum und jede nichtleere nach unten beschränkte Menge ein Infimum besitzt, aber nicht das Vollständigkeitsaxiom (V). Seien \\([a_n,b_n]\\), \\(n\\ge0\\), nichtleere, ineinander geschachtelte Intervalle, und zu jedem \\(\\varepsilon>0\\) gebe es ein \\(n\\) mit \\(b_n-a_n<\\varepsilon\\). Beweise, dass ihr Schnitt aus genau einem Punkt besteht. Welche Äquivalenz ergibt sich zusammen mit Satz 1.4, nach dem aus (V) Supremum und Infimum folgen?",
     "hints": [
       "Setze \\(\\ell=\\sup\\{a_n:n\\ge0\\}\\) und \\(r=\\inf\\{b_n:n\\ge0\\}\\)."
     ],
     "solution": [
       "Durch Schachtelung gilt \\(a_n\\le b_m\\) für alle \\(n,m\\). Also ist \\(L=\\{a_n:n\\ge0\\}\\) nichtleer und durch jedes \\(b_m\\) nach oben beschränkt, und \\(R=\\{b_n:n\\ge0\\}\\) ist nichtleer und durch \\(a_0\\) nach unten beschränkt. Daher existieren \\(\\ell=\\sup L\\) und \\(r=\\inf R\\). Als kleinste obere Schranke erfüllt \\(\\ell\\le b_m\\) für jedes \\(m\\), also \\(\\ell\\le r\\). Für jedes \\(n\\) gilt \\(a_n\\le\\ell\\le r\\le b_n\\).",
-      "Folglich ist \\(0\\le r-\\ell\\le b_n-a_n\\) für alle \\(n\\), also \\(r-\\ell=0\\), da die Längen beliebig klein werden. Der gemeinsame Wert liegt in allen Intervallen. Jeder weitere Punkt im Schnitt müsste zwischen \\(\\ell\\) und \\(r\\) liegen und ist damit gleich diesem Wert."
+      "Folglich ist \\(0\\le r-\\ell\\le b_n-a_n\\) für alle \\(n\\), also \\(r-\\ell=0\\), da die Längen beliebig klein werden. Der gemeinsame Wert liegt in allen Intervallen. Jeder weitere Punkt im Schnitt müsste zwischen \\(\\ell\\) und \\(r\\) liegen und ist damit gleich diesem Wert. Zusammen mit Satz 1.4, der aus (V) die Existenz von Supremum und Infimum liefert, ergibt das Satz 1.5: Für nichtleere beschränkte Mengen ist die Existenz von Supremum und Infimum äquivalent zu (V)."
     ],
     "checks": [
       "Der Vergleich \\(a_n\\le b_m\\) gilt für beliebige Indizes und verbindet beide Endpunktmengen.",
-      "Die beliebig kleinen Längen liefern Gleichheit und Eindeutigkeit."
+      "Die beliebig kleinen Längen liefern Gleichheit und Eindeutigkeit.",
+      "Beide Richtungen von Satz 1.5 werden zugeordnet: (V) ⇒ Supremum/Infimum ist Satz 1.4, die Umkehrung ist dieser Beweis."
     ]
   },
   {
@@ -349,11 +350,11 @@
       "Sei \\(m\\) die kleinste ganze Zahl mit \\(m>nx\\). Was weißt du dann über \\(m-1\\)?"
     ],
     "solution": [
-      "Wähle \\(n\\in\\mathbb N\\) mit \\(n(y-x)>1\\). Die Menge \\(\\{k\\in\\mathbb Z:k>nx\\}\\) ist nichtleer und nach unten beschränkt. Die Extremumeigenschaft beschränkter ganzzahliger Mengen liefert ihr Minimum \\(m\\).",
+      "Wähle nach Archimedes \\(n\\in\\mathbb N\\) mit \\(n(y-x)>1\\). Setze \\(L=\\{k\\in\\mathbb Z:k>nx\\}\\). Nach Archimedes gibt es \\(k\\in\\mathbb N\\) mit \\(k>nx\\), also ist \\(L\\) nichtleer, und ein \\(j\\in\\mathbb N\\) mit \\(j>-nx\\), also ist \\(-j\\) eine ganze untere Schranke von \\(L\\). Die Extremumeigenschaft beschränkter ganzzahliger Mengen (Satz 1.2) liefert \\(m=\\min L\\).",
       "Aus \\(m-1\\le nx<m\\) folgt \\(x<m/n\\le x+1/n<y\\). Also ist \\(m/n\\) eine rationale Zahl zwischen \\(x\\) und \\(y\\)."
     ],
     "checks": [
-      "Archimedes liefert die richtige Längenungleichung.",
+      "Archimedes liefert die Längenungleichung sowie Nichtleere und untere Schranke von \\(L\\).",
       "Aus der Minimalität von \\(m\\) folgt sowohl die untere als auch die obere Abschätzung."
     ]
   },
@@ -364,7 +365,7 @@
     "title": "Eine rationale Zahl zwischen 0,32 und 0,34",
     "source": "satz-1.6",
     "sourceLabel": "§ 1.3 der VO-Mitschrift",
-    "question": "Der Beweis von Satz 1.6 wird auf \\(x=0{,}32\\), \\(y=0{,}34\\) mit \\(n=100\\) angewendet. Welche rationale Zahl liefert er?",
+    "question": "Der Beweis der Dichtheit von \\(\\mathbb Q\\) (Satz 1.6) wählt \\(n\\in\\mathbb N\\) mit \\(n(y-x)>1\\) und \\(m\\) als kleinstes Element von \\(L=\\{k\\in\\mathbb Z:k>nx\\}\\). Welche rationale Zahl \\(m/n\\) liefert er für \\(x=0{,}32\\), \\(y=0{,}34\\) und \\(n=100\\)?",
     "options": [
       {
         "label": "\\(32/100\\)",
@@ -423,7 +424,7 @@
     "title": "Code eines gekürzten Bruchs",
     "source": "satz-1.7",
     "sourceLabel": "§ 1.3 der VO-Mitschrift",
-    "question": "Welcher ganzzahlige Code gehört nach der Ziffernverschränkung der VO zu \\(-13/24\\)?",
+    "question": "Ein Bruch wird gekürzt mit positivem Nenner als \\(m/n\\) geschrieben. Man verschränkt die Ziffern von \\(|m|\\) und \\(n\\) vom Einer her paarweise (in jedem Paar zuerst die Ziffer von \\(|m|\\), dann die von \\(n\\)) und überträgt das Vorzeichen von \\(m\\). Welcher Code gehört zu \\(-13/24\\)?",
     "options": [
       {
         "label": "\\(-1324\\)",
@@ -448,7 +449,7 @@
     ],
     "solution": [
       "Für \\(13/24\\) ergeben die Zehner das Paar \\(12\\), die Einer \\(34\\). Der Code ist \\(1234\\). Zum Rücklesen nimmt man \\(1,3\\) für den Zähler und \\(2,4\\) für den Nenner.",
-      "Für \\(-13/24\\) setzt man das Minuszeichen vor den ganzen Code: \\(-1234\\). Weil jeder Bruch eindeutig gekürzt mit positivem Nenner geschrieben wird, ist die Zuordnung \\(\\mathbb Q\\to\\mathbb Z\\) injektiv."
+      "Für \\(-13/24\\) setzt man das Minuszeichen vor den ganzen Code: \\(-1234\\). Die Zuordnung \\(\\mathbb Q\\to\\mathbb Z\\) ist wohldefiniert, weil jeder Bruch eindeutig gekürzt mit positivem Nenner geschrieben wird, und injektiv, weil man aus dem Code Vorzeichen, Zähler und Nenner zurückgewinnt."
     ],
     "checks": [
       "Die Reihenfolge innerhalb der Paare und das Vorzeichen stimmen."
@@ -490,7 +491,7 @@
     ],
     "solution": [
       "Angenommen, \\(x_1,x_2,\\ldots\\) zählt alle reellen Zahlen auf. Beginne mit \\(I_1=[x_1+1,x_1+2]\\). In \\(I_n\\) wähle als \\(I_{n+1}\\) eine der abgeschlossenen Hälften, die \\(x_{n+1}\\) nicht enthält. Liegt \\(x_{n+1}\\) genau am gemeinsamen Mittelpunkt, wähle ein abgeschlossenes Randviertel.",
-      "Die Längen nehmen mindestens um den Faktor \\(1/2\\) ab. Nach dem Vollständigkeitsaxiom (V) gibt es \\(a\\) in allen \\(I_n\\). Da \\(x_n\\notin I_n\\), gilt \\(a\\ne x_n\\) für jedes \\(n\\). Das widerspricht der Aufzählung."
+      "Jedes Intervall ist höchstens halb so lang wie das vorige, \\(|I_{n+1}|\\le\\tfrac12|I_n|\\), also werden die Längen beliebig klein. Nach dem Vollständigkeitsaxiom (V) gibt es \\(a\\) in allen \\(I_n\\). Da \\(x_n\\notin I_n\\), gilt \\(a\\ne x_n\\) für jedes \\(n\\). Das widerspricht der Aufzählung."
     ],
     "checks": [
       "Auch der gemeinsame Mittelpunkt beider Hälften wird behandelt.",
@@ -506,13 +507,14 @@
     "sourceLabel": "§ 1.3 der VO-Mitschrift",
     "question": "Begründe \\(|\\mathbb R|=|[0,1]|=|\\{0,1\\}^{\\mathbb N}|=|\\mathcal P(\\mathbb N)|\\), wobei \\(\\{0,1\\}^{\\mathbb N}\\) die Menge der unendlichen Bitfolgen ist. Welche Injektionen zwischen \\(\\mathbb R\\) und \\([0,1]\\) sowie zwischen \\([0,1]\\) und den Bitfolgen brauchst du, und welcher Satz macht daraus Bijektionen?",
     "hints": [
+      "Für \\(\\mathbb R\\to[0,1]\\) bilde \\([0,\\infty)\\) und \\((-\\infty,0)\\) mit zwei Brüchen auf disjunkte Teile von \\([0,1]\\) ab.",
       "Für eine Richtung halbiere Intervalle. Für die andere speichere die Bits als Ternärziffern \\(0\\) und \\(2\\)."
     ],
     "solution": [
       "Die Inklusion \\([0,1]\\hookrightarrow\\mathbb R\\) ist injektiv. Umgekehrt ist \\(x\\mapsto1/(2(1+x))\\) für \\(x\\ge0\\) und \\(x\\mapsto1/2+1/(2(1-x))\\) für \\(x<0\\) eine Injektion in \\([0,1]\\), denn die beiden Zweige sind injektiv und ihre Bilder disjunkt.",
       "Für \\(x\\in[0,1]\\) halbiere fortgesetzt und setze \\(a_j=0\\), wenn \\(x\\) im \\(j\\)-ten Schritt in der linken Hälfte liegt, sonst \\(a_j=1\\). Liegt \\(x\\) genau auf dem Mittelpunkt, wähle rechts. Die Intervalle haben die Länge \\(2^{-n}\\), deshalb beschreibt dieselbe Bitfolge höchstens einen Punkt. Das gibt die Injektion \\([0,1]\\to\\{0,1\\}^{\\mathbb N}\\).",
       "Umgekehrt ordne den Bits \\(a_j\\) die Zahl \\(\\sum_{j\\ge1}2a_j/3^j\\in[0,1]\\) zu. Bei der ersten Abweichung im Index \\(j\\) ist der führende Unterschied \\(2\\cdot3^{-j}\\) und der Rest höchstens \\(3^{-j}\\). Also ist auch diese Abbildung injektiv. Schröder–Bernstein gibt die Gleichmächtigkeiten. Die Menge der Einspositionen liefert direkt eine Bijektion zwischen Bitfolgen und Teilmengen von \\(\\mathbb N\\).",
-      "Ergänzung (Bemerkung 4): Nach der \\(n\\)-ten Ternärziffer ist der Rest höchstens \\(\\sum_{j>n}2\\cdot3^{-j}=3^{-n}\\). Daher genügen schon die engeren Intervalle \\([T_n,T_n+3^{-n}]\\). Die Intervalle \\(J_n=[T_n,T_n+2\\cdot3^{-n}]\\) dürfen über \\(1\\) hinausragen, der gemeinsame Punkt liegt trotzdem in \\([0,1]\\)."
+      "Ergänzung: Mit \\(T_n=\\sum_{j=1}^n2a_j/3^j\\) sind die Intervalle \\(J_n=[T_n,T_n+2\\cdot3^{-n}]\\) geschachtelt, ihre Längen \\(2\\cdot3^{-n}\\) werden beliebig klein, und ihr gemeinsamer Punkt ist \\(\\sum_{j\\ge1}2a_j/3^j\\). Einzelne \\(J_n\\) dürfen über \\(1\\) hinausragen, der gemeinsame Punkt liegt trotzdem in \\([0,1]\\). Weil der Rest nach der \\(n\\)-ten Ternärziffer höchstens \\(\\sum_{j>n}2\\cdot3^{-j}=3^{-n}\\) ist, genügen schon die engeren Intervalle \\([T_n,T_n+3^{-n}]\\)."
     ],
     "checks": [
       "Beide Richtungen zwischen Intervall und Bitfolgen sind mit Eindeutigkeit erklärt.",
@@ -591,7 +593,7 @@
     "solution": [
       "\\(\\aleph_0=|\\mathbb N|\\) ist die kleinste unendliche Kardinalzahl. Die Bijektion \\(n\\mapsto n-1\\) von \\(\\mathbb N\\) auf \\(\\mathbb N_0\\) zeigt \\(|\\mathbb N_0|=\\aleph_0\\).",
       "\\(\\mathfrak c=|\\mathbb R|\\) bezeichnet die Mächtigkeit des Kontinuums. Die Überabzählbarkeit der reellen Zahlen liefert \\(\\mathfrak c>\\aleph_0=|\\mathbb N|\\).",
-      "Die Kontinuumshypothese behauptet \\(\\mathfrak c=\\aleph_1\\), also dass es keine Kardinalzahl strikt zwischen \\(\\aleph_0\\) und \\(\\mathfrak c\\) gibt. Die VO nennt ihre Unabhängigkeit von ZFC unter der üblichen Konsistenzannahme."
+      "\\(\\aleph_1\\) bezeichnet die kleinste überabzählbare Kardinalzahl. Die Kontinuumshypothese behauptet \\(\\mathfrak c=\\aleph_1\\), also dass es keine Kardinalzahl strikt zwischen \\(\\aleph_0\\) und \\(\\mathfrak c\\) gibt. Die VO nennt ihre Unabhängigkeit von ZFC unter der üblichen Konsistenzannahme."
     ],
     "checks": [
       "Die bewiesene Ungleichung und die weitergehende Hypothese werden unterschieden.",

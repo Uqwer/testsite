@@ -375,6 +375,22 @@ test('Gleicher Tag: „Erneut versuchen“ nach gesehener Lösung hebt nicht auf
   assert.equal(masteryOf((await stored(page)).records['delta-order-quiz']), 'secure');
 });
 
+test('Gleicher Tag: nach „Mit Hilfe“ verspricht ein selbstständiger Wiederholversuch nicht „Sicher“', async ({ page }) => {
+  await open(page, '#lernen/4.1/continuity-definition');
+  await btn(page, 'Hinweis anzeigen').click();
+  await compareAndRate(page, 'Mit Hilfe');
+  await btn(page, 'Erneut versuchen').click();
+  await compareAndRate(page, 'Selbstständig');
+  const feedback = await page.locator('.answer-feedback').innerText();
+  assert.match(feedback, /Heute zählt dein erster Versuch\. Die Einstufung bleibt „Mit Hilfe“/);
+  assert.doesNotMatch(feedback, /Ein weiterer selbstständiger Erfolg/,
+    'die gespeicherte Einstufung ist „Mit Hilfe“; ein einziger weiterer Erfolg ergibt nicht „Sicher“');
+  // Erster Versuch des Tages selbstständig: der Hinweis auf „Sicher“ bleibt.
+  await open(page, '#lernen/4.1/delta-dependence');
+  await compareAndRate(page, 'Selbstständig');
+  assert.match(await page.locator('.answer-feedback').innerText(), /Ein weiterer selbstständiger Erfolg in Folge ergibt „Sicher“/);
+});
+
 function masteryOf(saved) {
   if (!saved) return 'open';
   if (saved.rating === 'repeat') return 'practice';
@@ -470,6 +486,26 @@ test('Zwei gleichzeitig offene Tabs überschreiben einander nicht', async ({ pag
   // Tab A sieht die Bewertung aus Tab B ohne Neuladen.
   await go(page, '#lernen/4.1');
   assert.equal(await page.locator('.item-row', { hasText: 'Voraussetzungen der Verkettung' }).locator('.mastery').innerText(), 'Üben');
+  await other.close();
+});
+
+test('Zwei Tabs mit derselben Frage: Hilfe aus dem anderen Tab bleibt für den Versuch berücksichtigt', async ({ page, context }) => {
+  await open(page, '#lernen/4.1/sequence-forward');
+  const other = await context.newPage();
+  await open(other, '#lernen/4.1/sequence-forward');
+  await btn(other, 'Hinweis anzeigen').click(); // Hilfe in Tab B
+  await btn(page, 'Mit Lösung vergleichen').click(); // Tab A war schon offen und vergleicht
+  assert.deepEqual(await ratingOptions(page), ['Mit Hilfe', 'Wiederholen'], 'Hinweis aus Tab B zählt');
+  const draft = (await stored(page)).drafts['sequence-forward'];
+  assert.equal(draft?.hints, 1, 'Tab A überschreibt den Hinweis aus Tab B nicht');
+  assert.equal(draft?.reveal, 'compare');
+  // Umgekehrt: direkt angesehene Lösung in Tab A erlaubt in Tab B nur „Wiederholen“.
+  await open(page, '#lernen/4.1/lipschitz');
+  await open(other, '#lernen/4.1/lipschitz');
+  await page.locator('.task-help summary').click();
+  await btn(page, 'Lösung direkt ansehen').click();
+  await btn(other, 'Mit Lösung vergleichen').click();
+  assert.deepEqual(await ratingOptions(other), ['Wiederholen']);
   await other.close();
 });
 

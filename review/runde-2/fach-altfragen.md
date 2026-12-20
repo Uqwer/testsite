@@ -9,6 +9,10 @@ Das Prüfskript meldet „Keine Fehler“ (334 Einträge).
 
 Ergebnis: 0 Fehler, 8 Verbesserungen, 3 Hinweise
 
+Fehler: keine. Ich habe keinen mathematischen Fehler, keine falsche `voSection`, keinen falschen Anker und keine
+fehlende Kennzeichnung von Inhalten außerhalb des Skriptums gefunden. Auch durch die Korrekturen aus Runde 1 ist kein
+neuer Fehler entstanden.
+
 Allgemein bestätigt (kein Befund):
 - **Klausur:** Die Punkte ergeben 3+3+4+4+1+1+3+3+2+3+2+3+2+2+4 = 40. Die Reihenfolge im JSON ist 1a, 1b, 2a, 2b,
   3a, 3b, 3c, 3d, 4a, 4b, 4c, 4d, 5a, 5b, 5c.

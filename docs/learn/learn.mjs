@@ -140,8 +140,16 @@ function applyProgressChange(target, { record, draft, resume, ...preferences }) 
     target.records[record.id] = recordAttempt(record.rating, record.now, target.records[record.id]);
     delete target.drafts[record.id];
   }
-  if (draft) target.drafts[draft.id] = draft.value;
+  if (draft) target.drafts[draft.id] = mergeDraft(target.drafts[draft.id], draft.value);
   if (resume) target.lastByArea[resume.area] = resume.id;
+}
+
+// Help used for the same unfinished attempt in another tab still counts: hints, source and an
+// opened solution are only ever added until the attempt is rated.
+function mergeDraft(saved, draft) {
+  if (!saved) return draft;
+  const reveal = [saved.reveal, draft.reveal].includes('direct') ? 'direct' : draft.reveal ?? saved.reveal ?? null;
+  return { ...draft, hints: Math.max(saved.hints ?? 0, draft.hints ?? 0), source: Boolean(saved.source || draft.source), reveal };
 }
 
 function readSharedProgress() {
@@ -634,6 +642,7 @@ function showRoundSummary(focus = true) {
 function storeDraft() {
   if (round?.kind !== 'extra') {
     saveProgress({ draft: { id: active.item.id, value: { ...active.draft } } });
+    Object.assign(active.draft, progress.drafts[active.item.id]);
   }
   if (round) saveRound();
 }
@@ -875,7 +884,7 @@ function renderResult(item, result) {
     feedback.append(details);
   }
   const due = progress.records[item.id]?.due;
-  if (!item.reserved && round?.kind !== 'extra' && result.rating === 'independent' &&
+  if (!item.reserved && round?.kind !== 'extra' && !result.kept && result.rating === 'independent' &&
       masteryLevel(progress.records[item.id]) === 'building') {
     feedback.append(node('p', 'muted', 'Ein weiterer selbstständiger Erfolg in Folge ergibt „Sicher“.'));
   }
