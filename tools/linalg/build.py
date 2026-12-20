@@ -426,6 +426,7 @@ scripts = body_tpl[main_end:]
 scripts = re.sub(r'<script>\s*\{\s*const \$v=id=>document\.getElementById\(id\);.*?</script>', '', scripts, flags=re.S)
 body_new = body_tpl[:side_start] + side_new + main_new + scripts
 body_new = body_new.replace('<b class="tt">Analysis 1</b>', '<b class="tt">Lineare Algebra 1</b>')
+body_new = body_new.replace('</body>', '<script>' + (ROOT / 'tools' / 'linalg' / 'suche.js').read_text(encoding='utf-8') + '</script>\n</body>')
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(head + body_new, encoding='utf-8')
 print(OUT, f'{OUT.stat().st_size // 1024} KB', 'Kapitel', chapter_numbers, 'Abschnitte', sum(len(t[4]) for t in toc))
