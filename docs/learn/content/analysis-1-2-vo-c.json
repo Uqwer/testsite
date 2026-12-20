@@ -75,9 +75,9 @@
       "Ab \\(a_1\\) liegen die Glieder in \\([1/2,1]\\). Vergleiche \\(a_{n+k}\\) und \\(a_n\\) über die Rekursion."
     ],
     "solution": [
-      "\\(a_1=1\\), und \\(1/2\\le a_n\\le1\\) wird durch \\(a\\mapsto1/(1+a)\\) erhalten. Für \\(n\\ge2\\) sind die beiden Nennerfaktoren \\(1+a_{n+k-1}\\) und \\(1+a_{n-1}\\) mindestens \\(3/2\\), also",
+      "\\(a_1=1\\), und \\(1/2\\le a_n\\le1\\) wird durch \\(a\\mapsto1/(1+a)\\) erhalten. Für \\(n\\ge2\\) ist \\(|a_{n+k}-a_n|=\\bigl|\\frac1{1+a_{n+k-1}}-\\frac1{1+a_{n-1}}\\bigr|=\\frac{|a_{n+k-1}-a_{n-1}|}{(1+a_{n+k-1})(1+a_{n-1})}\\), und beide Nennerfaktoren sind mindestens \\(3/2\\), also",
       "\\[|a_{n+k}-a_n|\\le (4/9)|a_{n+k-1}-a_{n-1}|.\\]",
-      "Nach \\(n-1\\) Anwendungen gilt \\(|a_{n+k}-a_n|\\le(4/9)^{n-1}|a_{k+1}-a_1|\\le\\frac12(4/9)^{n-1}\\), denn \\(a_1=1\\) und \\(a_{k+1}\\in[1/2,1]\\). Das gilt für jedes \\(k\\ge0\\). Die Schranke geht unabhängig von \\(k\\) gegen null. Für \\(n=6\\) ist sie etwa \\(512/59049<0{,}01\\), also liegen alle \\(a_m\\) mit \\(m\\ge6\\) näher als \\(0{,}01\\) an \\(a_6\\). Nach dem Cauchy-Kriterium existiert der Grenzwert \\(a\\in[1/2,1]\\). Er erfüllt \\(a=1/(1+a)\\), also \\(a=(\\sqrt5-1)/2\\)."
+      "Nach \\(n-1\\) Anwendungen gilt \\(|a_{n+k}-a_n|\\le(4/9)^{n-1}|a_{k+1}-a_1|\\le\\frac12(4/9)^{n-1}\\), denn \\(a_1=1\\) und \\(a_{k+1}\\in[1/2,1]\\). Das gilt für jedes \\(k\\ge0\\). Die Schranke geht unabhängig von \\(k\\) gegen null. Für \\(n=6\\) ist sie gleich \\(\\frac12(4/9)^5=512/59049\\approx0{,}0087<0{,}01\\), also liegen alle \\(a_m\\) mit \\(m\\ge6\\) näher als \\(0{,}01\\) an \\(a_6\\). Da die Schranke in \\(n\\) fällt, gilt sogar \\(|a_m-a_n|<0{,}01\\) für jedes Paar \\(m,n\\ge6\\). Nach dem Cauchy-Kriterium existiert der Grenzwert \\(a\\in[1/2,1]\\). Er erfüllt \\(a=1/(1+a)\\), also \\(a=(\\sqrt5-1)/2\\)."
     ],
     "checks": [
       "Das Intervall bleibt erhalten und liefert den Faktor \\(4/9\\).",
@@ -98,7 +98,7 @@
     ],
     "solution": [
       "Setze \\(s=\\inf_N\\sup_{n\\ge N}a_n\\). Zu \\(\\varepsilon>0\\) liegt ein Restsupremum unter \\(s+\\varepsilon\\). Also liegen nur endlich viele Glieder oberhalb \\(s+\\varepsilon\\). Zugleich ist jedes Restsupremum mindestens \\(s\\), daher enthält jeder Folgenschwanz ein Glied größer als \\(s-\\varepsilon\\).",
-      "Mit Toleranz \\(\\varepsilon/2\\) liegen nach Abzug der endlich vielen Glieder oberhalb \\(s+\\varepsilon/2\\) in jedem Schwanz noch Glieder in \\(B_\\varepsilon(s)\\), also Glieder zu unendlich vielen Indizes. Somit ist \\(s\\) ein Häufungspunkt. Für \\(b>s\\) setze \\(\\varepsilon=(b-s)/2\\). Oberhalb \\(s+\\varepsilon\\) liegen nur endlich viele Glieder, also enthält \\(B_\\varepsilon(b)\\) nur endlich viele, und \\(b\\) ist kein Häufungspunkt. Daher ist \\(s=\\max H=\\limsup a_n\\). Auf \\((-a_n)\\) angewandt und negiert erhält man \\(\\liminf a_n=\\sup_N\\inf_{n\\ge N}a_n\\)."
+      "Mit Toleranz \\(\\varepsilon/2\\) liegen nach Abzug der endlich vielen Glieder oberhalb \\(s+\\varepsilon/2\\) in jedem Schwanz noch Glieder in \\(B_\\varepsilon(s)\\), also Glieder zu unendlich vielen Indizes. Somit ist \\(s\\) ein Häufungspunkt. Für \\(b>s\\) setze \\(\\varepsilon=(b-s)/2\\). Oberhalb \\(s+\\varepsilon\\) liegen nur endlich viele Glieder, also enthält \\(B_\\varepsilon(b)\\) nur endlich viele, und \\(b\\) ist kein Häufungspunkt. Daher ist \\(s\\) der größte Häufungspunkt, also \\(s=\\max H=\\limsup a_n\\) mit der Menge \\(H\\) der Häufungspunkte. Auf \\((-a_n)\\) angewandt und negiert erhält man \\(\\liminf a_n=\\sup_N\\inf_{n\\ge N}a_n\\)."
     ],
     "checks": [
       "Die zwei Schwellen folgen aus der Infimumsdefinition (ein Restsupremum unter \\(s+\\varepsilon\\)) und der Supremumsdefinition (jeder Schwanz hat ein Glied über \\(s-\\varepsilon\\)).",
@@ -118,8 +118,8 @@
       "In einer hinreichend kleinen Schachtel liegen alle späteren Endpunkte."
     ],
     "solution": [
-      "Sind \\(I_n=[a_n,b_n]\\) geschachtelt mit beliebig kleinen Längen, so liegen \\(a_m,a_n,b_m,b_n\\) für \\(m,n\\ge N\\) alle in \\(I_N\\). Daher sind beide Endpunktfolgen Cauchy-Folgen. Seien \\(a,b\\) ihre Grenzwerte.",
-      "Für festes \\(n\\) liegt \\(a_m\\le b_m\\) für \\(m\\ge n\\) in \\(I_n\\). Grenzübergang gibt \\(a_n\\le a\\le b\\le b_n\\). Da die Längen beliebig klein sind, ist \\(a=b\\). Dieser Punkt liegt in allen Intervallen und ist eindeutig.",
+      "Zu \\(\\varepsilon>0\\) wähle \\(N\\) mit \\(b_N-a_N<\\varepsilon\\). Für \\(m,n\\ge N\\) liegen \\(a_m,a_n,b_m,b_n\\) alle in \\(I_N\\), also \\(|a_m-a_n|\\le b_N-a_N<\\varepsilon\\) und \\(|b_m-b_n|\\le b_N-a_N<\\varepsilon\\). Beide Endpunktfolgen sind daher Cauchy-Folgen. Seien \\(a,b\\) ihre Grenzwerte.",
+      "Für festes \\(n\\) liegen \\(a_m\\) und \\(b_m\\) für \\(m\\ge n\\) in \\(I_n\\), und es gilt \\(a_m\\le b_m\\). Grenzübergang gibt \\(a_n\\le a\\le b\\le b_n\\). Da die Längen beliebig klein sind, ist \\(a=b\\). Wegen \\(a_n\\le a\\le b_n\\) liegt \\(a\\) in allen Intervallen. Liegen \\(x,y\\) in allen \\(I_n\\), so gilt \\(|x-y|\\le b_n-a_n\\) für jedes \\(n\\), also \\(x=y\\).",
       "Das Vollständigkeitsaxiom (V) liefert die Supremumseigenschaft durch Halbierung. Aus ihr gewinnt man über Restsuprema einen Häufungspunkt für jede beschränkte Folge. Bolzano–Weierstraß und die Beschränktheit von Cauchy-Folgen geben das Cauchy-Kriterium. Der Endpunktbeweis schließt den Kreis."
     ],
     "checks": [
