@@ -1,10 +1,10 @@
-/* Menü oben rechts für alle Seiten von math.grazer.net: Einheiten · Modelle · Videos.
+/* Menü oben rechts für alle Seiten von math.grazer.net: Einheiten · Lernen · Modelle · Videos.
  *
  * Einträge NUR HIER pflegen – sie erscheinen dann auf jeder Seite.
  * Einbinden in eine Seite:
  *   <link rel="stylesheet" href="https://media.grazer.net/assets/sitenav.css">            (im <head>)
  *   <div class="sitenav" data-sitenav data-active="videos" data-default="dark"></div>
- *        (oben rechts, direkt vor dem Design-Schalter; data-active: einheiten | modelle | videos;
+ *        (oben rechts, direkt vor dem Design-Schalter; data-active: einheiten | lernen | modelle | videos;
  *         data-default: Standard-Design der Seite ohne gespeicherte Wahl, dark oder light)
  *   <script src="https://media.grazer.net/assets/sitenav.js" defer></script>               (vor </body>)
  * Ist wenig Platz (z. B. am Handy), klappen die drei Menüs automatisch zu „Menü“ zusammen.
@@ -14,6 +14,10 @@
     { key: 'einheiten', label: 'Einheiten', all: ['/#einheiten', 'Alle Einheiten ansehen'], items: [
       { t: 'Analysis 1', s: 'Mitschrift Grabner · WiSe 2026', links: [
         ['Skriptum öffnen', '/analysis-1/', 'pri'], ['Lernen', '/learn/'], ['Suchen', '/analysis-1/#suche'], ['PDF', 'https://media.grazer.net/downloads/Analysis1-Skriptum.pdf?download=1', 'dl'], ['LaTeX (ZIP)', 'https://media.grazer.net/downloads/Analysis1-LaTeX.zip?download=1', 'dl']] },
+    ] },
+    { key: 'lernen', label: 'Lernen', all: ['/learn/', 'Lernbereich öffnen'], items: [
+      { t: 'Analysis 1', s: '336 Lernfragen · Kapitel 1–6 · Altfragen', links: [
+        ['Lernen starten', '/learn/', 'pri'], ['Wiederholen', '/learn/#wiederholen'], ['Altfragen', '/learn/#altfragen']] },
     ] },
     { key: 'modelle', label: 'Modelle', all: ['/#modelle', 'Alle Modelle ansehen'], items: [
       { t: "Dandelin'sche Kugeln", s: 'Kreis, Ellipse, Parabel und Hyperbel in 3D', links: [['Modell öffnen', '/dandelin/', 'pri']] },
@@ -26,7 +30,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const onHome = location.pathname === '/' || location.pathname === '/index.html';
   const arrow = href => (onHome && href.startsWith('/#')) ? '↓' : '→';
-  const IDS = { einheiten: 'm-units', modelle: 'm-models', videos: 'm-videos' };
+  const IDS = { einheiten: 'm-units', lernen: 'm-learn', modelle: 'm-models', videos: 'm-videos' };
   const item = it => `<div class="mi"><h4>${esc(it.t)}</h4><p>${esc(it.s)}</p><div class="row">${it.links.map(([t, h, k]) =>
     `<a${k === 'pri' ? ' class="pri"' : ''} href="${esc(h)}"${k === 'dl' ? ' download' : ''}>${esc(t)}</a>`).join('')}</div></div>`;
   const allLink = g => `<a class="all" href="${esc(g.all[0])}">${esc(g.all[1])} ${arrow(g.all[0])}</a>`;
@@ -40,7 +44,7 @@
     m.innerHTML = '<div class="sn-row">' + NAV.map(g =>
       `<div class="dd grp"><button class="ddb${g.key === active ? ' cur' : ''}" type="button" aria-expanded="false" aria-controls="${IDS[g.key]}${sfx}"${g.key === active ? ' aria-current="true"' : ''}>${esc(g.label)} ${caret}</button>` +
       `<div class="ddm" id="${IDS[g.key]}${sfx}" hidden>${g.items.map(item).join('')}${allLink(g)}</div></div>`).join('') +
-      `<div class="dd allm"><button class="ddb" type="button" aria-expanded="false" aria-controls="m-all${sfx}" aria-label="Menü: Einheiten, Modelle, Videos">${burger}<span class="t">Menü</span></button>` +
+      `<div class="dd allm"><button class="ddb" type="button" aria-expanded="false" aria-controls="m-all${sfx}" aria-label="Menü: Einheiten, Lernen, Modelle, Videos">${burger}<span class="t">Menü</span></button>` +
       `<div class="ddm" id="m-all${sfx}" hidden>${NAV.map(g => `<div class="sec"><div class="sh">${esc(g.label)}</div>${g.items.map(item).join('')}${allLink(g)}</div>`).join('')}</div></div>` +
       '</div>';
   });
