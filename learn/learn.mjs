@@ -1,3 +1,4 @@
+import { createExamMode } from './exam-mode.mjs?v=probe-1';
 import { STORAGE_KEY, LEARNING_FORMATS, RATINGS, readProgress, recordAttempt, masteryLevel, dueItems, nextItem, itemsForFormat, allowedRatings } from './study-state.mjs?v=lernstand-1';
 
 const $ = id => document.getElementById(id);
@@ -21,6 +22,8 @@ let active;
 let round;
 let selectedArea;
 let mode = 'learn';
+let examMode;
+const chapterBars = new Map();
 
 function node(tag, className, value) {
   const element = document.createElement(tag);
@@ -214,6 +217,9 @@ function buildCatalog() {
       const row = node('li', 'chapter-row');
       const control = navLink('', areaHref(chapter.number), 'chapter-button');
       control.append(node('span', 'number-label', chapter.number), node('span', '', chapter.title));
+      const slot = node('span', 'chapter-progress');
+      control.append(slot);
+      chapterBars.set(chapter.number, slot);
       navigation.set(chapter.number, control);
       row.append(control);
       list.append(row);
@@ -233,6 +239,7 @@ function buildCatalog() {
 }
 
 function refreshOverview() {
+  updateProgressBars();
   const count = dueItems(allItems, progress).length;
   $('due-count').textContent = count;
   $('due-count').hidden = count === 0;
@@ -276,6 +283,15 @@ function renderLocation(focus = true) {
   status.textContent = '';
   const [route, number, itemId] = location.hash.slice(1).split('/');
   round = null;
+  examMode.stop();
+  if (route === 'probeklausur') {
+    mode = 'exam';
+    active = null;
+    setNeutral(false);
+    refreshOverview();
+    examMode.open(number || examMode.active?.examId || curriculum.exams[0]?.id);
+    return;
+  }
   if (route === 'altfragen' || route === 'wiederholen') {
     mode = route === 'altfragen' ? 'exam' : 'review';
     const saved = history.state?.learningRound;
@@ -348,6 +364,40 @@ function masterySummary(items) {
   return summary.childElementCount ? summary : null;
 }
 
+function progressBar(items, { label = true, className = '' } = {}) {
+  const counts = { secure: 0, building: 0, practice: 0, open: 0 };
+  for (const item of items) counts[masteryLevel(progress.records[item.id])] += 1;
+  const total = items.length;
+  const wrap = node('div', ('progress ' + className).trim());
+  const bar = node('div', 'progress-bar');
+  bar.setAttribute('role', 'img');
+  const done = total - counts.open;
+  const pct = total ? Math.round(counts.secure / total * 100) : 0;
+  bar.setAttribute('aria-label', `${counts.secure} sicher, ${counts.building} im Aufbau, ${counts.practice} zum Üben, ${counts.open} offen`);
+  for (const level of ['secure', 'building', 'practice']) {
+    if (!counts[level]) continue;
+    const seg = node('span', 'seg seg-' + level);
+    seg.style.width = (counts[level] / total * 100).toFixed(2) + '%';
+    bar.append(seg);
+  }
+  wrap.append(bar);
+  if (label) wrap.append(node('span', 'progress-label', `${pct} % sicher · ${done} von ${total} bearbeitet`));
+  return wrap;
+}
+
+function learnableItems() {
+  return allItems.filter(item => !item.reserved);
+}
+
+function updateProgressBars() {
+  const overall = $('overall-progress');
+  if (overall) overall.replaceChildren(progressBar(learnableItems(), { className: 'progress-overall' }));
+  for (const [number, slot] of chapterBars) {
+    const items = itemsInArea(number);
+    slot.replaceChildren(items.length ? progressBar(items, { label: false, className: 'progress-mini' }) : '');
+  }
+}
+
 function renderStudyStart(items, allInArea) {
   if (!allInArea.length) return;
   const controls = node('div', 'study-start');
@@ -405,6 +455,7 @@ function showAreaOverview(focus = true) {
   }
   meta.append(sourceLink({ source: area.anchor, sourceLabel: 'Mitschrift öffnen', sourcePath: area.sourcePath }));
   panel.append(meta);
+  if (items.length) panel.append(progressBar(items, { className: 'progress-area' }));
   const summary = masterySummary(items);
   if (summary) {
     summary.classList.add('area-mastery');
@@ -499,10 +550,18 @@ function showExamOverview(focus = true) {
     const start = button(action,
       () => startRound((remaining.length ? remaining : items).map(item => item.id), 'exam', group.title));
     start.setAttribute('aria-label', start.textContent + ' · ' + group.title);
-    row.append(label, status);
+    row.append(label, status, progressBar(items, { label: false, className: 'progress-mini' }));
     const summary = masterySummary(items);
     if (summary) row.append(summary);
     row.append(start);
+    if (group.id && exams.some(exam => exam.id === group.id)) {
+      const running = examMode.active?.examId === group.id;
+      const last = examMode.lastResult(group.id);
+      if (last) row.append(node('p', 'muted probe-last', `Letzte Probeklausur: ${String(last.total).replace('.', ',')} von ${last.max} Punkten`));
+      const probe = navLink(running ? 'Probeklausur fortsetzen' : 'Als Probeklausur schreiben', '#probeklausur/' + group.id, 'button primary');
+      probe.setAttribute('aria-label', probe.textContent + ' · ' + group.title);
+      row.append(probe);
+    }
     groups.append(row);
   }
   panel.append(groups);
@@ -550,7 +609,7 @@ function refreshMasteryView() {
     }
     return;
   }
-  if (round || mode === 'review') return;
+  if (round || mode === 'review' || location.hash.startsWith('#probeklausur')) return;
   const focused = document.activeElement;
   const hadFocus = panel.contains(focused);
   const buttons = [...panel.querySelectorAll('button')];
@@ -1185,6 +1244,12 @@ try {
   itemById = new Map(allItems.map(item => [item.id, item]));
   if (itemById.size !== allItems.length) throw new Error('Doppelte Lernfragen-ID');
   restoreProgress();
+  examMode = createExamMode({
+    panel, status, node, button, focusElement, storage, exams: curriculum.exams ?? [],
+    itemsFor: id => allItems.filter(item => item.bank === id),
+    renderMath: element => { globalThis.renderMathInElement?.(element, { trust: false }); updateFormulaFocus(); },
+    onLeave: () => { location.hash = '#altfragen'; }
+  });
   selectedArea = areaByNumber.has(progress.lastArea) ? progress.lastArea : curriculum.defaultArea;
   buildCatalog();
   for (const link of $('learn-nav').querySelectorAll('a')) link.addEventListener('click', handleCurrentLink);
@@ -1208,7 +1273,7 @@ try {
       if (changed) refreshMasteryView();
     } catch {}
   });
-  if (!/^#(?:lernen|altfragen|wiederholen)(?:\/|$)/.test(location.hash)) {
+  if (!/^#(?:lernen|altfragen|wiederholen|probeklausur)(?:\/|$)/.test(location.hash)) {
     history.replaceState(null, '', areaHref());
   }
   $('learn-layout').hidden = false;

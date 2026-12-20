@@ -674,6 +674,77 @@ test('Transferprobe (reserved) bleibt außerhalb von Weiterlernen, Fälligkeit u
   assert.equal(await dueCount(page), 0);
 });
 
+test('Fortschrittsbalken: Gesamt, Kapitel und Abschnitt zeigen den Lernstand', async ({ page }) => {
+  const ids = allItems.filter(item => item.voSection === '4.1' && !item.reserved && !item.bank).slice(0, 2).map(item => item.id);
+  const records = Object.fromEntries(ids.map((id, i) => [id, record(i ? 'assisted' : 'independent', '2026-12-13', '2026-12-16', i ? 0 : 2)]));
+  await open(page, '#lernen/4.1');
+  await seed(page, { records, lastArea: '4.1' });
+  await reload(page);
+  const total = allItems.filter(item => !item.reserved).length;
+  const overall = await page.locator('#overall-progress .progress-label').innerText();
+  assert.match(overall, new RegExp(`2 von ${total} bearbeitet`), overall);
+  assert.equal(await page.locator('#overall-progress .seg-secure').count(), 1);
+  assert.equal(await page.locator('#overall-progress .seg-building').count(), 1);
+  const area = await page.locator('#study-panel .progress-area .progress-label').innerText();
+  assert.match(area, /2 von \d+ bearbeitet/, area);
+  assert.equal(await page.locator('.chapter-progress .seg').count() >= 2, true);
+  await page.goto(BASE + '#altfragen'); await ready(page);
+  assert.ok(await page.locator('.exam-groups .progress-mini').count() > 0);
+});
+
+test('Probeklausur: Zeit, Abgabe, Selbstbewertung, Ergebnis und Fortsetzen nach Neuladen', async ({ page }) => {
+  const exam = curriculum.exams[0];
+  const items = allItems.filter(item => item.bank === exam.id);
+  const max = items.reduce((a, item) => a + item.points, 0);
+  await open(page, '#altfragen');
+  await page.locator('#study-panel').getByRole('link', { name: 'Als Probeklausur schreiben · ' + exam.title }).click();
+  await page.locator('#study-panel h2').filter({ hasText: 'Probeklausur' }).waitFor();
+  await page.locator('input[name=probe-time][value="60"]').check();
+  await btn(page, 'Probeklausur starten').click();
+  assert.match(await page.locator('.probe-clock').innerText(), /Restzeit (1:00:00|59:\d\d)/);
+  assert.equal(await page.locator('.probe-task').count(), items.length);
+  assert.equal(await page.locator('#study-panel .solution').count(), 0, 'keine Lösung beim Schreiben');
+  await btn(page, 'Nächste Aufgabe').click();
+  await reload(page);
+  assert.match(await page.locator('.probe-task-view h3').innerText(), new RegExp(items[1].title.split(' · ')[0]));
+  page.once('dialog', d => d.accept());
+  await btn(page, 'Abgeben und bewerten').click();
+  await page.locator('.probe-score').waitFor();
+  assert.equal(await page.locator('#study-panel .solution').count(), 1);
+  // alle Aufgaben bewerten: volle Punkte für die erste, 0 für den Rest
+  for (let i = 0; i < items.length; i++) {
+    const current = await page.locator('.probe-task-view h3').innerText();
+    const item = items.find(entry => entry.title === current);
+    await page.locator('.probe-point').filter({ hasText: new RegExp('^' + (i === 0 ? String(item.points) : '0') + '$') }).click();
+  }
+  await page.locator('.probe-total').waitFor();
+  const first = items.find(Boolean);
+  assert.match(await page.locator('.probe-total').innerText(), new RegExp(`von ${max} Punkten`));
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('mgn-learn-exams-v1')));
+  assert.equal(saved.active, null);
+  assert.equal(saved.history.length, 1);
+  assert.equal(saved.history[0].max, max);
+  assert.ok(saved.history[0].total > 0 && saved.history[0].total <= max);
+  await page.goto(BASE + '#altfragen'); await ready(page);
+  assert.match(await panelText(page), /Letzte Probeklausur: .* von \d+ Punkten/);
+  // Lernstand der regulären Fragen bleibt unberührt
+  const progress = await stored(page);
+  assert.ok(!progress || !items.some(item => progress.records?.[item.id]));
+});
+
+test('Probeklausur: abgelaufene Zeit gibt automatisch ab', async ({ page }) => {
+  const exam = curriculum.exams[0];
+  await open(page, '#altfragen');
+  const now = at('2026-12-14').getTime();
+  await page.evaluate(([key, value]) => localStorage.setItem(key, value),
+    ['mgn-learn-exams-v1', JSON.stringify({ version: 1, history: [], active: { examId: exam.id, startedAt: now - 3600e3, deadline: now - 1000, index: 0, phase: 'write', points: {} } })]);
+  await go(page, '#probeklausur/' + exam.id);
+  await page.locator('.probe-score').waitFor({ timeout: 3000 });
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('mgn-learn-exams-v1')));
+  assert.equal(saved.active.phase, 'grade');
+  assert.equal(saved.active.timeUp, true);
+});
+
 test('Hell/Dunkel-Umschaltung wird gemerkt', async ({ page }) => {
   await open(page, '#lernen/4.1');
   const before = await page.evaluate(() => document.documentElement.dataset.theme ?? '');
