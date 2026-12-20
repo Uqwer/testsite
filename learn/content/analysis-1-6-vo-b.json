@@ -1,0 +1,407 @@
+[
+  {
+    "id": "vo-6-5-euler-pythagoras",
+    "voSection": "6.5",
+    "type": "proof",
+    "title": "Eulersche Formel und trigonometrischer Pythagoras",
+    "source": "winkelfunktionen",
+    "sourceLabel": "§ 6.5 der VO-Mitschrift",
+    "question": "Leite die Eulersche Formel aus der Exponentialreihe her und zeige daraus \\(\\cos^2x+\\sin^2x=1\\).",
+    "hints": [
+      "Teile die Reihe an geraden und ungeraden Indizes. Multipliziere danach die Formeln für \\(x\\) und \\(-x\\)."
+    ],
+    "solution": [
+      "Da die Exponentialreihe absolut konvergiert, darf man sie nach geradem und ungeradem Index aufteilen. Mit \\(i^{2n}=(-1)^n\\) und \\(i^{2n+1}=i(-1)^n\\) ergibt sich",
+      "\\[\\begin{aligned}e^{ix}&=\\sum_{n=0}^\\infty(-1)^n\\frac{x^{2n}}{(2n)!}\\\\&\\quad+i\\sum_{n=0}^\\infty(-1)^n\\frac{x^{2n+1}}{(2n+1)!}\\\\&=\\cos x+i\\sin x.\\end{aligned}\\]",
+      "In der ersten Reihe kommen nur gerade, in der zweiten nur ungerade Potenzen vor. Daher ist \\(\\cos(-x)=\\cos x\\), \\(\\sin(-x)=-\\sin x\\) und \\(e^{-ix}=\\cos x-i\\sin x\\). Mit der Funktionalgleichung folgt \\(1=e^0=e^{ix}e^{-ix}=(\\cos x+i\\sin x)(\\cos x-i\\sin x)=\\cos^2x+\\sin^2x\\). Insbesondere liegen beide (reellen) Funktionswerte in \\([-1,1]\\)."
+    ],
+    "checks": [
+      "Absolute Konvergenz begründet die Aufteilung.",
+      "Symmetrien und Funktionalgleichung liefern die Quadratsumme."
+    ]
+  },
+  {
+    "id": "vo-6-5-additionstheoreme-beweisen",
+    "voSection": "6.5",
+    "type": "proof",
+    "title": "Additionstheoreme aus der Exponentialfunktion",
+    "source": "winkelfunktionen",
+    "sourceLabel": "§ 6.5 der VO-Mitschrift",
+    "question": "Nutze für reelle \\(s,t\\) die Eulersche Formel \\(e^{ix}=\\cos x+i\\sin x\\) und \\(e^{i(s+t)}=e^{is}e^{it}\\). Leite die Formeln für \\(\\cos(s+t)\\) und \\(\\sin(s+t)\\) her. Was ergibt sich für \\(s-t\\)?",
+    "hints": [
+      "Multipliziere \\((\\cos s+i\\sin s)(\\cos t+i\\sin t)\\) aus. Welcher Beitrag enthält \\(i^2\\)?",
+      "Ersetze \\(t\\) durch \\(-t\\) und nutze, welche der beiden Funktionen gerade beziehungsweise ungerade ist."
+    ],
+    "solution": [
+      "Für den Realteil ergibt die Multiplikation \\(\\cos s\\cos t-\\sin s\\sin t\\). Für den Imaginärteil ergibt sie \\(\\sin s\\cos t+\\cos s\\sin t\\). Der Vergleich mit \\(\\cos(s+t)+i\\sin(s+t)\\) liefert",
+      "\\[\\begin{aligned}\\cos(s+t)&=\\cos s\\cos t-\\sin s\\sin t,\\\\ \\sin(s+t)&=\\sin s\\cos t+\\cos s\\sin t.\\end{aligned}\\]",
+      "Kosinus ist gerade und Sinus ungerade. Für \\(-t\\) statt \\(t\\) folgen die Differenzformeln",
+      "\\[\\begin{aligned}\\cos(s-t)&=\\cos s\\cos t+\\sin s\\sin t,\\\\ \\sin(s-t)&=\\sin s\\cos t-\\cos s\\sin t.\\end{aligned}\\]"
+    ],
+    "checks": [
+      "Das Minuszeichen im reellen Anteil stammt vom Quadrat der imaginären Einheit.",
+      "Real- und Imaginärteil ergeben die richtige Formel.",
+      "Für die Differenz ändert sich nur das Vorzeichen der Sinusterme mit Argument t."
+    ]
+  },
+  {
+    "id": "vo-6-5-doppelwinkel-produkt-summe",
+    "voSection": "6.5",
+    "type": "proof",
+    "title": "Von Additionstheoremen zu Summenformeln",
+    "source": "bem-33",
+    "sourceLabel": "§ 6.5 der VO-Mitschrift",
+    "question": "Leite die Doppelwinkelformeln sowie die vier Formeln für \\(\\cos x\\pm\\cos y\\) und \\(\\sin x\\pm\\sin y\\) aus den Additionstheoremen ab.",
+    "hints": [
+      "Für Doppelwinkel verwende gleiche Argumente. Für die Summen und Differenzen schreibe \\(x=s+t,\\ y=s-t\\)."
+    ],
+    "solution": [
+      "Für gleiche Argumente gilt \\(\\sin(2t)=2\\sin t\\cos t\\) sowie \\(\\cos(2t)=\\cos^2t-\\sin^2t=2\\cos^2t-1\\).",
+      "Wegen der geraden Symmetrie des Kosinus und der ungeraden Symmetrie des Sinus ergibt Subtraktion der Kosinusformeln \\(\\cos(s+t)-\\cos(s-t)=-2\\sin s\\sin t\\). Addition der Sinusformeln ergibt \\(\\sin(s+t)+\\sin(s-t)=2\\sin s\\cos t\\).",
+      "Mit \\(s=(x+y)/2,\\ t=(x-y)/2\\) ergibt sich",
+      "\\[\\begin{aligned}\\cos x-\\cos y&=-2\\sin\\tfrac{x+y}{2}\\sin\\tfrac{x-y}{2},\\\\ \\sin x+\\sin y&=2\\sin\\tfrac{x+y}{2}\\cos\\tfrac{x-y}{2}.\\end{aligned}\\]",
+      "Die übrigen Summenformeln entstehen genauso aus der Summe beim Kosinus und der Differenz beim Sinus.",
+      "\\[\\begin{aligned}\\cos x+\\cos y&=2\\cos\\tfrac{x+y}{2}\\cos\\tfrac{x-y}{2},\\\\ \\sin x-\\sin y&=2\\cos\\tfrac{x+y}{2}\\sin\\tfrac{x-y}{2}.\\end{aligned}\\]"
+    ],
+    "checks": [
+      "Das Minuszeichen in der Kosinusdifferenz folgt aus der Differenzformel.",
+      "Argumente der Faktoren sind Halb-Summe und Halb-Differenz."
+    ]
+  },
+  {
+    "id": "vo-6-5-produkte-summen",
+    "voSection": "6.5",
+    "type": "card",
+    "title": "Produkte in Summen umformen",
+    "source": "bem-33",
+    "sourceLabel": "§ 6.5 der VO-Mitschrift",
+    "question": "Schreibe \\(\\cos s\\cos t\\), \\(\\sin s\\sin t\\), \\(\\sin s\\cos t\\) und \\(\\cos s\\sin t\\) als Summen oder Differenzen von Winkelfunktionen.",
+    "hints": [
+      "Verwende die Additionstheoreme mit \\(t\\) und mit \\(-t\\)."
+    ],
+    "solution": [
+      "Die Summe und Differenz der Kosinusformeln liefern",
+      "\\[\\cos s\\cos t=\\tfrac12(\\cos(s+t)+\\cos(s-t)),\\quad \\sin s\\sin t=\\tfrac12(\\cos(s-t)-\\cos(s+t)).\\]",
+      "Entsprechend geben die Sinusformeln",
+      "\\[\\sin s\\cos t=\\tfrac12(\\sin(s+t)+\\sin(s-t)),\\quad \\cos s\\sin t=\\tfrac12(\\sin(s+t)-\\sin(s-t)).\\]"
+    ],
+    "checks": [
+      "Alle vier Produkte haben den Faktor \\(1/2\\).",
+      "Bei \\(\\sin s\\sin t\\) steht der Kosinus der Differenz zuerst."
+    ]
+  },
+  {
+    "id": "vo-6-6-leibniz-sin-cos",
+    "voSection": "6.6",
+    "type": "proof",
+    "title": "Sinus und Kosinus auf [0, 2] abschätzen",
+    "source": "lem-9",
+    "sourceLabel": "§ 6.6 der VO-Mitschrift",
+    "question": "Beweise mit den alternierenden Potenzreihen für \\(0\\le x\\le2\\) die Schranken \\(x-x^3/6\\le\\sin x\\le x\\) und \\(1-x^2/2\\le\\cos x\\le1-x^2/2+x^4/24\\). Warum setzt das Leibniz-Argument bei unterschiedlichen Indizes an?",
+    "hints": [
+      "Vergleiche bei den Beträgen aufeinanderfolgende Glieder mithilfe der Fakultäten. Beim Kosinus kann das Glied mit Index \\(1\\) größer als das mit Index \\(0\\) sein."
+    ],
+    "solution": [
+      "Sei \\(0\\le x\\le2\\). Beim Sinus sind die Beträge \\(b_n=x^{2n+1}/(2n+1)!\\) monoton fallend, da \\(x^2\\le4\\le(2n+2)(2n+3)\\). Sie gehen gegen \\(0\\). Die ersten beiden Partialsummen liefern \\(x-x^3/6\\le\\sin x\\le x\\).",
+      "Beim Kosinus seien \\(a_n=x^{2n}/(2n)!\\). Ab \\(n=1\\) fällt \\(a_n\\) monoton gegen \\(0\\), denn \\(x^2\\le4\\le(2n+1)(2n+2)\\). Bei \\(n=0\\) wäre \\(x^2\\le2\\) erforderlich. Auf den Rest \\(T=a_1-a_2+a_3-\\cdots\\) angewandt liefert Leibniz \\(a_1-a_2\\le T\\le a_1\\). Da \\(\\cos x=1-T\\), gilt \\(1-x^2/2\\le\\cos x\\le1-x^2/2+x^4/24\\)."
+    ],
+    "checks": [
+      "Der Startindex für jede Reihe wird über den Vergleich aufeinanderfolgender Glieder belegt.",
+      "Die Ungleichungsrichtung beim Übergang von \\(T\\) zu \\(1-T\\) stimmt."
+    ]
+  },
+  {
+    "id": "vo-6-6-sinus-positiv-kosinus-fallend",
+    "voSection": "6.6",
+    "type": "proof",
+    "title": "Wie Sinusabschätzung und Summenformel die Monotonie liefern",
+    "source": "bem-36",
+    "sourceLabel": "§ 6.6 der VO-Mitschrift",
+    "question": "Leite aus \\(\\sin x\\ge x-x^3/6\\) ab, dass \\(\\sin x>0\\) für \\(0<x\\le2\\). Zeige damit, dass \\(\\cos\\) auf \\([0,2]\\) streng fällt.",
+    "hints": [
+      "Vereinfache die untere Schranke für den Sinus. Schreibe \\(\\cos x-\\cos y\\) als Produkt."
+    ],
+    "solution": [
+      "Für \\(0<x\\le2\\) ist \\(x^2\\le4\\), also \\(1-x^2/6\\ge1/3\\) und damit \\(\\sin x\\ge x(1-x^2/6)\\ge x/3>0\\).",
+      "Sind \\(0\\le x<y\\le2\\), ergibt die Summenformel mit der Ungeradheit des Sinus",
+      "\\[\\cos x-\\cos y=2\\sin\\tfrac{x+y}2\\sin\\tfrac{y-x}2>0.\\]",
+      "Beide Argumente liegen in \\((0,2]\\), also sind beide Sinusfaktoren positiv."
+    ],
+    "checks": [
+      "Die Schranke \\(x/3\\) sichert strikte Positivität.",
+      "Die Argumente der Sinusfaktoren liegen im bewiesenen Positivitätsbereich."
+    ]
+  },
+  {
+    "id": "vo-6-6-pi-kosinus-nullstelle",
+    "voSection": "6.6",
+    "type": "proof",
+    "title": "Die Zahl π aus einer Kosinusnullstelle",
+    "source": "def-36",
+    "sourceLabel": "§ 6.6 der VO-Mitschrift",
+    "question": "In der VO ist \\(\\pi/2\\) die erste positive Nullstelle des Kosinus. Zeige, dass \\(\\cos x\\) auf \\([0,2]\\) genau eine Nullstelle besitzt, dass sie zwischen \\(\\sqrt2\\) und \\(2\\) liegt und dass \\(\\sin(\\pi/2)=1\\) gilt. Bestimme anschließend die Paare \\((\\cos t,\\sin t)\\) für \\(t=0,\\pi/2,\\pi,3\\pi/2,2\\pi\\).",
+    "hints": [
+      "Führe die untere Leibniz-Abschätzung für den Kosinus bis zum \\(x^6\\)-Term. Welche der beiden Möglichkeiten für den Sinus passt zu seinem Vorzeichen?"
+    ],
+    "solution": [
+      "Die Leibniz-Abschätzung für den Kosinus ergibt \\(\\cos 2\\le1-2+16/24=-1/3<0\\). Die feinere Leibniz-Schranke ist \\(\\cos x\\ge 1-x^2/2+x^4/24-x^6/720\\). Bei \\(x=\\sqrt2\\) liefert sie den positiven Wert \\(7/45\\) als untere Schranke.",
+      "Stetigkeit und Zwischenwertsatz liefern eine Nullstelle in \\((\\sqrt2,2)\\). Auf \\([0,2]\\) fällt \\(\\cos\\) streng, also ist sie eindeutig. Man bezeichnet die Stelle mit \\(\\pi/2\\), woraus \\(2\\sqrt2<\\pi<4\\) folgt.",
+      "Der trigonometrische Pythagoras gibt \\(\\sin^2(\\pi/2)=1\\). Positivität des Sinus auf \\((0,2]\\) liefert das positive Vorzeichen. Mit jedem weiteren Schritt um \\(\\pi/2\\) wird das Paar \\((\\cos t,\\sin t)\\) nach den Additionstheoremen zu \\((-\\sin t,\\cos t)\\). Für \\(t=0,\\pi/2,\\pi,3\\pi/2,2\\pi\\) ergeben sich nacheinander \\((1,0)\\), \\((0,1)\\), \\((-1,0)\\), \\((0,-1)\\) und \\((1,0)\\). Die Eulersche Formel ergibt insbesondere \\(e^{i\\pi}=-1\\) und \\(e^{2\\pi i}=1\\)."
+    ],
+    "checks": [
+      "Die strikten Vorzeichen für \\(\\sqrt2\\) und \\(2\\) sind gezeigt.",
+      "Der Zwischenwertsatz liefert Existenz, strenge Monotonie Eindeutigkeit.",
+      "Das Vorzeichen von \\(\\sin(\\pi/2)\\) ist begründet.",
+      "Eine Verschiebung um \\(\\pi/2\\) vertauscht die Koordinaten mit einem Vorzeichenwechsel."
+    ]
+  },
+  {
+    "id": "vo-6-7-arcus-sinus-kosinus",
+    "voSection": "6.7",
+    "type": "card",
+    "title": "Arcus sinus und Arcus cosinus",
+    "source": "def-37",
+    "sourceLabel": "§ 6.7 der VO-Mitschrift",
+    "question": "Auf welchen Intervallen werden Sinus und Kosinus für die Definition von \\(\\arcsin\\) und \\(\\arccos\\) eingeschränkt? Begründe, warum die Umkehrfunktionen dort existieren und stetig sind.",
+    "hints": [
+      "Betrachte die Monotonie der eingeschränkten Funktionen, ihre Randwerte und den Stetigkeitssatz für streng monotone Umkehrfunktionen."
+    ],
+    "solution": [
+      "\\(\\cos:[0,\\pi]\\to[-1,1]\\) fällt streng und ist nach dem Zwischenwertsatz surjektiv. Seine stetige, streng fallende Umkehrfunktion ist \\(\\arccos:[-1,1]\\to[0,\\pi]\\).",
+      "\\(\\sin:[-\\pi/2,\\pi/2]\\to[-1,1]\\) wächst streng und ist ebenfalls nach dem Zwischenwertsatz surjektiv. Seine stetige, streng wachsende Umkehrfunktion ist \\(\\arcsin:[-1,1]\\to[-\\pi/2,\\pi/2]\\). Die Stetigkeit beider Umkehrfunktionen folgt aus der strengen Monotonie und Stetigkeit der ursprünglichen Funktionen."
+    ],
+    "checks": [
+      "Die vier Intervalle werden als Definitions- oder Wertebereiche korrekt zugeordnet.",
+      "Injektivität, Surjektivität und Stetigkeit sind begründet."
+    ]
+  },
+  {
+    "id": "vo-6-7-trig-exp-reell-komplex",
+    "voSection": "6.7",
+    "type": "card",
+    "title": "Sinus und Kosinus durch Exponentialfunktionen",
+    "source": "bem-39",
+    "sourceLabel": "§ 6.7 der VO-Mitschrift",
+    "question": "Drücke für reelles \\(x\\) die Funktionen \\(\\cos x\\) und \\(\\sin x\\) durch Exponentialfunktionen aus. Wie folgen die Formeln aus der Eulerschen Formel?",
+    "hints": [
+      "Addiere und subtrahiere die Euler-Formeln für \\(x\\) und \\(-x\\)."
+    ],
+    "solution": [
+      "Die Eulersche Formel ergibt \\(e^{ix}=\\cos x+i\\sin x\\) und mit geradem Kosinus und ungeradem Sinus \\(e^{-ix}=\\cos x-i\\sin x\\). Addition liefert \\(2\\cos x\\), Subtraktion \\(2i\\sin x\\). Daher gilt",
+      "\\[\\cos x=\\frac{e^{ix}+e^{-ix}}{2}=\\operatorname{Re}(e^{ix}),\\quad \\sin x=\\frac{e^{ix}-e^{-ix}}{2i}=\\operatorname{Im}(e^{ix}).\\]"
+    ],
+    "checks": [
+      "Addition und Subtraktion liefern die richtigen Nenner.",
+      "Für reelles \\(x\\) ist \\(\\cos x\\) der Realteil und \\(\\sin x\\) der Imaginärteil von \\(e^{ix}\\)."
+    ]
+  },
+  {
+    "id": "vo-6-8-gerade-ungerade",
+    "voSection": "6.8",
+    "type": "card",
+    "title": "Gerade und ungerade Funktionen erkennen",
+    "source": "def-39",
+    "sourceLabel": "§ 6.8 der VO-Mitschrift",
+    "question": "Sei \\(f:\\mathbb R\\to\\mathbb R\\). Definiere gerade und ungerade Funktionen samt der jeweiligen Symmetrie. Beweise die Zuordnung für Sinus und Kosinus aus ihren Reihen.",
+    "hints": [
+      "Prüfe das Vorzeichen von \\((-x)^k\\) für gerade und ungerade Indizes."
+    ],
+    "solution": [
+      "Gerade bedeutet \\(f(-x)=f(x)\\) für alle \\(x\\) und Achsensymmetrie zur \\(y\\)-Achse. Ungerade bedeutet \\(f(-x)=-f(x)\\) und Punktsymmetrie zum Ursprung.",
+      "Die Kosinusreihe enthält nur gerade Potenzen, also bleibt jeder Summand unter \\(x\\mapsto -x\\) gleich. Die Sinusreihe enthält nur ungerade Potenzen, also wechselt jeder Summand bei diesem Übergang das Vorzeichen."
+    ],
+    "checks": [
+      "Beide algebraischen Identitäten und beide geometrischen Symmetrien stimmen.",
+      "Die Zuordnung wird anhand der Potenzen begründet."
+    ]
+  },
+  {
+    "id": "vo-6-8-tan-cot-definition",
+    "voSection": "6.8",
+    "type": "card",
+    "title": "Tangens und Cotangens mit Definitionsbereich",
+    "source": "def-40",
+    "sourceLabel": "§ 6.8 der VO-Mitschrift",
+    "question": "Definiere Tangens und Cotangens. Begründe ihre ausgeschlossenen Punkte über die Nullstellen von Sinus und Kosinus und weise \\(\\pi\\) als Periode nach.",
+    "hints": [
+      "Bei Addition von \\(\\pi\\) wechseln sowohl Sinus als auch Kosinus das Vorzeichen."
+    ],
+    "solution": [
+      "Der Kosinus hat auf \\([0,\\pi]\\) wegen strengen Fallens genau die Nullstelle \\(\\pi/2\\). Aus \\(\\cos(x+\\pi)=-\\cos x\\) folgen genau die Nullstellen \\(\\pi/2+k\\pi\\) mit \\(k\\in\\mathbb Z\\). Über \\(\\sin x=\\cos(x-\\pi/2)\\) ergeben sich für den Sinus genau die Nullstellen \\(k\\pi\\).",
+      "\\(\\tan x=\\sin x/\\cos x\\) für \\(x\\in\\mathbb R\\setminus(\\pi/2+\\pi\\mathbb Z)\\). \\(\\cot x=\\cos x/\\sin x\\) für \\(x\\in\\mathbb R\\setminus\\pi\\mathbb Z\\). Die entfernten Punkte sind jeweils genau die Nullstellen des Nenners.",
+      "Die Additionstheoreme ergeben \\(\\sin(x+\\pi)=-\\sin x\\) und \\(\\cos(x+\\pi)=-\\cos x\\). Beide Quotienten bleiben dadurch unverändert, und ihre Definitionsbereiche sind ebenfalls invariant unter Verschiebung um \\(\\pi\\)."
+    ],
+    "checks": [
+      "Monotonie und der Vorzeichenwechsel bei Verschiebung um \\(\\pi\\) begründen die vollständige Nullstellenliste.",
+      "Quotienten und ausgeschlossene Punkte sind richtig zugeordnet.",
+      "Das Kürzen beider Minuszeichen begründet die Periode."
+    ]
+  },
+  {
+    "id": "vo-6-8-tangens-umkehrbarkeit",
+    "voSection": "6.8",
+    "type": "proof",
+    "title": "Warum der Tangens auf seinem Hauptintervall umkehrbar ist",
+    "source": "def-41",
+    "sourceLabel": "§ 6.8 der VO-Mitschrift",
+    "question": "Begründe, warum \\(\\tan:(-\\pi/2,\\pi/2)\\to\\mathbb R\\) bijektiv ist. Welche Monotonie und Symmetrie hat seine Umkehrfunktion \\(\\arctan\\), und wie verhält sie sich bei \\(y\\to\\pm\\infty\\)?",
+    "hints": [
+      "Auf der positiven Hälfte wächst der positive Zähler und fällt der positive Nenner. Nutze Ungeradheit und die beiden Randgrenzwerte."
+    ],
+    "solution": [
+      "Auf \\((0,\\pi/2)\\) sind \\(\\sin\\) und \\(\\cos\\) positiv. Der strikt wachsende Zähler und strikt fallende Nenner machen den Quotienten strikt wachsend. Da \\(\\tan\\) ungerade ist und \\(\\tan0=0\\), gilt strenges Wachstum auf dem ganzen Intervall.",
+      "Bei \\(x\\to\\pi/2^-\\) ist \\(\\sin x\\to1\\) und \\(\\cos x\\to0\\) mit \\(\\cos x>0\\), also \\(\\tan x\\to+\\infty\\). Ungeradheit liefert links \\(-\\infty\\). Stetigkeit und Zwischenwertsatz ergeben Surjektivität, strenges Wachstum Injektivität.",
+      "\\(\\arctan:\\mathbb R\\to(-\\pi/2,\\pi/2)\\) ist als Umkehrfunktion des stetigen, streng wachsenden und ungeraden Tangens stetig, streng wachsend und ungerade. Aus der Umkehrung folgen \\(\\lim_{y\\to+\\infty}\\arctan y=\\pi/2\\) und \\(\\lim_{y\\to-\\infty}\\arctan y=-\\pi/2\\)."
+    ],
+    "checks": [
+      "Monotonie auf dem ganzen Intervall und beide Tangensgrenzwerte sind begründet.",
+      "Bijektivität, Zielintervall und Grenzwerte der Umkehrfunktion stimmen."
+    ]
+  },
+  {
+    "id": "vo-6-8-arccot-verschiebung",
+    "voSection": "6.8",
+    "type": "card",
+    "title": "Cotangens aus dem Tangens und seine Umkehrung",
+    "source": "def-42",
+    "sourceLabel": "§ 6.8 der VO-Mitschrift",
+    "question": "Schreibe \\(\\cot x\\) für \\(0<x<\\pi\\) als verschobenen Tangens. Wie folgen daraus die Monotonie und der Wertebereich von \\(\\cot\\) auf diesem Intervall? Gib auch die Monotonie und die beiden Grenzwerte seiner Umkehrfunktion an.",
+    "hints": [
+      "Benutze die beiden Verschiebungsformeln mit \\(x-\\pi/2\\)."
+    ],
+    "solution": [
+      "Weil \\(\\sin(x-\\pi/2)=-\\cos x\\) und \\(\\cos(x-\\pi/2)=\\sin x\\) gilt, ist \\(\\cot x=\\frac{\\cos x}{\\sin x}=-\\tan(x-\\pi/2)\\), und für \\(0<x<\\pi\\) liegt \\(x-\\pi/2\\) in \\((-\\pi/2,\\pi/2)\\). Deshalb ist \\(\\cot:(0,\\pi)\\to\\mathbb R\\) streng fallend, stetig und bijektiv, hat bei \\(\\pi/2\\) die Nullstelle und strebt bei \\(0^+\\) gegen \\(+\\infty\\), bei \\(\\pi^-\\) gegen \\(-\\infty\\).",
+      "\\(\\operatorname{arccot}:\\mathbb R\\to(0,\\pi)\\) ist stetig und streng fallend. Seine Grenzwerte bei \\(-\\infty\\) und \\(+\\infty\\) sind \\(\\pi\\) und \\(0\\)."
+    ],
+    "checks": [
+      "Vorzeichen und Verschiebung in der Tangensdarstellung stimmen.",
+      "Die Grenzwerte des Arcus cotangens sind in der richtigen Reihenfolge."
+    ]
+  },
+  {
+    "id": "vo-6-8-tangens-addition",
+    "voSection": "6.8",
+    "type": "proof",
+    "title": "Additionstheorem für den Tangens",
+    "source": "bem-43",
+    "sourceLabel": "§ 6.8 der VO-Mitschrift",
+    "question": "Formuliere das Additionstheorem des Tangens einschließlich der Voraussetzungen und beweise es.",
+    "hints": [
+      "Schreibe den Tangens der Summe als Quotient und teile Zähler und Nenner durch \\(\\cos x\\cos y\\)."
+    ],
+    "solution": [
+      "Für \\(\\cos x,\\cos y,\\cos(x+y)\\ne0\\) gilt",
+      "\\[\\tan(x+y)=\\frac{\\sin x\\cos y+\\cos x\\sin y}{\\cos x\\cos y-\\sin x\\sin y}=\\frac{\\tan x+\\tan y}{1-\\tan x\\tan y}.\\]",
+      "Bei der zweiten Gleichheit wurde durch \\(\\cos x\\cos y\\ne0\\) geteilt. Der neue Nenner ist \\(\\cos(x+y)/(\\cos x\\cos y)\\) und daher ebenfalls ungleich \\(0\\)."
+    ],
+    "checks": [
+      "Die drei Werte des Kosinus müssen von null verschieden sein.",
+      "Die Umformung und der Nenner sind begründet."
+    ]
+  },
+  {
+    "id": "vo-6-8-arctan-addition",
+    "voSection": "6.8",
+    "type": "proof",
+    "title": "Wann sich Arcus-tangens-Werte direkt addieren lassen",
+    "source": "bem-44",
+    "sourceLabel": "§ 6.8 der VO-Mitschrift",
+    "question": "Beweise für \\(s,t\\in\\mathbb R\\) mit \\(st<1\\) die Formel \\(\\arctan s+\\arctan t=\\arctan((s+t)/(1-st))\\). Welche Rolle spielt das Hauptintervall?",
+    "hints": [
+      "Setze \\(x=\\arctan s\\) und \\(y=\\arctan t\\). Für zwei positive Winkel vergleiche \\(y\\) mit \\(\\pi/2-x\\)."
+    ],
+    "solution": [
+      "Setze \\(x=\\arctan s\\) und \\(y=\\arctan t\\). Bei verschiedenen Vorzeichen oder wenn einer der Winkel null ist, liegt \\(x+y\\) sicher im Intervall \\((-\\pi/2,\\pi/2)\\). Sind beide positiv, gilt \\(x+y<\\pi/2\\) genau dann, wenn \\(y<\\pi/2-x\\). Nach der strengen Monotonie des Tangens und \\(\\tan(\\pi/2-x)=1/\\tan x\\) ist das äquivalent zu \\(st<1\\). Für zwei negative Winkel wendet man das Argument auf \\(-x,-y\\) an.",
+      "Das Tangensadditionstheorem gibt \\(\\tan(x+y)=(s+t)/(1-st)\\). Da die Summe im Hauptintervall liegt, stellt \\(\\arctan\\) genau diesen Winkel wieder her."
+    ],
+    "checks": [
+      "Die Annahme \\(st<1\\) wird zur Wahl des Hauptintervalls verwendet.",
+      "Das Tangensadditionstheorem liefert den Bruch, die Umkehrung liefert den Winkel."
+    ]
+  },
+  {
+    "id": "vo-6-8-arctan-summe-korrektur",
+    "voSection": "6.8",
+    "type": "proof",
+    "title": "Arcus-tangens-Summe bei st ≥ 1",
+    "source": "ng-11",
+    "sourceLabel": "§ 6.8 der VO-Mitschrift · Nebengedanken 11",
+    "question": "Seien \\(s,t>0\\). Was gilt für \\(\\arctan s+\\arctan t\\), wenn \\(st=1\\) bzw. \\(st>1\\)? Warum gilt die Formel \\(\\arctan s+\\arctan t=\\arctan\\frac{s+t}{1-st}\\) dann nicht mehr, und wie muss man sie ändern? Prüfe dein Ergebnis für \\(s=t=2\\).",
+    "hints": [
+      "Mit \\(x=\\arctan s\\), \\(y=\\arctan t\\in(0,\\pi/2)\\) gilt wie im Beweis des Additionstheorems: \\(x+y<\\pi/2\\iff st<1\\).",
+      "Der Tangens hat die Periode \\(\\pi\\)."
+    ],
+    "solution": [
+      "Sei \\(x=\\arctan s\\), \\(y=\\arctan t\\in(0,\\tfrac\\pi2)\\). Wie im Beweis des Additionstheorems ist \\(y=\\tfrac\\pi2-x\\iff\\tan y=\\frac1{\\tan x}\\iff st=1\\). Für \\(st=1\\) ist also \\(\\arctan s+\\arctan t=\\tfrac\\pi2\\), z. B. \\(\\arctan s+\\arctan\\frac1s=\\frac\\pi2\\) für \\(s>0\\). Der Bruch \\(\\frac{s+t}{1-st}\\) ist dann nicht definiert.",
+      "Für \\(st>1\\) ist ebenso \\(x+y>\\tfrac\\pi2\\), also \\(x+y\\in(\\tfrac\\pi2,\\pi)\\) und \\(\\cos(x+y)\\ne0\\). Das Tangens-Additionstheorem gibt \\(\\tan(x+y)=\\frac{s+t}{1-st}\\). Wegen der Periode \\(\\pi\\) gilt auch \\(\\tan(x+y-\\pi)=\\frac{s+t}{1-st}\\), und \\(x+y-\\pi\\in(-\\tfrac\\pi2,0)\\) liegt im Hauptintervall. Daher \\[\\begin{aligned}&\\arctan s+\\arctan t\\\\&=\\arctan\\Big(\\frac{s+t}{1-st}\\Big)+\\pi.\\end{aligned}\\] Für \\(s,t<0\\) folgt mit der Ungeradheit des Arcus tangens entsprechend \\(\\arctan s+\\arctan t=-\\tfrac\\pi2\\) bei \\(st=1\\) und \\(\\arctan s+\\arctan t=\\arctan\\big(\\frac{s+t}{1-st}\\big)-\\pi\\) bei \\(st>1\\).",
+      "Probe für \\(s=t=2\\): links \\(2\\arctan2\\approx2{,}21\\), rechts \\(\\arctan(-\\tfrac43)+\\pi\\approx-0{,}93+3{,}14=2{,}21\\)."
+    ],
+    "checks": [
+      "Der Fall \\(st=1\\) liefert die Summe \\(\\pi/2\\).",
+      "Für \\(st>1\\) wird die Korrektur um \\(\\pi\\) über das Hauptintervall und die Periode \\(\\pi\\) begründet.",
+      "Die Probe mit \\(s=t=2\\) ist richtig gerechnet."
+    ]
+  },
+  {
+    "id": "vo-6-9-einheitskreis-projektion",
+    "voSection": "6.9",
+    "type": "card",
+    "title": "Die Winkelfunktionen am Einheitskreis",
+    "source": "der-einheitskreis",
+    "sourceLabel": "§ 6.9 der VO-Mitschrift",
+    "question": "Wie liest man \\(\\sin t\\) und \\(\\cos t\\) am Einheitskreis ab? Erkläre für \\(0<t<\\pi/2\\), wo der Strahl zu diesem Punkt die Geraden \\(x=1\\) und \\(y=1\\) schneidet.",
+    "hints": [
+      "Skaliere \\((\\cos t,\\sin t)\\) einmal so, dass die erste Koordinate \\(1\\) wird, und einmal so, dass die zweite \\(1\\) wird."
+    ],
+    "solution": [
+      "Der Punkt \\((\\cos t,\\sin t)\\) liegt wegen \\(\\cos^2t+\\sin^2t=1\\) auf dem Einheitskreis. Der Kosinus ist seine horizontale und der Sinus seine vertikale Koordinate.",
+      "Für den ersten Schnittpunkt multipliziere mit \\(1/\\cos t\\). Das ergibt \\((1,\\tan t)\\). Für den zweiten multipliziere mit \\(1/\\sin t\\), was \\((\\cot t,1)\\) ergibt. Im angegebenen Winkelbereich sind beide Skalierungsfaktoren positiv."
+    ],
+    "checks": [
+      "Horizontale und vertikale Koordinate stimmen.",
+      "Die beiden Schnittpunkte folgen aus Skalierung auf dem Strahl."
+    ]
+  },
+  {
+    "id": "vo-6-6-sinusquotient-einzwicksatz",
+    "voSection": "6.6",
+    "type": "proof",
+    "title": "Sinusquotient durch Einzwicken",
+    "source": "bem-34",
+    "sourceLabel": "§ 6.6 der VO-Mitschrift",
+    "question": "Beweise mit den Schranken \\(x-x^3/6\\le\\sin x\\le x\\) für \\(0<x\\le2\\), dass \\(\\sin x/x\\) für \\(x\\to0\\) gegen \\(1\\) konvergiert.",
+    "hints": [
+      "Teile für positives \\(x\\) die beiden Sinusschranken durch \\(x\\). Prüfe die Symmetrie des Quotienten."
+    ],
+    "solution": [
+      "Für \\(0<x\\le2\\) gibt die Leibniz-Abschätzung \\(x-x^3/6\\le\\sin x\\le x\\), also \\(1-x^2/6\\le\\sin x/x\\le1\\). Der Einzwicksatz ergibt den Grenzwert von rechts.",
+      "Für \\(x\\ne0\\) gilt \\(\\sin(-x)/(-x)=\\sin x/x\\), weil der Sinus ungerade ist. Daher gilt der gleiche Grenzwert von links."
+    ],
+    "checks": [
+      "Die Ungleichung wird nur durch eine positive Zahl geteilt.",
+      "Die Geradheit des Quotienten liefert den zweiseitigen Grenzwert."
+    ]
+  },
+  {
+    "id": "vo-6-7-cos-sin-intervalle-beweis",
+    "voSection": "6.7",
+    "type": "proof",
+    "title": "Monotonie auf ganzen Halbperioden",
+    "source": "bem-38",
+    "sourceLabel": "§ 6.7 der VO-Mitschrift",
+    "question": "Zeige mit den Symmetrien der Mitschrift, dass \\(\\cos\\) auf \\([0,\\pi]\\) streng fällt, auf \\([\\pi,2\\pi]\\) streng wächst und \\(\\sin\\) auf \\([-\\pi/2,\\pi/2]\\) streng wächst. Warum haben \\(\\sin\\) und \\(\\cos\\) die Periode \\(2\\pi\\)?",
+    "hints": [
+      "Spiegle zunächst an der Stelle \\(\\pi/2\\). Gehe danach bei Sinus zur passenden Verschiebung des Kosinus über."
+    ],
+    "solution": [
+      "Weil \\(\\pi/2<2\\), ist \\(\\cos\\) auf \\([0,\\pi/2]\\) nach der Monotonie des Kosinus auf \\([0,2]\\) (Bemerkung 36) streng fallend. Mit \\(\\cos(\\pi-x)=-\\cos x\\) folgt strenges Fallen auf \\([\\pi/2,\\pi]\\). Zusammen ergibt sich strenges Fallen auf \\([0,\\pi]\\).",
+      "\\(\\cos(x+\\pi)=-\\cos x\\) kehrt die Monotonie auf \\([\\pi,2\\pi]\\) um. Aus Geradheit folgt strenges Wachstum von \\(\\cos\\) auf \\([-\\pi,0]\\). Die Verschiebung \\(\\sin x=\\cos(x-\\pi/2)\\) überträgt dieses Wachstum auf \\([-\\pi/2,\\pi/2]\\).",
+      "Wegen \\(\\cos(2\\pi)=1\\) und \\(\\sin(2\\pi)=0\\) liefern die Additionstheoreme \\(\\cos(x+2\\pi)=\\cos x\\) und \\(\\sin(x+2\\pi)=\\sin x\\)."
+    ],
+    "checks": [
+      "Die erste Fortsetzung benutzt Spiegelung und Vorzeichenwechsel gemeinsam.",
+      "Die Verschiebung des Sinus verwendet das richtige Kosinusintervall.",
+      "Der Winkel \\(2\\pi\\) hat Kosinus eins und Sinus null."
+    ]
+  }
+]

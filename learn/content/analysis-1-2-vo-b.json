@@ -1,0 +1,262 @@
+[
+  {
+    "id": "vo-2-5-einzwick-satz",
+    "voSection": "2.5",
+    "type": "proof",
+    "title": "Der Einzwicksatz",
+    "source": "satz-2.3",
+    "sourceLabel": "§ 2.5 der VO-Mitschrift",
+    "question": "Seien \\((a_n),(b_n),(c_n)\\) reelle Folgen mit \\(a_n\\le b_n\\le c_n\\). Beide äußeren Folgen konvergieren gegen denselben Wert \\(a\\). Zeige mit der Definition der Folgenkonvergenz, dass \\(b_n\\to a\\) gilt.",
+    "hints": [
+      "Für beide äußeren Folgen braucht man gleichzeitig dieselbe Toleranz."
+    ],
+    "solution": [
+      "Sei \\(\\varepsilon>0\\). Wähle \\(N_1\\) mit \\(a_n>a-\\varepsilon\\) für \\(n\\ge N_1\\) und \\(N_2\\) mit \\(c_n<a+\\varepsilon\\) für \\(n\\ge N_2\\).",
+      "Für \\(n\\ge\\max(N_1,N_2)\\) gilt \\(a-\\varepsilon<a_n\\le b_n\\le c_n<a+\\varepsilon\\), also \\(|b_n-a|<\\varepsilon\\). Damit gilt \\(b_n\\to a\\)."
+    ],
+    "checks": [
+      "Zu \\(\\varepsilon\\) werden zwei Schwellen gewählt, und der Beweis arbeitet ab ihrem Maximum.",
+      "Die Kette \\(a-\\varepsilon<a_n\\le b_n\\le c_n<a+\\varepsilon\\) wird hingeschrieben und liefert \\(|b_n-a|<\\varepsilon\\)."
+    ]
+  },
+  {
+    "id": "vo-2-5-bw-reell",
+    "voSection": "2.5",
+    "type": "proof",
+    "title": "Bolzano–Weierstraß in den reellen Zahlen",
+    "source": "satz-2.4",
+    "sourceLabel": "§ 2.5 der VO-Mitschrift",
+    "question": "Beweise mit Intervallschachtelung, dass jede beschränkte reelle Folge einen Häufungspunkt besitzt.",
+    "hints": [
+      "Halbiere ein Intervall, das Glieder zu unendlich vielen Indizes enthält, und halte genau diese Eigenschaft fest.",
+      "Nach dem Vollständigkeitsaxiom (V) liegt ein Punkt \\(a\\) in allen Intervallen. Wähle zu \\(\\varepsilon>0\\) ein Intervall mit Länge kleiner als \\(\\varepsilon\\). Wo liegt es im Vergleich zu \\(B_\\varepsilon(a)\\)?"
+    ],
+    "solution": [
+      "Wähle \\(M>0\\) mit \\(|a_n|\\le M\\) und beginne mit \\(I_0=[-M,M]\\). Halbiere \\(I_k\\) in abgeschlossene Hälften. Mindestens eine enthält Glieder zu unendlich vielen Indizes, weil ihre Vereinigung \\(I_k\\) ist. Wähle eine solche als \\(I_{k+1}\\).",
+      "Die Intervalle sind geschachtelt und haben Längen \\(2M\\,2^{-k}\\to0\\), also gibt es nach dem Vollständigkeitsaxiom (V) einen gemeinsamen Punkt \\(a\\). Für \\(\\varepsilon>0\\) wähle \\(k\\) mit \\(|I_k|<\\varepsilon\\). Dann liegt \\(I_k\\) in der \\(\\varepsilon\\)-Umgebung von \\(a\\), und damit liegen dort unendlich viele Folgenglieder nach Indizes gezählt."
+    ],
+    "checks": [
+      "Die Hälftenwahl bezieht sich auf Indizes, auch wenn Werte wiederholt auftreten.",
+      "Die Schachtelung liefert einen Punkt, dessen jede Umgebung Glieder zu unendlich vielen Indizes enthält."
+    ]
+  },
+  {
+    "id": "vo-2-5-ein-haeufungspunkt-beschraenkt",
+    "voSection": "2.5",
+    "type": "proof",
+    "title": "Wann ein einziger Häufungspunkt Konvergenz erzwingt",
+    "source": "einzwicksatz-und-häufungspunkte",
+    "sourceLabel": "§ 2.5 der VO-Mitschrift",
+    "question": "Beweise, dass eine beschränkte reelle Folge genau dann gegen \\(a\\) konvergiert, wenn \\(a\\) ihr einziger Häufungspunkt ist. Warum ist die Beschränktheit für die Rückrichtung nötig?",
+    "hints": [
+      "Finde bei Nichtkonvergenz unendlich viele Indizes außerhalb einer festen Kugel und verwende Bolzano–Weierstraß."
+    ],
+    "solution": [
+      "Falls \\(a_n\\) nicht gegen \\(a\\) konvergiert, gilt für ein \\(\\varepsilon>0\\) an unendlich vielen Indizes \\(|a_n-a|\\ge\\varepsilon\\). Die daraus gebildete Teilfolge ist beschränkt und hat nach Bolzano–Weierstraß einen Häufungspunkt \\(b\\). Dieser ist auch Häufungspunkt der Ausgangsfolge und wegen des festen Abstands von \\(a\\) verschieden. Ein Widerspruch.",
+      "Umgekehrt: Konvergiert \\(a_n\\to a\\), liegen in jeder Kugel um \\(a\\) alle Glieder ab einem Index, also ist \\(a\\) ein Häufungspunkt. Für \\(b\\ne a\\) setze \\(r=|a-b|/3\\). Die Kugeln \\(B_r(a)\\) und \\(B_r(b)\\) sind disjunkt, und fast alle Glieder liegen in \\(B_r(a)\\). Also enthält \\(B_r(b)\\) nur endlich viele Glieder, und \\(b\\) ist kein Häufungspunkt.",
+      "In der unbeschränkten Folge \\(a_n=n^{(-1)^n}\\) gehen die ungeraden Glieder gegen \\(0\\) und die geraden gegen \\(+\\infty\\). Der einzige reelle Häufungspunkt ist \\(0\\), obwohl die Folge divergiert."
+    ],
+    "checks": [
+      "Die Abstandsbedingung erzeugt einen von \\(a\\) verschiedenen Häufungspunkt.",
+      "Das Gegenbeispiel hat tatsächlich nur einen reellen Häufungspunkt.",
+      "Für die Hinrichtung wird gezeigt, dass \\(a\\) ein Häufungspunkt ist und jedes \\(b\\ne a\\) mit \\(r=|a-b|/3\\) keiner ist."
+    ]
+  },
+  {
+    "id": "vo-2-6-limsup-schachtelung",
+    "voSection": "2.6",
+    "type": "proof",
+    "title": "Limes superior über unendlich häufige Überschreitungen",
+    "source": "satz-2.5",
+    "sourceLabel": "§ 2.6 der VO-Mitschrift",
+    "question": "Beweise mit Intervallschachtelung, dass eine beschränkte reelle Folge einen größten Häufungspunkt besitzt. Wie folgt daraus die Existenz eines kleinsten Häufungspunkts?",
+    "hints": [
+      "Schachtele Intervalle \\([b_k,c_k]\\) so, dass \\(b_k\\) von unendlich vielen Gliedern überschritten wird und \\(c_k\\) nur von höchstens endlich vielen.",
+      "Für den Schachtelungspunkt \\(b^*\\) verwende beide Bedingungen mit \\(\\varepsilon/2\\), um Glieder zu unendlich vielen Indizes in \\(B_\\varepsilon(b^*)\\) zu finden. Warum enthält um jedes \\(b>b^*\\) eine kleine Kugel nur endlich viele Glieder?"
+    ],
+    "solution": [
+      "Bei \\(|a_n|\\le M\\) starte mit \\(b_0<-M,\\ c_0=M\\). Erhalte die Bedingungen \\(a_n>b_k\\) für unendlich viele und \\(a_n>c_k\\) für höchstens endlich viele Indizes. Je nachdem, ob die Mitte unendlich oft überschritten wird, wird sie linke oder rechte Grenze. Die Längen halbieren sich, also existiert nach dem Vollständigkeitsaxiom (V) der Schachtelungspunkt \\(b^*\\).",
+      "Aus engen Intervallen folgt für jedes \\(\\varepsilon>0\\), dass \\(a_n>b^*+\\varepsilon\\) höchstens endlich oft und \\(a_n>b^*-\\varepsilon\\) unendlich oft vorkommt. Mit \\(\\varepsilon/2\\) im gleichen Argument liegen nach Abzug der endlich vielen oberen Ausnahmen unendlich viele Glieder in \\(B_\\varepsilon(b^*)\\). Dagegen hat jeder Punkt oberhalb \\(b^*\\) eine Umgebung mit höchstens endlich vielen Gliedern.",
+      "Somit ist \\(b^*\\) der größte Häufungspunkt, \\(b^*=\\max H\\) mit der Menge \\(H\\) aller Häufungspunkte. Anwendung auf \\((-a_n)\\) und Negation liefern den kleinsten Häufungspunkt \\(b_*=\\min H\\) und die spiegelbildlichen unteren Schwellen."
+    ],
+    "checks": [
+      "Die beiden Schwellenbedingungen bleiben bei jeder Halbierung erhalten.",
+      "Der Schachtelungspunkt wird als Häufungspunkt und als der größte davon nachgewiesen."
+    ]
+  },
+  {
+    "id": "vo-2-6-limsup-liminf-schwellen",
+    "voSection": "2.6",
+    "type": "card",
+    "title": "Vier Schwellen und das Konvergenzkriterium",
+    "source": "bem-6",
+    "sourceLabel": "§ 2.6 der VO-Mitschrift",
+    "question": "Seien \\(b^*=\\limsup a_n\\) und \\(b_*=\\liminf a_n\\) für eine beschränkte reelle Folge \\((a_n)\\). Vergleiche \\(a_n\\) mit \\(b^*\\pm\\varepsilon\\) und \\(b_*\\pm\\varepsilon\\). Welche Ungleichungen treffen auf unendlich viele Indizes zu, welche auf höchstens endlich viele? Wann konvergiert \\((a_n)\\)?",
+    "hints": [
+      "Nur das Überschreiten von \\(b^*+\\varepsilon\\) bzw. das Unterschreiten von \\(b_*-\\varepsilon\\) ist bei festem \\(\\varepsilon>0\\) höchstens endlich oft möglich. Die Werte \\(b^*\\) und \\(b_*\\) selbst dürfen unendlich oft über- bzw. unterschritten werden, etwa bei \\(a_n=1/n\\) mit \\(b^*=0\\)."
+    ],
+    "solution": [
+      "Für jedes \\(\\varepsilon>0\\) gilt \\(a_n>b^*+\\varepsilon\\) höchstens endlich oft und \\(a_n>b^*-\\varepsilon\\) unendlich oft. Es gilt \\(a_n<b_*-\\varepsilon\\) höchstens endlich oft und \\(a_n<b_*+\\varepsilon\\) unendlich oft.",
+      "Sei \\(H\\) die Menge der Häufungspunkte. Ist \\(b^*=b_*\\), so ist \\(H=\\{b^*\\}\\), denn \\(b_*=\\min H\\) und \\(b^*=\\max H\\). Eine beschränkte Folge mit genau einem Häufungspunkt konvergiert gegen ihn; dieser Satz benutzt Bolzano–Weierstraß und damit die Beschränktheit. Umgekehrt hat eine konvergente Folge nur ihren Grenzwert als Häufungspunkt, also gilt \\(b^*=b_*=\\lim a_n\\)."
+    ],
+    "checks": [
+      "Obere und untere Ausnahmebedingungen sowie Vorzeichen stimmen.",
+      "Die Konvergenz nutzt die Beschränktheit und den einzigen Häufungspunkt."
+    ]
+  },
+  {
+    "id": "vo-2-6-vier-schwellen-beispiel",
+    "voSection": "2.6",
+    "type": "card",
+    "title": "Häufungsgrenzen einer konkreten Folge",
+    "source": "limes-superior-und-limes-inferior",
+    "sourceLabel": "§ 2.6 der VO-Mitschrift",
+    "question": "Sei \\(a_n=4+(-1)^n\\). Bestimme die Menge \\(H\\) der Häufungspunkte sowie \\(b^*=\\limsup a_n\\) und \\(b_*=\\liminf a_n\\). Prüfe für \\(\\varepsilon=1/2\\), welche der Ungleichungen \\(a_n>b^*+\\varepsilon\\), \\(a_n>b^*-\\varepsilon\\), \\(a_n<b_*-\\varepsilon\\), \\(a_n<b_*+\\varepsilon\\) für unendlich viele und welche für höchstens endlich viele \\(n\\) gelten. Konvergiert die Folge?",
+    "hints": [
+      "Die Folge nimmt nur zwei Werte an. Zähle für jeden Wert die Indizes, an denen er vorkommt.",
+      "Setze \\(b^*\\) und \\(b_*\\) ein: Die vier Schwellen sind dann \\(5{,}5\\), \\(4{,}5\\), \\(2{,}5\\) und \\(3{,}5\\)."
+    ],
+    "solution": [
+      "Für gerade \\(n\\) ist \\(a_n=5\\), für ungerade \\(n\\) ist \\(a_n=3\\). Jeder Wert kommt zu unendlich vielen Indizes vor, also sind \\(3\\) und \\(5\\) Häufungspunkte. Für \\(c\\notin\\{3,5\\}\\) enthält die Kugel mit Radius \\(\\min(|c-3|,|c-5|)\\) um \\(c\\) kein Folgenglied. Daher \\(H=\\{3,5\\}\\), \\(b^*=\\max H=5\\) und \\(b_*=\\min H=3\\).",
+      "Bei \\(\\varepsilon=1/2\\) gilt \\(a_n>5{,}5\\) für kein \\(n\\) und \\(a_n<2{,}5\\) für kein \\(n\\), also jeweils höchstens endlich oft. Dagegen gilt \\(a_n>4{,}5\\) für alle geraden \\(n\\) und \\(a_n<3{,}5\\) für alle ungeraden \\(n\\), also jeweils unendlich oft.",
+      "Die Folge ist beschränkt. Eine beschränkte reelle Folge konvergiert genau dann, wenn \\(b_*=b^*\\). Hier ist \\(b_*=3\\ne5=b^*\\), also konvergiert die Folge nicht."
+    ],
+    "checks": [
+      "Häufungspunkte werden über Indizes begründet, obwohl sich die Werte wiederholen.",
+      "Es wird gezeigt, dass es keinen weiteren Häufungspunkt gibt.",
+      "Alle vier Schwellen haben die richtige Ungleichungsrichtung und die richtige Anzahlaussage.",
+      "Die Divergenz folgt aus \\(b_*\\ne b^*\\)."
+    ]
+  },
+  {
+    "id": "vo-2-7-bw-komplex",
+    "voSection": "2.7",
+    "type": "proof",
+    "title": "Bolzano–Weierstraß mit Quadraten",
+    "source": "satz-2.6",
+    "sourceLabel": "§ 2.7 der VO-Mitschrift",
+    "question": "Zeige, dass jede beschränkte komplexe Folge einen Häufungspunkt besitzt. Teile dazu ein Quadrat, das alle Glieder enthält, fortgesetzt in vier abgeschlossene Teilquadrate.",
+    "hints": [
+      "Wähle jeweils ein Teilquadrat, das Glieder zu unendlich vielen Indizes enthält. Was ergibt sich für die projizierten Intervalle der beiden Koordinaten?"
+    ],
+    "solution": [
+      "Aus \\(|a_n|\\le M\\) folgt, dass Real- und Imaginärteil in \\([-M,M]\\) liegen. Teile das Quadrat in vier abgeschlossene Teilquadrate und wähle jeweils eines, das Punkte zu unendlich vielen Indizes enthält.",
+      "Für beide Koordinaten ergibt sich eine Intervallschachtelung mit Längen \\(2M\\,2^{-k}\\). Ihre gemeinsamen Koordinaten \\(x,y\\) ergeben den Punkt \\(z=x+iy\\) in allen gewählten Quadraten. Die Diagonale \\(2M\\sqrt2\\,2^{-k}\\) geht gegen null, daher liegt eines der Quadrate in jeder \\(\\varepsilon\\)-Kugel um \\(z\\). Weil dieses Quadrat Glieder zu unendlich vielen Indizes enthält, gilt das auch für \\(B_\\varepsilon(z)\\). Also ist \\(z\\) ein Häufungspunkt."
+    ],
+    "checks": [
+      "Die Koordinatenschachtelungen liefern einen gemeinsamen komplexen Punkt.",
+      "Der Durchmesser der Quadrate liefert die Häufungspunkteigenschaft."
+    ]
+  },
+  {
+    "id": "vo-2-7-abgeschlossen-komplement",
+    "voSection": "2.7",
+    "type": "proof",
+    "title": "Abgeschlossenheit und offenes Komplement",
+    "source": "satz-2.7",
+    "sourceLabel": "§ 2.7 der VO-Mitschrift",
+    "question": "Sei \\(X=\\mathbb R\\) oder \\(\\mathbb C\\). Eine Menge \\(A\\subseteq X\\) heißt abgeschlossen, wenn der Grenzwert jeder konvergenten Folge aus \\(A\\) wieder in \\(A\\) liegt. Beweise, dass \\(A\\) genau dann abgeschlossen ist, wenn \\(X\\setminus A\\) offen ist.",
+    "hints": [
+      "Ist das Komplement an einem Punkt nicht offen, wähle je einen Punkt aus \\(A\\) in einer Kugel mit Radius \\(1/n\\)."
+    ],
+    "solution": [
+      "Ist \\(A\\) abgeschlossen und \\(X\\setminus A\\) nicht offen, gibt es \\(x\\notin A\\), dessen jede offene Kugel \\(A\\) trifft. Wähle \\(a_n\\in A\\cap B_{1/n}(x)\\). Dann \\(a_n\\to x\\), was \\(x\\in A\\) erzwingt, ein Widerspruch.",
+      "Ist \\(X\\setminus A\\) offen und \\(a_n\\in A\\) konvergiert gegen ein \\(x\\notin A\\), gibt es eine Kugel um \\(x\\) ganz im Komplement. In ihr müssten nach Definition der Konvergenz alle hinreichend späten \\(a_n\\) liegen. Das widerspricht \\(a_n\\in A\\)."
+    ],
+    "checks": [
+      "Die Folge mit Abständen kleiner \\(1/n\\) wird konstruiert.",
+      "In der Gegenrichtung schließt eine Komplementkugel die Konvergenz aus."
+    ]
+  },
+  {
+    "id": "vo-2-7-offen-abgeschlossen-beispiele",
+    "voSection": "2.7",
+    "type": "proof",
+    "title": "Offen, abgeschlossen, keins von beiden",
+    "source": "kompaktheit-und-teilfolgen",
+    "sourceLabel": "§ 2.7 der VO-Mitschrift",
+    "question": "Sei \\(a<b\\). Ist \\((a,b)\\) offen in \\(\\mathbb R\\), ist es offen in \\(\\mathbb C\\)? Ist \\([a,b]\\) in \\(\\mathbb R\\) und in \\(\\mathbb C\\) abgeschlossen? Ist \\([a,b)\\) in \\(\\mathbb R\\) offen oder abgeschlossen? Ist die Kreisscheibe \\(\\{z\\in\\mathbb C:|z|\\le1\\}\\) kompakt? Begründe jede Antwort.",
+    "hints": [
+      "Für Offenheit suche um jeden Punkt eine Kugel, die ganz in der Menge liegt. In \\(\\mathbb C\\) ist eine Kugel eine Kreisscheibe.",
+      "Für Abgeschlossenheit genügt ein offenes Komplement, denn eine Menge ist genau dann abgeschlossen, wenn ihr Komplement offen ist. Um sie zu widerlegen, suche eine Folge aus der Menge, deren Grenzwert nicht in der Menge liegt."
+    ],
+    "solution": [
+      "\\((a,b)\\) ist offen in \\(\\mathbb R\\): Zu \\(x\\in(a,b)\\) setze \\(r=\\min(x-a,\\,b-x)>0\\). Dann gilt \\(B_r(x)=(x-r,x+r)\\subseteq(a,b)\\).",
+      "In \\(\\mathbb C\\) ist \\((a,b)\\) nicht offen: Jede Kreisscheibe \\(B_r(x)\\) um \\(x\\in(a,b)\\) enthält den Punkt \\(x+i\\,r/2\\), der nicht reell ist. Ob eine Menge offen ist, hängt also vom Raum \\(X\\) ab.",
+      "\\([a,b]\\) ist in beiden Räumen abgeschlossen: Für \\(x\\in X\\setminus[a,b]\\) ist \\(r=\\max(|\\operatorname{Im}x|,\\,a-\\operatorname{Re}x,\\,\\operatorname{Re}x-b)>0\\), und jedes \\(y\\in[a,b]\\) erfüllt \\(|x-y|\\ge r\\). Also \\(B_r(x)\\subseteq X\\setminus[a,b]\\). Das Komplement ist offen, also ist \\([a,b]\\) abgeschlossen (abgeschlossen genau dann, wenn das Komplement offen ist).",
+      "\\([a,b)\\) ist in \\(\\mathbb R\\) weder offen noch abgeschlossen: Jede Kugel um \\(a\\) enthält Punkte kleiner als \\(a\\), also ist \\([a,b)\\) keine Umgebung von \\(a\\). Die Folge \\(b-1/n\\) mit \\(n>1/(b-a)\\) liegt in \\([a,b)\\) und konvergiert gegen \\(b\\notin[a,b)\\).",
+      "Die Kreisscheibe ist beschränkt durch \\(1\\). Sie ist abgeschlossen: Aus \\(|z_n|\\le1\\) und \\(z_n\\to z\\) folgt für jedes \\(\\varepsilon>0\\) und hinreichend großes \\(n\\) die Abschätzung \\(|z|\\le|z-z_n|+|z_n|<\\varepsilon+1\\), also \\(|z|\\le1\\). Als abgeschlossene und beschränkte Menge ist sie kompakt."
+    ],
+    "checks": [
+      "Die Offenheit von \\((a,b)\\) in \\(\\mathbb R\\) wird mit einem ausdrücklich gewählten Radius begründet.",
+      "Der Unterschied zwischen \\(\\mathbb R\\) und \\(\\mathbb C\\) wird an einem nicht reellen Punkt jeder Kreisscheibe gezeigt.",
+      "Für \\([a,b)\\) werden Offenheit und Abgeschlossenheit einzeln widerlegt.",
+      "Kompaktheit wird als abgeschlossen und beschränkt nachgewiesen."
+    ]
+  },
+  {
+    "id": "vo-2-7-kompaktheit-aequivalenz",
+    "voSection": "2.7",
+    "type": "proof",
+    "title": "Kompaktheit und Häufungspunkte von Folgen",
+    "source": "satz-2.8",
+    "sourceLabel": "§ 2.7 der VO-Mitschrift",
+    "question": "Hier heißt \\(K\\subseteq\\mathbb R\\) oder \\(K\\subseteq\\mathbb C\\) kompakt, wenn \\(K\\) abgeschlossen und beschränkt ist. Beweise, dass \\(K\\) genau dann kompakt ist, wenn jede Folge aus \\(K\\) einen Häufungspunkt in \\(K\\) besitzt.",
+    "hints": [
+      "Für die Hinrichtung liefert Bolzano–Weierstraß einen Häufungspunkt \\(a\\). Wie bringt eine Teilfolge zusammen mit der Abgeschlossenheit \\(a\\) nach \\(K\\)?",
+      "Zerlege die Rückrichtung in Abgeschlossenheit und Beschränktheit. Was passiert bei einer Folge mit \\(|a_n|\\ge n\\)?"
+    ],
+    "solution": [
+      "Kompaktheit bedeutet abgeschlossen und beschränkt. Aus Beschränktheit und Bolzano–Weierstraß bekommt jede Folge aus \\(K\\) einen Häufungspunkt \\(a\\). Wähle eine gegen \\(a\\) konvergente Teilfolge über kleiner werdende Kugeln. Abgeschlossenheit gibt \\(a\\in K\\).",
+      "Bei der Umkehrung hat jede konvergente Folge nur ihren Grenzwert als Häufungspunkt, und die angenommene Eigenschaft legt ihn in \\(K\\). Daher ist \\(K\\) abgeschlossen. Wäre \\(K\\) unbeschränkt, gäbe es \\(a_n\\in K\\) mit \\(|a_n|\\ge n\\). Aus \\(a_n\\in B_r(z)\\) folgt \\(n\\le|a_n|\\le|a_n-z|+|z|<r+|z|\\). Jede Kugel enthält also nur endlich viele Glieder. Die Folge hätte keinen Häufungspunkt, ein Widerspruch."
+    ],
+    "checks": [
+      "Im ersten Teil bringt die Teilfolge den Häufungspunkt nach \\(K\\).",
+      "Für die Rückrichtung werden beide Kompaktheitsbedingungen gezeigt."
+    ]
+  },
+  {
+    "id": "vo-2-7-teilfolge-haeufungspunkt-aequivalenz",
+    "voSection": "2.7",
+    "type": "proof",
+    "title": "Häufungspunkt und Teilfolgengrenzwert",
+    "source": "satz-2.9",
+    "sourceLabel": "§ 2.7 der VO-Mitschrift",
+    "question": "Definiere einen Häufungspunkt \\(a\\) einer Folge \\((a_n)\\). Beweise, dass \\(a\\) genau dann ein Häufungspunkt ist, wenn es eine Teilfolge gibt, die gegen \\(a\\) konvergiert. Warum müssen die gewählten Indizes strikt wachsen?",
+    "hints": [
+      "Bei einem Häufungspunkt gibt es in jeder kleinen Kugel auch Indizes oberhalb des zuletzt gewählten."
+    ],
+    "solution": [
+      "Der Punkt \\(a\\) ist ein Häufungspunkt, wenn in jeder offenen Kugel um \\(a\\) unendlich viele Folgenglieder liegen, gezählt nach ihren Indizes.",
+      "Eine Teilfolge ist \\((a_{n_k})\\) mit \\(n_1<n_2<\\cdots\\). Konvergiert sie gegen \\(a\\), liegen in jeder Kugel um \\(a\\) alle ihre Glieder ab einem Index. Die zugehörigen ursprünglichen Indizes sind verschieden, also ist \\(a\\) ein Häufungspunkt der Ausgangsfolge.",
+      "Ist \\(a\\) ein Häufungspunkt, wähle sukzessive \\(n_k>n_{k-1}\\) mit \\(|a_{n_k}-a|<1/k\\). Das geht, weil jede Kugel Glieder zu unendlich vielen Indizes enthält. Die Abschätzung liefert \\(a_{n_k}\\to a\\).",
+      "Strikt wachsende Indizes sind nötig, weil sonst ein einziger Index beliebig oft gewählt werden dürfte. Bei \\(a_n=n\\) wäre dann \\(a_1,a_1,a_1,\\dots\\) eine „Teilfolge“ mit Grenzwert \\(1\\), obwohl \\(1\\) kein Häufungspunkt ist: \\(B_{1/2}(1)\\) enthält nur das Glied zum Index \\(1\\). Erst weil die Indizes strikt wachsen, gehören die Teilfolgenglieder ab der Konvergenzschwelle \\(K\\) zu unendlich vielen verschiedenen Indizes \\(n_K<n_{K+1}<\\cdots\\), und genau das verlangt die Häufungspunktdefinition."
+    ],
+    "checks": [
+      "Der Häufungspunkt verlangt in jeder Kugel unendlich viele passende Indizes.",
+      "Es wird erklärt, dass ohne strikt wachsende Indizes ein einzelnes Glied beliebig oft gewählt werden könnte.",
+      "Die beiden Richtungen nutzen die Kugelbedingung jeweils korrekt."
+    ]
+  },
+  {
+    "id": "vo-2-7-zwei-teilfolgen-beispiel",
+    "voSection": "2.7",
+    "type": "card",
+    "title": "Zwei Teilfolgen zu zwei Häufungspunkten",
+    "source": "kompaktheit-und-teilfolgen",
+    "sourceLabel": "§ 2.7 der VO-Mitschrift",
+    "question": "Sei \\(a_n=4+(-1)^n\\) für \\(n\\ge1\\). Gib zwei Teilfolgen \\((a_{n_k})\\) und \\((a_{m_k})\\) an, die gegen die Häufungspunkte \\(5\\) bzw. \\(3\\) konvergieren. Was zählt \\(k\\), und was geben \\(n_k\\) bzw. \\(m_k\\) an?",
+    "hints": [
+      "Für welche Indizes ist \\(a_n=5\\), für welche \\(a_n=3\\)? Die gewählten Indizes müssen streng wachsen."
+    ],
+    "solution": [
+      "Mit \\(n_k=2k\\) gilt \\(a_{n_k}=5\\) für alle \\(k\\ge1\\), also \\(a_{n_k}\\to5\\). Mit \\(m_k=2k-1\\) gilt \\(a_{m_k}=3\\) für alle \\(k\\ge1\\), also \\(a_{m_k}\\to3\\). Beide Indexfolgen wachsen streng, es sind also Teilfolgen.",
+      "Beide Teilfolgen werden mit \\(k=1,2,\\ldots\\) nummeriert. Ihre Glieder stammen aus der Ausgangsfolge an den ursprünglichen Indizes \\(n_k=2k\\) bzw. \\(m_k=2k-1\\). So werden zwei verschiedene Häufungspunkte derselben Folge durch zwei verschiedene Teilfolgen erreicht, wie es die Charakterisierung der Häufungspunkte als Teilfolgengrenzwerte für jeden Häufungspunkt garantiert."
+    ],
+    "checks": [
+      "Die Indexfolgen \\(2k\\) und \\(2k-1\\) wachsen streng.",
+      "Der Laufindex \\(k\\) der Teilfolge wird vom ursprünglichen Index \\(n_k\\) bzw. \\(m_k\\) unterschieden.",
+      "Jeder der beiden Häufungspunkte ist Grenzwert einer eigenen Teilfolge."
+    ]
+  }
+]

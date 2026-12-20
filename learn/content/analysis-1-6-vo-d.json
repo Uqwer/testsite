@@ -1,0 +1,564 @@
+[
+  {
+    "id": "vo-6-16-dirichlet-approximation",
+    "voSection": "6.16",
+    "type": "proof",
+    "title": "Dirichlets Approximationssatz aus dem Schubfachschluss",
+    "source": "bem-59",
+    "sourceLabel": "§ 6.16 der VO-Mitschrift",
+    "question": "Wie gut lässt sich \\(\\alpha\\in\\mathbb R\\) für vorgegebenes \\(Q\\in\\mathbb N\\) durch einen Bruch \\(p/q\\) mit \\(1\\le q\\le Q\\) annähern? Gib die Fehlerschranke an und beweise sie mit dem Schubfachschluss. Warum liefert \\(Q\\to\\infty\\) bei irrationalem \\(\\alpha\\) unendlich viele verschiedene Näherungsbrüche?",
+    "hints": [
+      "Verteile die \\(Q+1\\) Nachkommaanteile von \\(k\\alpha\\) auf \\(Q\\) gleich lange halboffene Intervalle."
+    ],
+    "solution": [
+      "Für einen vorher festgelegten Nenner \\(q\\) ergibt \\(p=\\lfloor q\\alpha\\rfloor\\) die Schranke \\(|\\alpha-p/q|<1/q\\). Die verbesserte Schranke entsteht, indem man auch den Nenner wählt.",
+      "Zu \\(\\alpha\\in\\mathbb R\\) und \\(Q\\in\\mathbb N\\) gibt es \\(p\\in\\mathbb Z\\), \\(1\\le q\\le Q\\) mit \\(|q\\alpha-p|<1/Q\\), also \\(|\\alpha-p/q|<1/(qQ)\\le1/q^2\\).",
+      "Die \\(Q+1\\) Nachkommaanteile \\(k\\alpha-\\lfloor k\\alpha\\rfloor\\in[0,1)\\), \\(k=0,\\dots,Q\\), verteilen sich auf die \\(Q\\) Intervalle \\([\\ell/Q,(\\ell+1)/Q)\\), \\(\\ell=0,\\dots,Q-1\\). Nach dem Schubfachschluss liegen zwei davon, etwa für \\(k_1>k_2\\), im selben Intervall, ihr Abstand ist also \\(<1/Q\\). Mit \\(q=k_1-k_2\\) und \\(p=\\lfloor k_1\\alpha\\rfloor-\\lfloor k_2\\alpha\\rfloor\\) ist \\(|q\\alpha-p|<1/Q\\) und \\(1\\le q\\le Q\\).",
+      "Bei irrationalem \\(\\alpha\\) hat jede rationale Näherung positiven Abstand zu \\(\\alpha\\). Wären nur endlich viele Brüche möglich, hätte ihr Abstand ein positives Minimum. Das widerspricht \\(|\\alpha-p/q|<1/(qQ)\\le1/Q\\) für beliebig große \\(Q\\)."
+    ],
+    "checks": [
+      "Die Anzahl der Intervalle und der zugeteilten Zahlen wird unterschieden.",
+      "Die Abschätzungen und das Argument für unendlich viele Brüche enthalten die jeweiligen Voraussetzungen."
+    ]
+  },
+  {
+    "id": "vo-6-16-kettenbruch-pi",
+    "voSection": "6.16",
+    "type": "card",
+    "title": "Kettenbruchentwicklung und Näherungsbrüche",
+    "source": "rationale-approximation-dirichlet-und-kettenbrüche",
+    "sourceLabel": "§ 6.16 der VO-Mitschrift",
+    "question": "Wie entstehen die Koeffizienten eines einfachen Kettenbruchs? Was bedeutet Abbruch, und welche Fehlerabschätzung nennt die VO für die Näherungsbrüche?",
+    "hints": [
+      "Nimm vom Kehrwert des aktuellen Nachkommaanteils jeweils den ganzzahligen Teil und bilde den nächsten Nachkommaanteil."
+    ],
+    "solution": [
+      "Starte mit \\(a_0=\\lfloor\\alpha\\rfloor\\) und \\(\\alpha_0=\\alpha-a_0\\). Für \\(\\alpha_{j-1}>0\\) setze \\(a_j=\\lfloor1/\\alpha_{j-1}\\rfloor\\) und \\(\\alpha_j=1/\\alpha_{j-1}-a_j\\). Bei \\(\\alpha_j=0\\) endet die Rekursion. Das passiert für rationale Zahlen nach endlich vielen Schritten, denn der Nenner des rationalen Rests wird in jedem Kehrwertschritt kleiner. Umgekehrt sind bei irrationalem \\(\\alpha\\) alle Reste irrational, also nie \\(0\\). Der Kettenbruch bricht also genau dann ab, wenn \\(\\alpha\\) rational ist.",
+      "Durch Abschneiden nach \\(a_j\\) erhält man einen rationalen Näherungsbruch \\(p_j/q_j\\). Die VO gibt dafür die Fehlerabschätzung \\(|\\alpha-p_j/q_j|<1/q_j^2\\) an.",
+      "Das Beispiel \\(\\pi\\) wird in der Karte „Lernbeispiele: Gute Brüche für π nach Dirichlet und Kettenbruch“ durchgerechnet."
+    ],
+    "checks": [
+      "Ganzzahliger Teil, Kehrwert, Rest und Abbruch sind richtig zugeordnet.",
+      "Näherungsbruch und Fehlerabschätzung sind korrekt angegeben."
+    ]
+  },
+  {
+    "id": "vo-6-16-pi-transzendent",
+    "voSection": "6.16",
+    "type": "card",
+    "title": "Was die Transzendenz von π aussagt",
+    "source": "rationale-approximation-dirichlet-und-kettenbrüche",
+    "sourceLabel": "§ 6.16 der VO-Mitschrift",
+    "question": "Was bedeutet die in der VO ohne Beweis erwähnte Transzendenz von \\(\\pi\\)? Warum folgt daraus die Irrationalität?",
+    "hints": [
+      "Eine rationale Zahl \\(p/q\\) ist die Nullstelle eines besonders einfachen Polynoms."
+    ],
+    "solution": [
+      "Transzendenz bedeutet, dass \\(\\pi\\) keine Nullstelle eines vom Nullpolynom verschiedenen Polynoms mit ganzzahligen Koeffizienten ist. Jede rationale Zahl \\(p/q\\), \\(q\\ne0\\), ist Nullstelle von \\(qX-p\\). Daher folgt aus Transzendenz Irrationalität."
+    ],
+    "checks": [
+      "Bei der Definition wird das Nullpolynom ausgenommen.",
+      "Das lineare Polynom zeigt, warum jede rationale Zahl algebraisch ist."
+    ]
+  },
+  {
+    "id": "vo-6-16-pi-naeherungsbrueche",
+    "voSection": "6.16",
+    "type": "proof",
+    "title": "Lernbeispiele: Gute Brüche für π nach Dirichlet und Kettenbruch",
+    "source": "rationale-approximation-dirichlet-und-kettenbrüche",
+    "sourceLabel": "§ 6.16 der VO-Mitschrift · Lernbeispiele",
+    "question": "(a) Führe den Schubfachschluss von Dirichlet für \\(\\alpha=\\pi\\) und \\(Q=8\\) durch: Welche zwei Nachkommaanteile von \\(k\\pi\\), \\(k=0,\\dots,8\\), liegen im selben Intervall \\([\\ell/8,(\\ell+1)/8)\\), und welcher Bruch \\(p/q\\) entsteht? Prüfe die Schranke \\(|\\pi-p/q|<1/(qQ)\\). (b) Berechne die Kettenbruchkoeffizienten \\(a_1,\\dots,a_4\\) von \\(\\pi\\) und die Näherungsbrüche bis \\(355/113\\). Warum ist \\(355/113\\) besonders gut?",
+    "hints": [
+      "Für (a): \\(\\pi\\approx3{,}1416\\) und \\(8\\pi\\approx25{,}1327\\).",
+      "Für (b): Nachkommaanteil nehmen, Kehrwert bilden, ganzzahligen Teil abschneiden. Es ist \\(1/0{,}14159\\ldots\\approx7{,}0625\\)."
+    ],
+    "solution": [
+      "(a) Die Nachkommaanteile von \\(k\\pi\\) für \\(k=0,\\dots,8\\) sind \\(0\\), \\(0{,}1416\\), \\(0{,}2832\\), \\(0{,}4248\\), \\(0{,}5664\\), \\(0{,}7080\\), \\(0{,}8496\\), \\(0{,}9911\\), \\(0{,}1327\\). Nur zwei davon liegen im selben Achtelintervall: die für \\(k=1\\) und \\(k=8\\), beide in \\([\\tfrac18,\\tfrac28)\\). Also \\(q=8-1=7\\) und \\(p=\\lfloor8\\pi\\rfloor-\\lfloor\\pi\\rfloor=25-3=22\\).",
+      "\\[\\begin{aligned}&|7\\pi-22|\\approx0{,}0089<\\tfrac18,\\\\ &\\Big|\\pi-\\frac{22}{7}\\Big|\\approx0{,}0013<\\frac{1}{7\\cdot8}\\le\\frac{1}{49}.\\end{aligned}\\]",
+      "(b) \\(\\alpha_0=0{,}14159\\ldots\\), \\(1/\\alpha_0=7{,}0625\\ldots\\), \\(a_1=7\\). Dann \\(\\alpha_1=0{,}0625\\ldots\\), \\(1/\\alpha_1=15{,}9966\\ldots\\), \\(a_2=15\\). Weiter \\(\\alpha_2=0{,}9966\\ldots\\), \\(1/\\alpha_2=1{,}0034\\ldots\\), \\(a_3=1\\), und \\(\\alpha_3=0{,}0034\\ldots\\), \\(1/\\alpha_3=292{,}63\\ldots\\), \\(a_4=292\\).",
+      "Abbrechen liefert \\(3\\), \\(3+\\frac17=\\frac{22}{7}\\), \\(3+\\cfrac{1}{7+\\frac1{15}}=\\frac{333}{106}\\) und \\(3+\\cfrac{1}{7+\\cfrac{1}{15+\\frac11}}=\\frac{355}{113}\\). Die Fehler \\(1{,}3\\cdot10^{-3}\\), \\(8{,}3\\cdot10^{-5}\\) und \\(2{,}7\\cdot10^{-7}\\) liegen jeweils unter \\(1/q_n^2\\).",
+      "\\(\\frac{355}{113}\\) ist besonders gut, weil danach der große Koeffizient \\(a_4=292\\) kommt. Der weggelassene Rest \\(\\frac{1}{292+\\cdots}\\) ist daher winzig."
+    ],
+    "checks": [
+      "In (a) werden \\(k_1=8\\), \\(k_2=1\\), \\(q=7\\) und \\(p=22\\) richtig bestimmt.",
+      "In (b) stimmen die Koeffizienten \\(7,15,1,292\\) und die Näherungsbrüche \\(22/7\\), \\(333/106\\), \\(355/113\\).",
+      "Die besondere Güte von \\(355/113\\) wird mit dem großen nächsten Koeffizienten begründet."
+    ]
+  },
+  {
+    "id": "vo-6-17-hyperbelfunktionen-reihen",
+    "voSection": "6.17",
+    "type": "card",
+    "title": "Definitionen und Potenzreihen der Hyperbelfunktionen",
+    "source": "bem-60",
+    "sourceLabel": "§ 6.17 der VO-Mitschrift",
+    "question": "Definiere \\(\\cosh,\\sinh,\\tanh\\) und \\(\\coth\\) für reelle Argumente und gib ihre Definitionsbereiche an. Leite die Reihen und die Symmetrien für \\(\\cosh\\) und \\(\\sinh\\) ab. Was erhältst du für diese beiden Funktionen bei imaginärem Argument \\(ix\\), wenn du dieselben Exponentialdefinitionen verwendest?",
+    "hints": [
+      "Addiere beziehungsweise subtrahiere die Reihen für \\(e^x\\) und \\(e^{-x}\\). Was macht danach die Substitution \\(x\\mapsto ix\\)?"
+    ],
+    "solution": [
+      "\\(\\cosh x=(e^x+e^{-x})/2\\) und \\(\\sinh x=(e^x-e^{-x})/2\\). \\(\\tanh x=\\sinh x/\\cosh x\\) auf \\(\\mathbb R\\), \\(\\coth x=\\cosh x/\\sinh x\\) auf \\(\\mathbb R\\setminus\\{0\\}\\).",
+      "Beim Addieren fallen alle ungeraden Potenzen weg, beim Subtrahieren alle geraden. Also",
+      "\\[\\cosh x=\\sum_{n=0}^\\infty\\frac{x^{2n}}{(2n)!},\\qquad \\sinh x=\\sum_{n=0}^\\infty\\frac{x^{2n+1}}{(2n+1)!}.\\]",
+      "\\(\\cosh\\) ist gerade und \\(\\sinh\\) ungerade. Mit \\(i^{2n}=(-1)^n\\) und \\(i^{2n+1}=i(-1)^n\\) ergeben sich \\(\\cosh(ix)=\\cos x\\) und \\(\\sinh(ix)=i\\sin x\\)."
+    ],
+    "checks": [
+      "Definitionen und reelle Definitionsbereiche stimmen.",
+      "Die Symmetrie sowie die Substitution folgen aus den Potenzen der Reihen."
+    ]
+  },
+  {
+    "id": "vo-6-17-hyperbel-umkehrbarkeit",
+    "voSection": "6.17",
+    "type": "proof",
+    "title": "Warum cosh und sinh auf den gewählten Intervallen umkehrbar sind",
+    "source": "hyperbelfunktionen",
+    "sourceLabel": "§ 6.17 der VO-Mitschrift",
+    "question": "Zeige die Bijektivität von \\(\\cosh:[0,\\infty)\\to[1,\\infty)\\) und \\(\\sinh:\\mathbb R\\to\\mathbb R\\).",
+    "hints": [
+      "Die Reihen haben auf \\([0,\\infty)\\) nur nichtnegative Terme. Verwende für \\(\\sinh\\) außerdem Ungeradheit und für beide die Exponentialdarstellung."
+    ],
+    "solution": [
+      "Wenn \\(0\\le x<y\\), wächst jeder positive Potenzterm bei Übergang von \\(x\\) zu \\(y\\) streng. Damit wachsen \\(\\cosh\\) und \\(\\sinh\\) auf \\([0,\\infty)\\) streng. \\(\\cosh0=1\\) und \\(\\cosh x\\ge e^x/2\\), womit Stetigkeit und Zwischenwertsatz alle Werte in \\([1,\\infty)\\) liefern.",
+      "\\(\\sinh0=0\\) und \\(\\sinh\\) ist ungerade. Strenges Wachstum und das Vorzeichen auf jeder Hälfte ergeben strenges Wachstum auf ganz \\(\\mathbb R\\). Wegen \\(\\sinh x\\ge(e^x-1)/2\\) für \\(x>0\\) und der Ungeradheit sind die Grenzwerte \\(+\\infty\\) und \\(-\\infty\\). Der Zwischenwertsatz liefert alle reellen Werte."
+    ],
+    "checks": [
+      "Die Einschränkung von \\(\\cosh\\) wird für Injektivität berücksichtigt.",
+      "Monotonie und Randverhalten begründen für beide Funktionen die Bijektion."
+    ]
+  },
+  {
+    "id": "vo-6-17-tanh-coth-werte",
+    "voSection": "6.17",
+    "type": "proof",
+    "title": "Wertebereiche und Umkehrbarkeit von tanh und coth",
+    "source": "hyperbelfunktionen",
+    "sourceLabel": "§ 6.17 der VO-Mitschrift",
+    "question": "Bestimme die Wertebereiche von \\(\\tanh\\) und \\(\\coth\\) auf ihren reellen Definitionsbereichen. Begründe ihre Umkehrbarkeit.",
+    "hints": [
+      "Erweitere beim \\(\\tanh\\) mit \\(e^x\\) und bringe den entstehenden Quotienten auf die Form \\(1-2/(e^{2x}+1)\\)."
+    ],
+    "solution": [
+      "\\(\\tanh x=1-2/(e^{2x}+1)\\) wächst stetig und streng. Aus der Formel folgen die Grenzwerte \\(-1\\) bei \\(-\\infty\\) und \\(1\\) bei \\(+\\infty\\). Nach dem Zwischenwertsatz ist \\(\\tanh:\\mathbb R\\to(-1,1)\\) bijektiv.",
+      "Für \\(x\\ne0\\) gilt \\(\\coth x=1/\\tanh x\\). Auf \\((0,\\infty)\\) ist diese Funktion streng fallend und bijektiv auf \\((1,\\infty)\\). Auf \\((-\\infty,0)\\) ist sie streng fallend und bijektiv auf \\((-\\infty,-1)\\). Die beiden Bildintervalle sind disjunkt."
+    ],
+    "checks": [
+      "Die strenge Monotonie von \\(\\tanh\\) folgt aus der Exponentialdarstellung.",
+      "Die beiden Äste von \\(\\coth\\) und ihre Bildintervalle werden getrennt."
+    ]
+  },
+  {
+    "id": "vo-6-17-area-cosh-sinh",
+    "voSection": "6.17",
+    "type": "proof",
+    "title": "Arcosh und Arsinh als Logarithmen",
+    "source": "hyperbelfunktionen",
+    "sourceLabel": "§ 6.17 der VO-Mitschrift",
+    "question": "Leite die Formeln der reellen Umkehrfunktionen \\(\\operatorname{Arcosh}\\) und \\(\\operatorname{Arsinh}\\) her. Begründe bei beiden die Wahl der Lösung der quadratischen Gleichung.",
+    "hints": [
+      "Setze \\(X=e^x\\). Beim Cosinus hyperbolicus ist zusätzlich \\(x\\ge0\\) erforderlich."
+    ],
+    "solution": [
+      "Für \\(\\cosh x=y\\ge1\\) mit \\(x\\ge0\\) erfüllt \\(X=e^x\\ge1\\) die Gleichung \\(X^2-2yX+1=0\\). Die beiden Lösungen \\(y\\pm\\sqrt{y^2-1}\\) sind reziprok. Die Lösung \\(\\ge1\\) liefert \\(\\operatorname{Arcosh}y=\\ln(y+\\sqrt{y^2-1})\\).",
+      "Aus \\(\\sinh x=y\\in\\mathbb R\\) ergibt sich \\(X^2-2yX-1=0\\). Die Lösung \\(y-\\sqrt{y^2+1}\\) ist negativ. Also ist \\(\\operatorname{Arsinh}y=\\ln(y+\\sqrt{y^2+1})\\)."
+    ],
+    "checks": [
+      "Die beiden quadratischen Gleichungen unterscheiden sich im konstanten Term.",
+      "Für \\(\\operatorname{Arcosh}\\) gilt \\(e^x\\ge1\\), für \\(\\operatorname{Arsinh}\\) gilt \\(e^x>0\\)."
+    ]
+  },
+  {
+    "id": "vo-6-17-area-tanh-coth",
+    "voSection": "6.17",
+    "type": "proof",
+    "title": "Artanh und Arcoth als Logarithmen",
+    "source": "hyperbelfunktionen",
+    "sourceLabel": "§ 6.17 der VO-Mitschrift",
+    "question": "Leite die Logarithmusformeln für \\(\\operatorname{Artanh}\\) und \\(\\operatorname{Arcoth}\\) mit ihren Definitionsbereichen her.",
+    "hints": [
+      "Löse \\(y=(e^{2x}-1)/(e^{2x}+1)\\) nach \\(e^{2x}\\) auf. Ersetze bei der zweiten Funktion \\(y\\) durch seinen Kehrwert."
+    ],
+    "solution": [
+      "Für \\(|y|<1\\) folgt aus \\(y=\\tanh x\\) die Gleichung \\(e^{2x}=(1+y)/(1-y)\\). Somit ist \\(\\operatorname{Artanh}y=\\tfrac12\\ln((1+y)/(1-y))\\).",
+      "Für \\(|y|>1\\) ist \\(\\coth x=y\\) äquivalent zu \\(\\tanh x=1/y\\). Daraus folgt \\(\\operatorname{Arcoth}y=\\operatorname{Artanh}(1/y)=\\tfrac12\\ln((y+1)/(y-1))\\).",
+      "Beides zusammen: \\(\\tfrac12\\ln\\big|\\tfrac{1+y}{1-y}\\big|\\) ist \\(\\operatorname{Artanh}(y)\\) für \\(|y|<1\\) und \\(\\operatorname{Arcoth}(y)\\) für \\(|y|>1\\)."
+    ],
+    "checks": [
+      "Bei \\(\\operatorname{Artanh}\\) liegt \\(y\\) innerhalb und bei \\(\\operatorname{Arcoth}\\) außerhalb von \\([-1,1]\\).",
+      "Beide Logarithmusargumente sind auf dem jeweiligen Definitionsbereich positiv."
+    ]
+  },
+  {
+    "id": "vo-6-17-area-und-arcus",
+    "voSection": "6.17",
+    "type": "proof",
+    "title": "Areafunktionen und Arcusfunktionen über den komplexen Logarithmus",
+    "source": "hyperbelfunktionen",
+    "sourceLabel": "§ 6.17 der VO-Mitschrift",
+    "question": "Setze in \\(\\operatorname{Artanh}(y)=\\frac12\\ln\\frac{1+y}{1-y}\\) formal \\(iy\\) ein und verwende den Hauptzweig \\(\\log\\). Was ergibt sich? Zeige außerdem \\(\\log\\big(y+i\\sqrt{1-y^2}\\big)=i\\arccos(y)\\) für \\(-1<y\\le1\\). Warum ist \\(y=-1\\) ausgeschlossen?",
+    "hints": [
+      "Erinnere dich, wie § 6.15 den Arcus tangens über den komplexen Logarithmus von \\(\\frac{1+ix}{1-ix}\\) ausdrückt.",
+      "Verwende \\(\\log\\big(\\frac{1+ix}{1-ix}\\big)=2i\\arctan(x)\\).",
+      "Setze \\(t=\\arccos(y)\\in[0,\\pi]\\). Dann ist \\(y=\\cos t\\) und \\(\\sqrt{1-y^2}=\\sin t\\)."
+    ],
+    "solution": [
+      "Mit der Darstellung \\(\\log\\big(\\frac{1+iy}{1-iy}\\big)=2i\\arctan(y)\\) aus § 6.15 gilt \\[\\begin{aligned}\\operatorname{Artanh}(iy)&=\\tfrac12\\log\\Big(\\frac{1+iy}{1-iy}\\Big)\\\\&=\\tfrac12\\cdot2i\\arctan(y)\\\\&=i\\arctan(y).\\end{aligned}\\] Das passt zu \\(\\tanh(ix)=\\frac{\\sinh(ix)}{\\cosh(ix)}=\\frac{i\\sin x}{\\cos x}=i\\tan x\\).",
+      "Sei \\(t=\\arccos(y)\\in[0,\\pi]\\). Dann ist \\(y=\\cos t\\) und, da \\(\\sin\\ge0\\) auf \\([0,\\pi]\\), \\(\\sqrt{1-y^2}=\\sin t\\). Also liegt \\(y+i\\sqrt{1-y^2}=e^{it}\\) auf dem oberen Halbkreis.",
+      "Für \\(-1<y\\le1\\) ist \\(t\\in[0,\\pi)\\). Der Punkt \\(e^{it}\\) liegt nicht auf \\(\\mathbb R_0^-\\), hat Betrag \\(1\\) und \\(\\operatorname{Arg}(e^{it})=t\\). Also \\(\\log(e^{it})=0+it=i\\arccos(y)\\). Formal entspricht das \\(\\operatorname{Arcosh}(y)=\\log\\big(y+\\sqrt{y^2-1}\\big)\\) mit \\(\\sqrt{y^2-1}=i\\sqrt{1-y^2}\\), passend zu \\(\\cosh(ix)=\\cos x\\).",
+      "Für \\(y=-1\\) ist \\(e^{i\\pi}=-1\\in\\mathbb R_0^-\\). Dort ist der Hauptzweig nicht definiert."
+    ],
+    "checks": [
+      "Die Formel für \\(\\operatorname{Artanh}(iy)\\) wird auf \\(\\log\\frac{1+iy}{1-iy}=2i\\arctan y\\) zurückgeführt.",
+      "Das Vorzeichen \\(\\sqrt{1-y^2}=\\sin t\\) wird mit \\(\\sin\\ge0\\) auf \\([0,\\pi]\\) begründet.",
+      "Der Ausschluss von \\(y=-1\\) wird mit dem Definitionsbereich \\(\\mathbb C\\setminus\\mathbb R_0^-\\) begründet."
+    ]
+  },
+  {
+    "id": "vo-6-18-hyperbel-brennpunkte",
+    "voSection": "6.18",
+    "type": "proof",
+    "title": "Von der Brennpunktdefinition zur Hyperbelgleichung",
+    "source": "bem-62",
+    "sourceLabel": "§ 6.18 der VO-Mitschrift",
+    "question": "Seien \\(A=(-a,0),B=(a,0)\\) und \\(0<l<2a\\). Schreibe \\(XA\\) und \\(XB\\) für die Abstände des Punkts \\(X=(x,y)\\) zu \\(A\\) und \\(B\\). Beweise, dass \\(|XA-XB|=l\\) genau dann gilt, wenn \\(x^2/\\alpha^2-y^2/\\beta^2=1\\) mit \\(\\alpha=l/2\\) und \\(\\beta=\\sqrt{a^2-\\alpha^2}\\).",
+    "hints": [
+      "Setze \\(S=x^2+y^2+a^2\\). Kontrolliere die Umkehrung gesondert, weil zweimal quadriert wird."
+    ],
+    "solution": [
+      "Setze \\(S=x^2+y^2+a^2\\). Aus den quadrierten Abständen \\(S+2ax\\) und \\(S-2ax\\) erhält man nach erstem Quadrieren \\(2S-l^2=2\\sqrt{S^2-4a^2x^2}\\). Erneutes Quadrieren ergibt \\(16a^2x^2-4l^2S+l^4=0\\). Nach Einsetzen von \\(S\\) und Teilen durch \\(l^2(4a^2-l^2)\\) folgt \\(4x^2/l^2-4y^2/(4a^2-l^2)=1\\). Mit \\(\\alpha=l/2\\) ist \\(4x^2/l^2=x^2/\\alpha^2\\) und \\(4a^2-l^2=4(a^2-\\alpha^2)=4\\beta^2\\). Die Gleichung lautet also \\(x^2/\\alpha^2-y^2/\\beta^2=1\\).",
+      "Umgekehrt folgt aus der Hyperbelgleichung \\(|x|\\ge\\alpha\\). Mit \\(y^2=\\beta^2(x^2/\\alpha^2-1)\\) und \\(\\beta^2=a^2-\\alpha^2\\) wird \\(XA^2=(x+a)^2+y^2=a^2x^2/\\alpha^2+2ax+\\alpha^2=(ax/\\alpha+\\alpha)^2\\), ebenso \\(XB^2=(ax/\\alpha-\\alpha)^2\\). Also \\(XA=|ax/\\alpha+\\alpha|,\\ XB=|ax/\\alpha-\\alpha|\\). Da \\(a>\\alpha\\), haben die Ausdrücke in den Beträgen dasselbe Vorzeichen. Ihre Abstandsdifferenz im Betrag ist \\(2\\alpha=l\\).",
+      "Die Voraussetzung \\(l<2a\\) ergibt sich für die nicht entartete Hyperbel aus der Dreiecksungleichung. Bei \\(l>2a\\) gibt es keine Punkte, und bei Gleichheit bleiben die beiden äußeren Halbgeraden auf der Brennpunktachse."
+    ],
+    "checks": [
+      "Isolierte Wurzel und Normierung ergeben die richtige Gleichung.",
+      "Die Umkehrung prüft die Vorzeichen, statt Quadrieren ungeprüft rückgängig zu machen."
+    ]
+  },
+  {
+    "id": "vo-6-18-hyperbel-parametrisierung",
+    "voSection": "6.18",
+    "type": "proof",
+    "title": "Parametrisierung der beiden Hyperbeläste",
+    "source": "bem-63",
+    "sourceLabel": "§ 6.18 der VO-Mitschrift",
+    "question": "Seien \\(\\alpha,\\beta>0\\). Beweise \\(\\cosh^2 t-\\sinh^2 t=1\\) und zeige, dass \\(t\\mapsto(\\alpha\\cosh t,\\beta\\sinh t)\\) bijektiv auf den rechten Ast der Hyperbel \\(x^2/\\alpha^2-y^2/\\beta^2=1\\) abbildet. Wie erhältst du den linken Ast?",
+    "hints": [
+      "Multipliziere \\(\\cosh t+\\sinh t\\) mit \\(\\cosh t-\\sinh t\\). Verwende für die Umkehrung die zweite Koordinate."
+    ],
+    "solution": [
+      "Es gilt \\(\\cosh t+\\sinh t=e^t\\) und \\(\\cosh t-\\sinh t=e^{-t}\\), also \\(\\cosh^2t-\\sinh^2t=(\\cosh t+\\sinh t)(\\cosh t-\\sinh t)=e^te^{-t}=1\\). Damit erfüllt \\((x,y)=(\\alpha\\cosh t,\\beta\\sinh t)\\) die Gleichung \\(x^2/\\alpha^2-y^2/\\beta^2=1\\). Wegen \\(\\cosh t>0\\) ist \\(x>0\\), der Punkt liegt also auf dem rechten Ast.",
+      "Für einen Punkt \\((x,y)\\) rechts setze \\(t=\\operatorname{Arsinh}(y/\\beta)\\). Dieser Parameter ist eindeutig und liefert \\(y=\\beta\\sinh t\\). Aus \\(x>0\\) und der Gleichung folgt \\(x=\\alpha\\sqrt{1+y^2/\\beta^2}=\\alpha\\cosh t\\). Ersetze für den linken Ast die erste Koordinate durch \\(-\\alpha\\cosh t\\).",
+      "Die Asymptoten der Hyperbel sind die Geraden \\(y=\\pm\\frac\\beta\\alpha x\\), denn für große \\(t\\) ist \\(\\cosh t\\approx\\sinh t\\approx\\tfrac12e^t\\)."
+    ],
+    "checks": [
+      "Die Hyperbelidentität folgt direkt aus der Exponentialdarstellung.",
+      "Der Parameter wird eindeutig über die zweite Koordinate bestimmt."
+    ]
+  },
+  {
+    "id": "vo-6-18-hyperbel-sektor",
+    "voSection": "6.18",
+    "type": "card",
+    "title": "Was der Hyperbelparameter geometrisch misst",
+    "source": "bem-64",
+    "sourceLabel": "§ 6.18 der VO-Mitschrift",
+    "question": "Welche Fläche hat für \\(t>0\\) der Sektor zwischen der \\(x\\)-Achse, der Strecke vom Ursprung zum Punkt \\((\\cosh t,\\sinh t)\\) und dem Hyperbelbogen ab \\((1,0)\\)? Wie lautet die analoge Aussage für einen Sektor des Einheitskreises?",
+    "hints": [
+      "Vergleiche, welche Größe der Parameter bei einem Sektor des Einheitskreises beschreibt, und erinnere dich an die Flächenformel für diesen Sektor."
+    ],
+    "solution": [
+      "Der von der positiven \\(x\\)-Achse, der Strecke vom Ursprung zum Punkt \\((\\cosh t,\\sinh t)\\) und dem Hyperbelbogen begrenzte Sektor hat Fläche \\(t/2\\). Die VO gibt dies an dieser Stelle ohne Beweis an.",
+      "Ein Sektor am Einheitskreis mit Winkel \\(t\\) im Bogenmaß hat ebenfalls Fläche \\(t/2\\), für \\(0<t\\le2\\pi\\). Bei der Kreisparametrisierung ist \\(t\\) zugleich die Länge des zugehörigen Kreisbogens."
+    ],
+    "checks": [
+      "Die begrenzenden Linien (\\(x\\)-Achse, Strecke, Hyperbelbogen) und die Fläche werden genannt.",
+      "Kreis und Hyperbel werden mit der passenden Interpretation des Parameters verbunden."
+    ]
+  },
+  {
+    "id": "vo-6-19-kegelschnitt-klassifikation",
+    "voSection": "6.19",
+    "type": "card",
+    "title": "Kegelschnitte und Exzentrizität",
+    "source": "kegelschnitte",
+    "sourceLabel": "§ 6.19 der VO-Mitschrift",
+    "question": "Wie entstehen Kreis, Ellipse, Parabel und Hyperbel beim Schnitt eines Doppelkegels mit einer Ebene, die seine Spitze nicht enthält? Wie unterscheidet die Brennpunkt-Leitgeraden-Definition Ellipse, Parabel und Hyperbel?",
+    "hints": [
+      "Vergleiche die Neigung der Ebene mit der einer Mantellinie. Für die zweite Frage unterscheide, ob die Exzentrizität \\(\\varepsilon\\) kleiner, gleich oder größer als \\(1\\) ist."
+    ],
+    "solution": [
+      "Sei \\(\\alpha\\) der Winkel zwischen der Kegelachse und einer Mantellinie. Sei \\(\\beta\\) der Winkel zwischen der Kegelachse und der Schnittebene. Die Ebene schneidet bei \\(\\beta=\\pi/2\\) einen Kreis und bei \\(\\alpha<\\beta<\\pi/2\\) eine Ellipse. Gleiche Neigung \\(\\beta=\\alpha\\) ergibt eine Parabel. Bei \\(0\\le\\beta<\\alpha\\) trifft die Ebene beide Kegelhälften und schneidet eine Hyperbel.",
+      "Nach der Brennpunkt-Leitgeraden-Definition ist ein Kegelschnitt die Menge der Punkte \\(P\\) der Ebene mit \\(\\operatorname{dist}(P,F)=\\varepsilon\\operatorname{dist}(P,L)\\). Dabei ist \\(F\\) ein fester Punkt (Brennpunkt), \\(L\\) eine Gerade mit \\(F\\notin L\\) (Leitgerade) und \\(\\varepsilon>0\\) die Exzentrizität. Für \\(0<\\varepsilon<1\\) ergibt sich eine Ellipse, bei \\(\\varepsilon=1\\) eine Parabel und bei \\(\\varepsilon>1\\) eine Hyperbel. Der Kreis entsteht als Grenzform der Ellipsen bei gegen null gehender Exzentrizität."
+    ],
+    "checks": [
+      "Schnittebenen und Kurventyp sind richtig zugeordnet.",
+      "Die drei Fälle der Exzentrizität werden begründet zugeordnet."
+    ]
+  },
+  {
+    "id": "vo-6-19-dandelin-brennpunkte",
+    "voSection": "6.19",
+    "type": "card",
+    "title": "Wie Dandelinsche Kugeln die Brennpunkte erklären",
+    "source": "kegelschnitte",
+    "sourceLabel": "§ 6.19 der VO-Mitschrift",
+    "question": "Was sind die Brennpunkte in der Konstruktion mit Dandelinschen Kugeln, und welche Eigenschaften liefern die Tangentenabschnitte für Ellipse und Hyperbel?",
+    "hints": [
+      "Zwei Tangentenabschnitte vom selben Punkt an dieselbe Kugel sind gleich lang."
+    ],
+    "solution": [
+      "Jede Dandelinsche Kugel berührt die Schnittebene in einem Brennpunkt und den Kegelmantel entlang eines Kreises. Für einen Kurvenpunkt \\(P\\) wird sein Abstand zum Brennpunkt über die Gleichheit der Tangentenabschnitte in eine Streckenlänge auf der Mantellinie durch \\(P\\) übersetzt.",
+      "Bei der Ellipse liegen die beiden Kugeln auf verschiedenen Seiten der Schnittebene im selben Kegel. Die Summe der beiden Abstände ist die feste Länge zwischen den Berührkreisen entlang der Mantellinie. Bei der Hyperbel liegen die Kugeln in verschiedenen Kegelhälften. Dort erhält man die konstante absolute Differenz der Abstände."
+    ],
+    "checks": [
+      "Die Brennpunkte sind Berührpunkte mit der Ebene.",
+      "Summe und absolute Differenz werden korrekt zugeordnet."
+    ]
+  },
+  {
+    "id": "vo-6-20-hyperbel-addition",
+    "voSection": "6.20",
+    "type": "proof",
+    "title": "Additionstheoreme der Hyperbelfunktionen",
+    "source": "bem-65",
+    "sourceLabel": "§ 6.20 der VO-Mitschrift",
+    "question": "Formuliere und beweise die Additionstheoreme für \\(\\cosh(s+t)\\) und \\(\\sinh(s+t)\\) aus der Exponentialdarstellung.",
+    "hints": [
+      "Ersetze \\(e^{\\pm s}\\) und \\(e^{\\pm t}\\) durch \\(\\cosh\\pm\\sinh\\). Addiere beziehungsweise subtrahiere die Produkte."
+    ],
+    "solution": [
+      "Setze \\(C_s=\\cosh s,\\ S_s=\\sinh s\\) und entsprechend \\(C_t,S_t\\). Dann gilt \\(e^{s+t}=(C_s+S_s)(C_t+S_t)\\) und \\(e^{-(s+t)}=(C_s-S_s)(C_t-S_t)\\).",
+      "Die halbe Summe ergibt \\(\\cosh(s+t)=C_sC_t+S_sS_t\\). Die halbe Differenz ergibt \\(\\sinh(s+t)=S_sC_t+C_sS_t\\). Insbesondere ist das Vorzeichen vor \\(S_sS_t\\) beim Cosinus hyperbolicus positiv."
+    ],
+    "checks": [
+      "Die Funktionalgleichung der Exponentialfunktion liefert die beiden Produkte.",
+      "Summe und Differenz geben die beiden Formeln mit korrektem Vorzeichen."
+    ]
+  },
+  {
+    "id": "vo-6-21-potenz-monotonie",
+    "voSection": "6.21",
+    "type": "card",
+    "title": "Wann Exponential- und Potenzfunktionen wachsen",
+    "source": "zusammenfassung-elementare-funktionen",
+    "sourceLabel": "§ 6.21 der VO-Mitschrift",
+    "question": "Bestimme die Monotonie von \\(x\\mapsto a^x\\) für \\(a>0\\) und von \\(x\\mapsto x^\\alpha\\) für \\(x>0,\\alpha\\in\\mathbb R\\). Wie vergleicht man \\(x^\\alpha\\) mit \\(1\\) und \\(x\\) für \\(x>1\\)?",
+    "hints": [
+      "Schreibe beide Funktionen über \\(\\exp\\) und \\(\\ln\\) und vergleiche die Exponenten."
+    ],
+    "solution": [
+      "\\(a^x=\\exp(x\\ln a)\\) wächst für \\(a>1\\) streng, fällt für \\(0<a<1\\) streng und ist für \\(a=1\\) konstant \\(1\\). In jedem Fall ist \\(a^0=1\\).",
+      "\\(x^\\alpha=\\exp(\\alpha\\ln x)\\) wächst für \\(\\alpha>0\\) streng, fällt für \\(\\alpha<0\\) streng und ist für \\(\\alpha=0\\) konstant \\(1\\). Alle Graphen gehen durch \\((1,1)\\). Für \\(x>1\\) gilt \\(x^\\alpha>x\\) bei \\(\\alpha>1\\), \\(x^\\alpha=x\\) bei \\(\\alpha=1\\), \\(1<x^\\alpha<x\\) bei \\(0<\\alpha<1\\) und \\(x^\\alpha<1\\) bei \\(\\alpha<0\\). Bei \\(\\alpha<0\\) folgt \\(x^\\alpha\\to\\infty\\) für \\(x\\to0^+\\)."
+    ],
+    "checks": [
+      "Die Vorzeichen von \\(\\ln a\\) und \\(\\alpha\\) liefern die jeweiligen Monotoniefälle.",
+      "Die Vergleiche für \\(x>1\\) folgen aus \\(\\ln x>0\\)."
+    ]
+  },
+  {
+    "id": "vo-6-21-loesungen-kosinus",
+    "voSection": "6.21",
+    "type": "proof",
+    "title": "Alle reellen Lösungen der Kosinusgleichung",
+    "source": "bem-66",
+    "sourceLabel": "§ 6.21 der VO-Mitschrift",
+    "question": "Löse \\(\\cos x=y\\) für beliebiges \\(y\\in\\mathbb R\\) und begründe, warum keine weiteren Lösungen auftreten. Gesucht sind alle Lösungen \\(x\\in\\mathbb R\\).",
+    "hints": [
+      "Reduziere mit der Periode auf \\([-\\pi,\\pi]\\) und verwende die gerade Symmetrie."
+    ],
+    "solution": [
+      "Für \\(|y|>1\\) gibt es keine reelle Lösung. Auf \\([0,\\pi]\\) gibt es genau \\(\\theta=\\arccos y\\) für \\(|y|\\le1\\). Wegen \\(\\cos(-x)=\\cos x\\) ist \\(-\\theta\\) die einzige Lösung auf \\([-\\pi,0]\\).",
+      "Jede reelle Lösung lässt sich durch Addition eines Vielfachen von \\(2\\pi\\) nach \\((-\\pi,\\pi]\\) verschieben und bleibt dabei wegen der Periode \\(2\\pi\\) eine Lösung. Dort sind \\(\\theta\\) und \\(-\\theta\\) die einzigen Lösungen. Für \\(|y|<1\\) erhält man beide Familien \\(\\theta+2k\\pi\\) und \\(-\\theta+2k\\pi\\), \\(k\\in\\mathbb Z\\). Für \\(y=1\\) fallen sie zu \\(2k\\pi\\) zusammen, für \\(y=-1\\) zu \\((2k+1)\\pi\\)."
+    ],
+    "checks": [
+      "Der Wertebereich klärt die Existenz.",
+      "Periodizität, Monotonie und Spiegelung ergeben alle Lösungen samt Randfällen."
+    ]
+  },
+  {
+    "id": "vo-6-21-loesungen-sinus",
+    "voSection": "6.21",
+    "type": "proof",
+    "title": "Alle reellen Lösungen der Sinusgleichung",
+    "source": "bem-67",
+    "sourceLabel": "§ 6.21 der VO-Mitschrift",
+    "question": "Löse \\(\\sin x=y\\) für beliebiges \\(y\\in\\mathbb R\\) und begründe die zweite Lösungsfamilie. Gesucht sind alle Lösungen \\(x\\in\\mathbb R\\).",
+    "hints": [
+      "Reduziere auf eine Periode und spiegle an \\(x=\\pi/2\\)."
+    ],
+    "solution": [
+      "Für \\(|y|>1\\) gibt es keine Lösung. Bei \\(|y|\\le1\\) ist auf \\([-\\pi/2,\\pi/2]\\) genau \\(\\theta=\\arcsin y\\) eine Lösung. Aus \\(\\sin(\\pi-x)=\\sin x\\) ergibt sich auf \\([\\pi/2,3\\pi/2]\\) genau \\(\\pi-\\theta\\).",
+      "Jede reelle Lösung lässt sich durch Addition eines Vielfachen von \\(2\\pi\\) nach \\([-\\pi/2,3\\pi/2)\\) verschieben und bleibt dabei eine Lösung. Dort sind \\(\\theta\\) und \\(\\pi-\\theta\\) die einzigen Lösungen. Für \\(|y|<1\\) sind die Lösungen \\(\\theta+2k\\pi\\) und \\(\\pi-\\theta+2k\\pi\\) für \\(k\\in\\mathbb Z\\). Für \\(y=1\\) bleibt \\(\\pi/2+2k\\pi\\), für \\(y=-1\\) bleibt \\(3\\pi/2+2k\\pi\\)."
+    ],
+    "checks": [
+      "Spiegelung und nicht bloß Negation liefern die zweite Familie.",
+      "Die Endwerte \\(\\pm1\\) werden richtig behandelt."
+    ]
+  },
+  {
+    "id": "vo-6-22-argument-arccos",
+    "voSection": "6.22",
+    "type": "card",
+    "title": "Das Argument mit dem Arcus cosinus bestimmen",
+    "source": "bem-68",
+    "sourceLabel": "§ 6.22 der VO-Mitschrift",
+    "question": "Bestimme das Argument von \\(z=x+iy\\ne0\\) in \\((-\\pi,\\pi]\\) über \\(\\arccos\\). Warum legt das Vorzeichen von \\(y\\) die richtige Wahl fest?",
+    "hints": [
+      "Der normierte Realteil legt den Kosinus fest. Verwende das Vorzeichen des Imaginärteils, um zwischen den beiden Winkeln zu wählen."
+    ],
+    "solution": [
+      "Mit \\(r=|z|\\) gilt \\(\\cos\\varphi=x/r\\in[-1,1]\\). Für \\(y\\ge0\\) ist \\(\\varphi=\\arccos(x/r)\\in[0,\\pi]\\), für \\(y<0\\) ist \\(\\varphi=-\\arccos(x/r)\\in(-\\pi,0)\\).",
+      "Entscheidend ist \\(y=r\\sin\\varphi\\). Der Sinus ist auf \\((0,\\pi)\\) positiv und auf \\((-\\pi,0)\\) negativ. Das Vorzeichen von \\(y\\) legt also fest, ob \\(\\varphi\\) im oberen oder unteren Halbkreis liegt. Ist \\(y=0\\), so ist \\(x/r=\\pm1\\), und die Formel liefert \\(\\varphi=0\\) für \\(x>0\\) sowie \\(\\varphi=\\pi\\) für \\(x<0\\)."
+    ],
+    "checks": [
+      "Die Normalisierung ergibt \\(\\cos\\varphi=x/|z|\\).",
+      "Das Vorzeichen des Imaginärteils bestimmt die Wahl des Halbkreises."
+    ]
+  },
+  {
+    "id": "vo-6-22-fuenfte-wurzeln-beispiel",
+    "voSection": "6.22",
+    "type": "proof",
+    "title": "Lernbeispiel: Die fünf Lösungen von z⁵ = 2 − i",
+    "source": "das-argument-mit-arccos-und-ein-beispiel-für-n-te-wurzeln",
+    "sourceLabel": "§ 6.22 der VO-Mitschrift · Lernbeispiel",
+    "question": "Bestimme alle Lösungen von \\(z^5=2-i\\). Ermittle dazu das Argument von \\(2-i\\) in \\((-\\pi,\\pi]\\) mit dem Arcus cosinus, gib Betrag und Winkel der Lösungen an und erkläre, warum es kein neues \\(z_5\\) gibt.",
+    "hints": [
+      "Berechne \\(|2-i|\\). Welches Vorzeichen hat \\(\\operatorname{Im}(2-i)\\), und welche der beiden Formeln für das Argument aus § 6.22 gilt damit?",
+      "Der Betrag der Lösungen ist \\(\\sqrt[5]{\\sqrt5}\\), der Winkelabstand \\(2\\pi/5\\)."
+    ],
+    "solution": [
+      "Sei \\(w=2-i\\). Dann ist \\(|w|=\\sqrt{2^2+1^2}=\\sqrt5\\). Wegen \\(\\operatorname{Im}w=-1<0\\) ist \\(\\psi=-\\arccos\\big(\\tfrac{2}{\\sqrt5}\\big)\\approx-0{,}4636\\), also \\(2-i=\\sqrt5\\,e^{-0{,}4636\\,i}\\).",
+      "Die Lösungen sind \\[z_k=\\sqrt[10]{5}\\;e^{i\\psi/5}\\;e^{2k\\pi i/5}\\] für \\(k=0,\\dots,4\\), mit Betrag \\(\\sqrt[10]{5}\\approx1{,}1746\\). Der Winkel von \\(z_0\\) ist \\(\\psi/5\\approx-0{,}0927\\), und von Lösung zu Lösung kommen \\(2\\pi/5\\approx1{,}2566\\) dazu: \\(1{,}1639\\), \\(2{,}4205\\), \\(3{,}6772\\), \\(4{,}9338\\).",
+      "Zahlenwerte: \\(z_0\\approx1{,}1696-0{,}1088\\,i\\), \\(z_1\\approx0{,}4649+1{,}0787\\,i\\), \\(z_2\\approx-0{,}8823+0{,}7755\\,i\\), \\(z_3\\approx-1{,}0101-0{,}5995\\,i\\), \\(z_4\\approx0{,}2580-1{,}1459\\,i\\).",
+      "\\(z_5=z_0\\,e^{2\\pi i}=z_0\\) ist keine neue Lösung. Die fünf Lösungen bilden ein regelmäßiges Fünfeck. Dass \\(\\psi\\) nicht in \\([0,2\\pi)\\) liegt, stört nicht: In der Wurzelformel darf jedes Argument von \\(w\\) stehen."
+    ],
+    "checks": [
+      "Das Vorzeichen des Arguments folgt aus \\(\\operatorname{Im}(2-i)<0\\).",
+      "Betrag \\(\\sqrt[10]{5}\\) und Winkel \\(\\psi/5+2k\\pi/5\\), \\(k=0,\\dots,4\\), sind richtig.",
+      "Es wird begründet, warum \\(k=5\\) keine neue Lösung liefert."
+    ]
+  },
+  {
+    "id": "vo-6-22-cos-zwei-pi-fuenftel",
+    "voSection": "6.22",
+    "type": "proof",
+    "title": "cos(2π/5) aus den fünften Einheitswurzeln",
+    "source": "ng-17",
+    "sourceLabel": "§ 6.22 der VO-Mitschrift · Nebengedanken 17",
+    "question": "Sei \\(\\zeta=e^{2\\pi i/5}\\) und \\(c=\\cos(2\\pi/5)\\). Zeige \\(1+\\zeta+\\zeta^2+\\zeta^3+\\zeta^4=0\\) und leite daraus \\(c=\\frac{\\sqrt5-1}{4}\\) her. Was folgt daraus für das regelmäßige Fünfeck?",
+    "hints": [
+      "Faktorisiere \\(\\zeta^5-1=(\\zeta-1)(1+\\zeta+\\zeta^2+\\zeta^3+\\zeta^4)\\).",
+      "Wegen \\(|\\zeta|=1\\) ist \\(\\zeta^4=\\overline\\zeta\\) und \\(\\zeta^3=\\overline{\\zeta^2}\\). Verwende \\(\\cos(2t)=2\\cos^2t-1\\)."
+    ],
+    "solution": [
+      "Es ist \\(\\zeta^5=e^{2\\pi i}=1\\) und \\(\\zeta\\ne1\\). Aus \\(0=\\zeta^5-1=(\\zeta-1)(1+\\zeta+\\zeta^2+\\zeta^3+\\zeta^4)\\) folgt \\(1+\\zeta+\\zeta^2+\\zeta^3+\\zeta^4=0\\).",
+      "Wegen \\(\\zeta^4=\\zeta^{-1}=\\overline\\zeta\\) ist \\(\\zeta+\\zeta^4=2\\operatorname{Re}\\zeta=2c\\). Ebenso ist \\(\\zeta^2+\\zeta^3=2\\cos(4\\pi/5)=2(2c^2-1)\\) nach dem Doppelwinkelsatz.",
+      "Einsetzen: \\[\\begin{aligned}&1+2c+4c^2-2=0\\\\ \\iff{}&4c^2+2c-1=0\\\\ \\iff{}&c=\\frac{-1\\pm\\sqrt5}{4}.\\end{aligned}\\]",
+      "Da \\(0<2\\pi/5<\\pi/2\\) und \\(\\cos\\) auf \\([0,\\pi/2]\\) streng fällt mit \\(\\cos(\\pi/2)=0\\), ist \\(c>0\\). Also \\(\\cos(2\\pi/5)=\\frac{\\sqrt5-1}{4}\\approx0{,}309\\).",
+      "Weil darin nur eine Quadratwurzel vorkommt, lässt sich der Winkel \\(2\\pi/5\\) und damit das regelmäßige Fünfeck mit Zirkel und Lineal konstruieren."
+    ],
+    "checks": [
+      "Die Summe der fünften Einheitswurzeln wird über die Faktorisierung begründet.",
+      "Die Paare \\(\\zeta+\\zeta^4\\) und \\(\\zeta^2+\\zeta^3\\) werden richtig durch \\(c\\) ausgedrückt.",
+      "Die richtige Lösung der quadratischen Gleichung wird über \\(c>0\\) ausgewählt."
+    ]
+  },
+  {
+    "id": "vo-6-23-regelmaessige-vielecke",
+    "voSection": "6.23",
+    "type": "card",
+    "title": "Welche regelmäßigen Vielecke konstruierbar sind",
+    "source": "bem-69",
+    "sourceLabel": "§ 6.23 der VO-Mitschrift",
+    "question": "Unter welcher arithmetischen Bedingung ist ein regelmäßiges \\(n\\)-Eck mit Zirkel und Lineal konstruierbar? Welche Rolle spielen die Zweierpotenz und Fermatsche Primzahlen?",
+    "hints": [
+      "Beginne mit der Primfaktorzerlegung von n. Die Primzahl 2 spielt eine andere Rolle als die ungeraden Primfaktoren."
+    ],
+    "solution": [
+      "Nach dem Satz über konstruierbare regelmäßige Vielecke muss \\(n=2^k p_1\\cdots p_r\\) mit \\(k\\ge0\\) gelten. Die \\(p_j\\) sind paarweise verschiedene Fermatsche Primzahlen der Form \\(2^{2^m}+1\\), \\(m\\ge0\\). Genau unter dieser Bedingung ist das \\(n\\)-Eck mit Zirkel und Lineal konstruierbar."
+    ],
+    "checks": [
+      "Die Zweierpotenz darf beliebigen nichtnegativen Exponenten haben.",
+      "Die ungeraden Primfaktoren müssen Fermatsche Primzahlen sein und dürfen sich nicht wiederholen."
+    ]
+  },
+  {
+    "id": "vo-6-23-konstruierbar-beispiele",
+    "voSection": "6.23",
+    "type": "quiz",
+    "title": "Satz von Gauß an Beispielen",
+    "source": "bem-69",
+    "sourceLabel": "§ 6.23 der VO-Mitschrift · Satz von Gauß",
+    "question": "Welches dieser regelmäßigen \\(n\\)-Ecke ist nach dem Satz von Gauß mit Zirkel und Lineal konstruierbar?",
+    "options": [
+      {
+        "label": "Das 7-Eck",
+        "feedback": "Nein. \\(7\\) ist eine Primzahl, aber keine Fermatsche Primzahl \\(2^{2^m}+1\\)."
+      },
+      {
+        "label": "Das 9-Eck",
+        "feedback": "Nein. \\(9=3\\cdot3\\) enthält die Fermatsche Primzahl \\(3\\) doppelt. Die Primfaktoren müssen paarweise verschieden sein."
+      },
+      {
+        "label": "Das 51-Eck",
+        "feedback": "Richtig. \\(51=3\\cdot17\\) ist ein Produkt verschiedener Fermatscher Primzahlen \\(3=2^{2^0}+1\\) und \\(17=2^{2^2}+1\\)."
+      },
+      {
+        "label": "Das 25-Eck",
+        "feedback": "Nein. \\(25=5\\cdot5\\) enthält die Fermatsche Primzahl \\(5\\) doppelt."
+      }
+    ],
+    "correct": 2,
+    "hints": [
+      "Zerlege \\(n\\) in Primfaktoren. Erlaubt sind eine beliebige Zweierpotenz und paarweise verschiedene Primzahlen der Form \\(2^{2^m}+1\\)."
+    ],
+    "solution": [
+      "Nach dem Satz von Gauß ist das regelmäßige \\(n\\)-Eck genau dann konstruierbar, wenn \\(n=2^k p_1\\cdots p_r\\) mit \\(k\\in\\mathbb N_0\\) und paarweise verschiedenen Fermatschen Primzahlen \\(p_l=2^{2^m}+1\\).",
+      "Bekannt sind nur die Fermatschen Primzahlen \\(3,5,17,257,65537\\). Für \\(m=5\\) ist \\(2^{32}+1=641\\cdot6700417\\) nicht prim (Euler).",
+      "Also: \\(51=3\\cdot17\\) und \\(15=3\\cdot5\\) sind konstruierbar. \\(7\\) ist keine Fermatsche Primzahl, \\(9=3\\cdot3\\) und \\(25=5\\cdot5\\) enthalten einen Faktor doppelt, diese \\(n\\)-Ecke sind nicht konstruierbar.",
+      "Elementar: Sechseck (Radius sechsmal abtragen), Dreieck (jede zweite Ecke), Viereck (zwei senkrechte Durchmesser), aus dem \\(n\\)-Eck durch Winkelhalbierung das \\(2n\\)-Eck. Gauß zeigte 1796 die Konstruierbarkeit des 17-Ecks, Wantzel 1837 die Notwendigkeit der Bedingung."
+    ]
+  },
+  {
+    "id": "vo-6-24-arcus-uebersicht",
+    "voSection": "6.24",
+    "type": "card",
+    "title": "Definitionsbereiche und Monotonie der Arcusfunktionen",
+    "source": "zusammenfassung-arcusfunktionen-tangens-und-hyperbelfunktionen",
+    "sourceLabel": "§ 6.24 der VO-Mitschrift",
+    "question": "Vergleiche Definitionsbereich, Wertebereich und Monotonie von \\(\\arcsin\\), \\(\\arccos\\) und \\(\\arctan\\). An welchen Stellen sind Tangens und Cotangens undefiniert?",
+    "hints": [
+      "Lies die Bereiche aus den Intervallen ab, auf denen Sinus, Kosinus und Tangens jeweils umkehrbar sind."
+    ],
+    "solution": [
+      "\\(\\arcsin:[-1,1]\\to[-\\pi/2,\\pi/2]\\) wächst streng. \\(\\arccos:[-1,1]\\to[0,\\pi]\\) fällt streng. \\(\\arctan:\\mathbb R\\to(-\\pi/2,\\pi/2)\\) wächst streng.",
+      "Beim Tangens sind die Nullstellen des Kosinus \\(\\pi/2+\\pi\\mathbb Z\\) ausgeschlossen. Beim Cotangens sind die Nullstellen des Sinus \\(\\pi\\mathbb Z\\) ausgeschlossen."
+    ],
+    "checks": [
+      "Die drei Umkehrfunktionen sind den richtigen Bereichen zugeordnet.",
+      "Die beiden Mengen ausgeschlossener Stellen folgen aus den Nennern."
+    ]
+  },
+  {
+    "id": "vo-6-24-kettenlinie",
+    "voSection": "6.24",
+    "type": "card",
+    "title": "Die Kettenlinie",
+    "source": "zusammenfassung-arcusfunktionen-tangens-und-hyperbelfunktionen",
+    "sourceLabel": "§ 6.24 der VO-Mitschrift",
+    "question": "Welche Form hat nach der VO eine an zwei Punkten aufgehängte Kette? Wie hängt die Parabel \\(1+\\frac{x^2}{2}\\) mit dem Graphen von \\(\\cosh\\) zusammen?",
+    "hints": [
+      "Denke an die Reihe \\(\\cosh(x)=\\sum_{n\\ge0}\\frac{x^{2n}}{(2n)!}\\)."
+    ],
+    "solution": [
+      "Die Kette hängt nicht als Parabel durch, wie man lange dachte (Galilei), sondern in der Form \\(y=a\\cosh\\big(\\frac xa\\big)\\) mit \\(a>0\\) (Jakob Bernoulli, Leibniz, Huygens 1691). Daher heißt der Graph von \\(\\cosh\\) Kettenlinie. Je straffer die Kette gespannt ist, desto größer ist \\(a\\) und desto flacher hängt sie durch.",
+      "\\(1+\\frac{x^2}{2}\\) sind die ersten beiden Glieder der Reihe von \\(\\cosh\\). Die Parabel stimmt deshalb nur in der Nähe von \\(0\\) gut mit \\(\\cosh\\) überein. Da alle weiteren Glieder \\(\\frac{x^{2n}}{(2n)!}\\) für \\(x\\ne0\\) positiv sind, liegt \\(\\cosh\\) dort echt über der Parabel."
+    ],
+    "checks": [
+      "Die Form \\(a\\cosh(x/a)\\) und die Abgrenzung zur Parabel werden genannt.",
+      "Die Parabel wird als Partialsumme aus den ersten beiden Gliedern der \\(\\cosh\\)-Reihe erkannt."
+    ]
+  }
+]

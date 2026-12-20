@@ -1,0 +1,364 @@
+[
+  {
+    "id": "vo-5-1-haeufungspunkt-menge",
+    "voSection": "5.1",
+    "type": "card",
+    "title": "Häufungspunkte einer Menge und Abgeschlossenheit",
+    "source": "def-31",
+    "sourceLabel": "§ 5.1 der VO-Mitschrift",
+    "question": "Sei \\(U\\subseteq\\mathbb R\\) oder \\(U\\subseteq\\mathbb C\\). Wann heißt ein Punkt \\(x_0\\) Häufungspunkt von \\(U\\)? Formuliere die Bedingung zuerst mit Umgebungen und dann mit einer Folge aus \\(U\\). Warum muss \\(x_0\\) zu \\(U\\) gehören, wenn \\(U\\) abgeschlossen ist?",
+    "hints": [
+      "Prüfe, ob die Definition den Punkt \\(x_0\\) selbst zulässt. Teste deine Antwort an \\(U=\\{0\\}\\)."
+    ],
+    "solution": [
+      "Die Mitschrift verlangt \\(\\forall\\varepsilon>0\\,\\exists x\\in U:\\ |x-x_0|<\\varepsilon\\), ohne die Zusatzbedingung \\(x\\ne x_0\\). Damit darf eine Folge \\(x_n\\in U\\) mit \\(x_n\\to x_0\\) auch konstant sein; insbesondere zählt der Punkt null bei \\(U=\\{0\\}\\) in dieser Konvention.",
+      "Aus der Definition gewinnt man eine passende Folge durch Wahl eines Punkts in jeder \\(1/n\\)-Umgebung. Umgekehrt liefert Konvergenz zu jeder Umgebung einen Folgenterm darin. Ist \\(U\\) abgeschlossen, gehört der Grenzwert der Folge zu \\(U\\)."
+    ],
+    "checks": [
+      "Die Mitschriftkonvention ohne Ausschluss des Punkts ist korrekt angegeben.",
+      "Folgencharakterisierung und Aussage für abgeschlossene Mengen werden unterschieden."
+    ]
+  },
+  {
+    "id": "vo-5-1-grenzwert-fortsetzung",
+    "voSection": "5.1",
+    "type": "card",
+    "title": "Funktionsgrenzwert und stetige Fortsetzung",
+    "source": "def-32",
+    "sourceLabel": "§ 5.1 der VO-Mitschrift",
+    "question": "Sei \\(f:U\\to\\mathbb R\\) oder \\(f:U\\to\\mathbb C\\) stetig und \\(x_0\\) ein Häufungspunkt von \\(U\\). Formuliere mit \\(\\varepsilon\\) und \\(\\delta\\), was \\(\\lim_{x\\to x_0}f(x)=w_0\\) bedeutet. Falls \\(x_0\\notin U\\), wann lässt sich \\(f\\) dort stetig fortsetzen?",
+    "hints": [
+      "Lies den Abstand \\(|f(x)-w_0|\\) als Stetigkeitsbedingung für den neu gesetzten Funktionswert."
+    ],
+    "solution": [
+      "Ein Wert \\(w_0\\) ist nach der VO der Grenzwert, wenn zu jedem \\(\\varepsilon>0\\) ein \\(\\delta>0\\) existiert, sodass für alle \\(x\\in U\\) mit \\(|x-x_0|<\\delta\\) gilt \\(|f(x)-w_0|<\\varepsilon\\).",
+      "Für \\(x_0\\notin U\\) ist die Fortsetzung durch \\(f(x_0):=w_0\\) genau dann in \\(x_0\\) stetig, wenn diese Bedingung erfüllt ist. Die bisherige Stetigkeit an Punkten von \\(U\\) bleibt bestehen, da jeder solche Punkt einen positiven Abstand von \\(x_0\\) hat."
+    ],
+    "checks": [
+      "Der Grenzwert wird mit den Quantoren \\(\\forall\\varepsilon\\,\\exists\\delta\\,\\forall x\\) formuliert.",
+      "Der Grenzwert ist der einzusetzende Wert der stetigen Fortsetzung."
+    ]
+  },
+  {
+    "id": "vo-5-1-eindeutigkeit-grenzwert",
+    "voSection": "5.1",
+    "type": "proof",
+    "title": "Warum der Funktionsgrenzwert eindeutig ist",
+    "source": "bem-16",
+    "sourceLabel": "§ 5.1 der VO-Mitschrift",
+    "question": "Sei \\(f:U\\to\\mathbb R\\) (oder \\(\\mathbb C\\)) und \\(x_0\\) ein Häufungspunkt von \\(U\\). Angenommen, \\(w_1\\) und \\(w_2\\) erfüllen beide die Grenzwertbedingung für \\(x\\to x_0\\). Zeige mit der Dreiecksungleichung, dass \\(w_1=w_2\\) gilt. Wo benötigst du, dass \\(x_0\\) ein Häufungspunkt ist?",
+    "hints": [
+      "Benutze als Fehlerschranke die Hälfte des vermuteten Abstands der beiden Grenzwerte."
+    ],
+    "solution": [
+      "Angenommen, \\(w_1\\ne w_2\\) sind Grenzwerte. Setze \\(\\varepsilon=|w_1-w_2|/2>0\\) und wähle \\(\\delta\\) als Minimum der beiden zugehörigen Radien.",
+      "Weil \\(x_0\\) ein Häufungspunkt ist, gibt es ein \\(x\\in U\\) mit \\(|x-x_0|<\\delta\\). Die Dreiecksungleichung liefert \\(|w_1-w_2|\\le|w_1-f(x)|+|f(x)-w_2|<2\\varepsilon=|w_1-w_2|\\), einen Widerspruch."
+    ],
+    "checks": [
+      "Derselbe Punkt wird für beide Grenzwertbedingungen verwendet.",
+      "Der gemeinsame Punkt existiert aufgrund der Häufungspunkteigenschaft."
+    ]
+  },
+  {
+    "id": "vo-5-1-folgenkriterium-grenzwert",
+    "voSection": "5.1",
+    "type": "proof",
+    "title": "Folgenkriterium für Funktionsgrenzwerte",
+    "source": "bem-17",
+    "sourceLabel": "§ 5.1 der VO-Mitschrift",
+    "question": "Sei \\(x_0\\) ein Häufungspunkt von \\(U\\) und \\(f:U\\to\\mathbb R\\) oder \\(f:U\\to\\mathbb C\\) stetig. Formuliere und beweise eine Bedingung über Folgen \\(x_n\\in U\\), die zu \\(\\lim_{x\\to x_0}f(x)=w_0\\) äquivalent ist. Darf \\(x_0\\) außerhalb von \\(U\\) liegen?",
+    "hints": [
+      "Beginne mit einer beliebigen Folge in \\(U\\). Für die Rückrichtung verneine die Grenzwertbedingung und verwende Radien \\(1/n\\)."
+    ],
+    "solution": [
+      "Aussage: \\(\\lim_{x\\to x_0}f(x)=w_0\\) gilt genau dann, wenn für jede Folge \\((x_n)\\) in \\(U\\) mit \\(x_n\\to x_0\\) auch \\(f(x_n)\\to w_0\\) gilt.",
+      "Hat \\(f\\) den Grenzwert \\(w_0\\) in \\(x_0\\), dann liegen die Glieder jeder Folge \\(x_n\\in U\\) mit \\(x_n\\to x_0\\) schließlich in der zu \\(\\varepsilon\\) gewählten \\(\\delta\\)-Umgebung. Also gilt schließlich \\(|f(x_n)-w_0|<\\varepsilon\\).",
+      "Scheitert die Grenzwertbedingung, existiert ein \\(\\varepsilon_0>0\\), zu dem sich für jeden Radius \\(1/n\\) ein \\(x_n\\in U\\) mit \\(|x_n-x_0|<1/n\\) und \\(|f(x_n)-w_0|\\ge\\varepsilon_0\\) finden lässt. Wegen \\(|x_n-x_0|<1/n\\) konvergiert diese Folge gegen \\(x_0\\), ihre Bildfolge aber nicht gegen \\(w_0\\). Für die Argumente genügt \\(x_0\\) als Häufungspunkt; \\(x_0\\) darf außerhalb von \\(U\\) liegen."
+    ],
+    "checks": [
+      "Die beliebige Folge liegt in \\(U\\), ihr Grenzwert muss kein Punkt von \\(U\\) sein.",
+      "Die negierte Grenze ist eine feste positive Schranke für alle gewählten Bildwerte."
+    ]
+  },
+  {
+    "id": "vo-5-1-cauchy-grenzwert",
+    "voSection": "5.1",
+    "type": "proof",
+    "title": "Cauchy-Kriterium für Funktionsgrenzwerte beweisen",
+    "source": "satz-3.11",
+    "sourceLabel": "§ 5.1 der VO-Mitschrift",
+    "question": "Sei \\(x_0\\) ein Häufungspunkt von \\(U\\) und \\(f:U\\to\\mathbb R\\) oder \\(f:U\\to\\mathbb C\\) stetig. Welche Bedingung an den Abstand \\(|f(x)-f(y)|\\) für zwei beliebige Punkte \\(x,y\\in U\\) nahe \\(x_0\\) ist gleichwertig dazu, dass \\(\\lim_{x\\to x_0}f(x)\\) existiert? Beweise beide Richtungen und erkläre, wo du die Vollständigkeit des Zielraums brauchst.",
+    "hints": [
+      "Der Vergleich betrifft zwei Bildwerte aus derselben kleinen Umgebung von \\(x_0\\). Für die Richtung „Bedingung \\(\\Rightarrow\\) Grenzwert existiert“: Wähle eine Folge in \\(U\\), die gegen \\(x_0\\) konvergiert. Warum gibt es eine solche Folge, und was sagt die Bedingung über ihre Bildfolge?",
+      "Tausche danach eines der Folgenglieder gegen einen beliebigen Punkt in der gewählten Umgebung."
+    ],
+    "solution": [
+      "Sei \\(x_0\\) ein Häufungspunkt von \\(U\\). Die Bedingung lautet: Zu jedem \\(\\varepsilon>0\\) gibt es \\(\\delta>0\\), sodass für alle \\(x,y\\in U\\) mit \\(|x-x_0|,|y-x_0|<\\delta\\) gilt \\(|f(x)-f(y)|<\\varepsilon\\).",
+      "„\\(\\Rightarrow\\)“: Existiert ein Grenzwert \\(w_0\\), wähle den Radius so, dass beide Bildwerte weniger als \\(\\varepsilon/2\\) von \\(w_0\\) entfernt sind. Dann liefert die Dreiecksungleichung die Bedingung.",
+      "„\\(\\Leftarrow\\)“: Gelte die Bedingung. Da \\(x_0\\) ein Häufungspunkt von \\(U\\) ist, gibt es eine Folge \\(x_n\\in U\\) mit \\(x_n\\to x_0\\). Zu \\(\\varepsilon>0\\) sei \\(\\delta\\) wie in der Bedingung und \\(N\\) so, dass \\(|x_n-x_0|<\\delta\\) für alle \\(n\\ge N\\). Für \\(m,n\\ge N\\) folgt \\(|f(x_m)-f(x_n)|<\\varepsilon\\). Also ist \\((f(x_n))\\) eine Cauchy-Folge. Sie konvergiert, weil \\(\\mathbb R\\) beziehungsweise \\(\\mathbb C\\) vollständig ist, gegen einen Wert \\(w_0\\).",
+      "Verwende die Bedingung zu \\(\\varepsilon/2\\). Für jedes \\(x\\in U\\) in der so gewählten Umgebung und alle hinreichend großen \\(n\\) gilt \\(|f(x)-f(x_n)|<\\varepsilon/2\\). Der Grenzübergang liefert \\(|f(x)-w_0|\\le\\varepsilon/2<\\varepsilon\\), also die Grenzwertbedingung."
+    ],
+    "checks": [
+      "Hinrichtung über den gemeinsamen Grenzwert und die Dreiecksungleichung.",
+      "Existenz des Kandidaten über Vollständigkeit des Zielraums.",
+      "Die Grenzwertbedingung gilt für alle Punkte in der Umgebung, nicht bloß für die ausgewählte Folge."
+    ]
+  },
+  {
+    "id": "vo-5-1-binomialquotient-x",
+    "voSection": "5.1",
+    "type": "proof",
+    "title": "Binomialreihe nach Abspalten der Konstanten",
+    "source": "satz-3.11",
+    "sourceLabel": "§ 5.1 · Beispiel Binomialreihe nach Satz 3.11",
+    "question": "Sei \\(s\\in\\mathbb C\\) fest und \\(B_s(x)=\\sum_{n\\ge0}\\binom{s}{n}x^n\\) für \\(x\\in\\mathbb C\\) mit \\(|x|<1\\). Bestimme \\(\\lim_{x\\to0}(B_s(x)-1)/x\\). Warum liefert die stetige Fortsetzung des Quotienten bei \\(x=0\\) den Grenzwert?",
+    "hints": [
+      "Entferne zuerst das konstante Glied. Verschiebe beim Teilen durch \\(x\\) den Index der Potenzreihe."
+    ],
+    "solution": [
+      "Es gilt \\(B_s(0)=1\\). Für \\(0<|x|<1\\) führt die Division nach Abspalten des konstanten Glieds zu",
+      "\\[\\frac{B_s(x)-1}{x}=\\sum_{n=1}^{\\infty}\\binom{s}{n}x^{n-1}=\\sum_{j=0}^{\\infty}\\binom{s}{j+1}x^j.\\]",
+      "Diese Potenzreihe konvergiert in der offenen Einheitskreisscheibe und ist dort stetig. Sie stimmt für \\(x\\ne0\\) mit dem Quotienten überein. Ihr konstanter Term \\(\\binom{s}{1}=s\\) ist der gesuchte Wert der stetigen Fortsetzung."
+    ],
+    "checks": [
+      "Die Konstante wird vor der Division entfernt.",
+      "Der Wert \\(s\\) stammt aus dem Index \\(j=0\\) der verschobenen Reihe."
+    ]
+  },
+  {
+    "id": "vo-5-1-binomialreihe-rational",
+    "voSection": "5.1",
+    "type": "proof",
+    "title": "Vandermonde und rationale Exponenten",
+    "source": "bem-18",
+    "sourceLabel": "§ 5.1 der VO-Mitschrift",
+    "question": "Sei \\(s=p/q\\) mit \\(p\\in\\mathbb Z\\) und \\(q\\ge1\\) ganzzahlig. Zeige für reelles \\(|x|<1\\), dass die binomische Reihe \\(B_s(x)=\\sum_{n\\ge0}\\binom{s}{n}x^n\\) den Wert \\((1+x)^s\\) hat. Warum muss bei der Wurzel die positive Lösung gewählt werden?",
+    "hints": [
+      "Wende die Produktformel \\(B_uB_v=B_{u+v}\\) (Vandermonde) wiederholt an. Was ergibt \\(B_s(x)^q\\) für \\(s=p/q\\)?",
+      "Für die Wahl der Wurzel: Schreibe \\(B_s=B_{s/2}^2\\) und überlege, warum \\(B_{s/2}(x)\\) eine von null verschiedene reelle Zahl ist."
+    ],
+    "solution": [
+      "Aus der Produktformel \\(B_uB_v=B_{u+v}\\) (Vandermonde-Identität) folgt \\(B_s(x)^q=B_{qs}(x)=B_p(x)\\). Für \\(p\\ge0\\) gilt der binomische Lehrsatz; für \\(p<0\\) liefert \\(B_p(x)B_{-p}(x)=B_0(x)=1\\) die reziproke ganzzahlige Potenz. Also ist \\(B_p(x)=(1+x)^p\\).",
+      "Für gerades \\(q\\) hat \\((1+x)^p>0\\) zwei reelle \\(q\\)-te Wurzeln, \\(\\pm(1+x)^{p/q}\\); für ungerades \\(q\\) gibt es nur die positive. Welche davon \\(B_s(x)\\) ist, entscheidet das Vorzeichen: \\(B_s(x)=B_{s/2}(x)^2\\) ist positiv, da \\(B_{s/2}(x)B_{-s/2}(x)=1\\) die Null ausschließt. Somit ist \\(B_s(x)\\) die positive \\(q\\)-te Wurzel von \\((1+x)^p\\), also \\(B_s(x)=(1+x)^s\\). (Als Folgerung erhält man aus der Potenzreihe \\(\\sum_{n\\ge0}\\binom{s}{n+1}x^n\\) wie in Bemerkung 18 auch \\(\\lim_{x\\to0}((1+x)^s-1)/x=s\\).)"
+    ],
+    "checks": [
+      "Das Argument behandelt auch negative ganzzahlige Zähler.",
+      "Positivität legt die richtige Wurzel fest."
+    ]
+  },
+  {
+    "id": "vo-5-1-binomialquotient-s",
+    "voSection": "5.1",
+    "type": "proof",
+    "title": "Grenzwert des Binomialquotienten im Parameter",
+    "source": "bem-18",
+    "sourceLabel": "§ 5.1 · Binomialreihe im Parameter, nach Bemerkung 18",
+    "question": "Fixiere \\(|x|<1\\) und setze \\(B_s(x)=\\sum_{n\\ge0}\\binom{s}{n}x^n\\). Berechne \\(\\lim_{s\\to0}(B_s(x)-1)/s\\). Mit welcher Majorante begründest du den Grenzübergang in der Reihe?",
+    "hints": [
+      "Kürze den Faktor \\(s\\) aus \\(\\binom{s}{n}\\) und schätze auf \\(|s|\\le1\\) jeden Faktor \\(|s-j|\\) einzeln ab."
+    ],
+    "solution": [
+      "Für \\(s\\ne0\\) kürzt man den Faktor \\(s\\) aus \\(\\binom{s}{n}=\\frac{s(s-1)\\cdots(s-n+1)}{n!}\\) und erhält die Reihe \\(\\sum_{n=1}^\\infty\\frac{\\prod_{j=1}^{n-1}(s-j)}{n!}x^n\\), mit leerem Produkt für \\(n=1\\). Für \\(|s|\\le1\\) gilt \\(|s-j|\\le j+1\\), also \\(\\bigl|\\prod_{j=1}^{n-1}(s-j)\\bigr|\\le2\\cdot3\\cdots n=n!\\). Deshalb ist der Betrag jedes Summanden höchstens \\(|x|^n\\).",
+      "Die geometrische Majorante \\(\\sum|x|^n\\) ist summierbar und hängt nicht von \\(s\\) ab. Der Majorantentest (Satz 3.4) liefert gleichmäßige Konvergenz auf \\(|s|\\le1\\). Da die Partialsummen Polynome in \\(s\\) und damit stetig sind, ist die Summenfunktion \\(g(s)\\) der Reihe auf \\(|s|\\le1\\) stetig (Satz 3.3). Sie stimmt für \\(0<|s|\\le1\\) mit \\((B_s(x)-1)/s\\) überein. Daher gilt",
+      "\\[\\begin{aligned}&\\lim_{s\\to0}\\frac{B_s(x)-1}{s}=g(0)\\\\&=\\sum_{n=1}^\\infty\\frac{(-1)(-2)\\cdots(-(n-1))}{n!}\\,x^n\\\\&=\\sum_{n=1}^\\infty(-1)^{n-1}\\frac{x^n}{n}.\\end{aligned}\\]",
+      "Dabei ist \\(\\frac{(-1)(-2)\\cdots(-(n-1))}{n!}=\\frac{(-1)^{n-1}(n-1)!}{n!}=\\frac{(-1)^{n-1}}{n}\\)."
+    ],
+    "checks": [
+      "Die Majorante hängt von \\(x\\) ab, aber nicht vom variablen \\(s\\).",
+      "Die Stetigkeit in \\(s=0\\) rechtfertigt das Einsetzen nach dem Kürzen."
+    ]
+  },
+  {
+    "id": "vo-5-2-einseitige-definition",
+    "voSection": "5.2",
+    "type": "card",
+    "title": "Einseitige Grenzwerte lesen und formulieren",
+    "source": "einseitige-und-uneigentliche-grenzwerte",
+    "sourceLabel": "§ 5.2 der VO-Mitschrift",
+    "question": "Definiere den rechtsseitigen Grenzwert bei \\(a\\) und den linksseitigen Grenzwert bei \\(b\\) für eine stetige Funktion \\(f:(a,b)\\to\\mathbb R\\). Wie liest man \\(x\\downarrow a\\) und \\(x\\uparrow b\\)?",
+    "hints": [
+      "Die Ungleichung für die Nähe kann jeweils durch ein passendes einseitiges Intervall ersetzt werden."
+    ],
+    "solution": [
+      "Für \\(x\\downarrow a\\) nähert sich \\(x\\) von rechts. Zu jedem \\(\\varepsilon>0\\) muss ein \\(\\delta>0\\) existieren, sodass für \\(x\\in(a,b)\\) und \\(a<x<a+\\delta\\) gilt \\(|f(x)-w_+|<\\varepsilon\\).",
+      "Für \\(x\\uparrow b\\) nähert sich \\(x\\) von links. Für jedes \\(\\varepsilon>0\\) gilt die entsprechende Bedingung \\(|f(x)-w_-|<\\varepsilon\\) für ein \\(\\delta>0\\) und alle \\(x\\in(a,b)\\) mit \\(b-\\delta<x<b\\).",
+      "Typische Definitionsbereiche sind Intervalle und Intervalle mit einem herausgenommenen Punkt."
+    ],
+    "checks": [
+      "Die Richtungen und die beiden einseitigen Intervalle werden korrekt angegeben.",
+      "Der Radius darf von \\(\\varepsilon\\) abhängen."
+    ]
+  },
+  {
+    "id": "vo-5-2-zwei-seiten",
+    "voSection": "5.2",
+    "type": "proof",
+    "title": "Vom einseitigen zum gemeinsamen Grenzwert",
+    "source": "einseitige-und-uneigentliche-grenzwerte",
+    "sourceLabel": "§ 5.2 der VO-Mitschrift",
+    "question": "Sei \\(f:U\\to\\mathbb R\\) und \\(a\\notin U\\). Seien in \\(U\\) von beiden Seiten Punkte beliebig nahe an \\(a\\). Zeige, dass der endliche zweiseitige Grenzwert genau dann existiert, wenn der linksseitige und der rechtsseitige Grenzwert existieren und gleich sind.",
+    "hints": [
+      "Wenn links und rechts derselbe Wert entsteht, wähle den kleineren der beiden Radien."
+    ],
+    "solution": [
+      "Ein gemeinsamer Grenzwert erfüllt nach Einschränkung auf jede Seite beide einseitigen Bedingungen mit demselben Wert. Durch die Häufungspunkteigenschaft auf jeder Seite sind die Werte eindeutig. Unterschiedliche einseitige Werte schließen einen gemeinsamen Grenzwert aus, denn nach dem eben Gezeigten wäre dieser links und rechts zugleich der einseitige Grenzwert.",
+      "Haben beide Seiten den Grenzwert \\(w\\), wähle zu \\(\\varepsilon>0\\) die Radien \\(\\delta_-\\) (links) und \\(\\delta_+\\) (rechts) und setze \\(\\delta=\\min(\\delta_-,\\delta_+)\\). Wegen \\(a\\notin U\\) liegt jeder Punkt \\(x\\in U\\) mit \\(|x-a|<\\delta\\) entweder in \\((a-\\delta,a)\\) oder in \\((a,a+\\delta)\\), also gilt \\(|f(x)-w|<\\varepsilon\\).",
+      "Bemerkung: Läge \\(a\\) in \\(U\\), müsste zusätzlich \\(|f(a)-w|<\\varepsilon\\) für jedes \\(\\varepsilon\\) gelten, also \\(f(a)=w\\)."
+    ],
+    "checks": [
+      "Der Beweis verwendet ausdrücklich \\(a\\notin U\\).",
+      "Für die Zusammenführung wird das Minimum der beiden Radien gewählt."
+    ]
+  },
+  {
+    "id": "vo-5-2-grenzwert-varianten",
+    "voSection": "5.2",
+    "type": "card",
+    "title": "Uneigentlicher Grenzwert und Grenzwert im Unendlichen",
+    "source": "einseitige-und-uneigentliche-grenzwerte",
+    "sourceLabel": "§ 5.2 der VO-Mitschrift",
+    "question": "Sei \\(f:U\\to\\mathbb R\\) mit \\(U\\subseteq\\mathbb R\\). Formuliere mit Quantoren: (1) \\(f(x)\\to+\\infty\\) für \\(x\\to a\\), wobei Punkte aus \\(U\\setminus\\{a\\}\\) beliebig nahe an \\(a\\) liegen; (2) \\(f(x)\\to+\\infty\\) für \\(x\\downarrow a\\), wobei Punkte aus \\(U\\) beliebig nahe rechts von \\(a\\) liegen; (3) \\(f(x)\\to w\\in\\mathbb R\\) für \\(x\\to+\\infty\\); (4) \\(f(x)\\to+\\infty\\) für \\(x\\to+\\infty\\). In (3) und (4) sei \\(U\\) nach oben unbeschränkt.",
+    "hints": [
+      "Unterscheide die Stelle, der sich \\(x\\) nähert, von der Schranke, die der Funktionswert überschreiten soll."
+    ],
+    "solution": [
+      "Für \\(f(x)\\to+\\infty\\) bei \\(x\\to a\\) gilt: Für jedes \\(M>0\\) gibt es \\(\\delta>0\\), sodass \\(f(x)\\ge M\\) für alle \\(x\\in U\\) mit \\(0<|x-a|<\\delta\\).",
+      "Für \\(f(x)\\to+\\infty\\) bei \\(x\\downarrow a\\) braucht man Punkte aus \\(U\\) beliebig nahe rechts von \\(a\\). Für jedes \\(M>0\\) gibt es dann ein \\(\\delta>0\\), sodass \\(f(x)>M\\) für alle \\(x\\in U\\) mit \\(a<x<a+\\delta\\). Linksseitig lautet das Intervall \\(a-\\delta<x<a\\).",
+      "Für \\(f(x)\\to w\\) bei \\(x\\to+\\infty\\) gilt: Zu jedem \\(\\varepsilon>0\\) gibt es \\(K>0\\) mit \\(|f(x)-w|<\\varepsilon\\) für alle \\(x\\in U\\) mit \\(x>K\\).",
+      "Für \\(f(x)\\to+\\infty\\) bei \\(x\\to+\\infty\\) gilt: Zu jedem \\(M>0\\) gibt es \\(K>0\\), sodass \\(f(x)>M\\) für alle \\(x\\in U\\) mit \\(x>K\\). Die Bedingung für einen Grenzwert \\(-\\infty\\) lautet entsprechend \\(f(x)<-M\\)."
+    ],
+    "checks": [
+      "An einer endlichen Stelle wird eine punktierte Umgebung verwendet.",
+      "Bei \\(x\\to+\\infty\\) ist die Bedingung an \\(x\\) eine untere Schranke, unabhängig davon, ob der Funktionsgrenzwert endlich ist.",
+      "Für den rechtsseitigen Grenzwert wird die Annäherung auf Punkte rechts der Stelle beschränkt."
+    ]
+  },
+  {
+    "id": "vo-5-2-summenregel",
+    "voSection": "5.2",
+    "type": "proof",
+    "title": "Summen- und Differenzenregel für endliche Grenzwerte",
+    "source": "bem-20",
+    "sourceLabel": "§ 5.2 der VO-Mitschrift",
+    "question": "Seien \\(f,g:U\\to\\mathbb R\\) (oder \\(\\mathbb C\\)) und \\(a\\) ein Häufungspunkt von \\(U\\). Es gelte \\(\\lim_{x\\to a}f(x)=A\\) und \\(\\lim_{x\\to a}g(x)=B\\) mit endlichen \\(A,B\\). Bestimme und begründe die Grenzwerte von \\(f+g\\) und \\(f-g\\) für \\(x\\to a\\).",
+    "hints": [
+      "Nutze für jede Funktion die Fehlerschranke \\(\\varepsilon/2\\), bevor du ihre Radien vergleichst."
+    ],
+    "solution": [
+      "Seien \\(A=\\lim_{x\\to a}f(x)\\) und \\(B=\\lim_{x\\to a}g(x)\\). Wähle zu \\(\\varepsilon>0\\) zwei Radien für die Fehlerschranke \\(\\varepsilon/2\\) und verwende ihr Minimum auf dem gemeinsamen Definitionsbereich.",
+      "Dann gilt in dieser Umgebung \\(|(f(x)\\pm g(x))-(A\\pm B)|\\le |f(x)-A|+|g(x)-B|<\\varepsilon\\). Also ist der Grenzwert \\(A\\pm B\\)."
+    ],
+    "checks": [
+      "Beide Grenzwerte sind endlich.",
+      "Beide Abschätzungen gelten gleichzeitig im kleineren Radius."
+    ]
+  },
+  {
+    "id": "vo-5-3-ganzzahlige-rationale-potenzen",
+    "voSection": "5.3",
+    "type": "card",
+    "title": "Potenzen und ihre Voraussetzungen",
+    "source": "elementare-funktionen-die-exponentialfunktion",
+    "sourceLabel": "§ 5.3 der VO-Mitschrift",
+    "question": "Definiere nach der VO ganzzahlige Potenzen von \\(a\\ne0\\) und rationale Potenzen für \\(a>0\\). Welche Potenzregel motiviert die Funktionalgleichung der Exponentialfunktion?",
+    "hints": [
+      "Denke bei negativen Exponenten an den Kehrwert; bei einem rationalen Exponenten an die positive Wurzel."
+    ],
+    "solution": [
+      "Die ganzzahligen Potenzen sind durch \\(a^0=1\\), \\(a^{n+1}=a^n a\\) und \\(a^{-n}=1/a^n\\) festgelegt. Dann gilt \\(a^{m+n}=a^m a^n\\) für \\(m,n\\in\\mathbb Z\\).",
+      "Für \\(a>0\\), \\(p\\in\\mathbb Z\\) und \\(q\\in\\mathbb N\\) ist \\(a^{p/q}\\) die positive \\(q\\)-te Wurzel von \\(a^p\\). Die Additionsregel im Exponenten bleibt für rationale Exponenten gültig. Für eine Exponentialfunktion wird daraus \\(f(s+t)=f(s)f(t)\\).",
+      "Reelle Exponenten ließen sich über rationale Folgen \\(p_n/q_n\\to x\\) erklären, das ist aber mühsam, und für komplexe Exponenten geht es so nicht. Deshalb geht die VO von der Funktionalgleichung aus."
+    ],
+    "checks": [
+      "Für negative ganzzahlige Exponenten ist \\(a\\ne0\\) erforderlich.",
+      "Bei rationalen Potenzen gibt die VO die positive Basis und die positive Wurzel vor."
+    ]
+  },
+  {
+    "id": "vo-5-3-funktionalgleichung-normierung",
+    "voSection": "5.3",
+    "type": "proof",
+    "title": "Normierung und Stetigkeit aus der Funktionalgleichung",
+    "source": "elementare-funktionen-die-exponentialfunktion",
+    "sourceLabel": "§ 5.3 der VO-Mitschrift",
+    "question": "Sei \\(f:\\mathbb C\\to\\mathbb C\\) mit \\(f(s+t)=f(s)f(t)\\) und \\(f\\not\\equiv0\\). Zeige zunächst \\(f(0)=1\\) und \\(f(s)\\ne0\\) für jedes \\(s\\). Wie folgt aus \\(\\lim_{s\\to0}(f(s)-1)/s=C\\), dass \\(f\\) überall stetig ist?",
+    "hints": [
+      "Eine Nullstelle lässt sich in \\(f(s)=f(s-s_0)f(s_0)\\) einsetzen. Übertrage danach die Abschätzung bei null mit der Funktionalgleichung."
+    ],
+    "solution": [
+      "Eine Nullstelle \\(s_0\\) würde \\(f(s)=f(s-s_0)f(s_0)=0\\) für jedes \\(s\\) liefern, im Widerspruch zu \\(f\\not\\equiv0\\). Also ist \\(f(s)\\ne0\\) für alle \\(s\\). Aus \\(f(s)=f(s+0)=f(s)f(0)\\) folgt nach Kürzen von \\(f(s)\\ne0\\) die Gleichung \\(f(0)=1\\).",
+      "Zu \\(\\varepsilon=1\\) gibt es \\(\\delta>0\\) mit \\(|(f(s)-1)/s-C|<1\\) für \\(0<|s|<\\delta\\). Daraus folgt \\(|(f(s)-1)/s|\\le|C|+1\\), also \\(|f(s)-1|\\le(|C|+1)|s|\\) für \\(|s|<\\delta\\); bei \\(s=0\\) gilt das wegen \\(f(0)=1\\).",
+      "Für jedes feste \\(s_0\\) und \\(|s-s_0|<\\delta\\) gilt \\(|f(s)-f(s_0)|=|f(s_0)|\\,|f(s-s_0)-1|\\le|f(s_0)|(|C|+1)|s-s_0|\\). Die rechte Seite geht für \\(s\\to s_0\\) gegen \\(0\\), also ist \\(f\\) in \\(s_0\\) stetig."
+    ],
+    "checks": [
+      "Die ausgeschlossene Nullfunktion erklärt, warum \\(f(0)\\) durch Kürzen bestimmt werden darf.",
+      "Die lokale Abschätzung wird mit der Funktionalgleichung auf jeden Punkt übertragen."
+    ]
+  },
+  {
+    "id": "vo-5-3-exp-charakterisierung",
+    "voSection": "5.3",
+    "type": "card",
+    "title": "Charakterisierung der Exponentialfunktion formulieren",
+    "source": "satz-3.12",
+    "sourceLabel": "§ 5.3 der VO-Mitschrift",
+    "question": "Welche Funktionalgleichung und welche Grenzwertbedingung bei \\(0\\) legen die komplexe Exponentialfunktion mit vorgegebenem Parameter \\(C\\in\\mathbb C\\) fest? Gib die zugehörige Potenzreihe an.",
+    "hints": [
+      "Die Funktionalgleichung beschreibt Addition im Argument. Die Grenzwertbedingung bestimmt die Konstante im linearen Term."
+    ],
+    "solution": [
+      "Zu jedem \\(C\\in\\mathbb C\\) gibt es genau ein \\(f:\\mathbb C\\to\\mathbb C\\) mit \\(f(s+t)=f(s)f(t)\\) für alle \\(s,t\\) und \\(\\lim_{s\\to0}(f(s)-1)/s=C\\).",
+      "Es gilt \\(f(z)=\\sum_{n=0}^\\infty (Cz)^n/n!\\). Für \\(C=0\\) ist \\(f\\) konstant eins; für \\(C=1\\) ergibt sich \\(\\exp(z)\\). Die Reihe hat Konvergenzradius \\(\\infty\\) (Quotiententest), konvergiert also für jedes \\(z\\in\\mathbb C\\)."
+    ],
+    "checks": [
+      "Beide Bedingungen werden mit ihrer jeweiligen Rolle angegeben.",
+      "Reihe, Koeffizient \\(C\\) und Konvergenzradius werden richtig genannt."
+    ]
+  },
+  {
+    "id": "vo-5-3-exp-existenz",
+    "voSection": "5.3",
+    "type": "proof",
+    "title": "Existenzteil der Exponentialcharakterisierung",
+    "source": "satz-3.12",
+    "sourceLabel": "§ 5.3 der VO-Mitschrift",
+    "question": "Sei \\(C\\in\\mathbb C\\) und \\(f(z)=\\sum_{n=0}^{\\infty}(Cz)^n/n!\\). Zeige \\(f(s+t)=f(s)f(t)\\) und \\(\\lim_{s\\to0}(f(s)-1)/s=C\\). Wo brauchst du das Cauchy-Produkt und den binomischen Lehrsatz?",
+    "hints": [
+      "Ordne im Produkt nach Gesamtgrad \\(n\\). Der Koeffizientenvergleich enthält \\(\\binom{n}{k}\\)."
+    ],
+    "solution": [
+      "Setze \\(f(z)=\\sum_{n=0}^\\infty (Cz)^n/n!\\). Die Reihe konvergiert absolut für jedes \\(z\\) nach dem Quotientenkriterium, wobei der Fall \\(Cz=0\\) direkt folgt.",
+      "Daher ist das Cauchy-Produkt zulässig. Im Gesamtgrad \\(n\\) gilt \\(\\sum_{k=0}^n\\frac{(Cs)^k(Ct)^{n-k}}{k!(n-k)!}=\\frac{C^n}{n!}\\sum_{k=0}^n\\binom{n}{k}s^kt^{n-k}=\\frac{(C(s+t))^n}{n!}\\). Die Summe über \\(n\\) liefert \\(f(s+t)\\).",
+      "Nach Herausnehmen des konstanten Glieds bleibt \\((f(s)-1)/s=\\sum_{n=1}^\\infty C^n s^{n-1}/n!\\). Die Potenzreihe ist stetig in null und hat dort den Wert \\(C\\). Somit erfüllt \\(f\\) beide Bedingungen."
+    ],
+    "checks": [
+      "Die absolute Konvergenz begründet das Cauchy-Produkt.",
+      "Der binomische Lehrsatz fasst die innere Summe zusammen.",
+      "Der Quotient wird durch Entfernen der Konstanten bei null stetig fortgesetzt."
+    ]
+  },
+  {
+    "id": "vo-5-3-exp-eindeutigkeit",
+    "voSection": "5.3",
+    "type": "proof",
+    "title": "Eindeutigkeit der Exponentialfunktion aus Funktionalgleichung und Grenzwertbedingung",
+    "source": "satz-3.12",
+    "sourceLabel": "§ 5.3 der VO-Mitschrift",
+    "question": "Sei \\(f:\\mathbb C\\to\\mathbb C\\) mit \\(f(s+t)=f(s)f(t)\\) und \\(\\lim_{s\\to0}(f(s)-1)/s=C\\). Beweise, dass \\(f(z)=\\sum_{k\\ge0}(Cz)^k/k!\\) gelten muss. Wie kontrollierst du beim binomischen Entwickeln von \\(f(z/n)^n\\) die wachsende Zahl von Summanden?",
+    "hints": [
+      "Setze \\(w_n=n(f(z/n)-1)\\) und entwickle den Ausdruck binomisch. Teile anschließend in einen festen Anfangsblock und einen gemeinsam kleinen Reihenrest."
+    ],
+    "solution": [
+      "Für \\(z=0\\) gilt \\(f(0)=1\\), denn der Grenzwert schließt die Nullfunktion aus. Für \\(z\\ne0\\) liefert die Funktionalgleichung \\(f(z)=f(z/n)^n\\). Setze \\(w_n=n(f(z/n)-1)=z\\cdot\\frac{f(z/n)-1}{z/n}\\). Wegen \\(z/n\\to0\\) und \\(z/n\\ne0\\) folgt mit dem Folgenkriterium für Funktionsgrenzwerte (Bemerkung 17) \\(w_n\\to Cz=:\\zeta\\).",
+      "Die binomische Entwicklung liefert \\(f(z)=\\sum_{k=0}^n P_{n,k}w_n^k/k!\\), wobei \\(P_{n,k}=\\prod_{j=0}^{k-1}(1-j/n)\\) für \\(k\\le n\\) in \\([0,1]\\) liegt und für jedes feste \\(k\\) gegen eins geht.",
+      "Sei \\(\\varepsilon>0\\) und \\(M=|\\zeta|+1\\). Wähle \\(N\\) so groß, dass gleichzeitig \\(\\sum_{k=N+1}^\\infty M^k/k!<\\varepsilon/4\\) und \\(|w_n|\\le M\\) für alle \\(n\\ge N\\) gilt; das zweite ist möglich wegen \\(w_n\\to\\zeta\\). Für \\(n\\ge N\\) zerlege \\[\\begin{aligned}&f(z)-\\sum_{k=0}^\\infty\\frac{\\zeta^k}{k!}\\\\&=\\sum_{k=0}^{N}\\frac{P_{n,k}w_n^k-\\zeta^k}{k!}\\\\&\\quad+\\sum_{k=N+1}^{n}\\frac{P_{n,k}w_n^k}{k!}\\\\&\\quad-\\sum_{k=N+1}^\\infty\\frac{\\zeta^k}{k!}.\\end{aligned}\\] Wegen \\(0\\le P_{n,k}\\le1\\), \\(|w_n|\\le M\\) und \\(|\\zeta|\\le M\\) sind die beiden letzten Summen betragsmäßig jeweils kleiner als \\(\\varepsilon/4\\), zusammen also kleiner als \\(\\varepsilon/2\\).",
+      "Bei festem \\(N\\) gilt für die endlich vielen Indizes \\(k\\le N\\) die Konvergenz \\(P_{n,k}w_n^k\\to \\zeta^k\\), sodass ihr gesamter Fehler für hinreichend großes \\(n\\) ebenfalls kleiner als \\(\\varepsilon/2\\) wird. Für diese \\(n\\) ist also \\(\\bigl|f(z)-\\sum_{k\\ge0}\\zeta^k/k!\\bigr|<\\varepsilon/2+\\varepsilon/2=\\varepsilon\\). Die Differenz zwischen \\(f(z)\\) und \\(\\sum_{k=0}^\\infty(Cz)^k/k!\\) ist unabhängig von \\(n\\) und kleiner als jedes \\(\\varepsilon>0\\). Sie ist daher null."
+    ],
+    "checks": [
+      "Die Grenzwertbedingung liefert \\(w_n\\to Cz\\).",
+      "Der Faktor \\(P_{n,k}\\) ist einheitlich beschränkt und konvergiert für festen Index.",
+      "\\(N\\) wird so gewählt, dass zugleich der Reihenrest klein ist und \\(|w_n|\\le|\\zeta|+1\\) für alle \\(n\\ge N\\) gilt.",
+      "Ein fester Anfangsblock und eine gemeinsame summierbare Majorante rechtfertigen den Grenzübergang."
+    ]
+  }
+]

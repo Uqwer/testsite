@@ -1,0 +1,151 @@
+[
+  {
+    "id": "vo-2-8-eulersche-zahl-konvergenz",
+    "voSection": "2.8",
+    "type": "proof",
+    "title": "Die definierende Folge der Euler’schen Zahl",
+    "source": "eulersche-zahl-und-cauchy-kriterium",
+    "sourceLabel": "§ 2.8 der VO-Mitschrift",
+    "question": "Zeige aus dem binomischen Lehrsatz und Bernoulli, dass \\((1+1/n)^n\\) konvergiert.",
+    "hints": [
+      "Für die Schranke vergleiche \\(\\binom nk/n^k\\) mit \\(1/k!\\). Für die Monotonie verwende den Quotienten aufeinanderfolgender Glieder."
+    ],
+    "solution": [
+      "Sei \\(a_n=(1+1/n)^n\\). Nach dem binomischen Lehrsatz ist \\(a_n=\\sum_{k=0}^n\\binom nk n^{-k}\\). Wegen \\(\\binom nk=\\frac{n(n-1)\\cdots(n-k+1)}{k!}\\le\\frac{n^k}{k!}\\) folgt \\(a_n\\le\\sum_{k=0}^n1/k!\\). Für \\(k\\ge2\\) gilt \\(k!\\ge2^{k-1}\\), also ist diese Summe höchstens \\(2+\\sum_{k=2}^n2^{-(k-1)}\\le3\\).",
+      "Bringt man beide Glieder auf die Potenz \\(n+1\\), wird \\(\\frac{a_{n+1}}{a_n}=\\Bigl(\\frac{n(n+2)}{(n+1)^2}\\Bigr)^{n+1}\\frac{n+1}n=\\Bigl(1-\\frac1{(n+1)^2}\\Bigr)^{n+1}\\frac{n+1}n\\). Bernoulli mit \\(x=-1/(n+1)^2>-1\\) und Exponent \\(n+1\\) gibt die untere Schranke \\(\\bigl(1-\\frac1{n+1}\\bigr)\\frac{n+1}n=1\\). Also gilt \\(a_{n+1}\\ge a_n\\).",
+      "Die positive Folge wächst monoton und ist nach oben beschränkt, also konvergiert sie nach dem Satz über monotone Konvergenz. Ihr Grenzwert wird mit \\(e\\) bezeichnet."
+    ],
+    "checks": [
+      "Die Abschätzung mit Fakultäten ergibt eine einheitliche obere Schranke.",
+      "Im Vergleichsquotienten wird Bernoulli mit dem richtigen Exponenten eingesetzt."
+    ]
+  },
+  {
+    "id": "vo-2-8-cauchy-quantoren",
+    "voSection": "2.8",
+    "type": "card",
+    "title": "Zwei äquivalente Definitionen einer Cauchy-Folge",
+    "source": "def-18",
+    "sourceLabel": "§ 2.8 der VO-Mitschrift",
+    "question": "Formuliere die Cauchy-Bedingung mit zwei Indizes und in der Form mit einem Abstand \\(k\\). Warum muss das \\(N\\) für alle \\(k\\) gelten?",
+    "hints": [
+      "Ordne ein Paar von Indizes nach Größe und bilde die Differenz."
+    ],
+    "solution": [
+      "Für jedes \\(\\varepsilon>0\\) gibt es \\(N\\), sodass für alle \\(m,n\\ge N\\) die Ungleichung \\(|a_m-a_n|<\\varepsilon\\) gilt. Gleichwertig gilt für dieses \\(N\\) und alle \\(n\\ge N,\\ k\\in\\mathbb N_0\\) die Ungleichung \\(|a_{n+k}-a_n|<\\varepsilon\\).",
+      "Um die zweite Form auf ein Paar anzuwenden, nenne den kleineren Index \\(n\\) und schreibe den größeren als \\(n+k\\). Darf \\(N\\) von \\(k\\) abhängen, so verlangt die Bedingung nur \\(a_{n+k}-a_n\\to0\\) für jedes feste \\(k\\). Das ist echt schwächer: Für \\(a_n=\\sqrt n\\) gilt \\(\\sqrt{n+k}-\\sqrt n=k/(\\sqrt{n+k}+\\sqrt n)\\to0\\) für jedes feste \\(k\\), aber die Folge ist unbeschränkt, also keine Cauchy-Folge."
+    ],
+    "checks": [
+      "In beiden Formulierungen wird ein gemeinsames \\(N\\) nach \\(\\varepsilon\\) gewählt.",
+      "Der Indexabstand darf beliebig groß sein.",
+      "Ein Beispiel wie \\(a_n=\\sqrt n\\) zeigt, dass ein von \\(k\\) abhängiges \\(N\\) nicht genügt."
+    ]
+  },
+  {
+    "id": "vo-2-8-cauchy-beweis",
+    "voSection": "2.8",
+    "type": "proof",
+    "title": "Vom Cauchy-Schwanz zum Grenzwert",
+    "source": "satz-2.10",
+    "sourceLabel": "§ 2.8 der VO-Mitschrift",
+    "question": "Beweise, dass eine reelle oder komplexe Folge genau dann konvergiert, wenn sie eine Cauchy-Folge ist. Wie verwendest du in der Rückrichtung eine konvergente Teilfolge?",
+    "hints": [
+      "In der Rückrichtung erst Beschränktheit sichern, dann Bolzano–Weierstraß anwenden.",
+      "Ist \\(a_{n_k}\\to a\\), vergleiche ein spätes \\(a_n\\) zuerst mit einem festen Teilfolgenglied \\(a_{n_k}\\) mit \\(n_k\\ge N\\) und dieses dann mit \\(a\\)."
+    ],
+    "solution": [
+      "Aus \\(a_n\\to a\\) folgt die Cauchy-Bedingung durch \\(|a_m-a_n|\\le|a_m-a|+|a_n-a|\\) mit beiden Termen kleiner als \\(\\varepsilon/2\\).",
+      "Ist \\((a_n)\\) eine Cauchy-Folge, fixiere bei \\(\\varepsilon=1\\) den Index \\(m=N\\). Dann gilt \\(|a_n|<|a_N|+1\\) für \\(n\\ge N\\). Endlich viele Anfangsglieder ändern die Beschränktheit nicht. Nach Bolzano–Weierstraß hat die Folge eine konvergente Teilfolge \\(a_{n_k}\\to a\\).",
+      "Zu neuem \\(\\varepsilon>0\\) wähle \\(N\\) so, dass alle Paare ab \\(N\\) Abstand kleiner als \\(\\varepsilon/2\\) haben. Fixiere \\(k\\) mit \\(n_k\\ge N\\) und \\(|a_{n_k}-a|<\\varepsilon/2\\). Dann ist für alle \\(n\\ge N\\) auch \\(|a_n-a|\\le|a_n-a_{n_k}|+|a_{n_k}-a|<\\varepsilon\\)."
+    ],
+    "checks": [
+      "Die Cauchy-Bedingung allein liefert zunächst eine Schranke für die gesamte Folge.",
+      "Ein fester geeigneter Teilfolgenindex kontrolliert danach alle späten Glieder."
+    ]
+  },
+  {
+    "id": "vo-2-8-rekursion-cauchy",
+    "voSection": "2.8",
+    "type": "proof",
+    "title": "Konvergenz einer Kettenbruch-Rekursion mit Cauchy",
+    "source": "eulersche-zahl-und-cauchy-kriterium",
+    "sourceLabel": "§ 2.8 der VO-Mitschrift",
+    "question": "Zeige mit dem Cauchy-Kriterium, dass \\(a_0=0,\\ a_{n+1}=1/(1+a_n)\\) konvergiert, und bestimme den Grenzwert. Schätze dazu \\(|a_{n+k}-a_n|\\) unabhängig von \\(k\\) ab.",
+    "hints": [
+      "Ab \\(a_1\\) liegen die Glieder in \\([1/2,1]\\). Vergleiche \\(a_{n+k}\\) und \\(a_n\\) über die Rekursion."
+    ],
+    "solution": [
+      "\\(a_1=1\\), und \\(1/2\\le a_n\\le1\\) wird durch \\(a\\mapsto1/(1+a)\\) erhalten. Für \\(n\\ge2\\) ist \\(|a_{n+k}-a_n|=\\bigl|\\frac1{1+a_{n+k-1}}-\\frac1{1+a_{n-1}}\\bigr|=\\frac{|a_{n+k-1}-a_{n-1}|}{(1+a_{n+k-1})(1+a_{n-1})}\\), und beide Nennerfaktoren sind mindestens \\(3/2\\), also",
+      "\\[|a_{n+k}-a_n|\\le (4/9)|a_{n+k-1}-a_{n-1}|.\\]",
+      "Nach \\(n-1\\) Anwendungen gilt \\(|a_{n+k}-a_n|\\le(4/9)^{n-1}|a_{k+1}-a_1|\\le\\frac12(4/9)^{n-1}\\), denn \\(a_1=1\\) und \\(a_{k+1}\\in[1/2,1]\\). Das gilt für jedes \\(k\\ge0\\). Die Schranke geht unabhängig von \\(k\\) gegen null. Für \\(n=6\\) ist sie gleich \\(\\frac12(4/9)^5=512/59049\\approx0{,}0087<0{,}01\\), also liegen alle \\(a_m\\) mit \\(m\\ge6\\) näher als \\(0{,}01\\) an \\(a_6\\). Da die Schranke in \\(n\\) fällt, gilt sogar \\(|a_m-a_n|<0{,}01\\) für jedes Paar \\(m,n\\ge6\\). Nach dem Cauchy-Kriterium existiert der Grenzwert \\(a\\in[1/2,1]\\). Er erfüllt \\(a=1/(1+a)\\), also \\(a=(\\sqrt5-1)/2\\)."
+    ],
+    "checks": [
+      "Das Intervall bleibt erhalten und liefert den Faktor \\(4/9\\).",
+      "Die Abschätzung ist unabhängig vom Abstand \\(k\\)."
+    ]
+  },
+  {
+    "id": "vo-2-9-restsuprema",
+    "voSection": "2.9",
+    "type": "proof",
+    "title": "Limes superior und inferior aus Folgenschwänzen",
+    "source": "äquivalente-formen-der-vollständigkeit",
+    "sourceLabel": "§ 2.9 der VO-Mitschrift",
+    "question": "Begründe für beschränkte reelle Folgen die Formel \\(\\limsup a_n=\\inf_N\\sup_{n\\ge N}a_n\\). Wie bekommt man die entsprechende Formel für \\(\\liminf\\)?",
+    "hints": [
+      "Die Restsuprema \\(\\sup_{n\\ge N}a_n\\) fallen in \\(N\\) und sind nach unten beschränkt. Ihr Infimum \\(s\\) existiert.",
+      "Nutze zweimal die Definition von Infimum bzw. Supremum: einmal für ein Restsupremum unter \\(s+\\varepsilon\\), einmal dafür, dass jedes Restsupremum mindestens \\(s\\) ist."
+    ],
+    "solution": [
+      "Setze \\(s=\\inf_N\\sup_{n\\ge N}a_n\\). Zu \\(\\varepsilon>0\\) liegt ein Restsupremum unter \\(s+\\varepsilon\\). Also liegen nur endlich viele Glieder oberhalb \\(s+\\varepsilon\\). Zugleich ist jedes Restsupremum mindestens \\(s\\), daher enthält jeder Folgenschwanz ein Glied größer als \\(s-\\varepsilon\\).",
+      "Mit Toleranz \\(\\varepsilon/2\\) liegen nach Abzug der endlich vielen Glieder oberhalb \\(s+\\varepsilon/2\\) in jedem Schwanz noch Glieder in \\(B_\\varepsilon(s)\\), also Glieder zu unendlich vielen Indizes. Somit ist \\(s\\) ein Häufungspunkt. Für \\(b>s\\) setze \\(\\varepsilon=(b-s)/2\\). Oberhalb \\(s+\\varepsilon\\) liegen nur endlich viele Glieder, also enthält \\(B_\\varepsilon(b)\\) nur endlich viele, und \\(b\\) ist kein Häufungspunkt. Daher ist \\(s\\) der größte Häufungspunkt, also \\(s=\\max H=\\limsup a_n\\) mit der Menge \\(H\\) der Häufungspunkte. Auf \\((-a_n)\\) angewandt und negiert erhält man \\(\\liminf a_n=\\sup_N\\inf_{n\\ge N}a_n\\)."
+    ],
+    "checks": [
+      "Die zwei Schwellen folgen aus der Infimumsdefinition (ein Restsupremum unter \\(s+\\varepsilon\\)) und der Supremumsdefinition (jeder Schwanz hat ein Glied über \\(s-\\varepsilon\\)).",
+      "Es wird gezeigt, dass \\(s\\) ein Häufungspunkt ist und kein \\(b>s\\) einer ist.",
+      "Vorzeichenwechsel vertauscht Infimum und Supremum."
+    ]
+  },
+  {
+    "id": "vo-2-9-cauchy-schachtelung",
+    "voSection": "2.9",
+    "type": "proof",
+    "title": "Von Cauchy zurück zum Vollständigkeitsaxiom",
+    "source": "äquivalente-formen-der-vollständigkeit",
+    "sourceLabel": "§ 2.9 der VO-Mitschrift",
+    "question": "Seien \\(I_n=[a_n,b_n]\\) ineinander geschachtelte nichtleere reelle Intervalle mit \\(b_n-a_n\\to0\\). Beweise mithilfe der Konvergenz von Cauchy-Folgen, dass ihr Schnitt aus genau einem Punkt besteht. Wie führt die Schlusskette über Supremum und Häufungspunkte zurück zum Cauchy-Kriterium?",
+    "hints": [
+      "In einer hinreichend kleinen Schachtel liegen alle späteren Endpunkte."
+    ],
+    "solution": [
+      "Zu \\(\\varepsilon>0\\) wähle \\(N\\) mit \\(b_N-a_N<\\varepsilon\\). Für \\(m,n\\ge N\\) liegen \\(a_m,a_n,b_m,b_n\\) alle in \\(I_N\\), also \\(|a_m-a_n|\\le b_N-a_N<\\varepsilon\\) und \\(|b_m-b_n|\\le b_N-a_N<\\varepsilon\\). Beide Endpunktfolgen sind daher Cauchy-Folgen. Seien \\(a,b\\) ihre Grenzwerte.",
+      "Für festes \\(n\\) liegen \\(a_m\\) und \\(b_m\\) für \\(m\\ge n\\) in \\(I_n\\), und es gilt \\(a_m\\le b_m\\). Grenzübergang gibt \\(a_n\\le a\\le b\\le b_n\\). Da die Längen beliebig klein sind, ist \\(a=b\\). Wegen \\(a_n\\le a\\le b_n\\) liegt \\(a\\) in allen Intervallen. Liegen \\(x,y\\) in allen \\(I_n\\), so gilt \\(|x-y|\\le b_n-a_n\\) für jedes \\(n\\), also \\(x=y\\).",
+      "Das Vollständigkeitsaxiom (V) liefert die Supremumseigenschaft durch Halbierung. Aus ihr gewinnt man über Restsuprema einen Häufungspunkt für jede beschränkte Folge. Bolzano–Weierstraß und die Beschränktheit von Cauchy-Folgen geben das Cauchy-Kriterium. Der Endpunktbeweis schließt den Kreis."
+    ],
+    "checks": [
+      "Die Schachtelung macht die beiden Endpunktfolgen zu Cauchy-Folgen.",
+      "Der Beweis zeigt Existenz und Eindeutigkeit des gemeinsamen Punktes.",
+      "Die Schlusskette (V) \\(\\Rightarrow\\) Supremumseigenschaft \\(\\Rightarrow\\) Häufungspunkt beschränkter Folgen \\(\\Rightarrow\\) Cauchy-Kriterium \\(\\Rightarrow\\) (V) wird in der richtigen Reihenfolge genannt."
+    ]
+  },
+  {
+    "id": "vo-2-9-unendliche-grenzwertnotation",
+    "voSection": "2.9",
+    "type": "card",
+    "title": "Unendlicher Grenzwert oder unendliche Häufungsgrenze",
+    "source": "def-19",
+    "sourceLabel": "§ 2.9 der VO-Mitschrift",
+    "question": "Formuliere die Quantoren für \\(a_n\\to+\\infty\\), \\(a_n\\to-\\infty\\), \\(\\limsup a_n=+\\infty\\) und \\(\\liminf a_n=-\\infty\\).",
+    "hints": [
+      "Unterscheide „alle späten Indizes“ von „in jedem Schwanz mindestens ein Index“."
+    ],
+    "solution": [
+      "\\(a_n\\to+\\infty\\) bedeutet \\(\\forall M>0\\ \\exists N\\ \\forall n\\ge N:a_n\\ge M\\). Für \\(a_n\\to-\\infty\\) steht rechts \\(a_n\\le -M\\).",
+      "\\(\\limsup a_n=+\\infty\\) bedeutet \\(\\forall M>0\\ \\forall N\\ \\exists n\\ge N:a_n\\ge M\\). Für \\(\\liminf a_n=-\\infty\\) gilt entsprechend \\(a_n\\le-M\\). Etwa bei \\(a_n=(-1)^n n\\) treten beide unendlichen Häufungsgrenzen zugleich auf."
+    ],
+    "checks": [
+      "Die Quantoren folgen in der richtigen Reihenfolge.",
+      "Vorzeichen, Ungleichheitsrichtung und das Beispiel stimmen."
+    ]
+  }
+]

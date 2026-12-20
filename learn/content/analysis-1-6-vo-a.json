@@ -1,0 +1,317 @@
+[
+  {
+    "id": "vo-6-1-gleichmaessig-wandernde-stelle",
+    "voSection": "6.1",
+    "type": "proof",
+    "title": "Gleichmäßiger Grenzwert an wandernden Stellen",
+    "source": "lem-7",
+    "sourceLabel": "§ 6.1 der VO-Mitschrift",
+    "question": "Seien \\(g_n:U\\to\\mathbb C\\) stetig und gleichmäßig konvergent gegen \\(g\\). Zeige für \\(z_n\\in U\\) mit \\(z_n\\to z\\in U\\), dass \\(g_n(z_n)\\to g(z)\\).",
+    "hints": [
+      "Füge \\(g(z_n)\\) ein. Welcher Fehler braucht eine Abschätzung für alle Punkte von \\(U\\)?"
+    ],
+    "solution": [
+      "Sei \\(\\varepsilon>0\\). Nach der Dreiecksungleichung gilt \\(|g_n(z_n)-g(z)|\\le|g_n(z_n)-g(z_n)|+|g(z_n)-g(z)|\\). Als gleichmäßiger Grenzwert stetiger Funktionen ist \\(g\\) stetig (Satz 3.3). Wegen \\(z_n\\to z\\) gibt es daher \\(N_1\\) mit \\(|g(z_n)-g(z)|<\\varepsilon/2\\) für \\(n\\ge N_1\\).",
+      "Wegen der gleichmäßigen Konvergenz gibt es \\(N_2\\) mit \\(|g_n(w)-g(w)|<\\varepsilon/2\\) für alle \\(n\\ge N_2\\) und alle \\(w\\in U\\), insbesondere für \\(w=z_n\\). Für \\(n\\ge\\max(N_1,N_2)\\) folgt \\(|g_n(z_n)-g(z)|<\\varepsilon\\)."
+    ],
+    "checks": [
+      "Die Stetigkeit der Grenzfunktion wird begründet.",
+      "Die gleichmäßige Abschätzung gilt auch an der von \\(n\\) abhängigen Stelle."
+    ]
+  },
+  {
+    "id": "vo-6-1-produkt-abschaetzung",
+    "voSection": "6.1",
+    "type": "proof",
+    "title": "Produktabschätzung per Induktion",
+    "source": "lem-8",
+    "sourceLabel": "§ 6.1 der VO-Mitschrift",
+    "question": "Zeige durch Induktion nach \\(n\\): Für \\(x_1,\\ldots,x_n\\in[0,1]\\) gilt \\(\\prod_{j=1}^n(1-x_j)\\ge 1-\\sum_{j=1}^n x_j\\).",
+    "hints": [
+      "Multipliziere im Induktionsschritt mit \\(1-x_{n+1}\\) und rechne die rechte Seite aus."
+    ],
+    "solution": [
+      "Induktionsanfang \\(n=1\\): Es gilt Gleichheit. Induktionsschritt: Wegen \\(1-x_{n+1}\\ge0\\) darf man die Ungleichung aus der Induktionsvoraussetzung mit diesem Faktor multiplizieren. Es folgt",
+      "\\[\\begin{aligned}&\\prod_{j=1}^{n+1}(1-x_j)\\\\&\\ge \\left(1-\\sum_{j=1}^n x_j\\right)(1-x_{n+1})\\\\&=1-\\sum_{j=1}^{n+1}x_j+x_{n+1}\\sum_{j=1}^n x_j.\\end{aligned}\\]",
+      "Der letzte Summand ist als Produkt nichtnegativer Zahlen nichtnegativ. Damit gilt die Behauptung für \\(n+1\\)."
+    ],
+    "checks": [
+      "Das Vorzeichen des Multiplikators ist genannt.",
+      "Der Zusatzterm wird berechnet und als nichtnegativ erkannt."
+    ]
+  },
+  {
+    "id": "vo-6-1-potenzgrenzwert-variabel",
+    "voSection": "6.1",
+    "type": "proof",
+    "title": "Der Euler-Grenzwert mit wanderndem Parameter",
+    "source": "bem-21",
+    "sourceLabel": "§ 6.1 der VO-Mitschrift",
+    "question": "Beweise für \\(w_n\\to\\zeta\\) in \\(\\mathbb C\\), dass \\((1+w_n/n)^n\\to\\sum_{k\\ge0}\\zeta^k/k!\\). Sei nun \\(f:\\mathbb C\\to\\mathbb C\\) mit \\(f(s+t)=f(s)f(t)\\) und \\((f(s)-1)/s\\to c\\) für \\(s\\to0\\). Welche Folge \\(w_n\\) ergibt sich für festes \\(z\\) aus \\(f(z/n)\\), und welche Reihe folgt für \\(f(z)\\)?",
+    "hints": [
+      "Entwickle binomisch und ersetze die Faktoren \\(P_{n,k}=\\prod_{j=1}^{k-1}(1-j/n)\\) zunächst durch \\(1\\). Schätze diesen Fehler getrennt vom Fehler der Partialsumme ab."
+    ],
+    "solution": [
+      "Konvergente Folgen sind beschränkt; wähle daher \\(M>0\\) mit \\(|w_n|\\le M\\) für alle \\(n\\) und \\(|\\zeta|\\le M\\). Der \\(k\\)-te Summand der binomischen Entwicklung ist \\(w_n^k P_{n,k}/k!\\), wobei \\(P_{n,0}=P_{n,1}=1\\) und \\(P_{n,k}=\\prod_{j=1}^{k-1}(1-j/n)\\) für \\(2\\le k\\le n\\). Die Produktabschätzung für Faktoren zwischen null und eins liefert \\(0\\le1-P_{n,k}\\le k(k-1)/(2n)\\). Der Betrag des Fehlers beim Ersetzen der Faktoren durch \\(1\\) ist somit höchstens \\(\\sum_{k=2}^n\\frac{M^k}{k!}\\cdot\\frac{k(k-1)}{2n}=\\frac{M^2}{2n}\\sum_{k=2}^n\\frac{M^{k-2}}{(k-2)!}\\le\\frac{M^2}{2n}\\sum_{\\ell=0}^\\infty\\frac{M^\\ell}{\\ell!}\\) und geht gegen null.",
+      "Die Polynome \\(S_n(w)=\\sum_{k=0}^n w^k/k!\\) konvergieren auf \\(|w|\\le M\\) gleichmäßig gegen \\(S(w)=\\sum_{k\\ge0}w^k/k!\\). Aus gleichmäßiger Konvergenz und Stetigkeit der Grenzfunktion folgt \\(S_n(w_n)\\to S(\\zeta)\\). Die beiden Fehler zusammen liefern die Behauptung.",
+      "Für \\(z\\ne0\\) ist \\(w_n=n(f(z/n)-1)=z(f(z/n)-1)/(z/n)\\to cz\\). Dabei wird nicht durch \\(c\\) geteilt, das Argument gilt also auch für \\(c=0\\). Die Funktionalgleichung ergibt \\(f(z)=f(z/n)^n=(1+w_n/n)^n\\). Der Grenzübergang liefert \\(f(z)=\\sum_{k\\ge0}(cz)^k/k!\\). Die Grenzwertbedingung schließt die Nullfunktion aus, sodass aus der Funktionalgleichung \\(f(0)=1\\) folgt. Die Reihe stimmt daher auch bei \\(z=0\\)."
+    ],
+    "checks": [
+      "Die Produktfehler werden durch eine konvergente Reihe mal \\(1/n\\) abgeschätzt.",
+      "Die gleichmäßige Konvergenz rechtfertigt den Grenzübergang am wandernden Argument.",
+      "Die Substitution ergibt \\(cz\\) und funktioniert auch für \\(c=0\\)."
+    ]
+  },
+  {
+    "id": "vo-6-2-exp-und-e",
+    "voSection": "6.2",
+    "type": "card",
+    "title": "Exponentialreihe und Eulersche Zahl",
+    "source": "def-33",
+    "sourceLabel": "§ 6.2 der VO-Mitschrift",
+    "question": "Wie definiert die VO \\(\\exp(z)\\) für \\(z\\in\\mathbb C\\)? Gib die drei Darstellungen der Eulerschen Zahl aus der Mitschrift an.",
+    "hints": [
+      "Setze \\(z=1\\) sowohl in die Reihe als auch in den Grenzwert der binomischen Potenzen ein."
+    ],
+    "solution": [
+      "\\(\\exp:\\mathbb C\\to\\mathbb C\\) ist durch \\(\\exp(z)=\\sum_{k=0}^\\infty z^k/k!\\) definiert. Gleichwertig schreibt man \\(e^z=\\exp(z)\\).",
+      "\\[e=\\exp(1)=\\sum_{k=0}^\\infty\\frac{1}{k!}=\\lim_{n\\to\\infty}\\left(1+\\frac1n\\right)^n.\\]"
+    ],
+    "checks": [
+      "Definitionsbereich und Reihe mit Anfangsindex sind korrekt.",
+      "Reihe, Funktionswert und Grenzwert für \\(e\\) stimmen."
+    ]
+  },
+  {
+    "id": "vo-6-2-e-irrational",
+    "voSection": "6.2",
+    "type": "proof",
+    "title": "Warum ist e irrational?",
+    "source": "bem-23",
+    "sourceLabel": "§ 6.2 der VO-Mitschrift",
+    "question": "Beweise, dass die Eulersche Zahl \\(e=\\sum_{n\\ge0}1/n!\\) irrational ist. Angenommen, \\(e=p/q\\) mit \\(p,q\\in\\mathbb N\\). Was lässt sich über den Reihenrest nach Multiplikation mit \\(q!\\) zeigen?",
+    "hints": [
+      "Unter der Annahme \\(e=p/q\\) betrachte die Summe ab \\(k=q+1\\). Vergleiche jeden Nennerfaktor mit \\(q+1\\)."
+    ],
+    "solution": [
+      "Sei \\(e=p/q\\) mit \\(p,q\\in\\mathbb N\\). Multipliziere \\(e=\\sum_{k\\ge0}1/k!\\) mit \\(q!\\): Links steht \\(q!\\,p/q=p\\,(q-1)!\\), rechts \\(\\sum_{k=0}^{q}q!/k!+R\\) mit \\(R=\\sum_{k=q+1}^\\infty q!/k!\\). Die linke Seite und jede Zahl \\(q!/k!\\) mit \\(k\\le q\\) sind ganz, also ist auch \\(R\\) eine ganze Zahl.",
+      "Für \\(k\\ge q+1\\) gilt \\(q!/k!\\le(q+1)^{-(k-q)}\\), strikt ab \\(k=q+2\\). Die geometrische Reihe liefert \\(0<R<\\sum_{\\ell=1}^\\infty(q+1)^{-\\ell}=1/q\\le1\\). Eine ganze Zahl \\(R\\) mit \\(0<R<1\\) gibt es nicht. Dieser Widerspruch zeigt, dass \\(e\\) irrational ist."
+    ],
+    "checks": [
+      "Die Ganzzahligkeit des Restes wird aus der rationalen Annahme hergeleitet.",
+      "Die obere Schranke ist strikt, auch wenn \\(q=1\\)."
+    ]
+  },
+  {
+    "id": "vo-6-2-exp-auf-q-und-r",
+    "voSection": "6.2",
+    "type": "proof",
+    "title": "Eindeutigkeit der reellen Exponentialfunktion",
+    "source": "bem-24",
+    "sourceLabel": "§ 6.2 der VO-Mitschrift",
+    "question": "Warum legt \\(f(1)=e\\) eine stetige reellwertige Lösung von \\(f(x+y)=f(x)f(y)\\) auf \\(\\mathbb R\\) eindeutig fest? Bestimme insbesondere \\(f(p/q)\\).",
+    "hints": [
+      "Schreibe \\(x=\\tfrac x2+\\tfrac x2\\). Was folgt daraus für das Vorzeichen von \\(f\\)?",
+      "Berechne \\(f\\) zuerst auf \\(\\mathbb Z\\), dann auf \\(\\mathbb Q\\) über \\(f(p/q)^q=f(p)\\).",
+      "Zwei stetige Funktionen, die auf \\(\\mathbb Q\\) übereinstimmen: Nutze, dass \\(\\mathbb Q\\) dicht in \\(\\mathbb R\\) liegt."
+    ],
+    "solution": [
+      "Aus \\(e=f(1)=f(1+0)=f(1)f(0)\\) und \\(e\\ne0\\) folgt \\(f(0)=1\\). Damit ist \\(f(x)f(-x)=1\\) und \\(f(x)=f(x/2)^2>0\\). Wiederholte Anwendung der Funktionalgleichung gibt \\(f(p)=e^p\\) für \\(p\\in\\mathbb Z\\), bei negativen \\(p\\) über den Kehrwert.",
+      "Für \\(q\\in\\mathbb N\\) gilt \\(f(p/q)^q=f(p)=e^p\\), also \\(f(p/q)=\\sqrt[q]{e^p}\\) durch Positivität. Die stetige Funktion \\(\\exp\\) erfüllt dieselben Bedingungen. Zwei stetige Funktionen, die auf \\(\\mathbb Q\\) übereinstimmen, stimmen auf \\(\\mathbb R\\) überein: Zu \\(x\\in\\mathbb R\\) wähle rationale \\(r_n\\to x\\); nach dem Folgenkriterium gilt \\(f(x)=\\lim f(r_n)=\\lim\\exp(r_n)=\\exp(x)\\)."
+    ],
+    "checks": [
+      "Die Positivität begründet die Wahl der positiven Wurzel.",
+      "Die Eindeutigkeit auf \\(\\mathbb R\\) nutzt Dichtheit und Stetigkeit."
+    ]
+  },
+  {
+    "id": "vo-6-3-reelle-exp-bijektiv",
+    "voSection": "6.3",
+    "type": "proof",
+    "title": "Die reelle Exponentialfunktion ist bijektiv",
+    "source": "die-reelle-exponentialfunktion-und-der-logarithmus",
+    "sourceLabel": "§ 6.3 der VO-Mitschrift",
+    "question": "Beweise \\(\\exp(\\mathbb R)=(0,\\infty)\\) und die strenge Monotonie von \\(\\exp\\) mit den Argumenten der VO.",
+    "hints": [
+      "Verwende Halbierung und Kehrwert für die Positivität. Nutze für \\(t>0\\) die positiven Reihenglieder und für die Surjektivität den Zwischenwertsatz."
+    ],
+    "solution": [
+      "Die Funktionalgleichung ergibt \\(\\exp(x)=\\exp(x/2)^2\\) und \\(\\exp(x)\\exp(-x)=1\\), also \\(\\exp(x)>0\\). Für \\(t>0\\) liefert die Exponentialreihe \\(\\exp(t)>1\\), daher ist für \\(y>x\\) auch \\(\\exp(y)=\\exp(x)\\exp(y-x)>\\exp(x)\\).",
+      "Wegen \\(e>2\\) wächst \\(e^n\\) über jede Schranke und \\(e^{-n}\\to0\\). Zu \\(v>0\\) wähle \\(n\\) mit \\(e^{-n}<v<e^n\\). Die stetige Funktion \\(\\exp\\) nimmt \\(v\\) nach dem Zwischenwertsatz auf \\([-n,n]\\) an. Strenge Monotonie liefert Injektivität."
+    ],
+    "checks": [
+      "Positivität und strenge Monotonie werden getrennt begründet.",
+      "Der Zwischenwertsatz wird zwischen zwei konkreten Funktionswerten eingesetzt."
+    ]
+  },
+  {
+    "id": "vo-6-3-monotonie-arten",
+    "voSection": "6.3",
+    "type": "card",
+    "title": "Vier Arten von Monotonie",
+    "source": "def-34",
+    "sourceLabel": "§ 6.3 der VO-Mitschrift",
+    "question": "Definiere monoton wachsend, streng monoton wachsend, monoton fallend und streng monoton fallend. Welche Eigenschaften sichern Injektivität?",
+    "hints": [
+      "Unterscheide \\(x\\le y\\) und \\(x<y\\) sowie die Richtung beim Vergleich der Funktionswerte."
+    ],
+    "solution": [
+      "Monoton wachsend bedeutet \\(f(x)\\le f(y)\\) für alle \\(x\\le y\\) im Intervall. Streng monoton wachsend bedeutet \\(f(x)<f(y)\\) für alle \\(x<y\\). Beim monotonen oder streng monotonen Fallen stehen rechts entsprechend \\(f(x)\\ge f(y)\\) oder \\(f(x)>f(y)\\).",
+      "Bei strenger Monotonie haben zwei verschiedene Stellen verschiedene Werte. Eine konstante Funktion auf einem Intervall, das mehr als einen Punkt enthält, ist monoton wachsend, aber nicht injektiv. Schwache Monotonie allein genügt also nicht."
+    ],
+    "checks": [
+      "Alle vier Vergleichspaare sind richtig.",
+      "Injektivität wird aus den strikten Ungleichungen erklärt."
+    ]
+  },
+  {
+    "id": "vo-6-3-inverse-stetig",
+    "voSection": "6.3",
+    "type": "proof",
+    "title": "Stetigkeit der Umkehrfunktion",
+    "source": "satz-3.13",
+    "sourceLabel": "§ 6.3 der VO-Mitschrift",
+    "question": "Sei \\(f:I\\to J\\) eine stetige, streng monotone Bijektion zwischen reellen Intervallen. Beweise die Stetigkeit der Umkehrfunktion \\(f^{-1}:J\\to I\\). Wie verhält sich ihre Monotonie zur Monotonie von \\(f\\)?",
+    "hints": [
+      "Im wachsenden Fall übertrage Punkte links und rechts von \\(x_0\\) mit \\(f\\) nach \\(J\\). Am Rand genügt die Seite, auf der Punkte von \\(I\\) liegen.",
+      "Wie lässt sich eine streng fallende Funktion mit einem Vorzeichenwechsel in eine streng wachsende verwandeln?"
+    ],
+    "solution": [
+      "Sind \\(I,J\\) reelle Intervalle und \\(f:I\\to J\\) stetig, streng monoton und surjektiv, dann ist \\(g=f^{-1}:J\\to I\\) stetig. Im wachsenden Fall ist auch \\(g\\) streng wachsend: Aus \\(y_1<y_2\\) und \\(g(y_1)\\ge g(y_2)\\) folgte durch Anwenden von \\(f\\) der Widerspruch \\(y_1\\ge y_2\\).",
+      "Sei \\(f\\) streng wachsend, \\(y_0\\in J\\) und \\(x_0=g(y_0)\\) ein innerer Punkt von \\(I\\). Zu \\(\\varepsilon>0\\) wähle \\(0<\\eta<\\varepsilon\\) so klein, dass \\(x_0\\pm\\eta\\in I\\). Wegen der strengen Monotonie sind \\(y_0-f(x_0-\\eta)\\) und \\(f(x_0+\\eta)-y_0\\) positiv; wähle \\(\\delta\\) als ihr Minimum. Aus \\(y\\in J\\) und \\(|y-y_0|<\\delta\\) folgt \\(f(x_0-\\eta)<y<f(x_0+\\eta)\\). Da \\(g\\) streng wächst, folgt \\(x_0-\\eta<g(y)<x_0+\\eta\\), also \\(|g(y)-x_0|<\\eta<\\varepsilon\\).",
+      "Ist \\(x_0\\) der linke Randpunkt, hat man stets \\(g(y)\\ge x_0\\) und verwendet nur die rechte Differenz. Am rechten Rand verfährt man spiegelbildlich. Bei einem Einpunktintervall ist die Stetigkeit unmittelbar.",
+      "Für streng fallendes \\(f\\) ist \\(h=-f:I\\to -J\\) streng wachsend. Dann ist \\(h^{-1}\\) nach dem wachsenden Fall stetig und streng wachsend. Aus \\(g(y)=h^{-1}(-y)\\) folgt daher, dass \\(g\\) stetig und streng fallend ist."
+    ],
+    "checks": [
+      "Intervalle, Stetigkeit, strenge Monotonie und Surjektivität sind genannt.",
+      "Die Wahl von \\(\\delta\\) aus den Bildabständen und das einseitige Argument werden erklärt.",
+      "In beiden Fällen hat die Umkehrfunktion dieselbe Monotonierichtung wie die Ausgangsfunktion."
+    ]
+  },
+  {
+    "id": "vo-6-3-definition-ln",
+    "voSection": "6.3",
+    "type": "card",
+    "title": "Natürlicher Logarithmus als Umkehrfunktion",
+    "source": "bem-26",
+    "sourceLabel": "§ 6.3 der VO-Mitschrift",
+    "question": "Definiere \\(\\ln\\) mit Definitions- und Wertebereich. Welche grundlegenden Eigenschaften ergeben sich aus der reellen Exponentialfunktion?",
+    "hints": [
+      "Verfolge beide Richtungen der Umkehrung und verwende den Stetigkeitssatz für streng monotone Umkehrfunktionen."
+    ],
+    "solution": [
+      "\\(\\ln:(0,\\infty)\\to\\mathbb R\\) ist die Umkehrfunktion der reellen Exponentialfunktion. Daher gilt \\(\\ln(e^x)=x\\) für \\(x\\in\\mathbb R\\) und \\(e^{\\ln y}=y\\) für \\(y>0\\). Insbesondere sind \\(\\ln1=0\\) und \\(\\ln e=1\\).",
+      "Aus Bijektivität und strenger Monotonie von \\(\\exp\\) folgen Bijektivität und strenges Wachstum von \\(\\ln\\). Die stetige und streng monotone Exponentialfunktion hat eine stetige Umkehrfunktion."
+    ],
+    "checks": [
+      "Definitionsbereich, Wertebereich und beide Umkehridentitäten stimmen.",
+      "Strenges Wachstum und Stetigkeit werden begründet."
+    ]
+  },
+  {
+    "id": "vo-6-3-potenz-log-basis",
+    "voSection": "6.3",
+    "type": "card",
+    "title": "Reelle Potenzen und Logarithmus zu einer Basis",
+    "source": "def-35",
+    "sourceLabel": "§ 6.3 der VO-Mitschrift",
+    "question": "Definiere \\(a^x\\) für \\(a>0,\\ x\\in\\mathbb R\\) und \\(x^\\alpha\\) für \\(x>0,\\ \\alpha\\in\\mathbb R\\) mithilfe von \\(\\exp\\) und \\(\\ln\\). Löse \\(a^x=y\\) bei \\(a\\ne1,\\ y>0\\) und begründe die Produktregel für \\(\\ln\\).",
+    "hints": [
+      "Wende zuerst \\(\\ln\\) auf die Gleichung und \\(\\exp\\) auf die vermutete Produktregel an."
+    ],
+    "solution": [
+      "Für \\(a>0,\\ x\\in\\mathbb R\\) setzt man \\(a^x=\\exp(x\\ln a)\\). Für \\(x>0,\\ \\alpha\\in\\mathbb R\\) setzt man \\(x^\\alpha=\\exp(\\alpha\\ln x)\\).",
+      "Sind \\(a>0,\\ a\\ne1,\\ y>0\\), dann ist \\(a^x=y\\) äquivalent zu \\(x\\ln a=\\ln y\\). Die eindeutige Lösung ist \\(\\log_a y=\\ln y/\\ln a\\). Bei \\(a=1\\) ist \\(1^x\\) konstant.",
+      "Für \\(u,v>0\\) gilt \\(\\exp(\\ln u+\\ln v)=uv\\) nach der Funktionalgleichung. Umkehrung ergibt \\(\\ln(uv)=\\ln u+\\ln v\\)."
+    ],
+    "checks": [
+      "Potenzen und Basislogarithmus haben die richtigen Voraussetzungen.",
+      "Die Produktregel wird über die Funktionalgleichung begründet."
+    ]
+  },
+  {
+    "id": "vo-6-3-exp-log-wachstum",
+    "voSection": "6.3",
+    "type": "proof",
+    "title": "Exponentielles und logarithmisches Wachstum",
+    "source": "bem-25",
+    "sourceLabel": "§ 6.3 der VO-Mitschrift · Bemerkungen 25 und 30",
+    "question": "Beweise \\(e^x/x^m\\to\\infty\\) für \\(x\\to\\infty\\) und festes \\(m\\in\\mathbb N\\). Leite die beiden logarithmischen Grenzwerte \\((\\ln x)/x^\\alpha\\to0\\) bei \\(\\infty\\) und \\(x^\\alpha\\ln x\\to0\\) bei \\(0^+\\) für \\(\\alpha>0\\) ab.",
+    "hints": [
+      "Hebe das Glied mit Index \\(m+1\\) hervor. Setze bei den logarithmischen Grenzwerten \\(t=\\alpha\\ln x\\) beziehungsweise \\(t=-\\alpha\\ln x\\)."
+    ],
+    "solution": [
+      "Für \\(x>0\\) sind alle Glieder der Exponentialreihe positiv, also ist \\(e^x>\\frac{x^{m+1}}{(m+1)!}\\) und damit \\(e^x/x^m>x/(m+1)!\\to\\infty\\). Der Kehrwert \\(x^m/e^x\\) geht gegen \\(0\\). Mit \\(t=-x\\) erhält man ferner \\(e^x x^m\\to0\\) bei \\(x\\to-\\infty\\).",
+      "Für \\(x\\to\\infty\\) und \\(t=\\alpha\\ln x\\) wird \\((\\ln x)/x^\\alpha=t/(\\alpha e^t)\\). Für \\(x\\to0^+\\) und \\(t=-\\alpha\\ln x\\) wird \\(x^\\alpha\\ln x=-t/(\\alpha e^t)\\). Beide Ausdrücke gehen für \\(t\\to\\infty\\) nach dem ersten Resultat mit \\(m=1\\) gegen \\(0\\)."
+    ],
+    "checks": [
+      "Der höhere Potenzterm liefert eine unbeschränkte untere Schranke.",
+      "Bei beiden Substitutionen geht \\(t\\) gegen \\(+\\infty\\)."
+    ]
+  },
+  {
+    "id": "vo-6-4-binomialreihe-logreihe",
+    "voSection": "6.4",
+    "type": "proof",
+    "title": "Von der binomischen Reihe zur Logarithmusreihe",
+    "source": "sec:logreihe",
+    "sourceLabel": "§ 6.4 der VO-Mitschrift",
+    "question": "Für \\(x\\in(-1,1)\\) und \\(s\\in\\mathbb C\\) sei \\(B_s(x)=\\sum_{n\\ge0}\\binom{s}{n}x^n\\). Beweise \\(B_s(x)=\\exp(s\\ln(1+x))\\). Wie liefert der Grenzwert von \\((B_s(x)-1)/s\\) bei \\(s=0\\) die Reihe für \\(\\ln(1+x)\\)?",
+    "hints": [
+      "Die variable Größe in der Funktionalgleichung ist \\(s\\). Bestimme nach Anwendung der Exponentialcharakterisierung die reelle Konstante über \\(s=1\\)."
+    ],
+    "solution": [
+      "Die Vandermonde-Identität und das Cauchy-Produkt liefern \\(B_{s+t}(x)=B_s(x)B_t(x)\\). Für \\(s\\ne0\\) entsteht nach Kürzen des Faktors \\(s\\) im Binomialkoeffizienten",
+      "\\[\\frac{B_s(x)-1}{s}=\\sum_{n\\ge1}\\frac{\\prod_{j=1}^{n-1}(s-j)}{n!}\\,x^n.\\]",
+      "Für \\(|s|\\le1\\) gilt \\(|s-j|\\le j+1\\). Damit sind die Summanden durch die summierbare Majorante \\(|x|^n\\) beschränkt. Die Reihe konvergiert gleichmäßig und ihre Summe ist stetig in \\(s\\). Bei \\(s=0\\) ergibt sich \\(c=\\lim_{s\\to0}(B_s(x)-1)/s=\\sum_{n\\ge1}(-1)^{n-1}x^n/n\\).",
+      "Weil \\(x\\) reell ist, ist \\(c\\) reell. Die Charakterisierung der Exponentialfunktion liefert \\(B_s(x)=\\exp(cs)\\). Bei \\(s=1\\) ist \\(B_1(x)=1+x>0\\), also \\(c=\\ln(1+x)\\) durch reelle Umkehrung. Das ergibt zugleich die logarithmische Reihe und \\(B_s(x)=\\exp(s\\ln(1+x))=(1+x)^s\\)."
+    ],
+    "checks": [
+      "Funktionalgleichung und Quotient beziehen sich auf den Parameter \\(s\\).",
+      "Die reelle Eindeutigkeit ist beim Schritt von \\(\\exp(c)\\) zu \\(c\\) begründet."
+    ]
+  },
+  {
+    "id": "vo-6-4-ln-zwei-randwert",
+    "voSection": "6.4",
+    "type": "proof",
+    "title": "Die alternierende harmonische Reihe ergibt ln 2",
+    "source": "bem-31",
+    "sourceLabel": "§ 6.4 der VO-Mitschrift",
+    "question": "Zeige \\(\\sum_{k=1}^\\infty(-1)^{k-1}\\frac1k=\\ln2\\). Verwende dazu die logarithmische Reihe \\(\\ln(1+x)=\\sum_{k\\ge1}(-1)^{k-1}x^k/k\\) für \\(|x|<1\\) und die Restschranke des Leibniz-Kriteriums. Warum darf man nicht einfach \\(x=1\\) einsetzen?",
+    "hints": [
+      "Halte die Partialsummenlänge zuerst fest. Lass erst \\(x\\) gegen \\(1\\) und danach die Partialsummenlänge gegen unendlich gehen."
+    ],
+    "solution": [
+      "Für \\(0<x<1\\) sind \\(x^k/k\\) monoton fallende Nullfolgenglieder. Für jedes \\(n\\) liefert das Leibniz-Kriterium",
+      "\\[\\left|\\ln(1+x)-\\sum_{k=1}^n(-1)^{k-1}\\frac{x^k}{k}\\right|\\le\\frac{x^{n+1}}{n+1}.\\]",
+      "Bei festem \\(n\\) sind beide Seiten bei \\(x=1\\) stetig. Aus \\(x\\to1^-\\) folgt die entsprechende Schranke bei \\(1\\), deren rechte Seite \\(1/(n+1)\\) ist. Für \\(n\\to\\infty\\) konvergieren die Partialsummen somit gegen \\(\\ln2\\).",
+      "Einfaches Einsetzen von \\(x=1\\) ist nicht erlaubt: Die logarithmische Reihe ist nur für \\(|x|<1\\) hergeleitet, und dass ihre Summe bis zum Randpunkt stetig bleibt, ist nicht gezeigt. Der Umweg über die Restschranke bei festem \\(n\\) ersetzt dieses Argument."
+    ],
+    "checks": [
+      "Die Restschranke wird für \\(0<x<1\\) begründet.",
+      "Der Grenzübergang bei festem \\(n\\) vermeidet eine unbegründete Vertauschung."
+    ]
+  },
+  {
+    "id": "vo-6-4-logreihe-ungerade",
+    "voSection": "6.4",
+    "type": "card",
+    "title": "Eine Logarithmusreihe mit ungeraden Potenzen",
+    "source": "bem-32",
+    "sourceLabel": "§ 6.4 der VO-Mitschrift",
+    "question": "Gib die Potenzreihen für \\(\\ln(1-x)\\) und \\(\\ln((1+x)/(1-x))\\) an. Wie kann man damit \\(\\ln y\\) für jedes \\(y>0\\) darstellen?",
+    "hints": [
+      "Ersetze \\(x\\) durch \\(-x\\) und bilde die Differenz. Löse dann \\(y=(1+x)/(1-x)\\) nach \\(x\\) auf."
+    ],
+    "solution": [
+      "Für \\(x\\in(-1,1)\\) ist \\(\\ln(1-x)=-\\sum_{n=1}^\\infty x^n/n\\). In der Differenz \\(\\ln(1+x)-\\ln(1-x)\\) fallen die geraden Potenzen weg. Es folgt",
+      "\\[\\ln\\left(\\frac{1+x}{1-x}\\right)=2\\sum_{n=0}^\\infty\\frac{x^{2n+1}}{2n+1}.\\]",
+      "Zu jedem \\(y>0\\) liegt \\(x=(y-1)/(y+1)\\) in \\((-1,1)\\), und es gilt \\((1+x)/(1-x)=y\\). Also ist \\[\\ln y=2\\sum_{n=0}^\\infty\\frac{1}{2n+1}\\left(\\frac{y-1}{y+1}\\right)^{2n+1}.\\]"
+    ],
+    "checks": [
+      "Der Vorzeichenwechsel und der Wegfall der geraden Potenzen stimmen.",
+      "Die Substitution liegt für alle \\(y>0\\) im Konvergenzbereich."
+    ]
+  }
+]

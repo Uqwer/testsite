@@ -1,0 +1,276 @@
+[
+  {
+    "id": "vo-3-6-cauchy-produkt-diagonalen",
+    "voSection": "3.6",
+    "type": "card",
+    "title": "Das Indexdreieck des Cauchy-Produkts",
+    "source": "def-21",
+    "sourceLabel": "§ 3.6 der VO-Mitschrift",
+    "question": "Definiere \\(c_n\\) und \\(C_N\\) des Cauchy-Produkts zweier Reihen. Welche Indexpaarungen kommen bei \\(c_2\\) vor? Berechne \\(c_2\\) für \\(a_k=(1/2)^k\\) und \\(b_\\ell=(1/3)^\\ell\\).",
+    "hints": [
+      "Auf jeder Diagonale bleibt \\(k+\\ell\\) fest."
+    ],
+    "solution": [
+      "\\(c_n=\\sum_{k=0}^n a_kb_{n-k}\\) summiert die Paare \\(k+\\ell=n\\). Daher ist \\(C_N=\\sum_{n=0}^Nc_n=\\sum_{k,\\ell\\ge0,\\ k+\\ell\\le N}a_kb_\\ell\\).",
+      "Für \\(c_2\\) sind die Paare \\((0,2),(1,1),(2,0)\\), also ist \\(c_2=a_0b_2+a_1b_1+a_2b_0\\). Für \\(a_k=(1/2)^k\\) und \\(b_\\ell=(1/3)^\\ell\\) ergibt das \\(c_2=\\frac19+\\frac16+\\frac14=\\frac{19}{36}\\). Die Partialsumme \\(C_2\\) enthält zusätzlich die Diagonalen \\(k+\\ell=0,1\\)."
+    ],
+    "checks": [
+      "Ein Reihenglied ist eine Diagonale, eine Partialsumme das ganze Indexdreieck.",
+      "Alle drei Beiträge für \\(c_2\\) werden korrekt angegeben."
+    ]
+  },
+  {
+    "id": "vo-3-6-cauchy-produkt-absolut",
+    "voSection": "3.6",
+    "type": "proof",
+    "title": "Warum das Produkt zweier absolut konvergenter Reihen absolut konvergiert",
+    "source": "satz-2.18",
+    "sourceLabel": "§ 3.6 der VO-Mitschrift",
+    "question": "Zeige die absolute Konvergenz des Cauchy-Produkts, wenn beide Ausgangsreihen absolut konvergieren. Wie bestimmt man seinen Wert?",
+    "hints": [
+      "Nach der Dreiecksungleichung kannst du das Indexdreieck zum Quadrat erweitern."
+    ],
+    "solution": [
+      "Für \\(c_n=\\sum_{k=0}^n a_kb_{n-k}\\) ist \\(|c_n|\\le\\sum_{k=0}^n|a_k||b_{n-k}|\\). Daher gilt",
+      "\\[\\sum_{n=0}^N|c_n|\\le \\sum_{k,\\ell\\ge0,\\ k+\\ell\\le N}|a_k||b_\\ell|\\le\\left(\\sum_{k=0}^\\infty|a_k|\\right)\\left(\\sum_{\\ell=0}^\\infty|b_\\ell|\\right).\\]",
+      "Die zweite Schranke entsteht über das Quadrat \\(0\\le k,\\ell\\le N\\) mit nichtnegativen Summanden. Die betragsweisen Partialsummen sind damit beschränkt und konvergieren. Der Satz von Mertens liefert den Summenwert \\((\\sum a_k)(\\sum b_\\ell)\\)."
+    ],
+    "checks": [
+      "Das Erweitern des Indexgebiets wird durch Nichtnegativität gerechtfertigt.",
+      "Absolute Konvergenz und Bestimmung der Summe werden getrennt begründet."
+    ]
+  },
+  {
+    "id": "vo-3-6-mertens-hilfslemma",
+    "voSection": "3.6",
+    "type": "proof",
+    "title": "Das Hilfslemma für den Satz von Mertens",
+    "source": "lem-2",
+    "sourceLabel": "§ 3.6 der VO-Mitschrift",
+    "question": "Sei \\(\\sum a_k=A\\) absolut konvergent und \\(B_j\\to B\\). Zeige \\(\\sum_{k=0}^n a_kB_{n-k}\\to AB\\).",
+    "hints": [
+      "Teile zunächst für \\(B=0\\) bei \\(k=n-N\\). Auf der einen Seite ist \\(B_{n-k}\\) klein, auf der anderen der Rest von \\(\\sum |a_k|\\).",
+      "Für allgemeines \\(B\\) schreibe \\(B_{n-k}=(B_{n-k}-B)+B\\) und wende den Fall \\(B=0\\) auf die Nullfolge \\(B_j-B\\) an."
+    ],
+    "solution": [
+      "Zunächst \\(B=0\\). Sei \\(S=\\sum|a_k|\\) und \\(K>0\\) eine Schranke für \\(|B_j|\\). Ist \\(S=0\\), ist die Behauptung unmittelbar. Sonst wähle \\(N\\ge1\\) mit \\(|B_j|<\\varepsilon/(2S)\\) für \\(j\\ge N\\) und \\(\\sum_{k\\ge N}|a_k|<\\varepsilon/(2K)\\).",
+      "Für \\(n\\ge2N\\) ist der Betrag der Teilsumme bis \\(k=n-N\\) höchstens \\(\\varepsilon/2\\), weil \\(n-k\\ge N\\). Der Betrag der restlichen Summe ist kleiner als \\(\\varepsilon/2\\), weil die \\(k\\)-Indizes dann mindestens \\(N\\) sind. Also ist die ganze Summe kleiner als \\(\\varepsilon\\) im Betrag.",
+      "Für beliebiges \\(B\\) gilt \\(\\sum_{k=0}^n a_kB_{n-k}-AB=\\sum_{k=0}^n a_k(B_{n-k}-B)-B\\sum_{k>n}a_k\\). Der erste Term geht gegen null nach dem Fall \\(B=0\\), angewandt auf die Nullfolge \\(B_j-B\\). Der zweite geht gegen null, weil der Rest \\(\\sum_{k>n}|a_k|\\) der konvergenten Betragsreihe gegen null geht."
+    ],
+    "checks": [
+      "Beide Teilbereiche nutzen verschiedene kleine Faktoren.",
+      "Der Nullfall, angewandt auf \\(B_j-B\\), und der abgetrennte Reihenrest \\(B\\sum_{k>n}a_k\\) ergeben den allgemeinen Fall."
+    ]
+  },
+  {
+    "id": "vo-3-6-mertens-umindizieren",
+    "voSection": "3.6",
+    "type": "proof",
+    "title": "Satz von Mertens und seine Partialsummenformel",
+    "source": "satz-2.19",
+    "sourceLabel": "§ 3.6 der VO-Mitschrift",
+    "question": "Welche Voraussetzungen an zwei Reihen sichern nach Mertens die Konvergenz ihres Cauchy-Produkts? Beweise den Summenwert, indem du die Produktpartialsummen über die Partialsummen der zweiten Reihe ausdrückst.",
+    "hints": [
+      "Fixiere \\(k\\) und summiere über alle passenden zweiten Indizes."
+    ],
+    "solution": [
+      "Ist \\(\\sum a_k=A\\) absolut konvergent und \\(\\sum b_\\ell=B\\) konvergent, dann konvergiert das Cauchy-Produkt mit Summe \\(AB\\). Wegen Symmetrie kann ebenso die zweite statt der ersten Reihe absolut konvergieren.",
+      "Für \\(B_j=\\sum_{\\ell=0}^j b_\\ell\\) gilt \\(C_N=\\sum_{k=0}^N\\sum_{\\ell=0}^{N-k}a_kb_\\ell=\\sum_{k=0}^N a_kB_{N-k}\\). Für eine absolut konvergente Reihe \\(\\sum a_k=A\\) und eine Folge \\(B_j\\to B\\) gilt \\(\\sum_{k=0}^N a_kB_{N-k}\\to AB\\). Dazu sei \\(K\\) eine Schranke für \\(|B_j-B|\\). Zu \\(\\varepsilon>0\\) wähle zuerst \\(k_0\\) mit \\(K\\sum_{k>k_0}|a_k|<\\varepsilon/2\\). Für diese festen endlich vielen \\(k\\le k_0\\) gilt \\(\\sum_{k=0}^{k_0}|a_k||B_{N-k}-B|<\\varepsilon/2\\) für alle großen \\(N\\). Also ist \\(|\\sum_{k=0}^N a_k(B_{N-k}-B)|<\\varepsilon\\) für große \\(N\\). Damit geht die Differenz zu \\(B\\sum_{k=0}^N a_k\\) gegen null. Diese Vergleichsfolge konvergiert gegen \\(BA\\), also gilt \\(C_N\\to AB\\)."
+    ],
+    "checks": [
+      "Die Hypothese unterscheidet absolute Konvergenz und bloße Konvergenz.",
+      "Das Indexdreieck liefert die innere Partialsumme mit Grenze \\(N-k\\)."
+    ]
+  },
+  {
+    "id": "vo-3-7-binomialreihe-produkt",
+    "voSection": "3.7",
+    "type": "proof",
+    "title": "Die Funktionalgleichung der binomischen Reihen",
+    "source": "produkt-und-randwerte-der-binomialreihe",
+    "sourceLabel": "§ 3.7 der VO-Mitschrift",
+    "question": "Für \\(|x|<1\\) sei \\(B_s(x)=\\sum_{n\\ge0}\\binom{s}{n}x^n\\). Zeige für \\(s,t\\in\\mathbb C\\), dass \\(B_s(x)B_t(x)=B_{s+t}(x)\\). Wie verwendest du beim Cauchy-Produkt die Vandermonde-Identität?",
+    "hints": [
+      "Lies das \\(n\\)-te Glied des Cauchy-Produkts ab und klammere \\(x^n\\) aus."
+    ],
+    "solution": [
+      "Beide Reihen konvergieren für \\(|x|<1\\) absolut. Im Cauchy-Produkt ergibt sich \\(c_n=x^n\\sum_{k=0}^n\\binom sk\\binom t{n-k}=x^n\\binom{s+t}n\\) nach Vandermonde für komplexe Parameter. Der Produktsatz für absolut konvergente Reihen identifiziert die Summe dieses Produktes mit dem Produkt der Summen.",
+      "Für \\(s=t=1/2\\) folgt \\(B_{1/2}(x)^2=B_1(x)=1+x\\). Die ersten Terme von \\(B_{1/2}\\) lauten \\(1+x/2-x^2/8+x^3/16\\)."
+    ],
+    "checks": [
+      "Die absolute Konvergenz erlaubt den Produktsatz.",
+      "Der Vandermonde-Index \\(n-k\\) entsteht aus dem Diagonalprinzip."
+    ]
+  },
+  {
+    "id": "vo-3-7-binomische-wurzel-randwerte",
+    "voSection": "3.7",
+    "type": "proof",
+    "title": "Warum die binomische Wurzelreihe nichtnegativ ist",
+    "source": "bem-7",
+    "sourceLabel": "§ 3.7 der VO-Mitschrift",
+    "question": "Begründe für reelles \\(x\\in[-1,1]\\), warum die binomische Reihe \\(B_{1/2}(x)=\\sum_{n\\ge0}\\binom{1/2}{n}x^n\\) die nichtnegative Wurzel von \\(1+x\\) liefert und die Reihe der Beträge ihrer Koeffizienten die Summe \\(2\\) hat.",
+    "hints": [
+      "Nutze absolute Konvergenz an \\(\\pm1\\). Der Wert bei \\(-1\\) gibt die Summe der Absolutbeträge der Koeffizienten."
+    ],
+    "solution": [
+      "Die Majorante \\(C/n^{3/2}\\) für \\(n\\ge1\\) sichert absolute Konvergenz auch bei \\(x=\\pm1\\). Also gilt das Cauchy-Produktargument dort ebenfalls und \\(B_{1/2}(x)^2=1+x\\) für alle \\(x\\in[-1,1]\\).",
+      "Insbesondere ist \\(B_{1/2}(-1)=0\\). Für \\(n\\ge1\\) ist \\(\\binom{1/2}{n}(-1)^n<0\\), weil im Zählerprodukt \\(n-1\\) Faktoren negativ sind. Daher folgt aus dem Reihenwert bei \\(-1\\), dass \\(\\sum_{n\\ge1}|\\binom{1/2}{n}|=1\\). Einschließlich des konstanten Glieds ist die Summe der Absolutbeträge \\(2\\).",
+      "Für \\(|x|\\le1\\) ist der nichtkonstante Teil im Betrag höchstens \\(1\\), also ist \\(B_{1/2}(x)\\ge0\\). Das Quadrat und das Vorzeichen zusammen liefern die nichtnegative Wurzel, bei \\(x=1\\) also \\(\\sqrt2\\)."
+    ],
+    "checks": [
+      "Das Cauchy-Produkt liefert das Quadrat \\(1+x\\).",
+      "Die Nichtnegativität folgt aus der Koeffizientensumme."
+    ]
+  },
+  {
+    "id": "vo-3-8-cesaro-produkt-summenwert",
+    "voSection": "3.8",
+    "type": "proof",
+    "title": "Weshalb ein konvergentes Cauchy-Produkt den Wert AB hat",
+    "source": "satz-2.20",
+    "sourceLabel": "§ 3.8 der VO-Mitschrift",
+    "question": "Seien \\(A_n,B_n\\) die Partialsummen von \\(\\sum_{k\\ge0}a_k=A\\) und \\(\\sum_{\\ell\\ge0}b_\\ell=B\\). Bezeichne mit \\(C_n\\) die Partialsummen ihres Cauchy-Produkts. Zeige über die Identität \\(\\sum_{n=0}^N C_n=\\sum_{n=0}^N A_nB_{N-n}\\), dass \\(C_n\\) im Konvergenzfall gegen \\(AB\\) geht. Zähle dazu die Vorkommen von \\(a_kb_\\ell\\) auf beiden Seiten.",
+    "hints": [
+      "Zähle für festes \\(k,\\ell\\) die zulässigen äußeren Indizes. Teile dann entlang \\(k+\\ell=N\\) in einen mittleren Bereich und zwei Ränder."
+    ],
+    "solution": [
+      "Seien \\(A_n,B_n,C_n\\) die Partialsummen. In \\(\\sum_{n=0}^N C_n\\) steht \\(a_kb_\\ell\\) für \\(k+\\ell\\le N\\) bei \\(n=k+\\ell,\\dots,N\\). In \\(\\sum_{n=0}^N A_nB_{N-n}\\) steht es bei \\(n=k,\\dots,N-\\ell\\). Beides sind \\(N+1-k-\\ell\\) Vorkommen, also sind die beiden Summen gleich.",
+      "Zu \\(\\varepsilon>0\\) gilt \\(|A_kB_\\ell-AB|<\\varepsilon\\) für \\(k,\\ell\\ge M\\) und ein festes \\(M\\), denn beide Folgen konvergieren. Über alle Indizes sind diese Fehler durch ein \\(K\\) beschränkt. Entlang \\(k+\\ell=N\\) gibt es höchstens \\(2M\\) Paare mit einem Index kleiner als \\(M\\). Der mittlere Bereich trägt nach Division durch \\(N+1\\) höchstens \\(\\varepsilon\\) zum Fehler bei, der Rand höchstens \\(2MK/(N+1)\\to0\\).",
+      "Damit konvergieren die Mittel der \\(C_n\\) gegen \\(AB\\). Konvergiert \\(C_n\\to C\\), konvergieren seine Cesàro-Mittel auch gegen \\(C\\), also gilt \\(C=AB\\)."
+    ],
+    "checks": [
+      "Die beiden Zählungen liefern denselben positiven ganzzahligen Faktor.",
+      "Eine feste Anzahl von Randtermen verschwindet nach Division durch \\(N+1\\)."
+    ]
+  },
+  {
+    "id": "vo-3-8-cesaro-zaehlung-beispiel",
+    "voSection": "3.8",
+    "type": "card",
+    "title": "Die drei Gruppen im Beweis von Satz 2.20 bei N=6, M=2",
+    "source": "satz-2.20",
+    "sourceLabel": "§ 3.8 der VO-Mitschrift",
+    "question": "Im Beweis von Satz 2.20 wird \\(\\frac1{N+1}\\sum_{k+\\ell=N}|A_kB_\\ell-AB|\\) in drei Gruppen aufgeteilt: \\(k\\le M\\), \\(k,\\ell\\ge M\\) und \\(\\ell\\le M\\). Schreibe für \\(N=6\\) und \\(M=2\\) die \\(k\\)-Indizes jeder Gruppe auf. Welche Indizes werden doppelt gezählt, warum ist das erlaubt, und welche obere Schranke ergibt sich?",
+    "hints": [
+      "Entlang der Diagonale gilt \\(\\ell=N-k\\). Übersetze die Bedingung \\(\\ell\\le M\\) in eine Bedingung an \\(k\\).",
+      "Verwende \\(|A_kB_\\ell-AB|\\le K\\) für alle \\(k,\\ell\\) und \\(|A_kB_\\ell-AB|<\\varepsilon\\) für \\(k,\\ell\\ge M\\)."
+    ],
+    "solution": [
+      "Die Diagonale \\(k+\\ell=6\\) hat die \\(k\\)-Indizes \\(0,\\dots,6\\). Gruppe \\(k\\le2\\): \\(\\{0,1,2\\}\\). Gruppe \\(k,\\ell\\ge2\\): \\(2\\le k\\le4\\), also \\(\\{2,3,4\\}\\). Gruppe \\(\\ell\\le2\\): \\(k\\ge4\\), also \\(\\{4,5,6\\}\\).",
+      "Die Indizes \\(k=2\\) und \\(k=4\\) liegen in zwei Gruppen. Weil alle Summanden Beträge sind, wird die Summe durch Doppelzählen nur größer. Für eine obere Abschätzung ist das zulässig.",
+      "Die Randgruppen haben je \\(M+1=3\\) Summanden, jeder höchstens \\(K\\). Die mittlere hat \\(N+1-2M=3\\) Summanden, jeder kleiner als \\(\\varepsilon\\). Nach Division durch \\(N+1=7\\) ergibt sich die Schranke \\(\\frac{3K}7+\\frac{3\\varepsilon}7+\\frac{3K}7\\). Das ist \\(\\frac{M+1}{N+1}K+\\frac{N+1-2M}{N+1}\\varepsilon+\\frac{M+1}{N+1}K\\) bei \\(N=6\\), \\(M=2\\). Für festes \\(M\\) und \\(N\\to\\infty\\) gehen die Randterme gegen \\(0\\), der mittlere bleibt höchstens \\(\\varepsilon\\)."
+    ],
+    "checks": [
+      "Die Bedingung \\(\\ell\\le M\\) wird über \\(\\ell=N-k\\) richtig in \\(k\\ge N-M\\) übersetzt.",
+      "Die Doppelzählung bei \\(k=M\\) und \\(\\ell=M\\) wird als zulässig für eine obere Schranke begründet.",
+      "Die Faktoren \\(3/7\\) entsprechen \\(M+1\\), \\(N+1-2M\\), \\(M+1\\) geteilt durch \\(N+1\\)."
+    ]
+  },
+  {
+    "id": "vo-3-8-cesaro-konvergenz",
+    "voSection": "3.8",
+    "type": "proof",
+    "title": "Eine konvergente Folge und ihre Cesàro-Mittel",
+    "source": "bem-8",
+    "sourceLabel": "§ 3.8 der VO-Mitschrift",
+    "question": "Definiere die Cesàro-Mittel einer Folge und zeige, dass sie bei \\(C_n\\to C\\) ebenfalls gegen \\(C\\) konvergieren. Gilt die Umkehrung?",
+    "hints": [
+      "Teile die mittlere Abweichung in einen festen Anfang und einen Folgenschwanz."
+    ],
+    "solution": [
+      "Das \\(N\\)-te Cesàro-Mittel ist \\(M_N=\\frac1{N+1}\\sum_{n=0}^N C_n\\). Sei \\(C_n\\to C\\) und \\(\\varepsilon>0\\). Wähle \\(m\\) mit \\(|C_n-C|<\\varepsilon/2\\) für \\(n\\ge m\\). Für \\(N\\ge m\\) gilt \\(|M_N-C|\\le\\frac1{N+1}\\sum_{n=0}^{m-1}|C_n-C|+\\frac{N+1-m}{N+1}\\cdot\\frac\\varepsilon2\\). Die erste Summe hat eine feste Anzahl von Gliedern, ihr Beitrag geht also gegen null. Der zweite Term ist höchstens \\(\\varepsilon/2\\). Ab einem \\(N\\) ist daher \\(|M_N-C|<\\varepsilon\\).",
+      "Die Umkehrung scheitert an \\(C_n=(-1)^n\\). Die Mittel gehen gegen null, während die Folge zwischen zwei Werten wechselt."
+    ],
+    "checks": [
+      "Der feste Anfang wird durch immer mehr Glieder geteilt.",
+      "Das Gegenbeispiel unterscheidet Mittelgrenzwert und gewöhnlichen Grenzwert."
+    ]
+  },
+  {
+    "id": "vo-3-8-cesaro-partialsummen",
+    "voSection": "3.8",
+    "type": "card",
+    "title": "Cesàro-Mittel von Partialsummen",
+    "source": "def-22",
+    "sourceLabel": "§ 3.8 der VO-Mitschrift",
+    "question": "Sei \\(C_n=\\sum_{k=0}^n c_k\\). Mit welchen Gewichten treten die \\(c_k\\) im Cesàro-Mittel auf? Was ergibt das für \\(c_k=(-1)^k\\)?",
+    "hints": [
+      "Zähle die Partialsummen \\(C_0,\\ldots,C_N\\), die \\(c_k\\) enthalten. Beim Beispiel bilde den Mittelwert der Partialsummen \\(1,0,1,0,\\ldots\\)."
+    ],
+    "solution": [
+      "\\(c_k\\) tritt für \\(n=k,\\ldots,N\\) auf, also mit Gewicht \\((N+1-k)/(N+1)=1-k/(N+1)\\). Bei festem \\(k\\) geht dieses Gewicht für \\(N\\to\\infty\\) gegen \\(1\\).",
+      "Für \\(c_k=(-1)^k\\) gilt \\(C_n=(1+(-1)^n)/2\\). Daher geht das Mittel der Partialsummen gegen \\(1/2\\). Die Partialsummen selbst konvergieren nicht."
+    ],
+    "checks": [
+      "Das Gewicht zählt alle Partialsummen ab dem Index \\(k\\).",
+      "Der Wert \\(1/2\\) entsteht aus dem Mittel der Partialsummen."
+    ]
+  },
+  {
+    "id": "vo-3-9-umordnung-absolut",
+    "voSection": "3.9",
+    "type": "proof",
+    "title": "Absolute Konvergenz macht die Reihenfolge beliebig",
+    "source": "satz-2.21",
+    "sourceLabel": "§ 3.9 der VO-Mitschrift",
+    "question": "Zeige, dass eine Bijektion der Indizes bei einer absolut konvergenten Reihe weder absolute Konvergenz noch den Summenwert ändert.",
+    "hints": [
+      "Nimm zuerst einen endlichen Anfang in beide Partialsummen auf. Unterschiede können dann nur noch aus dem kleinen Betragsrest stammen."
+    ],
+    "solution": [
+      "Sei \\(A=\\sum a_j\\) absolut konvergent. Wähle \\(N\\) mit \\(\\sum_{j>N}|a_j|<\\varepsilon/2\\). Für die Bijektion \\(\\sigma\\) gibt es \\(K\\), sodass alle \\(0,\\ldots,N\\) unter \\(\\sigma(0),\\ldots,\\sigma(K)\\) vorkommen. Für \\(n\\ge N,\\ k\\ge K\\) unterscheiden sich die beiden endlichen Summen nur in Indizes \\(j>N\\), mit Koeffizienten \\(0,\\pm1\\).",
+      "Also gilt \\(\\bigl|\\sum_{j=0}^n a_j-\\sum_{r=0}^k a_{\\sigma(r)}\\bigr|\\le\\sum_{j>N}|a_j|<\\varepsilon/2\\). Für festes \\(k\\ge K\\) lässt man \\(n\\to\\infty\\) und erhält \\(\\bigl|A-\\sum_{r=0}^k a_{\\sigma(r)}\\bigr|\\le\\varepsilon/2<\\varepsilon\\) für alle \\(k\\ge K\\). Also konvergiert die umgeordnete Reihe gegen \\(A\\). Dieselbe Rechnung mit \\(|a_j|\\) statt \\(a_j\\) zeigt, dass auch \\(\\sum|a_{\\sigma(r)}|\\) konvergiert."
+    ],
+    "checks": [
+      "Die Bijektion nimmt den vollständigen endlichen Anfang schließlich auf.",
+      "Der Restvergleich verwendet absolute Konvergenz."
+    ]
+  },
+  {
+    "id": "vo-3-9-riemann-umordnung",
+    "voSection": "3.9",
+    "type": "proof",
+    "title": "Riemannscher Umordnungssatz",
+    "source": "satz-2.22",
+    "sourceLabel": "§ 3.9 der VO-Mitschrift",
+    "question": "Definiere bedingte Konvergenz. Beweise dann, dass eine bedingt konvergente reelle Reihe durch Umordnung jeden reellen Zielwert annehmen kann.",
+    "hints": [
+      "Zeige zuerst, dass die Summen der positiven und der negativen Glieder einzeln unbeschränkt sind. Betrachte dazu Summe und Differenz der beiden Teilsummen.",
+      "Nimm abwechselnd unbenutzte positive Glieder, bis der Zielwert überschritten ist, und dann negative, bis er unterschritten ist. Warum endet jeder Block, und wie groß ist der Abstand zum Ziel direkt nach einem Wechsel?"
+    ],
+    "solution": [
+      "Bedingte Konvergenz bedeutet, dass \\(\\sum a_n\\) konvergiert, \\(\\sum|a_n|\\) aber divergiert. Sei \\(P_j\\) die Summe der positiven und \\(N_j\\) die Summe der negativen Glieder unter \\(a_0,\\ldots,a_j\\). Dann konvergiert \\(P_j+N_j=\\sum_{k\\le j}a_k\\), während \\(P_j-N_j=\\sum_{k\\le j}|a_k|\\to+\\infty\\). Addieren und Subtrahieren liefert \\(P_j\\to+\\infty\\) und \\(N_j\\to-\\infty\\). Außerdem gilt \\(a_n\\to0\\).",
+      "Verwende abwechselnd in ursprünglicher Reihenfolge so viele unbenutzte positive Glieder, bis die Partialsumme den Zielwert \\(\\alpha\\) strikt überschreitet, und danach negative Glieder, bis sie ihn strikt unterschreitet. Starte für \\(\\alpha<0\\) auf der negativen Seite. Jede Runde endet nach endlich vielen Termen. Der Abstand vom Ziel direkt nach dem Wechsel ist höchstens der Betrag des zuletzt verwendeten Terms und geht gegen null.",
+      "Die Zwischensummen liegen monoton zwischen den jeweiligen Blockenden. Alle positiven und negativen Indizes kommen vor, weil jeder Block wenigstens einen neuen Term der jeweiligen Sorte verbraucht. Glieder mit \\(a_n=0\\) gehören zu keiner der beiden Sorten. Damit auch sie alle vorkommen, setzt man nach jedem Block den nächsten unbenutzten solchen Index ein. Das ändert keine Partialsumme. So ergibt sich eine Bijektion, und die Partialsummen konvergieren gegen \\(\\alpha\\)."
+    ],
+    "checks": [
+      "Bedingte Konvergenz heißt: Die Reihe konvergiert, ihre Betragsreihe divergiert.",
+      "Positive und negative Teilsummen werden über Summe und Differenz untersucht.",
+      "Schwindende Überschreitung und Vollständigkeit der Permutation werden begründet."
+    ]
+  },
+  {
+    "id": "vo-3-9-riemann-beispiel-null",
+    "voSection": "3.9",
+    "type": "card",
+    "title": "Riemann-Umordnung der alternierenden harmonischen Reihe auf 0",
+    "source": "satz-2.22",
+    "sourceLabel": "§ 3.9 der VO-Mitschrift",
+    "question": "Ordne die alternierende harmonische Reihe \\(1-\\frac12+\\frac13-\\frac14+\\cdots\\) nach dem Verfahren aus dem Beweis des Riemannschen Umordnungssatzes mit dem Zielwert \\(\\alpha=0\\) um. Welche Glieder bilden den ersten positiven und den ersten negativen Block, und welches Glied kommt danach?",
+    "hints": [
+      "Positive Glieder: \\(1,\\frac13,\\frac15,\\ldots\\). Negative Glieder: \\(-\\frac12,-\\frac14,-\\frac16,\\ldots\\). Nimm positive Glieder, bis die Summe \\(\\alpha\\) echt überschreitet, dann negative, bis sie \\(\\alpha\\) echt unterschreitet."
+    ],
+    "solution": [
+      "Die Reihe konvergiert nach dem Leibniz-Kriterium, die Betragsreihe ist die harmonische Reihe. Sie ist also bedingt konvergent, und der Satz ist anwendbar.",
+      "Erster positiver Block: Schon \\(1>0\\), also besteht er nur aus \\(1\\).",
+      "Erster negativer Block: \\(1-\\frac12=\\frac12\\), \\(1-\\frac12-\\frac14=\\frac14\\), \\(1-\\frac12-\\frac14-\\frac16=\\frac1{12}\\), \\(1-\\frac12-\\frac14-\\frac16-\\frac18=-\\frac1{24}\\). Erst nach \\(-\\frac18\\) liegt die Summe unter \\(0\\). Der Block ist \\(-\\frac12,-\\frac14,-\\frac16,-\\frac18\\).",
+      "Danach kommt das nächste positive Glied \\(\\frac13\\). Die Summe \\(-\\frac1{24}+\\frac13=\\frac7{24}>0\\) überschreitet \\(0\\) bereits, also beginnt der nächste negative Block."
+    ],
+    "checks": [
+      "Die bedingte Konvergenz wird als Voraussetzung genannt.",
+      "Jeder Block endet beim ersten echten Seitenwechsel.",
+      "Die Partialsummen \\(\\frac12,\\frac14,\\frac1{12},-\\frac1{24},\\frac7{24}\\) sind richtig berechnet."
+    ]
+  }
+]

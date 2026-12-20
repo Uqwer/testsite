@@ -1,0 +1,1316 @@
+[
+  {
+    "id": "anki-1635940746295",
+    "title": "Cauchy-Kriterium für Folgen",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Eine reelle oder komplexe Folge ist gegeben, ihr möglicher Grenzwert aber unbekannt. Welche gemeinsame Abstandsschranke für späte Glieder genügt zum Nachweis der Konvergenz? Gib die Quantoren an.",
+    "source": "satz-2.10",
+    "sourceLabel": "§ 2.8 der VO-Mitschrift",
+    "voSection": "2.8",
+    "solution": [
+      "Die Folge ist genau dann konvergent, wenn \\(\\forall\\varepsilon>0\\,\\exists N\\in\\mathbb N\\,\\forall m,n\\ge N:\\ |a_m-a_n|<\\varepsilon\\). Diese Aussage vergleicht Werte der Folge untereinander. Dass aus ihr ein Grenzwert folgt, beruht auf der Vollständigkeit von \\(\\mathbb R\\) beziehungsweise \\(\\mathbb C\\)."
+    ],
+    "hints": [
+      "Vergleiche zwei frei gewählte Indizes hinter derselben Schwelle."
+    ]
+  },
+  {
+    "id": "anki-1635940833030",
+    "title": "Cauchys Verdichtungssatz",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Eine Reihe hat nichtnegative, monoton fallende Glieder \\(b_n\\), beginnend bei \\(n=1\\). Wie kann man ihre Konvergenz anhand der Glieder mit Indizes \\(1,2,4,8,\\ldots\\) beurteilen? Begründe das entsprechende Konvergenzkriterium.",
+    "source": "verallgemeinerte-harmonische-reihe-und-vergleich",
+    "sourceLabel": "§ 3.2 der VO-Mitschrift",
+    "voSection": "3.2",
+    "solution": [
+      "Es gilt \\(2^k b_{2^{k+1}}\\le\\sum_{n=2^k}^{2^{k+1}-1} b_n\\le 2^k b_{2^k}\\). Die obere Schranke ist das \\(k\\)-te Glied der verdichteten Reihe. Die untere Schranke ist die Hälfte ihres nächsten Glieds. Summation über die Blöcke liefert daher die Äquivalenz der Konvergenz von \\(\\sum_{n\\ge1}b_n\\) und \\(\\sum_{k\\ge0}2^k b_{2^k}\\)."
+    ],
+    "voCheck": "Historische Frage. Das Thema ist in der vorliegenden VO-Mitschrift nicht als eigener Inhalt belegt. Die Blockbildung entspricht der Rechnung in § 3.2 für \\(\\sum k^{-s}\\).",
+    "hints": [
+      "Vergleiche alle Glieder von \\(2^k\\) bis \\(2^{k+1}-1\\) mit den Werten an den beiden Blockgrenzen."
+    ]
+  },
+  {
+    "id": "anki-1635940874406",
+    "title": "Cauchy-Produkt",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Zwei absolut konvergente Reihen \\(\\sum_{j\\ge0}u_j=U\\) und \\(\\sum_{k\\ge0}v_k=V\\) sollen multipliziert werden. Wie sieht das Glied mit Gesamtindex \\(n\\) aus, und wodurch sind Konvergenz und Summenwert der neuen Reihe gesichert?",
+    "source": "satz-2.18",
+    "sourceLabel": "§ 3.6 der VO-Mitschrift",
+    "voSection": "3.6",
+    "solution": [
+      "Das Glied ist \\(c_n=\\sum_{j=0}^n u_jv_{n-j}\\). Für die Betragssummen gilt \\(\\sum_{n=0}^N|c_n|\\le\\sum_{j+k\\le N}|u_j||v_k|\\le\\bigl(\\sum_{j\\ge0}|u_j|\\bigr)\\bigl(\\sum_{k\\ge0}|v_k|\\bigr)\\). Die Partialsummen von \\(\\sum|c_n|\\) sind also beschränkt, und \\(\\sum c_n\\) konvergiert absolut (Satz 2.11, Satz 2.17).",
+      "Für den Wert schreibt man \\(C_N=\\sum_{n=0}^N c_n=\\sum_{j=0}^N u_jV_{N-j}\\) mit den Partialsummen \\(V_m\\to V\\) der zweiten Reihe. Lemma 2 liefert dann \\(C_N\\to UV\\). Das ist der Beweis des Satzes von Mertens (Satz 2.19), für den schon die absolute Konvergenz einer der beiden Reihen genügt."
+    ],
+    "hints": [
+      "Sortiere Produkte \\(u_jv_k\\) nach der Summe ihrer Indizes."
+    ]
+  },
+  {
+    "id": "anki-1635940997020",
+    "title": "Äquivalente Definitionen der Differenzierbarkeit",
+    "type": "card",
+    "bank": "anki-mixed",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Sei \\(t\\) ein innerer Punkt des reellen Definitionsintervalls einer Funktion \\(f\\). Gib drei gleichwertige Beschreibungen dafür, dass sich \\(f\\) bei \\(t\\) mit einer Steigung \\(d\\) linear annähern lässt. Verwende den Differenzenquotienten, eine Produktdarstellung und einen Restterm.",
+    "solution": [
+      "Erstens geht \\((f(t+h)-f(t))/h\\) für \\(h\\to0\\) gegen \\(d\\). Zweitens ist \\(f(t+h)-f(t)=h\\,g(h)\\), wobei \\(g\\) bei null stetig ist und \\(g(0)=d\\). Drittens gibt es \\(r(h)\\) mit \\(f(t+h)=f(t)+dh+r(h)\\) und \\(|r(h)|/|h|\\to0\\). Jede Fassung ergibt die anderen durch Division für \\(h\\ne0\\) und durch Einsetzen des Grenzwerts am fehlenden Punkt."
+    ],
+    "voCheck": "Historische Frage. Das Thema ist in der vorliegenden VO-Mitschrift nicht als eigener Inhalt belegt.",
+    "coursePart": "analysis-1b",
+    "hints": [
+      "Teile den Funktionszuwachs für \\(h\\ne0\\) durch \\(h\\). Was muss mit dem verbleibenden Fehler geschehen?"
+    ]
+  },
+  {
+    "id": "anki-1635941029270",
+    "title": "Satz von Rolle mit Beweis",
+    "type": "proof",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Ein reeller Funktionsgraph hat am Anfang und Ende eines Intervalls dieselbe Höhe. Unter welchen Voraussetzungen besitzt er dazwischen eine waagrechte Tangente? Formuliere den Satz von Rolle für \\(f:[a,b]\\to\\mathbb R\\) mit \\(a<b\\) und beweise ihn.",
+    "solution": [
+      "Satz von Rolle: Ist \\(f:[a,b]\\to\\mathbb R\\) stetig, auf \\((a,b)\\) differenzierbar und gilt \\(f(a)=f(b)\\), so gibt es \\(\\xi\\in(a,b)\\) mit \\(f'(\\xi)=0\\).",
+      "Beweis: Eine konstante Funktion hat überall Ableitung null. Sonst hat mindestens ein Funktionswert eine andere Höhe als die Randwerte. Der Satz vom Minimum und Maximum (Satz 3.8 der Mitschrift) liefert ein Maximum oder Minimum mit einer solchen Höhe und damit eine Extremstelle im Inneren. An dieser inneren Extremstelle verschwindet die Ableitung, weil die einseitigen Differenzenquotienten dort entgegengesetzte Vorzeichen haben (notwendige Bedingung für ein inneres Extremum)."
+    ],
+    "checks": [
+      "Voraussetzungen vollständig: stetig auf \\([a,b]\\), differenzierbar auf \\((a,b)\\), \\(f(a)=f(b)\\).",
+      "Fall der konstanten Funktion getrennt behandelt.",
+      "Der Satz vom Minimum und Maximum liefert eine innere Extremstelle, dort verschwindet die Ableitung."
+    ],
+    "voCheck": "Historische Frage. Das Thema ist in der vorliegenden VO-Mitschrift nicht als eigener Inhalt belegt.",
+    "coursePart": "analysis-1b",
+    "hints": [
+      "Wenn der Graph keine horizontale Linie ist, suche einen Extremwert, der sich von der Randhöhe unterscheidet."
+    ]
+  },
+  {
+    "id": "anki-1635941156382",
+    "title": "Notwendige Bedingung für ein inneres Extremum",
+    "type": "proof",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Woran erkennt man ein lokales Minimum oder Maximum einer reellen Funktion bei einem inneren Punkt \\(t\\)? Zeige, was für die Ableitung dort gelten muss, sofern sie existiert.",
+    "solution": [
+      "Bei einem lokalen Minimum sind die Werte in einer Umgebung von \\(t\\) mindestens \\(f(t)\\); bei einem Maximum sind sie höchstens \\(f(t)\\). Beim Minimum ist der Quotient \\((f(t+h)-f(t))/h\\) für \\(h>0\\) nichtnegativ und für \\(h<0\\) nichtpositiv. Beim Maximum kehren sich die Ungleichungen um. Die beiden einseitigen Quotientengrenzwerte müssen bei Differenzierbarkeit übereinstimmen, also ist ihr gemeinsamer Wert null."
+    ],
+    "checks": [
+      "Vorzeichen des Differenzenquotienten für \\(h>0\\) und \\(h<0\\) getrennt bestimmt.",
+      "Aus Gleichheit der einseitigen Grenzwerte folgt \\(f'(t)=0\\)."
+    ],
+    "voCheck": "Historisches Lernziel zur Differentialrechnung. Die aktuelle Mitschrift behandelt dieses Thema nicht als eigenen Abschnitt.",
+    "coursePart": "analysis-1b",
+    "hints": [
+      "Unterscheide beim Differenzenquotienten positive und negative Schrittweiten."
+    ]
+  },
+  {
+    "id": "anki-1635941241851",
+    "title": "Differenzierbarkeit impliziert Stetigkeit",
+    "type": "proof",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Bei einem inneren Punkt \\(t\\) besitzt \\(f:I\\to\\mathbb R\\) eine endliche Ableitung. Wie lässt sich daraus direkt ablesen, dass der Funktionszuwachs bei kleinen Schritten gegen null geht?",
+    "solution": [
+      "Für \\(h\\ne0\\) ist \\(f(t+h)-f(t)=h\\,(f(t+h)-f(t))/h\\). Der zweite Faktor konvergiert gegen die endliche Ableitung und bleibt in einer kleinen Umgebung beschränkt. Der erste Faktor geht gegen null, also verschwindet der Zuwachs im Grenzwert. Das ist Stetigkeit an \\(t\\)."
+    ],
+    "checks": [
+      "Zuwachs als Schrittweite mal Differenzenquotient geschrieben.",
+      "Produkt aus Nullfolge und konvergentem Faktor geht gegen null."
+    ],
+    "voCheck": "Historische Frage. Das Thema ist in der vorliegenden VO-Mitschrift nicht als eigener Inhalt belegt.",
+    "coursePart": "analysis-1b",
+    "hints": [
+      "Schreibe den Zuwachs als Produkt aus der Schrittweite und einem Quotienten."
+    ]
+  },
+  {
+    "id": "anki-1635941279047",
+    "title": "Mittelwertsatz mit Beweis",
+    "type": "proof",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Wie findet man zwischen zwei verschiedenen Abszissen \\(a<b\\) eine Stelle, an der der Graph dieselbe Steigung hat wie seine Sekante? Formuliere den Mittelwertsatz für reelle Funktionen und beweise ihn mit einer Hilfsfunktion.",
+    "solution": [
+      "Mittelwertsatz: Ist \\(f:[a,b]\\to\\mathbb R\\) stetig und auf \\((a,b)\\) differenzierbar, so gibt es \\(\\xi\\in(a,b)\\) mit \\(f'(\\xi)=\\frac{f(b)-f(a)}{b-a}\\).",
+      "Beweis: Setze \\(m=(f(b)-f(a))/(b-a)\\). Die Funktion \\(H(x)=f(x)-f(a)-m(x-a)\\) ist stetig, innen differenzierbar und erfüllt \\(H(a)=H(b)=0\\). Nach Rolle gibt es \\(\\xi\\in(a,b)\\) mit \\(0=H'(\\xi)=f'(\\xi)-m\\). Also ist \\(f'(\\xi)=m=\\frac{f(b)-f(a)}{b-a}\\)."
+    ],
+    "checks": [
+      "Hilfsfunktion \\(H\\) mit \\(H(a)=H(b)\\) angegeben.",
+      "Rolle auf \\(H\\) angewandt und \\(H'(\\xi)=0\\) nach \\(f'(\\xi)\\) aufgelöst."
+    ],
+    "voCheck": "Historische Frage. Das Thema ist in der vorliegenden VO-Mitschrift nicht als eigener Inhalt belegt.",
+    "coursePart": "analysis-1b",
+    "hints": [
+      "Die Differenz zwischen der Funktion und ihrer Sekante hat an beiden Enden den Wert null."
+    ]
+  },
+  {
+    "id": "anki-1635941320306",
+    "title": "Verallgemeinerter Mittelwertsatz mit Beweis",
+    "type": "proof",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Zwei reelle Funktionen \\(u,v\\) seien auf \\([a,b]\\), \\(a<b\\), stetig und innen differenzierbar. Setze \\(\\Delta u=u(b)-u(a)\\) und \\(\\Delta v=v(b)-v(a)\\). Welche Beziehung zwischen diesen Änderungen und \\(u',v'\\) gilt an einer gemeinsamen inneren Stelle? Leite sie her und gib die Quotientenfassung an, falls \\(v'\\) im Inneren nirgends null ist.",
+    "solution": [
+      "Für \\(H(x)=\\Delta v\\,u(x)-\\Delta u\\,v(x)\\) ist \\(H(b)-H(a)=0\\). Rolle liefert \\(\\Delta v\\,u'(\\xi)=\\Delta u\\,v'(\\xi)\\) an einem \\(\\xi\\in(a,b)\\). Wenn \\(v'\\) im Inneren keine Nullstelle hat, ist auch \\(\\Delta v\\ne0\\), denn sonst würde Rolle auf \\(v\\) eine liefern. Also lässt sich die Gleichung als \\(\\Delta u/\\Delta v=u'(\\xi)/v'(\\xi)\\) schreiben."
+    ],
+    "checks": [
+      "Hilfsfunktion \\(\\Delta v\\,u-\\Delta u\\,v\\) mit gleichen Randwerten.",
+      "Begründet, warum bei \\(v'\\ne0\\) auch \\(\\Delta v\\ne0\\) ist, bevor durch \\(\\Delta v\\) geteilt wird."
+    ],
+    "voCheck": "Historische Frage. Das Thema ist in der vorliegenden VO-Mitschrift nicht als eigener Inhalt belegt.",
+    "coursePart": "analysis-1b",
+    "hints": [
+      "Wähle die Linearkombination so, dass ihre Änderung von \\(a\\) bis \\(b\\) exakt null ist."
+    ]
+  },
+  {
+    "id": "anki-1635941445054",
+    "title": "Additionstheoreme von Sinus und Kosinus",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Drücke \\(\\sin(u+v)\\) und \\(\\cos(u+v)\\) für reelle Winkel durch Sinus und Kosinus der beiden Einzelwinkel aus. Welches Vorzeichen stammt aus der Multiplikation komplexer Zahlen?",
+    "source": "winkelfunktionen",
+    "sourceLabel": "§ 6.5 der VO-Mitschrift",
+    "voSection": "6.5",
+    "solution": [
+      "Der Realteil des Produkts ist \\(\\cos u\\cos v-\\sin u\\sin v\\) und somit \\(\\cos(u+v)\\). Das Minus stammt von \\(i^2=-1\\). Der Imaginärteil ist \\(\\sin u\\cos v+\\cos u\\sin v=\\sin(u+v)\\)."
+    ],
+    "hints": [
+      "Setze die Euler-Darstellung für \\(e^{iu}e^{iv}\\) ein."
+    ]
+  },
+  {
+    "id": "anki-1635941526491",
+    "title": "π, Periodizität und spezielle Werte",
+    "type": "proof",
+    "bank": "anki-mixed",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Die erste positive Nullstelle des Kosinus sei \\(c\\). Wie hängt \\(\\pi\\) mit \\(c\\) zusammen? Bestimme \\((\\cos t,\\sin t)\\) für \\(t=c,2c,3c,4c\\) und folgere daraus, dass Sinus und Kosinus die Periode \\(4c\\) haben.",
+    "source": "def-36",
+    "sourceLabel": "§ 6.6 der VO-Mitschrift · Definition 36",
+    "voSection": "6.6",
+    "solution": [
+      "Nach Definition 36 ist \\(c=\\pi/2\\) die einzige Nullstelle des Kosinus in \\([0,2]\\), also \\(\\pi=2c\\). Wegen \\(\\sin^2 c+\\cos^2 c=1\\) ist \\(\\sin c=\\pm1\\), und da \\(c\\in(0,2]\\), ist \\(\\sin c>0\\) (Positivität des Sinus, Bem. 34). Also ist das Paar bei \\(c\\) gleich \\((0,1)\\). Die Additionstheoreme liefern durch weitere Schritte in der Länge \\(c\\) die Paare \\((-1,0)\\), \\((0,-1)\\) und \\((1,0)\\). Letzteres gehört zu \\(4c=2\\pi\\). Mit den Additionstheoremen folgt \\(\\cos(t+4c)=\\cos t\\cdot1-\\sin t\\cdot0=\\cos t\\) und \\(\\sin(t+4c)=\\sin t\\cdot1+\\cos t\\cdot0=\\sin t\\) für jedes reelle \\(t\\). Beide Funktionen haben also die Periode \\(4c=2\\pi\\)."
+    ],
+    "checks": [
+      "\\(\\pi=2c\\) und \\(\\sin c=1\\) über Pythagoras und \\(\\sin c>0\\) begründet.",
+      "Die vier Punkte \\((0,1),(-1,0),(0,-1),(1,0)\\) mit den Additionstheoremen hergeleitet.",
+      "Periodizität aus \\(\\cos(2\\pi)=1\\), \\(\\sin(2\\pi)=0\\) und den Additionstheoremen."
+    ],
+    "hints": [
+      "Am ersten positiven Nulldurchgang hat der Sinus positives Vorzeichen. Addition von \\(c\\) vertauscht die Koordinaten und ändert ein Vorzeichen."
+    ]
+  },
+  {
+    "id": "anki-1635941779583",
+    "title": "Monotone und beschränkte Folgen",
+    "type": "proof",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Eine reelle Folge wächst monoton und hat eine obere Schranke. Gib ihren Grenzwert an und beweise die Konvergenz. Wie lautet das spiegelbildliche Ergebnis für eine fallende Folge?",
+    "source": "satz-2.2",
+    "sourceLabel": "§ 2.2 der VO-Mitschrift",
+    "voSection": "2.2",
+    "solution": [
+      "Setze \\(s=\\sup\\{a_n:n\\in\\mathbb N\\}\\). Zu \\(\\varepsilon>0\\) gibt es \\(N\\) mit \\(s-\\varepsilon<a_N\\). Für \\(n\\ge N\\) gilt \\(s-\\varepsilon<a_N\\le a_n\\le s\\), also \\(a_n\\to s\\). Eine monoton fallende, nach unten beschränkte Folge konvergiert entsprechend gegen ihr Infimum, etwa durch Anwendung auf \\((-a_n)\\)."
+    ],
+    "checks": [
+      "Grenzwert als Supremum der Glieder benannt.",
+      "Supremumseigenschaft liefert \\(a_N>s-\\varepsilon\\), Monotonie überträgt das auf alle \\(n\\ge N\\).",
+      "Fallender Fall mit Infimum."
+    ],
+    "hints": [
+      "Wähle ein Folgenglied, das höchstens den gewünschten Fehler vom Supremum entfernt ist."
+    ]
+  },
+  {
+    "id": "anki-1635941875446",
+    "title": "Definitionen von Limes superior und inferior",
+    "type": "card",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Eine reelle beschränkte Folge kann mehrere Teilfolgengrenzwerte haben. Welche beiden davon heißen Limes superior und Limes inferior? Gib für beide auch eine Formel über die Folgenreste an.",
+    "source": "satz-2.5",
+    "sourceLabel": "§ 2.6 der VO-Mitschrift",
+    "voSection": "2.6",
+    "solution": [
+      "Der größte Häufungspunkt ist \\(\\limsup a_n=\\inf_N\\sup_{n\\ge N}a_n\\). Der kleinste ist \\(\\liminf a_n=\\sup_N\\inf_{n\\ge N}a_n\\). Die oberen Restgrenzen fallen monoton, die unteren wachsen monoton. Wegen der Beschränktheit konvergieren beide Folgen von Restgrenzen. Die Formeln über die Folgenreste stehen in § 2.9."
+    ],
+    "hints": [
+      "Betrachte jeweils die obere und die untere Schranke aller Glieder ab \\(N\\)."
+    ]
+  },
+  {
+    "id": "anki-1635941946323",
+    "title": "Gleicher Limes superior und inferior",
+    "type": "proof",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Für eine beschränkte reelle Folge stimmen kleinste und größte Häufungsgrenze im Wert \\(s\\) überein. Zeige durch zwei Abschätzungen, was das für die ursprüngliche Folge bedeutet.",
+    "source": "bem-6",
+    "sourceLabel": "§ 2.6 der VO-Mitschrift",
+    "voSection": "2.6",
+    "solution": [
+      "Mit \\(L_N=\\inf_{n\\ge N}a_n\\) und \\(U_N=\\sup_{n\\ge N}a_n\\) gilt \\(L_N\\le a_n\\le U_N\\) für \\(n\\ge N\\). Nach § 2.9 konvergieren \\(L_N\\) gegen \\(\\liminf a_n\\) und \\(U_N\\) gegen \\(\\limsup a_n\\), nach Voraussetzung also beide gegen \\(s\\). Für jedes \\(\\varepsilon>0\\) liegt daher für genügend großes \\(N\\) der ganze Rest zwischen \\(s-\\varepsilon\\) und \\(s+\\varepsilon\\). Also gilt \\(a_n\\to s\\)."
+    ],
+    "checks": [
+      "Späte Glieder zwischen Restinfimum und Restsupremum eingeschlossen.",
+      "Beide Schranken konvergieren gegen \\(s\\), daraus folgt \\(a_n\\to s\\)."
+    ],
+    "hints": [
+      "Schließe späte Glieder zwischen dem Infimum und dem Supremum ihres gemeinsamen Restes ein."
+    ]
+  },
+  {
+    "id": "anki-1635942076433",
+    "title": "Cauchy-Kriterium mit Beweis",
+    "type": "proof",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Beweise für eine Folge in \\(\\mathbb R\\) oder \\(\\mathbb C\\), dass die Abstände ihrer späten Glieder genau dann beliebig klein werden, wenn die Folge einen Grenzwert hat. Zeige ausdrücklich, wo eine konvergente Teilfolge benutzt wird.",
+    "source": "satz-2.10",
+    "sourceLabel": "§ 2.8 der VO-Mitschrift",
+    "voSection": "2.8",
+    "solution": [
+      "„Konvergent \\(\\Rightarrow\\) Cauchy“: Bei \\(a_n\\to a\\) liegen zwei hinreichend späte Glieder jeweils näher als \\(\\varepsilon/2\\) an \\(a\\). Ihr gegenseitiger Abstand ist dann kleiner als \\(\\varepsilon\\).",
+      "„Cauchy \\(\\Rightarrow\\) konvergent“: Für eine Cauchy-Folge fixiere zu \\(\\varepsilon=1\\) eine Schwelle \\(N\\). Für \\(n\\ge N\\) folgt \\(|a_n|<1+|a_N|\\). Zusammen mit den endlich vielen Gliedern davor ist die Folge beschränkt, und Bolzano–Weierstraß (Satz 2.6') liefert \\(a_{n_k}\\to a\\). Für ein neues \\(\\varepsilon>0\\) wähle \\(n_k\\) hinter der Cauchy-Schwelle zu \\(\\varepsilon/2\\) mit \\(|a_{n_k}-a|<\\varepsilon/2\\). Jedes Glied hinter der Schwelle ist dann durch die Dreiecksungleichung näher als \\(\\varepsilon\\) an \\(a\\)."
+    ],
+    "checks": [
+      "Richtung Konvergenz \\(\\Rightarrow\\) Cauchy mit \\(\\varepsilon/2\\) und Dreiecksungleichung.",
+      "Beschränktheit einschließlich der endlich vielen Anfangsglieder.",
+      "Konvergente Teilfolge und Übertragung des Grenzwerts auf die ganze Folge."
+    ],
+    "hints": [
+      "In der Rückrichtung macht die Cauchy-Bedingung bei Fehlerschranke eins alle späten Glieder beschränkt."
+    ]
+  },
+  {
+    "id": "anki-1635942170847",
+    "title": "Grenzwert einer rationalen Folge",
+    "type": "proof",
+    "bank": "anki-mixed",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Zeige aus der Definition, dass \\(b_n=(2n^2+n+1)/(n^2+2n+3)\\) für \\(n\\ge1\\) gegen \\(2\\) konvergiert. Gib zu \\(\\varepsilon>0\\) eine passende Schwelle an.",
+    "source": "def-10",
+    "sourceLabel": "§ 2.1 der VO-Mitschrift",
+    "voSection": "2.1",
+    "solution": [
+      "Es gilt \\(b_n-2=\\frac{2n^2+n+1-2(n^2+2n+3)}{n^2+2n+3}=-\\frac{3n+5}{n^2+2n+3}\\), also \\(|b_n-2|=\\frac{3n+5}{n^2+2n+3}\\). Für \\(n\\ge1\\) ist \\(3n+5\\le8n\\) und \\(n^2+2n+3>n^2\\), daher \\(|b_n-2|<\\frac{8n}{n^2}=\\frac8n\\). Wähle eine natürliche Zahl \\(N>8/\\varepsilon\\). Für alle \\(n\\ge N\\) gilt dann \\(|b_n-2|<8/n\\le8/N<\\varepsilon\\)."
+    ],
+    "checks": [
+      "Die Differenz \\(|b_n-2|\\) wird exakt vereinfacht.",
+      "Die Abschätzung durch \\(8/n\\) gilt für alle \\(n\\ge1\\).",
+      "Die Schwelle \\(N>8/\\varepsilon\\) wird angegeben und begründet."
+    ],
+    "hints": [
+      "Nach Subtraktion von \\(2\\) bleibt im Zähler nur ein lineares Polynom."
+    ]
+  },
+  {
+    "id": "anki-1635952893892",
+    "title": "Konvergenz einer Reihe",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Welche Folge muss man aus den Gliedern \\(a_1,a_2,\\ldots\\) bilden, um die Summe der Reihe zu definieren? Wann existiert diese Summe?",
+    "source": "def-20",
+    "sourceLabel": "§ 3.1 der VO-Mitschrift",
+    "voSection": "3.1",
+    "solution": [
+      "Die Partialsummen sind \\(S_N=\\sum_{n=1}^N a_n\\). Hat \\((S_N)\\) einen endlichen Grenzwert \\(S\\), dann konvergiert die Reihe und \\(\\sum_{n=1}^\\infty a_n=S\\). Ohne endlichen Grenzwert der Partialsummen divergiert die Reihe."
+    ],
+    "hints": [
+      "Schneide die Reihe nach endlich vielen Termen ab und lasse die Abschneidestelle wandern."
+    ]
+  },
+  {
+    "id": "anki-1635952934752",
+    "title": "Majorantenkriterium",
+    "type": "proof",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Ab einem Index liegen die Glieder einer Reihe zwischen null und den Gliedern einer bekannten konvergenten Reihe. Welche Folgerung erlaubt dieser Vergleich für die erste Reihe? Begründe sie über einen gemeinsamen Startindex.",
+    "source": "satz-2.12",
+    "sourceLabel": "§ 3.2 der VO-Mitschrift",
+    "voSection": "3.2",
+    "solution": [
+      "Gelte \\(0\\le a_n\\le b_n\\) für alle \\(n\\ge N\\). Die Partialsummen \\(\\sum_{n=N}^M a_n\\) wachsen monoton und bleiben unter \\(\\sum_{n=N}^\\infty b_n\\). Damit konvergieren sie. Der endliche Anfangsteil trägt nur eine feste Summe bei, sodass \\(\\sum a_n\\) konvergiert."
+    ],
+    "checks": [
+      "Partialsummen ab gemeinsamem Startindex monoton und durch die Majorante beschränkt.",
+      "Endlicher Anfangsteil ändert die Konvergenz nicht."
+    ],
+    "hints": [
+      "Betrachte die Partialsummen ab dem Index \\(N\\), ab dem die Abschätzung \\(0\\le a_n\\le b_n\\) gilt."
+    ]
+  },
+  {
+    "id": "anki-1635952992286",
+    "title": "Konvergenztests für Reihen",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Du untersuchst eine unbekannte Reihe. Was prüfst du zuerst, und welche Kriterien bieten sich für nichtnegative, alternierende oder durch Potenzen und Fakultäten gebildete Glieder an?",
+    "source": "reihen",
+    "sourceLabel": "§ 3 der VO-Mitschrift",
+    "voSection": "3",
+    "solution": [
+      "Ist \\(a_n\\) keine Nullfolge, divergiert die Reihe. Bei nichtnegativen Gliedern kann man konvergente Majoranten oder divergente Minoranten nutzen. Quotienten- oder Wurzelkriterium sind oft günstig bei Fakultäten und Potenzen. Ein alternierendes Vorzeichen und monoton gegen null fallende Beträge erlauben das Leibniz-Kriterium. Sind Partialsummen einfach, kann man sie direkt ausrechnen. Das Cauchy-Kriterium kontrolliert endliche Reihenreste. Als historische Ergänzung lässt sich eine nichtnegative fallende Folge auch über ihre Zweierpotenz-Blöcke verdichten."
+    ],
+    "hints": [
+      "Unterscheide zwischen einer Prüfung, die Divergenz zeigen kann, und Kriterien, die Konvergenz sichern."
+    ]
+  },
+  {
+    "id": "anki-1635953053735",
+    "title": "Absolute Konvergenz",
+    "type": "proof",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Welche stärkere Konvergenzeigenschaft erhält man beim Ersetzen aller Reihenglieder durch ihre Beträge? Zeige, warum diese Eigenschaft die Konvergenz der ursprünglichen Reihe erzwingt.",
+    "source": "satz-2.17",
+    "sourceLabel": "§ 3.5 der VO-Mitschrift",
+    "voSection": "3.5",
+    "solution": [
+      "Absolute Konvergenz bedeutet \\(\\sum |a_n|<\\infty\\). Für \\(m\\ge n\\) gilt \\(|\\sum_{k=n}^m a_k|\\le\\sum_{k=n}^m |a_k|\\). Weil die Betragsreihe konvergiert, liefert das Cauchy-Kriterium (Satz 2.16) für sie zu jedem \\(\\varepsilon>0\\) ein \\(N\\), sodass \\(\\sum_{k=n}^m |a_k|<\\varepsilon\\) für alle \\(m\\ge n\\ge N\\). Dieselbe Schranke gilt dann für \\(|\\sum_{k=n}^m a_k|\\), und das Cauchy-Kriterium in der Rückrichtung liefert die Konvergenz von \\(\\sum a_n\\)."
+    ],
+    "checks": [
+      "Blocksumme durch Dreiecksungleichung gegen Blocksumme der Beträge abgeschätzt.",
+      "Cauchy-Kriterium für Reihen zweimal angewandt."
+    ],
+    "hints": [
+      "Begrenze jeden endlichen Reihenrest durch denselben Rest der Betragsreihe."
+    ]
+  },
+  {
+    "id": "anki-1635953086300",
+    "title": "Cauchy-Kriterium für Reihen",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Wie erkennt man die Konvergenz einer Reihe, indem man nur Summen über endliche Abschnitte weit hinten betrachtet? Formuliere die Bedingung für frei gewählte Grenzen.",
+    "source": "satz-2.16",
+    "sourceLabel": "§ 3.5 der VO-Mitschrift",
+    "voSection": "3.5",
+    "solution": [
+      "Die Reihe \\(\\sum a_k\\) konvergiert genau dann, wenn zu jedem \\(\\varepsilon>0\\) ein \\(N\\) existiert, sodass \\(|\\sum_{k=n}^m a_k|<\\varepsilon\\) für alle \\(m\\ge n\\ge N\\). Die Blocksumme ist \\(S_m-S_{n-1}\\), also beschreibt die Bedingung die Cauchy-Eigenschaft der Partialsummen."
+    ],
+    "hints": [
+      "Ziehe zwei Partialsummen derselben Reihe voneinander ab."
+    ]
+  },
+  {
+    "id": "anki-1635953135256",
+    "title": "Reihen mit nichtnegativen Gliedern",
+    "type": "proof",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Die Partialsummen einer Reihe mit nichtnegativen Gliedern bilden eine wachsende Folge. Welche Schrankenbedingung entscheidet, ob die Reihe einen endlichen Wert besitzt? Begründe beide Richtungen.",
+    "source": "satz-2.11",
+    "sourceLabel": "§ 3.1 der VO-Mitschrift",
+    "voSection": "3.1",
+    "solution": [
+      "Konvergiert die Reihe, sind ihre Partialsummen beschränkt. Sind sie nach oben beschränkt, liefert ihre Monotonie Konvergenz gegen ihr Supremum. Daher ist die Beschränktheit nach oben genau das gesuchte Kriterium."
+    ],
+    "checks": [
+      "Monotonie der Partialsummen aus \\(a_k\\ge0\\).",
+      "Beide Richtungen: konvergent \\(\\Rightarrow\\) beschränkt, beschränkt und monoton \\(\\Rightarrow\\) konvergent."
+    ],
+    "hints": [
+      "Benutze den Konvergenzsatz für monotone Folgen in einer Richtung."
+    ]
+  },
+  {
+    "id": "anki-1635953169737",
+    "title": "Leibniz-Kriterium",
+    "type": "proof",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Unter welchen Voraussetzungen an die Größen \\(b_n\\) hat \\(\\sum_{n=0}^\\infty(-1)^n b_n\\) einen Grenzwert? Vergleiche zur Begründung die geraden und ungeraden Partialsummen.",
+    "source": "satz-2.23",
+    "sourceLabel": "§ 3.10 der VO-Mitschrift",
+    "voSection": "3.10",
+    "solution": [
+      "Sei \\(b_n\\ge0\\), \\(b_{n+1}\\le b_n\\) und \\(b_n\\to0\\). Für die Partialsummen gilt \\(S_{2k+2}-S_{2k}=-b_{2k+1}+b_{2k+2}\\le0\\) und \\(S_{2k+3}-S_{2k+1}=b_{2k+2}-b_{2k+3}\\ge0\\). Wegen \\(S_{2k+1}=S_{2k}-b_{2k+1}\\le S_{2k}\\) gilt \\(S_1\\le S_{2k+1}\\le S_{2k}\\le S_0\\). Die geraden Summen fallen also und sind nach unten durch \\(S_1\\) beschränkt, die ungeraden wachsen und sind nach oben durch \\(S_0\\) beschränkt. Beide konvergieren, und ihr Abstand \\(S_{2k}-S_{2k+1}=b_{2k+1}\\) geht gegen null. Damit haben sie denselben Grenzwert."
+    ],
+    "checks": [
+      "Voraussetzungen: \\(b_n\\ge0\\), monoton fallend, Nullfolge.",
+      "Gerade Partialsummen fallen, ungerade wachsen.",
+      "Abstand \\(b_{2k+1}\\to0\\) liefert gemeinsamen Grenzwert."
+    ],
+    "hints": [
+      "Je zwei neue Terme haben zusammen ein festes Vorzeichen, wenn die Beträge fallen."
+    ]
+  },
+  {
+    "id": "anki-1635953278393",
+    "title": "Häufungspunkte und Teilfolgen",
+    "type": "proof",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Eine Folge besucht jede Umgebung eines Punkts \\(p\\) an unendlich vielen Positionen. Wie konstruiert man daraus eine Teilfolge mit Grenzwert \\(p\\)? Zeige auch, dass eine solche Teilfolge die Besuchseigenschaft garantiert.",
+    "source": "satz-2.9",
+    "sourceLabel": "§ 2.7 der VO-Mitschrift",
+    "voSection": "2.7",
+    "solution": [
+      "Wähle \\(n_k>n_{k-1}\\) mit \\(|a_{n_k}-p|<1/k\\). Unendlich viele geeignete Indizes pro Kugel machen das möglich. Dann konvergiert die Teilfolge gegen \\(p\\). Umgekehrt liegen bei \\(a_{n_k}\\to p\\) in jeder Kugel alle hinreichend späten Teilfolgenglieder. Ihre ursprünglichen Indizes sind verschieden. Genau diese Bedingung macht \\(p\\) zum Häufungspunkt der Folge."
+    ],
+    "checks": [
+      "Indizes \\(n_k\\) streng wachsend und \\(|a_{n_k}-p|<1/k\\).",
+      "Rückrichtung: verschiedene Indizes der Teilfolge liefern unendlich viele Glieder in jeder Kugel."
+    ],
+    "hints": [
+      "Suche das nächste Glied in der Kugel mit Radius \\(1/k\\) und hinter dem bisherigen Index."
+    ]
+  },
+  {
+    "id": "anki-1635953338143",
+    "title": "Bolzano–Weierstraß mit Beweis",
+    "type": "proof",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Wie gewinnt man aus einer beliebigen beschränkten reellen oder komplexen Folge eine konvergente Auswahl von Gliedern mit wachsenden Indizes? Beweise die Aussage mit geschachtelten Bereichen.",
+    "source": "satz-2.6",
+    "sourceLabel": "§ 2.7 der VO-Mitschrift",
+    "voSection": "2.7",
+    "solution": [
+      "Sei \\(|a_n|\\le M\\). Im reellen Fall startet man mit \\(I_0=[-M,M]\\) und halbiert, im komplexen Fall mit dem Quadrat \\([-M,M]\\times[-M,M]\\) und teilt es in vier abgeschlossene Teilquadrate. Mindestens ein Teil enthält Glieder zu unendlich vielen Indizes, da es nur endlich viele Teile gibt. Wähle diesen Teil und wiederhole. Die geschachtelten Teile haben Durchmesser gegen null. Im reellen Fall liefert die Intervallschachtelung einen gemeinsamen Punkt. Im komplexen Fall wendet man sie auf beide Koordinatenintervalle an. Wähle aus jedem Teil einen größeren Index als zuvor. Der Abstand zum gemeinsamen Punkt ist durch den Durchmesser beschränkt und geht somit gegen null."
+    ],
+    "checks": [
+      "In jedem Schritt ein Teil mit Gliedern zu unendlich vielen Indizes gewählt.",
+      "Gemeinsamer Punkt nach (V), im komplexen Fall koordinatenweise.",
+      "Indizes streng wachsend gewählt, Abstand durch Durchmesser beschränkt."
+    ],
+    "hints": [
+      "Teile das Ausgangsintervall in zwei oder das Ausgangsquadrat in vier abgeschlossene Teile."
+    ]
+  },
+  {
+    "id": "anki-1635953398509",
+    "title": "Äquivalente Formen der Vollständigkeit",
+    "type": "card",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Welche Aussagen über Intervallschachtelung, Supremum und Infimum, größte und kleinste Häufungsgrenze, konvergente Teilfolgen beschränkter Folgen und Cauchy-Folgen beschreiben die Vollständigkeit von \\(\\mathbb R\\)? Beschreibe einen Beweisweg im Kreis, der zur ersten Aussage zurückführt.",
+    "source": "äquivalente-formen-der-vollständigkeit",
+    "sourceLabel": "§ 2.9 der VO-Mitschrift",
+    "voSection": "2.9",
+    "solution": [
+      "Geschachtelte nichtleere abgeschlossene Intervalle mit Längen gegen null haben genau einen gemeinsamen Punkt. Durch Halbieren mit einer oberen Schranke am rechten und einer Nichtschranke am linken Ende erhält man daraus das Supremum jeder nichtleeren nach oben beschränkten Menge; durch Negieren folgt die Infimumsaussage.",
+      "Das Supremum und Infimum der einzelnen Folgenreste ergeben für beschränkte Folgen größte und kleinste Häufungsgrenze. Damit erhält man die Bolzano–Weierstraß-Aussage, dass jede beschränkte Folge eine konvergente Teilfolge besitzt.",
+      "Reelle Cauchy-Folgen sind beschränkt. Der Grenzwert einer solchen Teilfolge ist wegen der Cauchy-Bedingung auch der Grenzwert der Gesamtfolge. Um die Kette zu schließen, beobachte bei einer Intervallschachtelung, dass beide Endpunktfolgen Cauchy-Folgen sind. Sie haben wegen der abnehmenden Intervalllängen denselben Grenzwert. Dieser liegt in jedem abgeschlossenen Intervall und ist wegen der verschwindenden Länge eindeutig."
+    ],
+    "hints": [
+      "Denke an das Halbieren von Intervallen, an Folgenreste und schließlich an die Endpunkte geschachtelter Intervalle."
+    ]
+  },
+  {
+    "id": "anki-1635953438203",
+    "title": "Cauchy-Kriterium und Vollständigkeit",
+    "type": "proof",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Eine Cauchy-Folge braucht in ihrer Definition keinen vermuteten Grenzwert. Warum ist es eine Vollständigkeitseigenschaft, dass diese Definition in \\(\\mathbb R\\) dennoch Konvergenz sichert?",
+    "source": "äquivalente-formen-der-vollständigkeit",
+    "sourceLabel": "§ 2.9 der VO-Mitschrift",
+    "voSection": "2.9",
+    "solution": [
+      "Kleine Abstände zwischen späten Gliedern lassen zunächst offen, ob ein Grenzwert im betrachteten Raum liegt. In \\(\\mathbb R\\) liefert Beschränktheit einer Cauchy-Folge nach Bolzano–Weierstraß eine Teilfolge mit reellem Grenzwert. Für zwei ausreichend späte Glieder ist der Abstand beliebig klein. Vergleicht man mit einem späten Teilfolgenglied, konvergiert die ganze Folge gegen denselben reellen Wert. Genau diese Garantie formuliert Cauchy-Vollständigkeit."
+    ],
+    "checks": [
+      "Cauchy-Folge beschränkt, Bolzano–Weierstraß liefert reellen Teilfolgengrenzwert.",
+      "Übertragung des Grenzwerts auf die ganze Folge mit Dreiecksungleichung."
+    ],
+    "hints": [
+      "Denke an die Bedeutung des Zielraums für den Grenzwert und an Bolzano–Weierstraß."
+    ]
+  },
+  {
+    "id": "anki-1635953503167",
+    "title": "Stetigkeit im Punkt und auf einem Intervall",
+    "type": "card",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Gegeben ist \\(f:[a,b]\\to\\mathbb R\\). Wie formulierst du Stetigkeit an einem vorgegebenen Punkt \\(t\\in[a,b]\\) mit einer erlaubten Abweichung im Funktionswert? Was ändert sich, wenn sie auf ganz \\([a,b]\\) gefordert wird?",
+    "source": "def-27",
+    "sourceLabel": "§ 4.1 der VO-Mitschrift",
+    "voSection": "4.1",
+    "requiredFor": "analysis-1-4-1",
+    "solution": [
+      "Zu jedem \\(\\varepsilon>0\\) muss ein \\(\\delta>0\\) existieren, sodass für jedes \\(x\\in[a,b]\\) mit \\(|x-t|<\\delta\\) gilt \\(|f(x)-f(t)|<\\varepsilon\\). Stetigkeit auf dem Intervall fordert diese Aussage für jeden seiner Punkte. Die Wahl des Radius darf von \\(t\\) und \\(\\varepsilon\\) abhängen."
+    ],
+    "hints": [
+      "Die betrachteten Eingaben müssen auch an den Randpunkten im Intervall liegen."
+    ]
+  },
+  {
+    "id": "anki-1635953527220",
+    "title": "Stetigkeit eines quadratischen Polynoms",
+    "type": "proof",
+    "bank": "anki-mixed",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Zeige direkt, dass \\(g(t)=2t^2+t-1\\) an jeder reellen Stelle \\(s\\) stetig ist. Welche konkrete Wahl der Abstandsschranke funktioniert?",
+    "source": "stetigkeit-und-folgenkriterium",
+    "sourceLabel": "§ 4.1 der VO-Mitschrift",
+    "voSection": "4.1",
+    "requiredFor": "analysis-1-4-1",
+    "solution": [
+      "Es gilt \\(|g(t)-g(s)|=|t-s|\\,|2(t+s)+1|\\). Bei \\(|t-s|<1\\) ist der zweite Faktor höchstens \\(4|s|+3\\). Wähle daher \\(\\delta=\\min\\{1,\\varepsilon/(4|s|+3)\\}\\). Bei \\(|t-s|<\\delta\\) ist der Funktionswertunterschied kleiner als \\(\\varepsilon\\)."
+    ],
+    "checks": [
+      "Faktorisierung \\(g(t)-g(s)=(t-s)(2(t+s)+1)\\).",
+      "Schranke \\(4|s|+3\\) für \\(|t-s|<1\\) begründet.",
+      "\\(\\delta=\\min\\{1,\\varepsilon/(4|s|+3)\\}\\) angegeben."
+    ],
+    "hints": [
+      "Faktorisiere die Differenz und beschränke den verbleibenden Faktor zuerst auf \\(|t-s|<1\\)."
+    ]
+  },
+  {
+    "id": "anki-1635953573494",
+    "title": "Gleichmäßige Stetigkeit auf einem kompakten Intervall",
+    "type": "proof",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Warum kann man bei einer stetigen Funktion auf \\([a,b]\\) für eine gegebene Genauigkeit einen einzigen Radius für alle Punktpaare finden? Beweise es durch einen Widerspruch mit zwei Folgen.",
+    "source": "satz-3.9",
+    "sourceLabel": "§ 4.4 der VO-Mitschrift",
+    "voSection": "4.4",
+    "solution": [
+      "Wäre \\(f\\) nicht gleichmäßig stetig, gäbe es ein \\(\\varepsilon_0>0\\) und \\(s_n,t_n\\in[a,b]\\) mit \\(|s_n-t_n|<1/n\\), aber \\(|f(s_n)-f(t_n)|\\ge\\varepsilon_0\\). Die Kompaktheit liefert \\(s_{n_k}\\to s\\in[a,b]\\). Es gilt \\(|t_{n_k}-s|\\le1/n_k+|s_{n_k}-s|\\to0\\). Stetigkeit an \\(s\\) lässt beide Bildteilfolgen gegen \\(f(s)\\) konvergieren. Damit widerspricht ihr Abstand der festen unteren Schranke."
+    ],
+    "checks": [
+      "Negation der gleichmäßigen Stetigkeit mit festem \\(\\varepsilon_0\\) und Abständen \\(1/n\\).",
+      "Konvergente Teilfolge mit Grenzwert in \\([a,b]\\), beide Teilfolgen haben denselben Grenzwert.",
+      "Widerspruch über Stetigkeit im Grenzpunkt."
+    ],
+    "hints": [
+      "Verneine die gemeinsame Wahl des Radius und verwende die Abstände \\(1/n\\)."
+    ]
+  },
+  {
+    "id": "anki-1635953605493",
+    "title": "Folgenkriterium beweisen",
+    "type": "proof",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Sei \\(t\\) im Definitionsbereich \\(U\\) von \\(f\\). Was folgt aus Stetigkeit an \\(t\\) für das Bild jeder Folge aus \\(U\\), die gegen \\(t\\) geht? Beweise auch die Rückrichtung über eine Folge mit einem festen Bildfehler.",
+    "source": "satz-3.1",
+    "sourceLabel": "§ 4.1 der VO-Mitschrift",
+    "voSection": "4.1",
+    "requiredFor": "analysis-1-4-1",
+    "solution": [
+      "Zu \\(\\varepsilon>0\\) liefert Stetigkeit einen Radius \\(\\delta\\). Jede Folge \\(x_n\\to t\\) liegt ab einer Schwelle im Radius und damit gilt schließlich \\(|f(x_n)-f(t)|<\\varepsilon\\). Ist \\(f\\) unstetig, gibt es ein festes \\(\\varepsilon_0>0\\), zu dem man für jeden Radius \\(1/n\\) ein \\(x_n\\in U\\) mit \\(|x_n-t|<1/n\\) und \\(|f(x_n)-f(t)|\\ge\\varepsilon_0\\) findet. Diese Folge geht gegen \\(t\\), ihr Bild aber nicht gegen \\(f(t)\\)."
+    ],
+    "checks": [
+      "Hinrichtung: \\(\\delta\\) aus der Stetigkeit, Schwelle aus der Folgenkonvergenz.",
+      "Rückrichtung über Kontraposition mit \\(x_n\\) im Radius \\(1/n\\)."
+    ],
+    "hints": [
+      "In der Rückrichtung soll derselbe positive Fehler bei beliebig kleinen Abständen auftreten."
+    ]
+  },
+  {
+    "id": "anki-1635953664726",
+    "title": "Gleichmäßige Stetigkeit definieren",
+    "type": "card",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Auf einem reellen Intervall sollen nahe Eingaben stets nahe Funktionswerte ergeben. Wie drückt die Definition der gleichmäßigen Stetigkeit aus, dass derselbe Radius für das gesamte Intervall reicht?",
+    "source": "def-30",
+    "sourceLabel": "§ 4.4 der VO-Mitschrift",
+    "voSection": "4.4",
+    "solution": [
+      "Für jedes \\(\\varepsilon>0\\) gibt es \\(\\delta>0\\), sodass für alle \\(s,t\\) im Intervall aus \\(|s-t|<\\delta\\) folgt, dass \\(|f(s)-f(t)|<\\varepsilon\\). Der Radius darf für das gegebene \\(f\\) und Intervall von \\(\\varepsilon\\) abhängen."
+    ],
+    "hints": [
+      "Wähle die erlaubte Abweichung, danach die gemeinsame Distanz und erst danach das Punktepaar."
+    ]
+  },
+  {
+    "id": "anki-1635953725009",
+    "title": "Stetigkeit auf einem Intervall",
+    "type": "card",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Was bedeutet es, dass \\(f\\) auf einem Intervall \\(I\\) stetig ist? Formuliere den Quantor über die Punkte und die zugehörige lokale Abschätzung.",
+    "source": "def-27",
+    "sourceLabel": "§ 4.1 der VO-Mitschrift",
+    "voSection": "4.1",
+    "requiredFor": "analysis-1-4-1",
+    "solution": [
+      "Für jedes \\(t\\in I\\) und jedes \\(\\varepsilon>0\\) gibt es ein \\(\\delta>0\\) mit \\(|f(x)-f(t)|<\\varepsilon\\) für alle \\(x\\in I\\), die \\(|x-t|<\\delta\\) erfüllen. Somit ist \\(f\\) an jedem Punkt des Intervalls stetig."
+    ],
+    "hints": [
+      "Beginne mit einem beliebigen Punkt des Intervalls."
+    ]
+  },
+  {
+    "id": "anki-1635953764071",
+    "title": "Stetigkeit an einem Punkt",
+    "type": "card",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Was muss an einem festen \\(t\\in I\\) gelten, damit eine reelle Funktion \\(f:I\\to\\mathbb R\\) dort stetig ist? Erkläre dabei, auf welche Eingaben sich die Bedingung erstreckt.",
+    "source": "def-27",
+    "sourceLabel": "§ 4.1 der VO-Mitschrift",
+    "voSection": "4.1",
+    "requiredFor": "analysis-1-4-1",
+    "solution": [
+      "Zu jedem \\(\\varepsilon>0\\) wird ein \\(\\delta>0\\) gewählt. Dann gilt \\(|f(x)-f(t)|<\\varepsilon\\) für jedes \\(x\\in I\\) mit \\(|x-t|<\\delta\\). Liegt \\(t\\) am Rand, betrachtet man weiterhin nur Eingaben aus \\(I\\)."
+    ],
+    "hints": [
+      "Stelle zuerst eine Genauigkeit für die Bildwerte ein."
+    ]
+  },
+  {
+    "id": "anki-1635953822171",
+    "title": "Zwischenwertsatz mit Beweis",
+    "type": "proof",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Eine stetige reelle Funktion nimmt an den Rändern von \\([a,b]\\) die Werte \\(u\\) und \\(v\\) an. Warum schneidet ihr Graph jede horizontale Linie in einer Höhe zwischen \\(u\\) und \\(v\\)? Gib einen Beweis.",
+    "source": "satz-3.6",
+    "sourceLabel": "§ 4.3 der VO-Mitschrift",
+    "voSection": "4.3",
+    "solution": [
+      "Die Randhöhen selbst sind bereits erreicht. Liegt \\(y\\) strikt zwischen \\(u\\) und \\(v\\), so hat \\(g=f-y\\) an den Endpunkten entgegengesetzte Vorzeichen. Nach dem Nullstellensatz gibt es \\(c\\in(a,b)\\) mit \\(g(c)=0\\), also \\(f(c)=y\\). Das gilt für beide Reihenfolgen der Randhöhen."
+    ],
+    "checks": [
+      "Randwerte gesondert behandelt.",
+      "Hilfsfunktion \\(f-y\\) mit Vorzeichenwechsel, Nullstellensatz angewandt."
+    ],
+    "hints": [
+      "Für eine Höhe im Inneren verschiebe die Funktion vertikal, bis die Zielhöhe null ist."
+    ]
+  },
+  {
+    "id": "anki-1635953878573",
+    "title": "Nullstellensatz mit Beweis",
+    "type": "proof",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "An den Endpunkten eines abgeschlossenen Intervalls hat eine stetige reelle Funktion einmal einen positiven und einmal einen negativen Wert. Wie lässt sich eine Nullstelle durch Halbierung lokalisieren und ihre Existenz beweisen?",
+    "source": "satz-3.5",
+    "sourceLabel": "§ 4.3 der VO-Mitschrift",
+    "voSection": "4.3",
+    "solution": [
+      "Ist ein Mittelpunkt eine Nullstelle, ist der Beweis fertig. Ansonsten behalte die Hälfte mit einem negativen und einem positiven Wert. So entstehen geschachtelte Intervalle, deren Längen gegen null gehen. Beide Endpunktfolgen konvergieren gegen ihren gemeinsamen Punkt \\(c\\). Stetigkeit zeigt über die eine Folge \\(f(c)\\le0\\) und über die andere \\(f(c)\\ge0\\). Also ist \\(f(c)=0\\), und wegen der von null verschiedenen Randwerte liegt \\(c\\) im Inneren."
+    ],
+    "checks": [
+      "Halbierung mit Erhalt der Vorzeichen an den Enden, Abbruch bei Nullstelle im Mittelpunkt.",
+      "Gemeinsamer Punkt nach (V), Stetigkeit liefert \\(f(c)\\le0\\) und \\(f(c)\\ge0\\).",
+      "Begründet, warum \\(c\\) im Inneren liegt."
+    ],
+    "hints": [
+      "Behalte nach jedem Schnitt eine Hälfte mit weiterhin verschiedenen Vorzeichen an ihren Enden."
+    ]
+  },
+  {
+    "id": "anki-1635954376744",
+    "title": "Uneigentliche reelle Funktionsgrenzwerte",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Eine reellwertige Funktion wird an einer endlichen Stelle \\(t\\) untersucht, in deren Nähe es beliebig nahe weitere Punkte des Definitionsbereichs gibt. Gib getrennt die Bedingungen an, unter denen die Werte gegen \\(+\\infty\\) und gegen \\(-\\infty\\) streben.",
+    "source": "einseitige-und-uneigentliche-grenzwerte",
+    "sourceLabel": "§ 5.2 der VO-Mitschrift",
+    "voSection": "5.2",
+    "solution": [
+      "Zu jedem \\(M>0\\) muss es \\(\\delta>0\\) geben, sodass für alle zulässigen \\(x\\) mit \\(0<|x-t|<\\delta\\) die Ungleichung \\(f(x)>M\\) gilt, wenn der Grenzwert \\(+\\infty\\) ist. Für \\(-\\infty\\) muss unter derselben Quantorenreihenfolge \\(f(x)<-M\\) gelten."
+    ],
+    "hints": [
+      "Setze zuerst eine beliebige positive Schranke \\(M\\) für die Funktionswerte und bestimme dann eine punktierte Umgebung von \\(t\\)."
+    ]
+  },
+  {
+    "id": "anki-1635954391603",
+    "title": "Uneigentlicher komplexer Funktionsgrenzwert",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Wie kann man bei komplexen Funktionswerten ausdrücken, dass sie bei Annäherung an eine endliche Stelle \\(t\\) jeden Kreis um den Ursprung verlassen? Vorausgesetzt seien beliebig nahe Eingaben \\(x\\ne t\\).",
+    "source": "einseitige-und-uneigentliche-grenzwerte",
+    "sourceLabel": "§ 5.2 der VO-Mitschrift",
+    "voSection": "5.2",
+    "solution": [
+      "Für jeden Radius \\(R>0\\) muss ein \\(\\delta>0\\) existieren, sodass \\(|f(x)|>R\\) für alle Eingaben \\(x\\) im Definitionsbereich mit \\(0<|x-t|<\\delta\\) gilt. Man schreibt dann \\(|f(x)|\\to\\infty\\) für \\(x\\to t\\); es ist ein uneigentlicher Grenzwert an einer endlichen Stelle. Die Richtung der Werte, also ihr Argument, bleibt dabei beliebig."
+    ],
+    "hints": [
+      "Vergleiche den Betrag mit einem frei wählbaren Radius."
+    ],
+    "voCheck": "Die Mitschrift formuliert in diesem Abschnitt die reellen uneigentlichen Grenzwerte. Die hier gefragte Fassung für komplexe Funktionswerte gehört zur historischen Anki-Karte."
+  },
+  {
+    "id": "anki-1635954410576",
+    "title": "Rechtsseitiger Grenzwert",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Nur Eingaben größer als \\(a\\) sind zulässig, und sie können sich \\(a\\) beliebig nähern. Wie schreibst du auf, dass \\(f(x)\\) bei dieser Annäherung den Grenzwert \\(w\\) hat?",
+    "source": "bem-19",
+    "sourceLabel": "§ 5.2 der VO-Mitschrift",
+    "voSection": "5.2",
+    "solution": [
+      "Zu jedem \\(\\varepsilon>0\\) gibt es ein \\(\\delta>0\\), sodass für alle zulässigen \\(x\\) mit \\(a<x<a+\\delta\\) gilt \\(|f(x)-w|<\\varepsilon\\). Man schreibt \\(\\lim_{x\\downarrow a}f(x)=w\\)."
+    ],
+    "hints": [
+      "Formuliere die Nähe durch ein rechts anschließendes Intervall."
+    ]
+  },
+  {
+    "id": "anki-1635954426667",
+    "title": "Endlicher Grenzwert im Unendlichen",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Eine Funktion ist in beiden Richtungen auf beliebig weit entfernten reellen Eingaben definiert. Formuliere, was Annäherung der Funktionswerte an \\(w\\in\\mathbb R\\) am rechten und am linken Ende bedeutet.",
+    "source": "einseitige-und-uneigentliche-grenzwerte",
+    "sourceLabel": "§ 5.2 der VO-Mitschrift",
+    "voSection": "5.2",
+    "solution": [
+      "Für \\(x\\to+\\infty\\) verlangt man \\(\\forall\\varepsilon>0\\,\\exists R>0\\) mit \\(|f(x)-w|<\\varepsilon\\) für alle \\(x>R\\) im Definitionsbereich. Für \\(x\\to-\\infty\\) verlangt man dieselbe Abschätzung für alle \\(x<-R\\) im Definitionsbereich."
+    ],
+    "hints": [
+      "Der Radius um den Zielwert bleibt gleich. Die Schwelle für die Eingabe wechselt die Seite."
+    ]
+  },
+  {
+    "id": "anki-1635954448671",
+    "title": "Unendlicher Grenzwert im Unendlichen",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Was bedeutet für \\(g:\\mathbb R\\to\\mathbb R\\), dass ihr Graph rechts von einer passenden Stelle dauerhaft über jeder vorgegebenen Höhe bleibt? Gib die Quantoren an und benenne das Grenzverhalten.",
+    "source": "einseitige-und-uneigentliche-grenzwerte",
+    "sourceLabel": "§ 5.2 der VO-Mitschrift",
+    "voSection": "5.2",
+    "solution": [
+      "Es gilt \\(\\lim_{x\\to+\\infty}g(x)=+\\infty\\), wenn \\(\\forall M>0\\,\\exists R>0\\,\\forall x>R:\\ g(x)>M\\). Damit bleiben alle hinreichend weit rechts liegenden Werte oberhalb der jeweiligen Höhe."
+    ],
+    "hints": [
+      "Die Schwelle auf der Eingabeachse darf von der geforderten Höhe abhängen."
+    ]
+  },
+  {
+    "id": "anki-1635954470858",
+    "title": "Grenzwert von 2/x im Unendlichen",
+    "type": "card",
+    "bank": "anki-mixed",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Ab welcher positiven Schwelle unterscheidet sich \\(2/x\\) um weniger als \\(\\varepsilon\\) von null? Leite daraus den Grenzwert für \\(x\\to+\\infty\\) ab.",
+    "source": "einseitige-und-uneigentliche-grenzwerte",
+    "sourceLabel": "§ 5.2 der VO-Mitschrift",
+    "voSection": "5.2",
+    "solution": [
+      "Wähle zu \\(\\varepsilon>0\\) den Wert \\(R=2/\\varepsilon\\). Bei \\(x>R\\) gilt \\(|2/x|=2/x<\\varepsilon\\). Das zeigt den Grenzwert null."
+    ],
+    "hints": [
+      "Löse die Ungleichung bei \\(x>0\\) nach \\(x\\) auf."
+    ]
+  },
+  {
+    "id": "anki-1635954538854",
+    "title": "Grenzwert von sin(x)/x",
+    "type": "card",
+    "bank": "anki-mixed",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Entwickle \\(\\sin x/x\\) um null. Wie beweist du mit einer konkreten Abschätzung des Reihenrests, dass der Quotient für \\(x\\to0\\) gegen \\(1\\) geht?",
+    "source": "abschätzungen-für-sinus-und-kosinus-und-die-zahl-pi",
+    "sourceLabel": "§ 6.6 der VO-Mitschrift",
+    "voSection": "6.6",
+    "solution": [
+      "Für \\(x\\ne0\\) ergibt die Sinusreihe \\(\\sin x/x=1+\\sum_{k\\ge1}(-1)^k x^{2k}/(2k+1)!\\). Für \\(|x|\\le1\\) ist der Betrag des Rests höchstens \\(C|x|^2\\) mit \\(C=\\sum_{k\\ge1}1/(2k+1)!<\\infty\\). Zu \\(\\varepsilon>0\\) genügt \\(\\delta=\\min\\{1,\\sqrt{\\varepsilon/C}\\}\\)."
+    ],
+    "hints": [
+      "Kürze die Potenz \\(x\\) und beschränke die übrigen Potenzen zunächst für \\(|x|\\le1\\)."
+    ]
+  },
+  {
+    "id": "anki-1635954559958",
+    "title": "Grenzwert von (exp(x) − 1)/x",
+    "type": "card",
+    "bank": "anki-mixed",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Nach Abziehen des konstanten Terms der Exponentialreihe wird durch \\(x\\) geteilt. Welcher konstante Term entsteht dabei, und wie kontrollierst du den Rest für \\(x\\to0\\)?",
+    "source": "satz-3.12",
+    "sourceLabel": "§ 5.3 der VO-Mitschrift · Satz 3.12",
+    "voSection": "5.3",
+    "solution": [
+      "Für \\(x\\ne0\\) gilt \\((e^x-1)/x=1+\\sum_{k\\ge2}x^{k-1}/k!\\). Bei \\(|x|\\le1\\) ist der Rest höchstens \\(C|x|\\) im Betrag, wobei \\(C=\\sum_{k\\ge2}1/k!\\) endlich ist. Zu \\(\\varepsilon>0\\) liefert \\(\\delta=\\min\\{1,\\varepsilon/C\\}\\) die gewünschte Schranke für \\(0<|x|<\\delta\\). Der Grenzwert ist daher \\(1\\)."
+    ],
+    "hints": [
+      "Ab Grad eins lässt sich für \\(|x|\\le1\\) ein gemeinsamer Faktor \\(|x|\\) aus der Betragsabschätzung herausziehen."
+    ]
+  },
+  {
+    "id": "anki-1635954632951",
+    "title": "Abgeschlossene, offene und kompakte Mengen",
+    "type": "card",
+    "bank": "anki-mixed",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Welche drei verschiedenen Bedingungen prüfst du bei einer Teilmenge von \\(\\mathbb R\\) oder \\(\\mathbb C\\), um ihre Offenheit, Abgeschlossenheit und Kompaktheit festzustellen?",
+    "source": "kompaktheit-und-teilfolgen",
+    "sourceLabel": "§ 2.7 der VO-Mitschrift",
+    "voSection": "2.7",
+    "solution": [
+      "Offenheit heißt, dass um jeden Punkt der Menge eine offene Kugel ganz in der Menge liegt. Abgeschlossenheit heißt, dass Grenzwerte konvergenter Folgen aus der Menge wieder dazugehören; gleichwertig ist das Komplement offen. Kompakt heißt nach Definition 16 abgeschlossen und beschränkt; gleichwertig dazu besitzt jede Folge aus der Menge eine Teilfolge mit Grenzwert in der Menge (Satz 2.8')."
+    ],
+    "hints": [
+      "Verwende Kugeln für die erste Eigenschaft und Folgen für die zweite."
+    ]
+  },
+  {
+    "id": "anki-1635954685555",
+    "title": "Kompaktheit und Folgen",
+    "type": "proof",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Wie lässt sich Kompaktheit einer Teilmenge von \\(\\mathbb R\\) oder \\(\\mathbb C\\) allein an ihren Folgen erkennen? Beweise das Kriterium in beiden Richtungen.",
+    "source": "satz-2.8",
+    "sourceLabel": "§ 2.7 der VO-Mitschrift",
+    "voSection": "2.7",
+    "solution": [
+      "Eine kompakte Menge \\(K\\) ist beschränkt. Jede Folge in ihr besitzt deshalb nach Bolzano–Weierstraß eine konvergente Teilfolge. Durch Abgeschlossenheit bleibt der Grenzwert in \\(K\\).",
+      "Gelte umgekehrt diese Teilfolgeneigenschaft. Eine bereits konvergente Folge in \\(K\\) hat denselben Grenzwert wie jede ihrer Teilfolgen, weshalb ihr Grenzwert in \\(K\\) liegt. Damit ist \\(K\\) abgeschlossen. Bei Unbeschränktheit könnte man \\(x_n\\in K\\) mit \\(|x_n|\\ge n\\) wählen. Keine Teilfolge könnte konvergieren. Also ist \\(K\\) beschränkt und damit kompakt."
+    ],
+    "checks": [
+      "Kompakt \\(\\Rightarrow\\) Teilfolgeneigenschaft: Bolzano–Weierstraß und Abgeschlossenheit.",
+      "Umkehrung: Abgeschlossenheit über konvergente Folgen, Beschränktheit über \\(|x_n|\\ge n\\)."
+    ],
+    "hints": [
+      "Eine unbeschränkte Menge erlaubt eine Folge, deren Beträge an jeder Position mindestens dem Index entsprechen."
+    ]
+  },
+  {
+    "id": "anki-1635956798172",
+    "title": "Definition der Folgenkonvergenz",
+    "type": "card",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Was muss man für jede Fehlerschranke zeigen, um nachzuweisen, dass sich \\(a_n\\) dem Wert \\(s\\) annähert? Achte darauf, welche Indizes nach der gewählten Schwelle erlaubt sind.",
+    "source": "def-10",
+    "sourceLabel": "§ 2.1 der VO-Mitschrift",
+    "voSection": "2.1",
+    "solution": [
+      "Für jedes \\(\\varepsilon>0\\) gibt es einen Index \\(N\\), sodass \\(|a_n-s|<\\varepsilon\\) für alle \\(n\\ge N\\). Genau das bedeutet \\(a_n\\to s\\)."
+    ],
+    "hints": [
+      "Entscheidend ist der gesamte Rest der Folge."
+    ]
+  },
+  {
+    "id": "anki-1635956830687",
+    "title": "Eindeutigkeit des Grenzwerts",
+    "type": "proof",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Zwei Personen behaupten, dieselbe Folge habe die unterschiedlichen Grenzwerte \\(u\\) und \\(v\\). Zeige, dass sich die Behauptungen widersprechen.",
+    "source": "konvergenz-umgebungen-und-offene-mengen",
+    "sourceLabel": "§ 2.1 der VO-Mitschrift",
+    "voSection": "2.1",
+    "solution": [
+      "Bei \\(u\\ne v\\) setze \\(\\varepsilon=|u-v|/2\\). Für genügend großes \\(n\\) müssten beide Abstände \\(|a_n-u|\\) und \\(|a_n-v|\\) kleiner als \\(\\varepsilon\\) sein. Die Dreiecksungleichung ergäbe \\(|u-v|<2\\varepsilon=|u-v|\\). Also müssen die beiden Grenzwerte gleich sein."
+    ],
+    "checks": [
+      "\\(\\varepsilon=|u-v|/2\\) gewählt.",
+      "Gemeinsamer Index hinter beiden Schwellen und Dreiecksungleichung ergeben den Widerspruch."
+    ],
+    "hints": [
+      "Wähle einen Radius, für den die beiden Kugeln disjunkt sind."
+    ]
+  },
+  {
+    "id": "anki-1635956860038",
+    "title": "Methoden für Folgengrenzwerte",
+    "type": "card",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Welche Beweisstrategie passt, wenn du den Grenzwert einer Folge schon vermutest, wenn du zwei Vergleichsfolgen kennst oder wenn du nur Monotonie und Beschränktheit erkennst? Wie gehst du ohne bekannten Zielwert vor?",
+    "source": "folgen-grenzwerte-und-vollständigkeit",
+    "sourceLabel": "§ 2 der VO-Mitschrift",
+    "voSection": "2",
+    "solution": [
+      "Bei bekanntem Kandidaten kann man den Fehler direkt gegen \\(\\varepsilon\\) abschätzen. Zwei einschließende Folgen mit demselben Grenzwert liefern den Einzwicksatz. Monotonie und eine Schranke in Wachstumsrichtung sichern Konvergenz gegen Supremum oder Infimum. Ohne bekannten Wert weist man beispielsweise die Cauchy-Bedingung nach. Bekannte Einzelgrenzwerte können außerdem mit den Grenzwertrechenregeln kombiniert werden."
+    ],
+    "hints": [
+      "Unterscheide Kriterien, die einen konkreten Wert liefern, von einem reinen Existenznachweis."
+    ]
+  },
+  {
+    "id": "anki-1636049492112",
+    "title": "Verallgemeinerter Mittelwertsatz",
+    "type": "card",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Die Änderungen zweier Funktionen zwischen \\(a\\) und \\(b\\) sollen ins Verhältnis gesetzt werden. Welche Voraussetzungen des Cauchy-Mittelwertsatzes erlauben es, dieses Verhältnis mit einem Quotienten von Ableitungen an einem gemeinsamen inneren Punkt auszugleichen?",
+    "solution": [
+      "Seien \\(a<b\\) und \\(f,g:[a,b]\\to\\mathbb R\\) stetig, innen differenzierbar, mit \\(g'(x)\\ne0\\) für jedes \\(x\\in(a,b)\\). Dann ist wegen Rolle \\(g(b)-g(a)\\ne0\\). Der Cauchy-Mittelwertsatz liefert ein \\(c\\in(a,b)\\) mit \\((f(b)-f(a))/(g(b)-g(a))=f'(c)/g'(c)\\)."
+    ],
+    "voCheck": "Historische Frage. Das Thema ist in der vorliegenden VO-Mitschrift nicht als eigener Inhalt belegt.",
+    "coursePart": "analysis-1b",
+    "hints": [
+      "Prüfe, weshalb weder der Nenner aus den Randwerten noch der Nenner aus den Ableitungen null ist."
+    ]
+  },
+  {
+    "id": "anki-1636049530738",
+    "title": "Satz von Rolle",
+    "type": "card",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Welche Annahmen an einen reellen Graphen mit gleichen Randhöhen garantieren nach Rolle eine Stelle mit Ableitung null? Wo muss diese Stelle liegen?",
+    "solution": [
+      "Für \\(a<b\\) sei \\(f:[a,b]\\to\\mathbb R\\) stetig und auf \\((a,b)\\) differenzierbar. Gilt \\(f(a)=f(b)\\), dann existiert \\(c\\in(a,b)\\) mit \\(f'(c)=0\\)."
+    ],
+    "voCheck": "Historische Frage. Das Thema ist in der vorliegenden VO-Mitschrift nicht als eigener Inhalt belegt.",
+    "coursePart": "analysis-1b",
+    "hints": [
+      "Trenne die Forderung am abgeschlossenen Intervall von der am offenen Intervall."
+    ]
+  },
+  {
+    "id": "anki-1636050045184",
+    "title": "Differenzierbarkeit als Grenzwert",
+    "type": "card",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Wie prüfst du Differenzierbarkeit an einem inneren Punkt \\(t\\) mit kleinen positiven und negativen Schrittweiten? Erkläre, wie die Ableitung aus deinem Test hervorgeht.",
+    "solution": [
+      "Ist \\(\\lim_{h\\to0}(f(t+h)-f(t))/h\\) endlich vorhanden, dann ist \\(f\\) an \\(t\\) differenzierbar. Der Wert des Grenzwerts ist \\(f'(t)\\). Annäherung von beiden Seiten muss zu demselben Wert führen."
+    ],
+    "voCheck": "Historische Frage. Das Thema ist in der vorliegenden VO-Mitschrift nicht als eigener Inhalt belegt.",
+    "coursePart": "analysis-1b",
+    "hints": [
+      "Bilde den Quotienten aus tatsächlichem Funktionszuwachs und der von null verschiedenen Schrittweite."
+    ]
+  },
+  {
+    "id": "anki-1636050819517",
+    "title": "Mittelwertsatz",
+    "type": "card",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Wann kann man die mittlere Steigung einer reellen Funktion über \\([a,b]\\) als momentane Steigung im Intervallinneren wiederfinden? Formuliere den Satz mit allen Voraussetzungen.",
+    "solution": [
+      "Für \\(a<b\\) und stetiges \\(f:[a,b]\\to\\mathbb R\\), das auf \\((a,b)\\) differenzierbar ist, gibt es \\(c\\in(a,b)\\) mit \\(f'(c)=(f(b)-f(a))/(b-a)\\)."
+    ],
+    "voCheck": "Historische Frage. Das Thema ist in der vorliegenden VO-Mitschrift nicht als eigener Inhalt belegt.",
+    "coursePart": "analysis-1b",
+    "hints": [
+      "Die gesuchte Steigung ist die Höhenänderung, geteilt durch die Länge des Intervalls."
+    ]
+  },
+  {
+    "id": "anki-1636051641540",
+    "title": "Sinus und Kosinus definieren",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Trenne in \\(e^{it}\\) für reelles \\(t\\) die geraden und ungeraden Potenzen. Welche Funktionen entsprechen den beiden Teilen, und wie kann man dieselben Funktionen mit \\(e^{it}\\) und \\(e^{-it}\\) ausdrücken?",
+    "source": "winkelfunktionen",
+    "sourceLabel": "§ 6.5 der VO-Mitschrift",
+    "voSection": "6.5",
+    "solution": [
+      "Der Realteil ist \\(\\cos t=\\sum_{k\\ge0}(-1)^k t^{2k}/(2k)!\\). Der Imaginärteil ist \\(\\sin t=\\sum_{k\\ge0}(-1)^k t^{2k+1}/(2k+1)!\\). Addiert oder subtrahiert man die Formeln für \\(t\\) und \\(-t\\), erhält man \\(\\cos t=(e^{it}+e^{-it})/2\\) und \\(\\sin t=(e^{it}-e^{-it})/(2i)\\)."
+    ],
+    "hints": [
+      "Potenzen von \\(i\\) mit geradem Exponenten sind reell. Aus den ungeraden kann man \\(i\\) ausklammern."
+    ]
+  },
+  {
+    "id": "anki-1636051725477",
+    "title": "Periodizität von Sinus und Kosinus",
+    "type": "proof",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Wie lässt sich aus \\(e^{2\\pi i}=1\\) ableiten, dass nach einer Drehung um \\(2\\pi\\) beide trigonometrischen Koordinaten dieselben Werte haben?",
+    "source": "bem-38",
+    "sourceLabel": "§ 6.7 der VO-Mitschrift · Bemerkung 38",
+    "voSection": "6.7",
+    "solution": [
+      "\\(e^{i(t+2\\pi)}=e^{it}e^{2\\pi i}=e^{it}\\) für jedes reelle \\(t\\). Die Eulersche Formel identifiziert die Realteile mit den Kosinuswerten und die Imaginärteile mit den Sinuswerten. Also haben beide \\(2\\pi\\) als Periode."
+    ],
+    "checks": [
+      "Funktionalgleichung \\(e^{i(t+2\\pi)}=e^{it}e^{2\\pi i}\\) benutzt.",
+      "Real- und Imaginärteil mit Kosinus und Sinus identifiziert."
+    ],
+    "hints": [
+      "Wende die Funktionalgleichung an, bevor du Real- und Imaginärteil vergleichst."
+    ]
+  },
+  {
+    "id": "anki-1636051749963",
+    "title": "Monotonie von Sinus und Kosinus",
+    "type": "proof",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Übertrage das bekannte strenge Fallen des Kosinus auf \\([0,2]\\) auf den Abschnitt \\([0,\\pi]\\). Bestimme daraus die Monotonie des Sinus auf \\([-\\pi/2,\\pi/2]\\) und die Monotonie beider Funktionen auf den jeweils um \\(\\pi\\) verschobenen Intervallen.",
+    "source": "periodizität-monotonie-und-arcusfunktionen",
+    "sourceLabel": "§ 6.7 der VO-Mitschrift",
+    "voSection": "6.7",
+    "solution": [
+      "Wegen \\(\\pi/2<2\\) fällt der Kosinus auf \\([0,\\pi/2]\\) streng. Aus \\(\\cos(\\pi-t)=-\\cos t\\) folgt strenges Fallen auch auf \\([\\pi/2,\\pi]\\), also auf der Vereinigung. Wegen Geradheit wächst der Kosinus auf \\([-\\pi,0]\\) streng. Die Verschiebung um \\(\\pi/2\\) überträgt dieses Wachstum auf den Sinus auf \\([-\\pi/2,\\pi/2]\\). Eine Verschiebung um \\(\\pi\\) wechselt bei beiden Funktionen das Vorzeichen. Damit wächst der Kosinus auf \\([\\pi,2\\pi]\\), und der Sinus fällt auf \\([\\pi/2,3\\pi/2]\\), jeweils streng."
+    ],
+    "checks": [
+      "Spiegelung \\(\\cos(\\pi-t)=-\\cos t\\) für \\([\\pi/2,\\pi]\\).",
+      "Sinus über \\(\\sin t=\\cos(t-\\pi/2)\\) und Geradheit.",
+      "Verschiebung um \\(\\pi\\) kehrt die Monotonie um."
+    ],
+    "hints": [
+      "Spiegle zuerst bei \\(\\pi/2\\). Für Sinus hilft danach \\(\\sin t=\\cos(t-\\pi/2)\\)."
+    ]
+  },
+  {
+    "id": "anki-1636051766154",
+    "title": "Nullstellen von Sinus und Kosinus",
+    "type": "proof",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Die einzige Kosinusnullstelle im Halbkreis \\([0,\\pi]\\) liegt bei \\(\\pi/2\\). Wie bestimmt man daraus alle Nullstellen des Kosinus und danach diejenigen des Sinus?",
+    "source": "bem-41",
+    "sourceLabel": "§ 6.8 der VO-Mitschrift",
+    "voSection": "6.8",
+    "solution": [
+      "Dass \\(\\pi/2\\) die einzige Nullstelle in \\([0,\\pi]\\) ist, folgt aus dem strengen Fallen des Kosinus dort. Wegen \\(\\cos(x+\\pi)=-\\cos x\\) ist eine Stelle genau dann eine Kosinusnullstelle, wenn ihre Verschiebung um ein Vielfaches von \\(\\pi\\) eine ist. Jede Stelle lässt sich so in den Grundabschnitt verschieben. Somit lauten die Nullstellen \\(\\pi/2+k\\pi\\), \\(k\\in\\mathbb Z\\). Wegen \\(\\sin x=\\cos(x-\\pi/2)\\) sind die Sinusnullstellen genau \\(k\\pi\\), \\(k\\in\\mathbb Z\\)."
+    ],
+    "checks": [
+      "Eindeutigkeit der Nullstelle in \\([0,\\pi]\\) aus strenger Monotonie.",
+      "Übertragung mit \\(\\cos(x+\\pi)=-\\cos x\\) auf alle \\(\\pi/2+k\\pi\\).",
+      "Sinusnullstellen über \\(\\sin x=\\cos(x-\\pi/2)\\)."
+    ],
+    "hints": [
+      "Nutze den Vorzeichenwechsel nach \\(\\pi\\) und die Verschiebung zwischen Sinus und Kosinus."
+    ]
+  },
+  {
+    "id": "anki-1636051785093",
+    "title": "Definition und Berechnung von π",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Wie legt die Vorlesung \\(\\pi\\) mit dem Kosinus fest? Gib anschließend die Machin-Identität als Rechenweg für \\(\\pi/4\\) an und drücke die darin auftretenden Arcus-tangens-Werte durch eine Reihe aus.",
+    "source": "bem-58",
+    "sourceLabel": "§ 6.15 der VO-Mitschrift · Machinsche Formel",
+    "voSection": "6.15",
+    "solution": [
+      "Ist \\(c\\) die einzige Kosinusnullstelle in \\([0,2]\\), so ist \\(\\pi=2c\\). Die Machin-Identität lautet \\(\\pi/4=4\\arctan(1/5)-\\arctan(1/239)\\). Die Arcus-tangens-Reihe liefert",
+      "\\[\\frac{\\pi}{4}=\\sum_{k=0}^{\\infty}\\frac{(-1)^k}{2k+1}\\left(\\frac{4}{5^{2k+1}}-\\frac{1}{239^{2k+1}}\\right).\\]"
+    ],
+    "hints": [
+      "Die Definition nutzt den ersten positiven Nulldurchgang. Für Machin werden die Argumente \\(1/5\\) und \\(1/239\\) verwendet."
+    ]
+  },
+  {
+    "id": "anki-1636121265210",
+    "title": "Definition eines Häufungspunkts",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Eine Folge kehrt immer wieder in beliebig kleine Kugeln um einen Punkt \\(p\\) zurück. Gib dafür die genaue Bedingung, die \\(p\\) zu einem Häufungspunkt der Folge macht.",
+    "source": "def-14",
+    "sourceLabel": "§ 2.5 der VO-Mitschrift",
+    "voSection": "2.5",
+    "solution": [
+      "Für jedes \\(\\varepsilon>0\\) und jeden Startindex \\(N\\) gibt es \\(n\\ge N\\) mit \\(|a_n-p|<\\varepsilon\\). Das ist gleichbedeutend mit unendlich vielen passenden Indizes für jeden Radius."
+    ],
+    "hints": [
+      "Zähle Indizes, auch wenn mehrere davon denselben Wert liefern."
+    ]
+  },
+  {
+    "id": "anki-1636121745474",
+    "title": "Satz von Bolzano–Weierstraß",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Was lässt sich aus einer beschränkten reellen oder komplexen Folge sicher auswählen, selbst wenn die Ausgangsfolge keinen Grenzwert besitzt? Benenne den Satz und den Bezug zu Häufungspunkten.",
+    "source": "kompaktheit-und-teilfolgen",
+    "sourceLabel": "§ 2.7 der VO-Mitschrift",
+    "voSection": "2.7",
+    "solution": [
+      "Bolzano–Weierstraß besagt, dass eine beschränkte Folge in \\(\\mathbb R\\) oder \\(\\mathbb C\\) mindestens eine konvergente Teilfolge besitzt. Der Grenzwert jeder solchen Teilfolge ist ein Häufungspunkt der Ausgangsfolge."
+    ],
+    "hints": [
+      "Der Satz garantiert die Existenz, aber keine eindeutige Auswahl."
+    ]
+  },
+  {
+    "id": "anki-1636121964268",
+    "title": "Definition einer Teilfolge",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Welche Regel müssen die Positionsnummern \\(n_1,n_2,\\ldots\\) erfüllen, damit die Auswahl \\(a_{n_1},a_{n_2},\\ldots\\) eine Teilfolge von \\((a_n)\\) ist?",
+    "source": "def-17",
+    "sourceLabel": "§ 2.7 der VO-Mitschrift",
+    "voSection": "2.7",
+    "solution": [
+      "Es muss \\(n_1<n_2<\\dots\\) mit natürlichen Indizes gelten. Die so gewählte Folge \\((a_{n_k})_{k\\ge1}\\) heißt Teilfolge. Wiederholte Werte sind erlaubt, wenn sie zu verschiedenen Indizes gehören."
+    ],
+    "hints": [
+      "Es kommt auf die Reihenfolge der Indizes an, nicht auf die Reihenfolge der Werte."
+    ]
+  },
+  {
+    "id": "anki-1636134329797",
+    "title": "Bolzano–Weierstraß-Eigenschaft kompakter Mengen",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Du wählst unendlich viele Punkte aus \\(K\\subseteq\\mathbb R\\) oder \\(K\\subseteq\\mathbb C\\) in einer bestimmten Reihenfolge. Welche Aussage über diese Folgen charakterisiert Kompaktheit? Wo muss der ausgewählte Grenzwert liegen?",
+    "source": "satz-2.8",
+    "sourceLabel": "§ 2.7 der VO-Mitschrift",
+    "voSection": "2.7",
+    "solution": [
+      "\\(K\\) ist kompakt genau dann, wenn jede Folge in \\(K\\) mindestens eine konvergente Teilfolge mit Grenzwert in \\(K\\) hat. Beschränktheit liefert die Auswahl nach Bolzano–Weierstraß, Abgeschlossenheit hält den Grenzwert in der Menge."
+    ],
+    "hints": [
+      "Eine konvergente Teilfolge allein würde die Zugehörigkeit des Grenzwerts nicht sichern."
+    ]
+  },
+  {
+    "id": "anki-1636140687769",
+    "title": "Abgeschlossene Mengen",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Welche Stabilität unter Grenzübergängen definiert eine abgeschlossene Menge im reellen oder komplexen Raum?",
+    "source": "def-15",
+    "sourceLabel": "§ 2.7 der VO-Mitschrift",
+    "voSection": "2.7",
+    "solution": [
+      "Eine Menge \\(A\\) ist abgeschlossen, wenn aus \\(a_n\\in A\\) und \\(a_n\\to a\\) stets \\(a\\in A\\) folgt. Gleichwertig ist ihr Komplement im betrachteten Raum offen."
+    ],
+    "hints": [
+      "Die Folgenglieder stammen alle aus der Menge. Entscheide, was für einen vorhandenen Grenzwert verlangt wird."
+    ]
+  },
+  {
+    "id": "anki-1636141109665",
+    "title": "Offene Mengen",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Wann heißt eine Menge \\(U\\subseteq\\mathbb R\\) oder \\(U\\subseteq\\mathbb C\\) offen? Welche Bedingung muss jeder einzelne Punkt von \\(U\\) erfüllen, und wovon darf der dabei gewählte Radius abhängen?",
+    "source": "def-11",
+    "sourceLabel": "§ 2.1 der VO-Mitschrift",
+    "voSection": "2.1",
+    "solution": [
+      "In \\(\\mathbb R\\) oder \\(\\mathbb C\\) heißt \\(U\\) offen, wenn es für jeden Punkt \\(p\\in U\\) ein \\(r>0\\) mit \\(\\{x:|x-p|<r\\}\\subseteq U\\) gibt. Der Radius kann von \\(p\\) abhängen."
+    ],
+    "hints": [
+      "Wähle die Größe der Kugel erst nach dem jeweiligen Punkt."
+    ]
+  },
+  {
+    "id": "anki-1636141237003",
+    "title": "Kompakte Mengen",
+    "type": "card",
+    "bank": "anki-1a",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Welche beiden Eigenschaften sind nach der Vorlesung in \\(\\mathbb R\\) oder \\(\\mathbb C\\) gemeinsam nötig und hinreichend für Kompaktheit?",
+    "source": "def-16",
+    "sourceLabel": "§ 2.7 der VO-Mitschrift",
+    "voSection": "2.7",
+    "solution": [
+      "Kompakt bedeutet hier beschränkt und abgeschlossen. Beschränktheit liefert eine gemeinsame Betragsschranke für die Punkte, Abgeschlossenheit fordert, dass vorhandene Grenzwerte von Folgen aus der Menge darin liegen."
+    ],
+    "hints": [
+      "Eine Eigenschaft hält alle Punkte in einer großen Kugel, die andere hält vorhandene Folgengrenzwerte in der Menge."
+    ]
+  },
+  {
+    "id": "anki-1636212370747",
+    "title": "Differenzierbarkeit über einen stetigen Faktor",
+    "type": "card",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Der Zuwachs einer Funktion bei einem inneren Punkt \\(t\\) lasse sich als \\(f(x)-f(t)=(x-t)u(x)\\) schreiben. Welche Eigenschaft von \\(u\\) an \\(t\\) charakterisiert Differenzierbarkeit, und wie findet man daraus die Ableitung?",
+    "solution": [
+      "Die Funktion ist an \\(t\\) genau dann differenzierbar, wenn der Faktor \\(u\\) bei \\(t\\) stetig gewählt werden kann. Bei \\(x\\ne t\\) ist \\(u(x)=(f(x)-f(t))/(x-t)\\). Existiert der Grenzwert, setze \\(u(t)=f'(t)\\). Umgekehrt ist bei stetigem \\(u\\) der Grenzwert des Quotienten genau \\(u(t)\\)."
+    ],
+    "voCheck": "Historische Frage. Das Thema ist in der vorliegenden VO-Mitschrift nicht als eigener Inhalt belegt.",
+    "coursePart": "analysis-1b",
+    "hints": [
+      "Für \\(x\\ne t\\) ist der Faktor bereits durch den Differenzenquotienten bestimmt."
+    ]
+  },
+  {
+    "id": "anki-1636212734035",
+    "title": "Differenzierbarkeit über lineare Approximation",
+    "type": "card",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Schreibe bei einem inneren Punkt \\(t\\) eines reellen Intervalls den Zuwachs einer komplexwertigen Funktion als reell-linearen Teil plus Fehler. Wie klein muss der Fehler sein, damit diese Darstellung Differenzierbarkeit ausdrückt?",
+    "solution": [
+      "Die Darstellung lautet \\(f(t+h)=f(t)+dh+r(h)\\) mit \\(d\\in\\mathbb C\\) und \\(|r(h)|/|h|\\to0\\) für \\(h\\to0\\), \\(h\\ne0\\). Die Abbildung \\(h\\mapsto dh\\) ist reell-linear. Nach Division durch \\(h\\) geht der Differenzenquotient gegen \\(d\\), also ist \\(d=f'(t)\\). Umgekehrt ergibt der Differenzenquotient bei Differenzierbarkeit genau einen Fehler dieser Größenordnung."
+    ],
+    "voCheck": "Historische Frage. Das Thema ist in der vorliegenden VO-Mitschrift nicht als eigener Inhalt belegt.",
+    "coursePart": "analysis-1b",
+    "hints": [
+      "Vergleiche den Betrag des Fehlers mit dem Betrag der Schrittweite."
+    ]
+  },
+  {
+    "id": "anki-1636215962026",
+    "title": "Charakterisierungen von Limes superior und inferior",
+    "type": "card",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Wie lässt sich der Limes superior einer beschränkten reellen Folge nur durch Aussagen über schließlich gültige obere Schranken und unendlich oft überschrittene untere Schranken beschreiben? Formuliere das Gegenstück für den Limes inferior.",
+    "source": "satz-2.5",
+    "sourceLabel": "§ 2.6 der VO-Mitschrift",
+    "voSection": "2.6",
+    "solution": [
+      "Für \\(s=\\limsup a_n\\) gilt für jedes \\(\\varepsilon>0\\): schließlich ist \\(a_n<s+\\varepsilon\\), und unendlich oft ist \\(a_n>s-\\varepsilon\\). Für \\(t=\\liminf a_n\\) gilt schließlich \\(a_n>t-\\varepsilon\\), und unendlich oft ist \\(a_n<t+\\varepsilon\\). Diese Bedingungen bestimmen \\(s\\) und \\(t\\) eindeutig, indem sie die Grenzwerte der oberen beziehungsweise unteren Restschranken festlegen."
+    ],
+    "hints": [
+      "Sieh dir die Schwellen beiderseits des jeweiligen Grenzwerts an."
+    ]
+  },
+  {
+    "id": "anki-1636216087021",
+    "title": "Cauchy-Kriterium formulieren",
+    "type": "card",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Eine Folge könnte unbegrenzt viele Glieder haben, aber ihr später Teil soll in beliebig engen Bereichen liegen. Welche Bedingung an alle Paare später Indizes beschreibt dies, und wann darfst du daraus Konvergenz folgern?",
+    "source": "satz-2.10",
+    "sourceLabel": "§ 2.8 der VO-Mitschrift",
+    "voSection": "2.8",
+    "solution": [
+      "Zu jedem \\(\\varepsilon>0\\) muss ein \\(N\\) existieren, sodass \\(|a_m-a_n|<\\varepsilon\\) für jedes Paar \\(m,n\\ge N\\). In \\(\\mathbb R\\) und \\(\\mathbb C\\) ist diese Cauchy-Bedingung gleichwertig mit Konvergenz."
+    ],
+    "hints": [
+      "Eine gemeinsame Indexschwelle muss für beide Indizes reichen."
+    ]
+  },
+  {
+    "id": "anki-1637508346435",
+    "title": "Folgenkriterium formulieren",
+    "type": "card",
+    "bank": "anki-1b",
+    "origin": "Historisches Lernziel · Aufgabe und Lösung neu formuliert",
+    "question": "Wie überprüft man Stetigkeit an einem gegebenen Punkt \\(p\\) ohne Radiusangaben, nur mit Folgen aus dem Definitionsbereich?",
+    "source": "satz-3.1",
+    "sourceLabel": "§ 4.1 der VO-Mitschrift",
+    "voSection": "4.1",
+    "requiredFor": "analysis-1-4-1",
+    "solution": [
+      "Für \\(p\\in U\\) ist \\(f\\) genau dann stetig an \\(p\\), wenn jede Folge \\(x_n\\in U\\) mit \\(x_n\\to p\\) die Bildkonvergenz \\(f(x_n)\\to f(p)\\) erfüllt."
+    ],
+    "hints": [
+      "Formuliere, welche Folgen zugelassen sind und welches Bild der Grenzwert sein muss."
+    ]
+  }
+]

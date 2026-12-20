@@ -1,0 +1,174 @@
+[
+  {
+    "id": "vo-4-2-stetige-funktionenreihe",
+    "voSection": "4.2",
+    "type": "proof",
+    "title": "Stetigkeit der Summe einer Funktionenreihe",
+    "source": "bem-11",
+    "sourceLabel": "§ 4.2 der VO-Mitschrift",
+    "question": "Seien alle \\(f_n\\) auf \\(U\\) stetig und ihre Beträge durch eine summierbare Folge unabhängig von \\(x\\) beschränkt. Warum ist die Summe der Funktionenreihe auf \\(U\\) stetig? Welche Rolle spielen die Partialsummen?",
+    "hints": [
+      "Verwende die Partialsummen als Folge stetiger Funktionen."
+    ],
+    "solution": [
+      "Seien \\(f_n:U\\to\\mathbb R\\) stetig. Es gebe eine konvergente Zahlenreihe \\(\\sum_{n=0}^\\infty a_n\\) mit \\(|f_n(x)|\\le a_n\\) für alle \\(x\\in U\\) und \\(n\\ge0\\). Der Weierstraßsche Majorantentest liefert gleichmäßige Konvergenz der Funktionenreihe gegen ihre Summe \\(f\\).",
+      "Die Funktionen \\(F_N=\\sum_{n=0}^N f_n\\) sind als endliche Summen stetig. Ihre gleichmäßige Konvergenz gegen \\(f\\) erlaubt es, den Stetigkeitssatz für gleichmäßige Grenzwerte an jedem Punkt von \\(U\\) anzuwenden. Somit ist \\(f\\) auf \\(U\\) stetig."
+    ],
+    "checks": [
+      "Die Majorante ist unabhängig von \\(x\\) und summierbar.",
+      "Die Stetigkeit folgt aus der gleichmäßigen Konvergenz der stetigen Partialsummen."
+    ]
+  },
+  {
+    "id": "vo-4-2-punktweiser-grenzwert",
+    "voSection": "4.2",
+    "type": "proof",
+    "title": "Welche Konvergenz erhält Stetigkeit?",
+    "source": "satz-3.3",
+    "sourceLabel": "Eigenes Beispiel zu Satz 3.3",
+    "question": "Für \\(n\\ge1\\) sei \\(f_n(x)=x^n\\) auf \\([0,1]\\). Bestimme den punktweisen Grenzwert und prüfe, ob er stetig ist. Welche stärkere Art der Konvergenz würde bei stetigen Funktionen einen stetigen Grenzwert sichern?",
+    "hints": [
+      "Unterscheide \\(0\\le x<1\\) und \\(x=1\\). Was gilt für den Grenzwert am Rand?",
+      "Für einen direkten Gegenbeweis zur gleichmäßigen Konvergenz kannst du für jedes \\(n\\) einen Punkt mit \\(x^n=1/2\\) wählen."
+    ],
+    "solution": [
+      "Für jedes feste \\(x\\in[0,1)\\) gilt \\(x^n\\to0\\); für \\(x=1\\) gilt \\(x^n=1\\). Die Grenzfunktion \\(f\\) ist also auf \\([0,1)\\) gleich \\(0\\) und hat in \\(1\\) den Wert \\(1\\). Sie ist in \\(1\\) unstetig, denn \\(y_k=1-1/k\\to1\\), aber \\(f(y_k)=0\\not\\to1=f(1)\\).",
+      "Die gesuchte stärkere Konvergenzart ist die gleichmäßige Konvergenz: Der gleichmäßige Grenzwert stetiger Funktionen ist stetig (Satz 3.3). Jedes \\(f_n\\) ist ein Polynom und damit stetig. Da \\(f\\) unstetig ist, konvergiert \\((f_n)\\) nicht gleichmäßig. Direkt sieht man das am Punkt \\(x_n=(1/2)^{1/n}\\in(0,1)\\): Dort gilt \\(f_n(x_n)=1/2\\) und \\(f(x_n)=0\\), also \\(\\sup_{x\\in[0,1]}|f_n(x)-f(x)|\\ge1/2\\) für jedes \\(n\\)."
+    ],
+    "checks": [
+      "Die punktweise Grenzfunktion wird an \\(1\\) separat bestimmt.",
+      "Die fehlende Gleichmäßigkeit wird durch die Unstetigkeit des Grenzwerts oder ein von \\(n\\) abhängiges Gegenbeispiel begründet."
+    ]
+  },
+  {
+    "id": "vo-4-3-wurzel-existenz",
+    "voSection": "4.3",
+    "type": "proof",
+    "title": "Existenz und Eindeutigkeit der ℓ-ten Wurzel",
+    "source": "satz-3.6",
+    "sourceLabel": "§ 4.3 · Lernbeispiel nach Satz 3.6",
+    "question": "Sei \\(a>0\\) und \\(\\ell\\in\\mathbb N\\), \\(\\ell\\ge1\\). Beweise mit dem Zwischenwertsatz, dass es genau ein \\(\\xi\\ge0\\) mit \\(\\xi^\\ell=a\\) gibt. Auf welchem Intervall wendest du den Satz an, und warum ist die Hilfsfunktion am rechten Rand positiv?",
+    "hints": [
+      "Betrachte \\(f(x)=x^\\ell-a\\). Der linke Rand ist \\(0\\). Suche einen rechten Rand, der nur von \\(a\\) abhängt.",
+      "Probiere \\(1+a\\) und schätze \\((1+a)^\\ell\\) mit der Bernoulli-Ungleichung nach unten ab. Für die Eindeutigkeit vergleiche zwei Lösungen \\(0\\le\\xi_1<\\xi_2\\)."
+    ],
+    "solution": [
+      "Setze \\(f(x)=x^\\ell-a\\). Als Polynom ist \\(f\\) stetig auf \\([0,1+a]\\). Es gilt \\(f(0)=-a<0\\), und nach der Bernoulli-Ungleichung ist",
+      "\\[\\begin{aligned}f(1+a)&=(1+a)^\\ell-a\\\\&\\ge1+\\ell a-a\\\\&=1+(\\ell-1)a\\ge1>0.\\end{aligned}\\]",
+      "Also liegt \\(0\\) zwischen \\(f(0)\\) und \\(f(1+a)\\). Der Zwischenwertsatz auf \\([0,1+a]\\) liefert ein \\(\\xi\\in[0,1+a]\\) mit \\(f(\\xi)=0\\), also \\(\\xi^\\ell=a\\) und \\(\\xi\\ge0\\).",
+      "Eindeutigkeit unter den \\(\\xi\\ge0\\): Gäbe es zwei Lösungen \\(0\\le\\xi_1<\\xi_2\\), so wäre wegen der strengen Monotonie von \\(x\\mapsto x^\\ell\\) auf \\([0,\\infty)\\) \\(a=\\xi_1^\\ell<\\xi_2^\\ell=a\\), ein Widerspruch."
+    ],
+    "checks": [
+      "Die Stetigkeit von \\(f\\) auf dem kompakten Intervall und die Vorzeichen an beiden Rändern werden begründet.",
+      "Der Wert am rechten Rand \\(1+a\\) wird mit der Bernoulli-Ungleichung abgeschätzt.",
+      "Die Eindeutigkeit wird nur unter nichtnegativen Lösungen behauptet und über strenge Monotonie gezeigt."
+    ]
+  },
+  {
+    "id": "vo-4-4-kompaktheit-bwe",
+    "voSection": "4.4",
+    "type": "card",
+    "title": "Kompaktheit und die Bolzano–Weierstraß-Eigenschaft",
+    "source": "def-29",
+    "sourceLabel": "§ 4.4 der VO-Mitschrift",
+    "question": "Wann heißt eine Menge \\(K\\subseteq\\mathbb R\\) oder \\(K\\subseteq\\mathbb C\\) kompakt? Welche Teilfolge muss jede Folge in \\(K\\) besitzen, und wo liegt deren Grenzwert? Begründe, wozu man die Abgeschlossenheit braucht. Zusatz (nicht im Skriptum): Zeige auch die Umkehrung: Hat jede Folge in \\(K\\) eine Teilfolge mit Grenzwert in \\(K\\), so ist \\(K\\) kompakt.",
+    "hints": [
+      "Welche Eigenschaft liefert eine konvergente Teilfolge und welche Eigenschaft hält ihren Grenzwert in der Menge?"
+    ],
+    "solution": [
+      "Nach Definition 29 heißt \\(K\\) kompakt, wenn \\(K\\) beschränkt und abgeschlossen ist. Jede Folge in \\(K\\) ist beschränkt und hat nach Bolzano–Weierstraß eine konvergente Teilfolge. Durch die Abgeschlossenheit gehört ihr Grenzwert wieder zu \\(K\\).",
+      "Gelte umgekehrt die Bolzano–Weierstraß-Eigenschaft: Jede Folge in \\(K\\) hat eine Teilfolge, die gegen einen Punkt von \\(K\\) konvergiert. Bei unbeschränktem \\(K\\) ließen sich \\(x_n\\in K\\) mit \\(|x_n|\\ge n\\) wählen. Keine Teilfolge wäre beschränkt, also könnte keine konvergieren. Zudem hat jede konvergente Folge in \\(K\\) nach Voraussetzung eine Teilfolge mit Grenzwert in \\(K\\). Da diese denselben Grenzwert hat wie die ganze Folge, ist \\(K\\) abgeschlossen. Damit ist \\(K\\) kompakt."
+    ],
+    "checks": [
+      "Beschränktheit und Abgeschlossenheit werden gemeinsam genannt.",
+      "Die Teilfolge muss gegen einen Punkt in \\(K\\) konvergieren.",
+      "In der Rückrichtung werden Beschränktheit und Abgeschlossenheit einzeln begründet."
+    ]
+  },
+  {
+    "id": "vo-4-4-bild-eines-intervalls",
+    "voSection": "4.4",
+    "type": "proof",
+    "title": "Warum das Bild eines kompakten Intervalls wieder ein Intervall ist",
+    "source": "bem-13",
+    "sourceLabel": "§ 4.4 der VO-Mitschrift",
+    "question": "Sei \\(f:[a,b]\\to\\mathbb R\\) stetig. Beweise, dass \\(f([a,b])\\) genau das abgeschlossene Intervall zwischen dem Minimum und dem Maximum von \\(f\\) ist.",
+    "hints": [
+      "Lege den Zwischenwertsatz zwischen die beiden Stellen, an denen die Extremwerte angenommen werden."
+    ],
+    "solution": [
+      "Nach dem Satz vom Minimum und Maximum (Satz 3.8) gibt es \\(x_{\\min},x_{\\max}\\in[a,b]\\) mit \\(m=f(x_{\\min})\\le f(x)\\le f(x_{\\max})=M\\) für alle \\(x\\in[a,b]\\). Also gilt \\(f([a,b])\\subseteq[m,M]\\).",
+      "Ist \\(m=M\\), so ist \\(f\\) konstant und das Bild ist \\(\\{m\\}=[m,m]\\). Andernfalls sei \\(J\\) das abgeschlossene Intervall mit den Endpunkten \\(x_{\\min}\\) und \\(x_{\\max}\\), in welcher Reihenfolge auch immer. \\(f\\) ist auf \\(J\\) stetig und nimmt an den Endpunkten von \\(J\\) die Werte \\(m\\) und \\(M\\) an. Der Zwischenwertsatz liefert zu jedem \\(y\\in[m,M]\\) ein \\(\\xi\\in J\\subseteq[a,b]\\) mit \\(f(\\xi)=y\\). Also gilt \\([m,M]\\subseteq f([a,b])\\) und insgesamt \\(f([a,b])=[m,M]\\)."
+    ],
+    "checks": [
+      "Beide Inklusionen werden begründet.",
+      "Der Zwischenwertsatz wird auf das Intervall zwischen den Extremstellen angewandt, ohne ihre Reihenfolge vorauszusetzen."
+    ]
+  },
+  {
+    "id": "vo-4-4-heine-cantor-gegenpaare",
+    "voSection": "4.4",
+    "type": "proof",
+    "title": "Gleichmäßige Stetigkeit auf Kompakta: die beiden Gegenfolgen",
+    "source": "satz-3.9",
+    "sourceLabel": "§ 4.4 der VO-Mitschrift",
+    "question": "Im Beweis der gleichmäßigen Stetigkeit auf kompakten Mengen startet man mit der Annahme, dass die Funktion nicht gleichmäßig stetig ist. Welche beiden Folgen liefert diese Negation, und warum genügt dieselbe Teilfolge von Indizes?",
+    "hints": [
+      "Das Gegenbeispiel verwendet ein festes positives \\(\\varepsilon\\), aber zwei Punkte für jedes \\(\\delta>0\\)."
+    ],
+    "solution": [
+      "Es gibt \\(\\varepsilon_0>0\\), sodass für jedes \\(\\delta>0\\) Punkte \\(x,y\\in K\\) mit \\(|x-y|<\\delta\\) und \\(|f(x)-f(y)|\\ge\\varepsilon_0\\) existieren. Für \\(\\delta=1/n\\) erhält man Paare \\((x_n,y_n)\\).",
+      "Wähle durch Kompaktheit \\(x_{n_k}\\to\\xi\\in K\\). Für dieselben Indizes gilt \\(|y_{n_k}-\\xi|\\le 1/n_k+|x_{n_k}-\\xi|\\to0\\). Man muss für \\((y_n)\\) also keine weitere Teilfolge auswählen: Weil \\(|x_n-y_n|<1/n\\) ist, konvergiert \\(y_{n_k}\\) automatisch gegen denselben Punkt \\(\\xi\\). Stetigkeit an \\(\\xi\\) lässt beide Wertefolgen gegen \\(f(\\xi)\\) konvergieren. Also gilt \\(|f(x_{n_k})-f(y_{n_k})|\\to0\\), im Widerspruch zu \\(|f(x_{n_k})-f(y_{n_k})|\\ge\\varepsilon_0>0\\) für alle \\(k\\)."
+    ],
+    "checks": [
+      "Die Negation enthält ein festes \\(\\varepsilon_0\\) und den Vergleich \\(\\ge\\varepsilon_0\\).",
+      "Der gemeinsame Grenzwert wird mit denselben Indizes und der Dreiecksungleichung begründet."
+    ]
+  },
+  {
+    "id": "vo-4-5-fundamentalsatz-vollstaendig",
+    "voSection": "4.5",
+    "type": "proof",
+    "title": "Fundamentalsatz der Algebra zusammenhängend beweisen",
+    "source": "satz-3.10",
+    "sourceLabel": "§ 4.5 der VO-Mitschrift",
+    "question": "Beweise, dass jedes nichtkonstante komplexe Polynom eine Nullstelle besitzt. Zeige dazu, dass sein Betrag ein globales Minimum annimmt, und begründe, warum dieses Minimum null ist.",
+    "hints": [
+      "Schränke zuerst den Ort eines Minimums auf eine abgeschlossene Kreisscheibe ein; normiere danach im angenommenen Minimum.",
+      "Der erste Term nach der Eins wird in einer geeigneten komplexen Richtung negativ reell."
+    ],
+    "solution": [
+      "Ein komplexes Polynom \\(P(z)=a_n z^n+\\cdots+a_0\\) mit \\(a_n\\ne0\\) und \\(n\\ge1\\) hat eine Nullstelle in \\(\\mathbb C\\).",
+      "Um \\(|P(z)|\\) für große \\(|z|\\) abzuschätzen, setze \\(R=\\max_{0\\le j<n}|a_j/a_n|\\). Für \\(R=0\\) ist \\(P(z)=a_n z^n\\), also ist \\(z=0\\) eine Nullstelle. Sei \\(R>0\\). Für \\(r=|z|\\ge2R+1\\) liefern Dreiecksungleichung und geometrische Summe",
+      "\\[\\begin{aligned}&|P(z)|\\\\ &\\ge |a_n|\\left(r^n-R\\,(r^{n-1}+\\cdots+r+1)\\right)\\\\ &= |a_n|\\left(r^n-R\\,\\frac{r^n-1}{r-1}\\right)\\\\ &\\ge |a_n|\\left(r^n-\\frac{r^n-1}{2}\\right)\\\\ &\\ge \\tfrac12|a_n|\\,r^n.\\end{aligned}\\]",
+      "Im dritten Schritt (vierte Zeile) wurde \\(r-1\\ge2R\\) benutzt. Wähle nun \\(R'\\ge2R+1\\) so groß, dass \\(\\tfrac12|a_n|R'^n>|P(0)|\\). Für \\(|z|\\ge R'\\) gilt dann \\(|P(z)|>|P(0)|\\). Auf der kompakten Kreisscheibe \\(|z|\\le R'\\) nimmt die stetige reellwertige Funktion \\(|P|\\) nach dem Satz vom Minimum und Maximum ein Minimum an. Weil \\(0\\) in der Kreisscheibe liegt, ist dieses Minimum höchstens \\(|P(0)|\\) und damit kleiner oder gleich allen Werten \\(|P(z)|\\), \\(z\\in\\mathbb C\\).",
+      "Sei \\(z_0\\) eine globale Minimalstelle. Falls \\(P(z_0)\\ne0\\), hat \\(p(w)=P(z_0+w)/P(z_0)\\) den Wert \\(p(0)=1\\) und überall Betrag mindestens eins. Schreibe \\(p(w)=1+b w^k+\\text{höhere Terme}\\), wobei \\(k\\ge1\\) der erste nichtverschwindende Exponent und \\(b\\ne0\\) ist.",
+      "Wähle mithilfe einer komplexen \\(k\\)-ten Wurzel von \\(-1/b\\) ein \\(\\alpha\\) mit \\(b\\alpha^k=-1\\). Für kleines \\(t>0\\) gilt \\(p(\\alpha t)=1-t^k+R(t)\\), wobei \\(R(t)\\) die Terme höherer Ordnung in \\(t\\) zusammenfasst, und \\(|R(t)|<t^k/2\\), da \\(R(t)/t^k\\to0\\). Für \\(t^k<1\\) folgt \\(|p(\\alpha t)|<1-t^k/2<1\\), ein Widerspruch. Also ist \\(P(z_0)=0\\)."
+    ],
+    "checks": [
+      "Die Abschätzung für große \\(|z|\\) erklärt, warum man den Satz vom Minimum und Maximum auf einer kompakten Kreisscheibe anwenden darf.",
+      "Die Normierung und der erste nichtkonstante Term werden korrekt verwendet.",
+      "Die Benutzung komplexer \\(k\\)-ter Wurzeln und die Restabschätzung werden genannt."
+    ]
+  },
+  {
+    "id": "vo-4-5-richtung-und-rest",
+    "voSection": "4.5",
+    "type": "card",
+    "title": "Welche Richtung den Betrag eines Polynoms verkleinert",
+    "source": "lem-6",
+    "sourceLabel": "§ 4.5 der VO-Mitschrift",
+    "question": "Wie im Beweis von Lemma 6 sei \\(p(w)=P(z_0+w)/P(z_0)\\), also \\(p(0)=1\\). Dann hat \\(p\\) die Form \\(p(z)=1+bz^k+z^{k+1}q(z)\\) mit \\(b\\ne0\\), \\(k\\ge1\\) und einem Polynom \\(q\\). Warum liefert die Wahl \\(b\\alpha^k=-1\\) für hinreichend kleines \\(t>0\\) die Ungleichung \\(|p(\\alpha t)|<|p(0)|\\)?",
+    "hints": [
+      "Vergleiche die Größenordnungen von \\(-t^k\\) und der Terme ab Grad \\(k+1\\)."
+    ],
+    "solution": [
+      "Die Wahl macht aus \\(b(\\alpha t)^k\\) den negativen reellen Beitrag \\(-t^k\\). Für \\(0<t<1\\) hat \\(1-t^k\\) den Betrag \\(1-t^k\\).",
+      "Setze \\(R(t):=(\\alpha t)^{k+1}q(\\alpha t)\\), also \\(p(\\alpha t)=1-t^k+R(t)\\). Dann ist \\(|R(t)|/t^k=t\\,|\\alpha|^{k+1}|q(\\alpha t)|\\to0\\) für \\(t\\to0\\), da \\(q\\) als Polynom stetig und damit nahe \\(0\\) beschränkt ist. Für ausreichend kleines \\(0<t<1\\) ist \\(|R(t)|<t^k/2\\), und die Dreiecksungleichung liefert \\(|p(\\alpha t)|\\le(1-t^k)+|R(t)|<1-\\tfrac12t^k<1=|p(0)|\\). Wäre \\(0\\) eine Minimalstelle von \\(|p|\\), wäre dies ein Widerspruch."
+    ],
+    "checks": [
+      "Die Wurzel liefert die passende komplexe Richtung für den ersten nichtkonstanten Term.",
+      "Die Restabschätzung wird an der Ordnung \\(k\\) gemessen."
+    ]
+  }
+]
