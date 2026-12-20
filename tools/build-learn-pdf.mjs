@@ -4,11 +4,11 @@ import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const docs = fileURLToPath(new URL('../docs/', import.meta.url));
+const docs = fileURLToPath(new URL('../', import.meta.url));
 const content = join(docs, 'learn', 'content');
 const katexDirectory = join(docs, 'learn', 'vendor', 'katex-0.16.11');
 const katex = createRequire(import.meta.url)(join(katexDirectory, 'katex.min.js'));
-const output = resolve(process.argv[2] ?? join(docs, 'downloads', 'Analysis1-Fragen.pdf'));
+const output = resolve(process.argv[2] ?? join(docs, 'tools', 'media-upload', 'downloads', 'Analysis1-Fragen.pdf'));
 const browser = process.env.LEARN_PDF_BROWSER ?? [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/usr/bin/chromium',

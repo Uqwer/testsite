@@ -7,8 +7,8 @@ Der allgemeine Projektstand und die bestehende Lerninteraktion stehen in [LEARN-
 ## 1. Auftrag und Quellen erfassen
 
 1. Mit `git status --short --branch` prüfen, welche Arbeiten bereits im Worktree liegen. Bei einer Inhaltserweiterung die bestehenden Fragen-IDs, Kurszuordnungen, und Punktwerte für den Vergleich nach der Änderung festhalten.
-2. Kapitel, Abschnitte und Satznummern direkt in der vorliegenden VO-Mitschrift nachschlagen. Ausgangspunkt ist `docs/analysis-1/index.html`. Wird eine neue Mitschrift auf einer eigenen Seite veröffentlicht, gilt ihr Pfad. Prüfe, ob der Abschnitt und die verlinkte Stelle tatsächlich vorhanden sind.
-3. Die Kursgrenze aus `docs/learn/content/vo-kapitel.json` übernehmen. **Analysis 1a umfasst Kapitel 1–3. Analysis 1b beginnt mit Kapitel 4.** Die Bezeichnung eines historischen Decks entscheidet nicht über seine Zuordnung zur aktuellen VO.
+2. Kapitel, Abschnitte und Satznummern direkt in der vorliegenden VO-Mitschrift nachschlagen. Ausgangspunkt ist `analysis-1/index.html`. Wird eine neue Mitschrift auf einer eigenen Seite veröffentlicht, gilt ihr Pfad. Prüfe, ob der Abschnitt und die verlinkte Stelle tatsächlich vorhanden sind.
+3. Die Kursgrenze aus `learn/content/vo-kapitel.json` übernehmen. **Analysis 1a umfasst Kapitel 1–3. Analysis 1b beginnt mit Kapitel 4.** Die Bezeichnung eines historischen Decks entscheidet nicht über seine Zuordnung zur aktuellen VO.
 4. Vor der Texterstellung die bestehenden Fragen und Altfragen zum gesamten beauftragten Kapitel lesen. Für unklare Inhalte die genaue fehlende Quelle festhalten. Belegte Abschnitte können parallel weiterbearbeitet werden.
 
 Lege für die eigene Arbeit eine kurze Tabelle mit je einer Zeile pro bearbeitetem Abschnitt an.
@@ -47,7 +47,7 @@ Lies zuerst nur Frage und ersten Hinweis. Prüfe, ob ein eigener Versuch möglic
 
 ## 4. Inhalte in die Seite einhängen
 
-Die aktuelle Liste und die Kapitelstruktur stehen in `docs/learn/content/vo-kapitel.json`. Bearbeite die passende Datei aus `contentFiles`. Für neue Kapitel oder größere VO-Blöcke kann eine separate JSON-Datei mit einer Liste von Einträgen eingehängt werden. `analysis-1-4-rest.json` zeigt die Form einer solchen Liste. `analysis-1-4-1.json` nutzt zusätzlich einen Modulrahmen mit Lernzielen.
+Die aktuelle Liste und die Kapitelstruktur stehen in `learn/content/vo-kapitel.json`. Bearbeite die passende Datei aus `contentFiles`. Für neue Kapitel oder größere VO-Blöcke kann eine separate JSON-Datei mit einer Liste von Einträgen eingehängt werden. `analysis-1-4-rest.json` zeigt die Form einer solchen Liste. `analysis-1-4-1.json` nutzt zusätzlich einen Modulrahmen mit Lernzielen.
 
 | Feld | Verwendung |
 |---|---|
@@ -79,8 +79,8 @@ Die aktuelle Liste und die Kapitelstruktur stehen in `docs/learn/content/vo-kapi
 ```bash
 git status --short --branch
 git diff --check
-node --check docs/learn/learn.mjs
-node --check docs/learn/study-state.mjs
+node --check learn/learn.mjs
+node --check learn/study-state.mjs
 python3 -m http.server 8001 --bind 127.0.0.1 --directory docs
 ```
 
@@ -88,7 +88,7 @@ Wenn Port 8001 bereits die Vorschau des Worktrees ausliefert, verwende sie. Für
 
 Im gemeinsamen Arbeitsverzeichnis liegen außerdem die Skripte `work/altfragen/check_content.py`, `work/check_learn_implementation.mjs` und `work/review-learning-flows.mjs`. Wenn sie verfügbar sind, sie aus dem übergeordneten Arbeitsverzeichnis ausführen. Beim Ergänzen einer Sammlung prüfen, dass ihre JSON-Datei geladen wird, IDs global eindeutig sind und die Quellenanker zu ihrer tatsächlichen Seite passen. Bei geänderten Formeln die betroffenen Ausdrücke mit derselben lokal eingebundenen KaTeX-Version prüfen. Bei Bestandsänderungen alte und neue IDs und Altfragen-Zuordnungen vergleichen.
 
-Nach Änderungen an Fragen oder Quizoptionen im Worktree `node tools/build-learn-pdf.mjs` ausführen. Der Befehl erzeugt `docs/downloads/Analysis1-Fragen.pdf` aus den registrierten Inhaltsdateien. Er verwendet Node.js und Chrome, Chromium oder Chrome Headless Shell. Bei abweichendem Installationspfad `LEARN_PDF_BROWSER` auf die ausführbare Datei setzen. Die heruntergeladene PDF auf aktualisierte Anzahl, lesbare Formeln und saubere Seitenumbrüche prüfen.
+Nach Änderungen an Fragen oder Quizoptionen im Worktree `node tools/build-learn-pdf.mjs` ausführen. Der Befehl erzeugt `tools/media-upload/downloads/Analysis1-Fragen.pdf` (danach auf media.grazer.net unter `downloads/` ablegen) aus den registrierten Inhaltsdateien. Er verwendet Node.js und Chrome, Chromium oder Chrome Headless Shell. Bei abweichendem Installationspfad `LEARN_PDF_BROWSER` auf die ausführbare Datei setzen. Die heruntergeladene PDF auf aktualisierte Anzahl, lesbare Formeln und saubere Seitenumbrüche prüfen.
 
 ## 6. Übergabe an den nächsten Agenten
 

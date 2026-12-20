@@ -15,5 +15,5 @@ Die lokale Vorschau im Worktree `testsite-learn` auf `hamed1945-learn` umfasst 3
 
 - Die Strukturprüfung bestätigt alle 307 Einträge, 59 Abschnitte, die Abschnittszuordnung und Quellenanker. IDs und Klausurpunkte wurden mit dem bisherigen Stand verglichen.
 - Die 22 Lernflusstests liefen erfolgreich. Die Browserprüfung auf Port 8001 umfasst die gemeldete Frage sowie repräsentative Lernwege beider Teile bei 320 und 1440 Pixeln, Formelanzeige, Hinweise, Lösungen, Fragenübersicht und PDF-Download.
-- Der [PDF-Fragenkatalog](docs/downloads/Analysis1-Fragen.pdf) enthält 307 fortlaufend nummerierte Fragen auf 30 Seiten. Die direkt angebotene Ausgabekopie und der Website-Download sind bytegleich.
+- Der [PDF-Fragenkatalog](https://media.grazer.net/downloads/Analysis1-Fragen.pdf) enthält 307 fortlaufend nummerierte Fragen auf 30 Seiten. Die direkt angebotene Ausgabekopie und der Website-Download sind bytegleich.
 - Der [Fragen-Workflow](FRAGEN-WORKFLOW.md) und der [VO-Ausbau](VO-AUSBAU.md) führen die nächsten Schritte für spätere Mitschriften auf. Die ursprünglichen Fassungen der neu formulierten Aufgaben liegen unter `work/vo-ausbau/vor-eigenstaendigen-fragen/` im übergeordneten Arbeitsverzeichnis.

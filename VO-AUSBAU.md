@@ -5,7 +5,7 @@ Die Fragenbank im Worktree `testsite-learn` auf `hamed1945-learn` enthält 307 F
 ## Bestand und Nachweise
 
 - Methode und Formate stehen in [FRAGEN-WORKFLOW.md](FRAGEN-WORKFLOW.md).
-- Die Quellen sind `docs/analysis-1/index.html` und die mitgelieferte LaTeX-Fassung. Im übergeordneten Arbeitsverzeichnis erzeugt `python3 work/vo-ausbau/inventar.py` pro Abschnitt eine lesbare Textfassung und `work/vo-ausbau/vo-inventar.json` mit HTML-Ankern und vorhandenen Aufgaben.
+- Die Quellen sind `analysis-1/index.html` und die mitgelieferte LaTeX-Fassung. Im übergeordneten Arbeitsverzeichnis erzeugt `python3 work/vo-ausbau/inventar.py` pro Abschnitt eine lesbare Textfassung und `work/vo-ausbau/vo-inventar.json` mit HTML-Ankern und vorhandenen Aufgaben.
 - Vorhandene Aufgaben und Altfragen behalten ihre IDs. Neu geschriebene klausurnahe Aufgaben erscheinen als VO-Fragen mit eigenem Beleg in der Mitschrift. Die historischen Bestände bleiben separat abrufbar.
 - Bei Prüfung neuer Fragen kontrollieren, dass die bisherigen Aufgaben und IDs vollständig vorhanden sind. Anki-Aufgaben und ihre Lösungen sind in Textform eingebunden.
 

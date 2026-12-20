@@ -12,7 +12,7 @@ Du arbeitest die Befunde einer Review-Runde für **eine Dateigruppe** ein.
 - **IDs bleiben unverändert.** Kein Eintrag wird gelöscht. Neue Einträge bekommen die
   vorgeschlagene neue ID (vorher prüfen, dass sie in keiner Datei existiert).
 - Prüfe **jeden Befund selbst gegen das Skriptum** (`review/skriptum/kapitel-N.md`,
-  Original `docs/analysis-1/index.html`), bevor du ihn übernimmst. Reviewer können
+  Original `analysis-1/index.html`), bevor du ihn übernimmst. Reviewer können
   sich irren. Übernimm alle zutreffenden Befunde der Stufen **Fehler** und
   **Verbesserung**, **Hinweise** nach eigenem Urteil. Lehnst du etwas ab, begründe es.
 - Überschneiden sich Befunde mehrerer Reviewer (gleicher Eintrag, gleiches Feld),

@@ -7,11 +7,11 @@ korrekt sein und **reif für die Veröffentlichung** werden.
 
 ## Quellen
 
-- **Skriptum (maßgeblich):** `docs/analysis-1/index.html`. Als lesbarer Text mit Ankern
+- **Skriptum (maßgeblich):** `analysis-1/index.html`. Als lesbarer Text mit Ankern
   in `review/skriptum/kapitel-1.md` … `kapitel-6.md`. Formeln stehen dort als `$…$`.
   Anker erscheinen als `[#anker]`.
-- **Kapitel- und Abschnittsliste:** `docs/learn/content/vo-kapitel.json`.
-- **Lernfragen:** `docs/learn/content/*.json`. Entweder ein Array von Einträgen oder ein
+- **Kapitel- und Abschnittsliste:** `learn/content/vo-kapitel.json`.
+- **Lernfragen:** `learn/content/*.json`. Entweder ein Array von Einträgen oder ein
   Objekt mit `items` (dann gilt `voSection` des Objekts für die Einträge).
 - **Arbeitspläne der Autoren:** `LEARN-WORKFLOW.md`, `FRAGEN-WORKFLOW.md`,
   `VO-DETAILABDECKUNG.md`, `QUALITAETSPRUEFUNG.md` (Kontext, nicht maßgeblich).

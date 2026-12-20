@@ -1,0 +1,17 @@
+# Öffentliche Dateien direkt auf media.grazer.net ablegen.
+/assets/
+/downloads/
+/og/
+/analysis-1/fig/
+*.mp4
+*.webm
+*.mov
+*.pdf
+*.zip
+*.tex
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.webp
+*.avif

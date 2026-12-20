@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Headless-Ende-zu-Ende-Test für den Lernbereich docs/learn/ mit Schwerpunkt Lernstand.
+// Headless-Ende-zu-Ende-Test für den Lernbereich learn/ mit Schwerpunkt Lernstand.
 // Aufruf: node tools/learn-e2e/learn-progress.test.mjs [--only <Teil des Testnamens>]
 // Nutzt einen laufenden Server auf http://127.0.0.1:8001 oder startet selbst einen
-// (python3 -m http.server 8001 --directory docs). Exit-Code 1, sobald ein Test scheitert.
+// (python3 -m http.server 8001 --directory .). Exit-Code 1, sobald ein Test scheitert.
 // Voraussetzung: Playwright mit Chromium (über NODE_PATH oder lokal installiert).
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
@@ -15,7 +15,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
-const docs = join(root, 'docs');
+const docs = root;
 const PORT = Number(process.env.LEARN_PORT ?? 8001);
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 const BASE = `${ORIGIN}/learn/`;

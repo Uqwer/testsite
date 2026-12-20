@@ -1,7 +1,7 @@
 # Review des Lernbereichs (Branch `hamed1945-learn`)
 
 Ablauf: Jede Runde prüfen spezialisierte Agenten die Lernfragen gegen das Skriptum
-(`docs/analysis-1/index.html`, als Text in `review/skriptum/kapitel-N.md`).
+(`analysis-1/index.html`, als Text in `review/skriptum/kapitel-N.md`).
 Befunde stehen in `review/runde-N/`. Danach arbeiten Korrektur-Agenten die Befunde
 pro Dateigruppe ein. Nach jeder Runde wird committet und gepusht.
 
@@ -14,4 +14,4 @@ Schweregrade:
 Abbruchkriterium: zwei aufeinanderfolgende Runden ohne Befund der Stufe **Fehler**.
 
 Werkzeuge: `node tools/check-learn-content.mjs` (Struktur, IDs, Anker, KaTeX),
-`python3 tools/extract-skriptum.py docs/analysis-1/index.html review/skriptum`.
+`python3 tools/extract-skriptum.py analysis-1/index.html review/skriptum`.

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>math.grazer.net</title>
+<link rel="canonical" href="https://math.grazer.net/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="math.grazer.net">
+<meta property="og:locale" content="de_AT">
+<meta property="og:title" content="math.grazer.net – Mathematik">
+<meta property="og:description" content="Skripten zum Lesen im Browser, als PDF und LaTeX-Quellen – zuerst Analysis 1 – interaktive Modelle wie die Dandelin&#x27;schen Kugeln in 3D und Videos zu den Übungsaufgaben.">
+<meta property="og:url" content="https://math.grazer.net/">
+<meta property="og:image" content="https://media.grazer.net/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Startseite von math.grazer.net im Stil einer Manim-Animation: schwarzer Hintergrund, ein Koordinatengitter, auf dem sich Taylorpolynome an den Kosinus anschmiegen. Darunter die Einheiten mit dem Analysis-1-Skriptum (ansehen, PDF und LaTeX-Quellen herunterladen) einer interaktiven 3D-Darstellung der Dandelin'schen Kugeln und Manim-Videos zu den Übungsblättern (Playlist Analysis 1).">
+<meta name="description" content="Mathematik-Skripten zum Lesen im Browser, als PDF und LaTeX-Quellen – zuerst Analysis 1 (Mitschrift Grabner, WiSe 2026) – interaktive Modelle wie die Dandelin'schen Kugeln in 3D und Videos zu den Übungsaufgaben.">
+<meta name="theme-color" content="#000000">
+<script>(function(){try{var t=localStorage.getItem('mgn-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script>if(location.hash&&!["einheiten","modelle","videos"].includes(location.hash.slice(1)))location.replace("analysis-1/"+location.hash)</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M7 40C17 6 26 8 32 32S47 58 57 22' fill='none' stroke='%2358C4DD' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='6.5' fill='%23F7D96F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root,:root[data-theme=dark]{color-scheme:dark;--bg:#000;--ink:#ece9e2;--mute:#9a9aa3;--line:#25252b;--soft:#cfcfd6;--btn:#0d0d10;--card:#0b0b0e;--line2:#2c2c33;--hl:#4a4a55;--pri:#58C4DD;--pri-ink:#000;--pri-h:#7fd6ea;--pri-s:#0b3a44;--accent:#F7D96F;--link:#58C4DD;--dash:#33333b;--shadow:rgba(0,0,0,.7);--focus:#F7D96F;--grid:#29ABCA;--axis:#ece9e2;--c1:#58C4DD;--c2:#F7D96F;--dot:#FC6255;--blue:#58C4DD;--yellow:#F7D96F;--red:#FC6255;--green:#83C167;--teal:#5CD0B3}
+:root[data-theme=light]{color-scheme:light;--bg:#f7f7f4;--ink:#17171a;--mute:#5b5b66;--line:#dedee5;--soft:#34343d;--btn:#ffffff;--card:#ffffff;--line2:#dcdce3;--hl:#9a9aa6;--pri:#1b7f9e;--pri-ink:#ffffff;--pri-h:#156b86;--pri-s:rgba(255,255,255,.85);--accent:#8a5f00;--link:#17698a;--dash:#c9c9d2;--shadow:rgba(20,20,30,.14);--focus:#17698a;--grid:#1f8fb0;--axis:#2a2a31;--c1:#1b7f9e;--c2:#d08400;--dot:#e0473a;--blue:#1b7f9e;--yellow:#8a5f00;--red:#d9463b;--green:#3f8f2f;--teal:#1f8f78}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.cm{font-family:KaTeX_Main,"Latin Modern Roman","Times New Roman",serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.theme-btn{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;border-radius:9px;border:1px solid var(--line);background:var(--btn);color:var(--ink);cursor:pointer;padding:0}.theme-btn:hover{border-color:var(--mute)}.theme-btn:focus-visible{outline:2px solid var(--focus,#F7D96F);outline-offset:2px}.theme-btn .i-moon{display:none}:root[data-theme=light] .theme-btn .i-moon{display:block}:root[data-theme=light] .theme-btn .i-sun{display:none}</style>
+<link rel="stylesheet" href="https://media.grazer.net/assets/sitenav.css">
+</head>
+<body>
+
+<style>
+.nav{max-width:1240px;margin:0 auto;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav .logo{font-size:22px;color:var(--ink);text-decoration:none}
+.nav .logo b{color:var(--accent);font-weight:400}
+.nav{position:relative;z-index:10}
+.menus{display:flex;gap:6px;align-items:center;flex:1 1 auto;justify-content:flex-end;min-width:0}
+.hero{max-width:1240px;margin:0 auto;padding:10px 22px 40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(40px,5.4vw,64px);line-height:1.05;font-weight:400;margin:0 0 14px}
+.hero h1 span{display:inline-block;animation:write 1.6s ease-out both}
+@keyframes write{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
+.hero p.lead{font-size:19px;color:var(--soft);max-width:34em;margin:0 0 24px;animation:fade 1s .9s both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cta{display:flex;flex-wrap:wrap;gap:10px;animation:fade 1s 1.2s both}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border-radius:8px;font:500 16px "Fira Sans",sans-serif;text-decoration:none;border:1.5px solid var(--line);color:var(--ink);background:var(--btn);cursor:pointer}
+.btn:hover{border-color:var(--hl)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+.btn.pri:hover{background:var(--pri-h);border-color:var(--pri-h)}
+.btn small{color:var(--mute);font-weight:400;font-size:13.5px}
+.btn.pri small{color:var(--pri-s)}
+.scene{position:relative;aspect-ratio:8/5;width:100%}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.g-grid{stroke:var(--grid)}.g-ax{stroke:var(--axis)}.g-c1{stroke:var(--c1)}.g-c2{stroke:var(--c2)}.g-dot{fill:var(--dot)}.g-err{stroke:var(--dot)}.g-dt{fill:var(--c2)}
+.ty{display:flex;flex-direction:column;gap:12px}
+.scene svg{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.ty.on .scene svg{touch-action:pan-y;cursor:ew-resize}
+.ty-go{align-self:flex-start;animation:fade 1s 1.6s both}
+.ty.on .ty-go{border-color:var(--hl)}
+.ty-ctl[hidden]{display:none}
+@media(min-width:861px){.hero{row-gap:12px}.ty{display:contents}.hero>div:first-child{grid-column:1;grid-row:1}.scene{grid-column:2;grid-row:1}.ty-go{grid-column:2;grid-row:2;justify-self:start}.ty-ctl{grid-column:2;grid-row:3}}
+.scene svg:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:6px}
+.scene svg.ptr:focus-visible{outline:none}
+.tex{pointer-events:none;padding:2px 7px;border-radius:7px;background:color-mix(in srgb,var(--bg) 72%,transparent)}
+.ty-ctl{display:flex;flex-direction:column;gap:10px;padding:0 2px}
+.ty-fn{display:flex;flex-wrap:wrap;gap:8px}
+.ty-chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--btn);color:var(--soft);font:400 18px KaTeX_Main,"Times New Roman",serif;cursor:pointer}
+.ty-chip:hover{border-color:var(--hl)}
+.ty-chip[aria-pressed=true]{border-color:var(--c1);color:var(--c1)}
+.ty-chip sup{font-size:.7em}
+.ty-row{display:flex;align-items:center;gap:10px}
+.ty-sq{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:9px;border:1.5px solid var(--line);background:var(--btn);color:var(--ink);font:500 22px "Fira Sans",sans-serif;cursor:pointer;padding:0}
+.ty-sq:hover{border-color:var(--hl)}
+#play .i-play{display:none}#play[aria-pressed=false] .i-play{display:block}#play[aria-pressed=false] .i-pause{display:none}
+.ty-nl{flex:none;color:var(--soft);font-size:15px;min-width:4.6em}
+.ty-nl b{color:var(--accent);font-weight:500;font-variant-numeric:tabular-nums}
+#nrange{flex:1;min-width:60px;height:44px;margin:0;accent-color:var(--c2);cursor:pointer}
+.ty-poly{min-height:2.6em;display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;color:var(--ink);font-size:18px}
+.ty-read{margin:0;color:var(--mute);font-size:14.5px;font-variant-numeric:tabular-nums;line-height:1.5}
+.ty-read b{color:var(--soft);font-weight:500}
+.ty-read .e{color:var(--dot)}
+@media(max-width:480px){.ty-chip{padding:0 13px;font-size:17px}.ty-poly{font-size:16px}.ty-row{gap:7px}}
+.tex{position:absolute;color:var(--ink);font-size:clamp(14px,1.9vw,22px);white-space:nowrap;transition:opacity .35s}
+#lbl{left:4%;top:3%}
+#nlbl{right:4%;top:3%;color:var(--accent)}
+#clbl{right:6%;bottom:14%;color:var(--c1)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.nav{padding:14px 14px}.nav .logo{font-size:18px}.menus .theme-btn{width:40px;height:40px}}
+@media(max-width:380px){.nav .logo{font-size:16px}.menus{gap:4px}}
+@media(max-width:560px){.nav{flex-wrap:wrap;row-gap:8px}.menus{width:100%}}
+</style>
+<header class="nav">
+  <a class="logo cm" href="./">math<b>.</b>grazer<b>.</b>net</a>
+  <nav class="menus" aria-label="Website">
+    <div class="sitenav" data-sitenav data-default="dark"></div>
+    <button class="theme-btn" type="button" aria-label="Design wechseln" title="Design wechseln"><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.2 14.6A8.2 8.2 0 0 1 9.4 3.8a8.2 8.2 0 1 0 10.8 10.8z"/></svg></button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1 class="cm"><span>Mathematik.</span></h1>
+    <p class="lead">Mitschriften zu den Vorlesungen, sauber gesetzt und mit interaktiven Abbildungen. Online lesen oder als PDF und LaTeX-Quellen herunterladen.</p>
+    <div class="cta">
+      <a class="btn pri" href="analysis-1/">Skriptum Analysis 1 öffnen</a>
+      <a class="btn" href="#modelle">Interaktive Modelle ↓</a>
+    </div>
+  </div>
+  <div class="ty">
+  <div class="scene" id="scene">
+    <svg id="plot" viewBox="0 0 800 500" aria-hidden="true"></svg>
+    <div class="tex" id="lbl"></div>
+    <div class="tex" id="nlbl"></div>
+    <div class="tex" id="clbl"></div>
+  </div>
+  <button type="button" class="btn ty-go" id="tygo" aria-expanded="false" aria-controls="tyctl"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Selbst ausprobieren</span></button>
+  <div class="ty-ctl" id="tyctl" hidden>
+    <div class="ty-fn" role="group" aria-label="Funktion">
+      <button type="button" class="ty-chip" data-f="cos" aria-pressed="true">cos x</button>
+      <button type="button" class="ty-chip" data-f="sin" aria-pressed="false">sin x</button>
+      <button type="button" class="ty-chip" data-f="exp" aria-pressed="false">e<sup>x</sup></button>
+      <button type="button" class="ty-chip" data-f="ln" aria-pressed="false">ln(1+x)</button>
+    </div>
+    <div class="ty-row">
+      <button type="button" class="ty-sq" id="nminus" aria-label="Grad verkleinern">−</button>
+      <label class="ty-nl" for="nrange">Grad <b id="nval">0</b></label>
+      <input type="range" id="nrange" min="0" max="20" step="1" value="0">
+      <button type="button" class="ty-sq" id="nplus" aria-label="Grad vergrößern">+</button>
+      <button type="button" class="ty-sq" id="play" aria-label="Anhalten" aria-pressed="true"><svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+    </div>
+    <div class="ty-poly" id="poly"></div>
+    <p class="ty-read" id="tread"></p>
+  </div>
+  </div>
+</section>
+
+<style>
+.units{max-width:1240px;margin:0 auto;padding:46px 22px 30px;border-top:1px solid var(--line)}
+.units h2{font-size:clamp(32px,4vw,44px);line-height:1.05;font-weight:400;margin:0 0 6px}
+.units .sub{color:var(--mute);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 24px 22px}
+.card h3{font-size:30px;font-weight:400;line-height:1.1;margin:0 0 4px}
+.card .meta{color:var(--mute);font-size:15px;margin:0 0 16px}
+.card .acts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.chap{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.chap li{border-bottom:1px solid var(--line)}
+.chap a{display:flex;gap:14px;align-items:baseline;padding:11px 2px;color:var(--ink);text-decoration:none;font-size:16px}
+.chap a:hover{color:var(--accent)}
+.chap .n{font-size:20px;color:var(--accent);min-width:1.4em}
+.facts{display:flex;flex-wrap:wrap;gap:18px 28px;margin:0 0 18px}
+.facts div{font-size:14px;color:var(--mute)}
+.facts b{display:block;font:400 30px/1.1 KaTeX_Main,serif;color:var(--ink)}
+.card.d3{display:flex;flex-direction:column;gap:12px}
+.card.d3 svg{width:100%;height:auto;border-radius:8px;background:#000}
+.card.d3 p{margin:0;color:var(--soft);font-size:16px}
+.soon{margin-top:20px;padding:16px 20px;border:1px dashed var(--dash);border-radius:12px;color:var(--mute);font-size:15px}
+.grid.one{grid-template-columns:minmax(0,1fr);max-width:820px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="units" id="einheiten">
+  <h2 class="cm">Einheiten</h2>
+  <p class="sub">Jede Einheit hat ein Skriptum zum Lesen im Browser, dazu das PDF und die LaTeX-Quellen.</p>
+  <div class="grid one">
+    <article class="card">
+      <h3 class="cm">Analysis 1</h3>
+      <p class="meta">Mitschrift Grabner · WiSe 2026 · Stand 16.&nbsp;Dezember 2026</p>
+      <div class="facts">
+        <div><b>6</b>Kapitel</div><div><b>59</b>Sätze</div><div><b>42</b>Definitionen</div><div><b>123</b>Seiten im PDF</div>
+      </div>
+      <div class="acts">
+        <a class="btn pri" href="analysis-1/">Skriptum ansehen</a>
+        <a class="btn" href="analysis-1/#suche">Definitionen und Sätze suchen</a>
+        <a class="btn" href="https://media.grazer.net/downloads/Analysis1-Skriptum.pdf?download=1" download>PDF herunterladen <small>1,0 MB</small></a>
+        <a class="btn" href="https://media.grazer.net/downloads/Analysis1-LaTeX.zip?download=1" download>LaTeX-Quellen (ZIP) <small>98 KB</small></a>
+      </div>
+      <ul class="chap" id="chap"></ul>
+    </article>
+
+  </div>
+  <p class="soon">Weitere Einheiten folgen im Laufe des Semesters.</p>
+</section>
+
+<section class="units" id="modelle">
+  <h2 class="cm">Modelle</h2>
+  <p class="sub">Interaktive Darstellungen zum Drehen, Verschieben und Ausprobieren. Jede öffnet sich als eigene Seite.</p>
+  <div class="mgrid">
+    <article class="card d3">
+      <h3 class="cm">Dandelin'sche Kugeln</h3>
+      <svg viewBox="0 0 400 230" aria-hidden="true">
+        <g fill="none" stroke-width="1.4">
+          <path d="M120 20 L200 115 L280 20" stroke="#8a8a92"/><path d="M120 210 L200 115 L280 210" stroke="#8a8a92"/>
+          <ellipse cx="200" cy="20" rx="80" ry="10" stroke="#55555c"/><ellipse cx="200" cy="210" rx="80" ry="10" stroke="#55555c"/>
+          <circle cx="200" cy="62" r="27" fill="rgba(255,176,0,.22)" stroke="#FFB000"/>
+          <circle cx="200" cy="96" r="9" fill="rgba(63,169,245,.25)" stroke="#3FA9F5"/>
+          <path d="M120 110 L300 50" stroke="#2bb3a3" stroke-width="1.2"/>
+          <ellipse cx="203" cy="80" rx="36" ry="12" transform="rotate(-18 203 80)" stroke="#FF4F6D" stroke-width="2.4"/>
+        </g>
+      </svg>
+      <p>Die Dandelin'schen Kugeln zum Drehen: Kreis, Ellipse, Parabel und Hyperbel mit live gemessenen Abständen zu den Brennpunkten.</p>
+      <div><a class="btn pri" href="dandelin/">Modell öffnen →</a></div>
+    </article>
+  </div>
+</section>
+
+<style>
+.card.vid{display:flex;flex-direction:column;gap:12px}
+.card.vid .th{position:relative;display:block;border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
+.card.vid .th img{width:100%;height:100%;object-fit:cover;display:block}
+.card.vid .th .stack{position:absolute;right:0;top:0;bottom:0;width:34%;background:rgba(0,0,0,.72);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:15px}
+.card.vid .th .stack b{font:400 34px/1 KaTeX_Main,serif}
+.card.vid p{margin:0;color:var(--soft);font-size:16px}
+.card.vid .vl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.card.vid .vl li{border-bottom:1px solid var(--line)}
+.card.vid .vl a{display:flex;gap:12px;align-items:baseline;padding:10px 2px;color:var(--ink);text-decoration:none;font-size:16px}
+.card.vid .vl a:hover{color:var(--accent)}
+.card.vid .vl .t{color:var(--mute);font-size:14px;margin-left:auto;font-variant-numeric:tabular-nums}
+</style>
+<section class="units" id="videos" style="padding-bottom:70px">
+  <h2 class="cm">Videos</h2>
+  <p class="sub">Animationen im Manim-Stil, die Übungsaufgaben vorrechnen – jeweils mit Skript.</p>
+  <div class="mgrid">
+    <article class="card vid">
+      <h3 class="cm">Analysis 1</h3>
+      <a class="th" href="videos/analysis-1/" aria-label="Playlist Analysis 1 öffnen"><img src="https://media.grazer.net/videos/analysis-1/ue-08/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="stack"><b>1</b>Video</span></a>
+      <p>Playlist zu den Übungsblättern · WiSe 2026</p>
+      <ul class="vl"><li><a href="videos/analysis-1/ue-08/">UE-Blatt 08 · Aufgaben 1–5<span class="t">13:17</span></a></li></ul>
+      <div><a class="btn pri" href="videos/analysis-1/">Playlist öffnen →</a></div>
+    </article>
+  </div>
+</section>
+
+
+<script>
+{
+/* ---------- Menüs oben rechts: Inhalte und Logik in /assets/sitenav.js ---------- */
+
+/* ---------- Kapitelliste ---------- */
+const CH=[["zahlensystem-und-algebraische-grundlagen","Zahlensystem und algebraische Grundlagen"],["folgen-grenzwerte-und-vollständigkeit","Folgen, Grenzwerte und Vollständigkeit"],["reihen","Reihen"],["stetigkeit","Stetigkeit"],["funktionsgrenzwerte-und-exponentialfunktion","Funktionsgrenzwerte und Exponentialfunktion"],["exponentialfunktion-logarithmus-und-winkelfunktionen","Exponentialfunktion, Logarithmus und Winkelfunktionen"]];
+document.getElementById('chap').innerHTML=CH.map(([id,t],i)=>`<li><a href="analysis-1/#${encodeURIComponent(id)}"><span class="n cm">${i+1}</span><span>${t}</span></a></li>`).join('');
+
+/* ---------- Interaktive Szene: Taylorpolynome (Manim-Stil) ---------- */
+const svg=document.getElementById('plot'),NS='http://www.w3.org/2000/svg';
+const W=800,Hh=500,PI=Math.PI;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fact=n=>n<2?1:n*fact(n-1);
+const FN={
+  cos:{f:Math.cos,c:k=>k%2?0:((k/2)%2?-1:1)/fact(k),v:[-2*PI-.4,2*PI+.4,-2.6,2.6],gy:.5,name:'cos x',tex:'\\cos x',
+       sum:'T_n(x)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\frac{(-1)^k\\,x^{2k}}{(2k)!}',auto:[0,2,4,6,8,10,12],dx:[0,2*PI]},
+  sin:{f:Math.sin,c:k=>k%2?(((k-1)/2)%2?-1:1)/fact(k):0,v:[-2*PI-.4,2*PI+.4,-2.6,2.6],gy:.5,name:'sin x',tex:'\\sin x',
+       sum:'T_n(x)=\\sum_{k=0}^{\\lfloor (n-1)/2\\rfloor}\\frac{(-1)^k\\,x^{2k+1}}{(2k+1)!}',auto:[1,3,5,7,9,11,13],dx:[0,2*PI]},
+  exp:{f:Math.exp,c:k=>1/fact(k),v:[-5.5,2.6,-1.2,7.3],gy:1,name:'eˣ',tex:'e^x',
+       sum:'T_n(x)=\\sum_{k=0}^{n}\\frac{x^{k}}{k!}',auto:[0,1,2,3,4,5,6,8,10],dx:[-1.5,2.5]},
+  ln:{f:x=>x>-1?Math.log1p(x):NaN,c:k=>k?(k%2?1:-1)/k:0,v:[-1.7,3.6,-3.4,2.2],gy:1,name:'ln(1+x)',tex:'\\ln(1+x)',
+       sum:'T_n(x)=\\sum_{k=1}^{n}\\frac{(-1)^{k+1}\\,x^{k}}{k}',auto:[1,2,3,4,5,6,8,10,12],dx:[.2,1.3]}
+};
+let fk='cos',F=FN.cos,n=0,X0,X1,Y0,Y1;
+const sx=x=>(x-X0)/(X1-X0)*W,sy=y=>Hh-(y-Y0)/(Y1-Y0)*Hh;
+const mk=(t,a,p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e;};
+const defs=mk('defs',{}),cp=mk('clipPath',{id:'clipc'},defs);mk('rect',{x:0,y:0,width:W,height:Hh},cp);
+const gGrid=mk('g',{}),gAx=mk('g',{});
+const cosP=mk('path',{fill:'none','class':'g-c1','stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round','clip-path':'url(#clipc)'});
+const tayP=mk('path',{fill:'none','class':'g-c2','stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round','clip-path':'url(#clipc)'});
+const errL=mk('line',{'class':'g-err','stroke-width':2.5,'stroke-dasharray':'6 6'});
+const dotT=mk('circle',{r:7,'class':'g-dt'}),dot=mk('circle',{r:8,'class':'g-dot'});
+const N=400;let xs=[];
+const clampY=y=>{const s=Y1-Y0;return Math.max(Y0-s,Math.min(Y1+s,y));};
+const path=ys=>{let d='',pen=false;ys.forEach((y,i)=>{if(!isFinite(y)){pen=false;return;}d+=(pen?'L':'M')+sx(xs[i]).toFixed(1)+' '+sy(y).toFixed(1);pen=true;});return d;};
+let coef=[];
+const setCoef=m=>{coef=Array.from({length:m+1},(_,k)=>F.c(k));};
+const Tn=x=>{let s=0;for(let k=coef.length-1;k>=0;k--)s=s*x+coef[k];return s;};
+const ysT=()=>xs.map(x=>clampY(Tn(x)));
+function build(){
+  [X0,X1,Y0,Y1]=F.v;xs=Array.from({length:N+1},(_,i)=>X0+(X1-X0)*i/N);
+  gGrid.replaceChildren();gAx.replaceChildren();
+  for(let x=Math.ceil(X0);x<=X1;x++)mk('line',{x1:sx(x),y1:0,x2:sx(x),y2:Hh,'class':'g-grid','stroke-opacity':x%2?.18:.38,'stroke-width':1},gGrid);
+  for(let y=Math.ceil(Y0/F.gy)*F.gy;y<=Y1;y+=F.gy)mk('line',{x1:0,y1:sy(y),x2:W,y2:sy(y),'class':'g-grid','stroke-opacity':Math.abs(y%1)>1e-9?.18:.38,'stroke-width':1},gGrid);
+  mk('line',{x1:0,y1:sy(0),x2:W,y2:sy(0),'class':'g-ax','stroke-width':2},gAx);mk('line',{x1:sx(0),y1:0,x2:sx(0),y2:Hh,'class':'g-ax','stroke-width':2},gAx);
+  cosP.setAttribute('d',path(xs.map(x=>{const y=F.f(x);return isFinite(y)?clampY(y):NaN;})));
+}
+/* KaTeX (wird nachgeladen; bis dahin Klartext) */
+const KT=[];
+const K=(el,t,plain)=>{el._t=t;el._p=plain;if(!KT.includes(el))KT.push(el);if(window.katex){try{katex.render(t,el,{throwOnError:false});return;}catch(e){}}el.textContent=plain;};
+const ks=document.createElement('script');ks.src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js';ks.async=true;ks.onload=()=>KT.forEach(e=>K(e,e._t,e._p));document.head.append(ks);
+const lbl=document.getElementById('lbl'),nlbl=document.getElementById('nlbl'),clbl=document.getElementById('clbl'),poly=document.getElementById('poly'),read=document.getElementById('tread');
+const nr=document.getElementById('nrange'),nv=document.getElementById('nval'),playB=document.getElementById('play');
+/* Polynom ausgeschrieben */
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+function termTex(k,c){const a=Math.abs(c),xp=k===0?'':k===1?'x':'x^{'+k+'}';
+  if(k===0)return String(Math.round(1/a)===1?1:a);
+  let den=fk==='ln'?k:fact(k);const ds=fk==='ln'?String(k):(k<=6?String(den):k+'!');
+  return den===1?xp:'\\frac{'+xp+'}{'+ds+'}';}
+function polyTex(){const T=[];coef.forEach((c,k)=>{if(c)T.push([k,c]);});
+  if(!T.length)return 'T_{'+n+'}(x)=0';
+  const one=([k,c],i)=>(c<0?'-':i?'+':'')+termTex(k,c);
+  let s;if(T.length<=4)s=T.map(one).join('');
+  else s=T.slice(0,3).map(one).join('')+(T[3][1]<0?'-':'+')+'\\cdots'+one(T[T.length-1],1);
+  return 'T_{'+n+'}(x)='+s;}
+function polyPlain(){return 'T'+String(n).split('').map(d=>'₀₁₂₃₄₅₆₇₈₉'[d]).join('')+'(x)';}
+/* Zahlen deutsch formatieren */
+function fmt(v){if(!isFinite(v))return '–';const a=Math.abs(v);
+  if(a!==0&&(a<1e-3||a>=1e5)){const e=Math.floor(Math.log10(a)),m=v/10**e;return m.toLocaleString('de-AT',{maximumFractionDigits:1}).replace('-','−')+' · 10'+(e<0?'⁻':'')+String(Math.abs(e)).split('').map(d=>SUP[d]).join('');}
+  return v.toLocaleString('de-AT',{maximumFractionDigits:4}).replace('-','−');}
+/* Zustand und Zeichnen */
+let cur=[],anim=0,xp=0,userX=false,playing=!reduce,autoI=0,active=false;
+const ty=document.querySelector('.ty'),goB=document.getElementById('tygo'),ctl=document.getElementById('tyctl');
+function morphTo(ms){const a=cur.length===xs.length?cur:ysT(),b=ysT();cancelAnimationFrame(anim);
+  if(reduce||ms===0){cur=b;tayP.setAttribute('d',path(cur));return;}
+  const t0=performance.now();const step=t=>{let u=Math.min(1,(t-t0)/ms);u=u<.5?2*u*u:1-(-2*u+2)**2/2;cur=a.map((y,i)=>y+(b[i]-y)*u);tayP.setAttribute('d',path(cur));if(u<1)anim=requestAnimationFrame(step);};anim=requestAnimationFrame(step);}
+function setN(m,ms=450){n=Math.max(0,Math.min(20,m));setCoef(n);nr.value=n;nv.textContent=n;
+  nr.setAttribute('aria-valuetext','Grad '+n);K(nlbl,'n='+n,'n = '+n);K(poly,polyTex(),polyPlain());morphTo(ms);upd();}
+function setF(k,ms){fk=k;F=FN[k];document.querySelectorAll('.ty-chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k));
+  build();K(lbl,F.sum,'Taylorpolynom von '+F.name);K(clbl,F.tex,F.name);cur=[];
+  if(!userX)xp=F.dx[0];xp=Math.max(X0,Math.min(X1,xp));autoI=0;setN(playing?F.auto[0]:Math.max(n,F.auto[0]),0);
+  if(ms&&!reduce){const L=cosP.getTotalLength();cosP.style.transition='none';cosP.style.strokeDasharray=L;cosP.style.strokeDashoffset=L;cosP.getBoundingClientRect();cosP.style.transition=`stroke-dashoffset ${ms}ms cubic-bezier(.4,0,.2,1)`;cosP.style.strokeDashoffset=0;setTimeout(()=>{cosP.style.strokeDasharray='';},ms+50);}}
+const inView=(x,y)=>isFinite(y)&&y>=Y0&&y<=Y1;
+function upd(){const fy=F.f(xp),ty=Tn(xp);
+  dot.setAttribute('cx',sx(xp));dot.setAttribute('cy',sy(isFinite(fy)?fy:0));dot.style.opacity=inView(xp,fy)?1:0;
+  const tyc=Math.max(Y0,Math.min(Y1,ty));dotT.setAttribute('cx',sx(xp));dotT.setAttribute('cy',sy(tyc));dotT.style.opacity=active&&inView(xp,ty)?1:0;
+  errL.setAttribute('x1',sx(xp));errL.setAttribute('x2',sx(xp));errL.setAttribute('y1',sy(isFinite(fy)?Math.max(Y0,Math.min(Y1,fy)):tyc));errL.setAttribute('y2',sy(tyc));errL.style.opacity=active&&isFinite(fy)?1:0;
+  svg.setAttribute('aria-valuenow',xp.toFixed(2));svg.setAttribute('aria-valuetext','x = '+fmt(xp));
+  read.innerHTML='bei <b>x = '+fmt(+xp.toFixed(2))+'</b>: '+F.name+' = <b>'+(isFinite(fy)?fmt(fy):'nicht definiert')+'</b> · '+polyPlain()+' = <b>'+fmt(ty)+'</b>'+(isFinite(fy)?' · <span class="e">Abweichung '+fmt(Math.abs(fy-ty))+'</span>':'');}
+/* Bedienung */
+const stop=()=>{if(playing){playing=false;playB.setAttribute('aria-pressed','false');playB.setAttribute('aria-label','Abspielen');}};
+playB.onclick=()=>{playing=!playing;playB.setAttribute('aria-pressed',String(playing));playB.setAttribute('aria-label',playing?'Anhalten':'Abspielen');if(playing){userX=false;autoI=Math.max(0,F.auto.indexOf(n));}};
+nr.addEventListener('input',()=>{stop();setN(+nr.value);});
+const stepN=d=>{stop();const sp=(fk==='cos'||fk==='sin')?2:1;let m=n+d*sp;if(fk==='cos'&&m%2)m+=d<0?-1:1;if(fk==='sin'&&m%2===0)m+=d<0?-1:1;setN(Math.max(fk==='sin'?1:0,m));};
+document.getElementById('nminus').onclick=()=>stepN(-1);document.getElementById('nplus').onclick=()=>stepN(1);
+document.querySelectorAll('.ty-chip').forEach(b=>b.onclick=()=>{if(b.dataset.f!==fk){stop();setF(b.dataset.f,700);}});
+const toX=e=>{const r=svg.getBoundingClientRect();return Math.max(X0,Math.min(X1,X0+(e.clientX-r.left)/r.width*(X1-X0)));};
+let drag=false;
+svg.addEventListener('pointerdown',e=>{if(!active||e.button>0)return;svg.classList.add('ptr');drag=true;userX=true;stop();xp=toX(e);upd();try{svg.setPointerCapture(e.pointerId);}catch(_){}});
+svg.addEventListener('pointermove',e=>{if(drag){xp=toX(e);upd();}});
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>svg.addEventListener(t,()=>drag=false));
+svg.addEventListener('keydown',e=>{if(!active)return;svg.classList.remove('ptr');const s=(X1-X0)/(e.shiftKey?20:100);let d=0;if(e.key==='ArrowLeft'||e.key==='ArrowDown')d=-s;else if(e.key==='ArrowRight'||e.key==='ArrowUp')d=s;else if(e.key==='Home')d=X0-xp;else if(e.key==='End')d=X1-xp;else if(e.key==='+'){stepN(1);e.preventDefault();return;}else if(e.key==='-'){stepN(-1);e.preventDefault();return;}else return;
+  e.preventDefault();userX=true;stop();xp=Math.max(X0,Math.min(X1,xp+d));upd();});
+/* Knopf: Animation ↔ selbst ausprobieren */
+const SV={role:'slider',tabindex:'0','aria-label':'Stelle x: im Bild ziehen oder mit den Pfeiltasten verschieben','aria-valuemin':'-10','aria-valuemax':'10'};
+function setActive(on){active=on;ty.classList.toggle('on',on);ctl.hidden=!on;goB.setAttribute('aria-expanded',String(on));
+  goB.querySelector('span').textContent=on?'Zurück zur Animation':'Selbst ausprobieren';
+  if(on){for(const k in SV)svg.setAttribute(k,SV[k]);svg.removeAttribute('aria-hidden');
+    [tayP,lbl,nlbl,clbl].forEach(e=>e.style.opacity=1);cosP.style.strokeDasharray='';cosP.style.strokeDashoffset=0;
+    stop();userX=true;}
+  else{for(const k in SV)svg.removeAttribute(k);svg.setAttribute('aria-hidden','true');svg.classList.remove('ptr');
+    userX=false;if(fk!=='cos')setF('cos',700);if(!reduce){playing=true;playB.setAttribute('aria-pressed','true');playB.setAttribute('aria-label','Anhalten');autoI=Math.max(0,F.auto.indexOf(n));}}
+  upd();}
+goB.onclick=()=>setActive(!active);
+/* Start: Linien zeichnen sich selbst, dann läuft die Animation, bis jemand eingreift */
+let visible=true;new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(svg);
+setF('cos',0);
+if(reduce){setN(8,0);xp=1;upd();playB.setAttribute('aria-pressed','false');playB.setAttribute('aria-label','Abspielen');}
+else{
+  const draw=(e,ms,delay)=>{const L=e.getTotalLength();e.style.strokeDasharray=L;e.style.strokeDashoffset=L;e.getBoundingClientRect();setTimeout(()=>{e.style.transition=`stroke-dashoffset ${ms}ms cubic-bezier(.4,0,.2,1)`;e.style.strokeDashoffset=0;setTimeout(()=>{e.style.strokeDasharray='';e.style.transition='';},ms+50);},delay);};
+  [...gGrid.children].forEach((g,i)=>draw(g,700,i*25));[...gAx.children].forEach(a=>draw(a,900,300));draw(cosP,1800,900);
+  [tayP,dot,dotT,errL,lbl,nlbl].forEach(e=>{e.style.transition='opacity .5s';e.style.opacity=0;});clbl.style.opacity=0;
+  setTimeout(()=>{clbl.style.opacity=1;},2400);
+  setTimeout(()=>{[tayP,lbl,nlbl].forEach(e=>e.style.opacity=1);upd();
+    let last=performance.now(),t0=last,hold=0;
+    (function tick(t){const dt=t-last;last=t;
+      if(visible&&playing){
+        if(!userX){const m=(F.dx[0]+F.dx[1])/2,a=(F.dx[1]-F.dx[0])/2;xp=fk==='cos'||fk==='sin'?Math.sin((t-t0)/2400)*2*PI:m+a*Math.sin((t-t0)/2400);upd();}
+        hold+=dt;if(hold>1700){hold=0;autoI=(autoI+1)%F.auto.length;setN(F.auto[autoI],autoI?900:1200);}
+      }
+      requestAnimationFrame(tick);})(last);
+  },2700);
+}
+
+}
+</script>
+<script>{const d=document.documentElement,DEF='dark',M={"light": "#f7f7f4", "dark": "#000000"};const cur=()=>d.getAttribute('data-theme')||DEF;const sync=()=>{const c=cur(),lab=c==='dark'?'Zu hellem Design wechseln':'Zu dunklem Design wechseln';document.querySelectorAll('.theme-btn').forEach(b=>{b.setAttribute('aria-label',lab);b.title=lab;b.setAttribute('aria-pressed',c==='dark');});const m=document.querySelector('meta[name=theme-color]');if(m)m.content=M[c];};document.querySelectorAll('.theme-btn').forEach(b=>b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';try{localStorage.setItem('mgn-theme',n);}catch(e){}d.setAttribute('data-theme',n);}));new MutationObserver(()=>{sync();dispatchEvent(new CustomEvent('themechange',{detail:cur()}));}).observe(d,{attributes:true,attributeFilter:['data-theme']});sync();}</script>
+<script src="https://media.grazer.net/assets/sitenav.js" defer></script>
+</body>
+</html>
