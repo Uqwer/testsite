@@ -1,0 +1,160 @@
+{
+  "title": "Lineare Algebra 1",
+  "parts": [
+    {
+      "id": "lineare-algebra-1",
+      "title": "Lineare Algebra 1",
+      "fromChapter": 0,
+      "rangeLabel": "Kapitel 0–5"
+    }
+  ],
+  "defaultArea": "1",
+  "sourcePath": "/lineare-algebra-1/",
+  "pdfDescription": "Fragen zur Vorlesung",
+  "contentFiles": [
+    "lineare-algebra-1-grundlagen.json",
+    "lineare-algebra-1-vektorraeume.json",
+    "lineare-algebra-1-abbildungen.json"
+  ],
+  "exams": [
+    {
+      "id": "la-pruefung-grundlagen",
+      "title": "Gleichungssysteme und algebraische Strukturen",
+      "description": "Prüfungsnahe Fragen zu linearen Gleichungen, Gruppen, Ringen und Körpern.",
+      "itemIds": [
+        "la-lgs-erweiterte-matrix",
+        "la-lgs-widerspruch",
+        "la-gruppen-beispiele",
+        "la-gruppen-eindeutigkeit",
+        "la-homomorphismus-eins-inverse",
+        "la-ringhomomorphismus-kern-bild",
+        "la-endliche-nullteilerfreie-ringe",
+        "la-koerper-charakteristik-prim"
+      ]
+    },
+    {
+      "id": "la-pruefung-vektorraeume",
+      "title": "Vektorräume, Basen und Gauß-Verfahren",
+      "description": "Prüfungsnahe Fragen zu Unterräumen, Unabhängigkeit, Dimension und Zeilenstufenform.",
+      "itemIds": [
+        "la-unterraum-homogene-gerade",
+        "la-unterraumkriterium",
+        "la-unabhaengigkeit-eindeutige-darstellung",
+        "la-basis-charakterisierungen",
+        "la-basisergaenzungssatz",
+        "la-dimension-unterraum",
+        "la-gauss-stufenform-beweis",
+        "la-zeilenbasis-gauss-aufgabe"
+      ]
+    },
+    {
+      "id": "la-pruefung-abbildungen",
+      "title": "Lineare Abbildungen und Matrizen",
+      "description": "Prüfungsnahe Fragen zu direkten Summen, Kern, Rang und Matrizenrechnung.",
+      "itemIds": [
+        "la-4-linearitaets-diagnose",
+        "la-4-dimension-summe",
+        "la-4-faser-verschobener-kern",
+        "la-4-rang-nullitaet-beweis",
+        "la-4-injektiv-surjektiv-gleiche-dimension",
+        "la-4-zeilenrang-spaltenrang",
+        "la-4-hauptsatz-loesbarkeit",
+        "la-4-voller-spaltenrang-quiz",
+        "la-5-matrixprodukt-aus-verkettung",
+        "la-5-transponiertes-produkt"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "number": "0",
+      "anchor": "was-ist-lineare-algebra",
+      "title": "Was ist Lineare Algebra?",
+      "sections": []
+    },
+    {
+      "number": "1",
+      "anchor": "lösung-linearer-gleichungssysteme",
+      "title": "Lösung linearer Gleichungssysteme",
+      "sections": []
+    },
+    {
+      "number": "2",
+      "anchor": "algebraische-strukturen",
+      "title": "Algebraische Strukturen",
+      "sections": [
+        {
+          "number": "2.1",
+          "anchor": "gruppen",
+          "title": "Gruppen"
+        },
+        {
+          "number": "2.2",
+          "anchor": "ringe-und-körper",
+          "title": "Ringe und Körper"
+        }
+      ]
+    },
+    {
+      "number": "3",
+      "anchor": "vektorräume-und-moduln",
+      "title": "Vektorräume und Moduln",
+      "sections": [
+        {
+          "number": "3.1",
+          "anchor": "untervektorräume",
+          "title": "Untervektorräume"
+        },
+        {
+          "number": "3.2",
+          "anchor": "lineare-unabhängigkeit",
+          "title": "Lineare Unabhängigkeit"
+        },
+        {
+          "number": "3.3",
+          "anchor": "basis-und-dimension",
+          "title": "Basis und Dimension"
+        },
+        {
+          "number": "3.4",
+          "anchor": "elementare-umformungen-von-matrizen",
+          "title": "Elementare Umformungen von Matrizen"
+        }
+      ]
+    },
+    {
+      "number": "4",
+      "anchor": "lineare-abbildungen",
+      "title": "Lineare Abbildungen",
+      "sections": [
+        {
+          "number": "4.1",
+          "anchor": "summen-von-vektorräumen",
+          "title": "Summen von Vektorräumen"
+        },
+        {
+          "number": "4.2",
+          "anchor": "bild-faser-und-kern",
+          "title": "Bild, Faser und Kern"
+        },
+        {
+          "number": "4.3",
+          "anchor": "lineare-gleichungssysteme-und-rang-einer-matrix",
+          "title": "Lineare Gleichungssysteme und Rang einer Matrix"
+        }
+      ]
+    },
+    {
+      "number": "5",
+      "anchor": "matrizenrechnung",
+      "title": "Matrizenrechnung",
+      "sections": [
+        {
+          "number": "5.1",
+          "anchor": "matrizenprodukte-und-die-verkettung-linearer-abbildungen",
+          "title": "Matrizenprodukte und die Verkettung linearer Abbildungen"
+        }
+      ]
+    }
+  ]
+}

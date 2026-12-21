@@ -5,7 +5,7 @@ Diese Dateien gehören in das öffentliche Verzeichnis des Medienservers
 
 | Datei hier | Ziel auf dem Medienserver | Zweck |
 |---|---|---|
-| `assets/sitenav.js` | `assets/sitenav.js` | Menüeintrag „Lernen“ unter Analysis 1 |
+| `assets/sitenav.js` | `assets/sitenav.js` | Gemeinsames Lernmenü für Analysis 1 und Lineare Algebra 1 |
 | `downloads/Analysis1-Fragen.pdf` | `downloads/Analysis1-Fragen.pdf` | „Alle Fragen als PDF“ im Lernbereich |
 | `downloads/LineareAlgebra1-Skriptum.pdf` | `downloads/LineareAlgebra1-Skriptum.pdf` | PDF Lineare Algebra 1 |
 | `downloads/LineareAlgebra1-LaTeX.zip` | `downloads/LineareAlgebra1-LaTeX.zip` | LaTeX-Quellen Lineare Algebra 1 |

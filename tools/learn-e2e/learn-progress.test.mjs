@@ -4,6 +4,7 @@
 // Nutzt einen laufenden Server auf http://127.0.0.1:8001 oder startet selbst einen
 // (python3 -m http.server 8001 --directory .). Exit-Code 1, sobald ein Test scheitert.
 // Voraussetzung: Playwright mit Chromium (über NODE_PATH oder lokal installiert).
+// LEARN_TEST_BROWSER kann auf eine andere Chromium-Installation zeigen.
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -52,8 +53,8 @@ const atSummer = (day, time = '10:00') => new Date(`${day}T${time}:00+02:00`);
 
 async function newContext(browser, { time = at('2026-12-14'), viewport, init } = {}) {
   const context = await browser.newContext({ timezoneId: TZ, locale: 'de-AT', viewport });
-  // Externe Schriften nicht laden (offline-fähiger, deterministischer Test).
-  await context.route(/fonts\.(googleapis|gstatic)\.com/, route => route.abort());
+  // Externe Gestaltungsmittel sollen den lokalen Funktionstest nicht verzögern.
+  await context.route(/fonts\.(googleapis|gstatic)\.com|media\.grazer\.net\/assets\//, route => route.abort());
   await context.clock.setFixedTime(time);
   if (init) await context.addInitScript(init);
   const errors = [];
@@ -509,6 +510,72 @@ test('Zwei Tabs mit derselben Frage: Hilfe aus dem anderen Tab bleibt für den V
   await other.close();
 });
 
+test('Quiz-Wertung übernimmt einen späteren Hinweis aus dem zweiten Tab', async ({ page, context }) => {
+  const id = 'la-unabhaengigkeit-set-familie';
+  const url = BASE + 'lineare-algebra-1/#lernen/3.2/' + id;
+  const other = await context.newPage();
+  for (const tab of [page, other]) { await tab.goto(url); await ready(tab); }
+  await page.locator('.choice-form input[type=radio]').nth(2).check();
+  await btn(other, 'Hinweis anzeigen').click();
+  await btn(page, 'Antwort prüfen').click();
+  assert.match(await page.locator('.attempt-result').innerText(), /Richtig/);
+  const state = await page.evaluate(() => JSON.parse(localStorage.getItem('mgn-learn-la1-v1')));
+  assert.equal(state.records[id]?.rating, 'assisted');
+});
+
+test('Selbsteinstufung berücksichtigt eine später im zweiten Tab geöffnete Lösung', async ({ page, context }) => {
+  const hash = '#lernen/4.1/continuity-definition';
+  const other = await context.newPage();
+  await open(page, hash);
+  await open(other, hash);
+  await btn(page, 'Mit Lösung vergleichen').click();
+  assert.ok((await ratingOptions(page)).includes('Selbstständig'));
+  await other.locator('.task-help summary').click();
+  await btn(other, 'Lösung direkt ansehen').click();
+  await btn(page, 'Selbstständig').click();
+  assert.deepEqual(await ratingOptions(page), ['Wiederholen']);
+  assert.match(await page.locator('.assessment .notice').innerText(), /anderen Tab/);
+  assert.equal((await stored(page)).records['continuity-definition'], undefined);
+  await btn(page, 'Wiederholen').click();
+  assert.equal((await stored(page)).records['continuity-definition'].rating, 'repeat');
+});
+
+test('Ein späterer Quizentwurf aus einem alten Tab verdeckt das Ergebnis nach Neuladen nicht', async ({ page, context }) => {
+  const id = 'la-unabhaengigkeit-set-familie';
+  const url = BASE + 'lineare-algebra-1/#lernen/3.2/' + id;
+  const other = await context.newPage();
+  for (const tab of [page, other]) { await tab.goto(url); await ready(tab); }
+  await answerQuiz(page, 2);
+  await other.getByRole('checkbox', { name: 'Ich habe geraten' }).click();
+  await other.locator('.attempt-superseded').waitFor();
+  const state = () => page.evaluate(() => JSON.parse(localStorage.getItem('mgn-learn-la1-v1')));
+  assert.equal((await state()).drafts[id], undefined);
+  assert.equal((await state()).records[id].rating, 'independent');
+  await btn(other, 'Erneut versuchen').click();
+  await other.locator('.choice-form input[type=radio]').nth(0).check();
+  assert.equal((await state()).drafts[id]?.choice, 0);
+  await reload(page);
+  await btn(page, 'Antwort ansehen').click();
+  assert.match(await page.locator('.attempt-result').innerText(), /Richtig/);
+});
+
+test('Ältere parallele Abgabe behält die bewertete Frage und erlaubt einen bewussten neuen Versuch', async ({ page, context }) => {
+  const id = 'la-unabhaengigkeit-set-familie';
+  const url = BASE + 'lineare-algebra-1/#lernen/3.2/' + id;
+  const state = tab => tab.evaluate(() => JSON.parse(localStorage.getItem('mgn-learn-la1-v1')));
+  const other = await context.newPage();
+  for (const tab of [page, other]) { await tab.goto(url); await ready(tab); }
+  await other.locator('.choice-form input[type=radio]').nth(0).check();
+  await answerQuiz(page, 2);
+  const first = (await state(page)).records[id];
+  await btn(other, 'Antwort prüfen').click();
+  await other.locator('.attempt-superseded').waitFor();
+  assert.deepEqual((await state(other)).records[id], first);
+  await btn(other, 'Erneut versuchen').click();
+  await answerQuiz(other, 0);
+  assert.equal((await state(other)).records[id].rating, 'repeat');
+});
+
 test('Beschädigter Lernstand: kein Absturz, Hinweis erscheint, neue Versuche werden wieder gespeichert', async ({ page, errors }) => {
   await open(page, '#lernen/4.1');
   for (const raw of ['{kaputt', 'null', '{"version":1,"records":[],"drafts":{}}', '"x"']) {
@@ -732,6 +799,78 @@ test('Probeklausur: Zeit, Abgabe, Selbstbewertung, Ergebnis und Fortsetzen nach 
   assert.ok(!progress || !items.some(item => progress.records?.[item.id]));
 });
 
+test('Probeklausur bleibt bei Speicherfehler im Tab und überschreibt keine andere Sitzung', async ({ page, context }) => {
+  await page.addInitScript(() => {
+    const originalSet = Storage.prototype.setItem;
+    window.examStorageBlocked = true;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'mgn-learn-exams-v1' && window.examStorageBlocked) throw new DOMException('voll', 'QuotaExceededError');
+      originalSet.call(this, key, value);
+    };
+  });
+  const exam = curriculum.exams[0];
+  const items = allItems.filter(item => item.bank === exam.id);
+  await open(page, '#probeklausur/' + exam.id);
+  await btn(page, 'Probeklausur starten').click();
+  await page.locator('.probe-clock').waitFor();
+  assert.match(await panelText(page), /Beim Neuladen geht der aktuelle Stand verloren/);
+  await btn(page, 'Nächste Aufgabe').click();
+  assert.equal(await page.locator('.probe-task-view h3').innerText(), items[1].title);
+  await go(page, '#altfragen');
+  await link(page, 'Probeklausur fortsetzen · ' + exam.title).click();
+  await page.locator('.probe-clock').waitFor();
+  assert.equal(await page.locator('.probe-task-view h3').innerText(), items[1].title);
+  assert.equal(await page.evaluate(() => localStorage.getItem('mgn-learn-exams-v1')), null);
+
+  const other = await context.newPage();
+  await open(other, '#probeklausur/' + exam.id);
+  await btn(other, 'Probeklausur starten').click();
+  const saved = await other.evaluate(() => localStorage.getItem('mgn-learn-exams-v1'));
+  assert.ok(saved);
+  await page.evaluate(() => { window.examStorageBlocked = false; });
+  await btn(page, 'Nächste Aufgabe').click();
+  assert.equal(await page.locator('.probe-task-view h3').innerText(), items[2].title);
+  assert.equal(await other.evaluate(() => localStorage.getItem('mgn-learn-exams-v1')), saved);
+});
+
+test('Probeklausur addiert Bewertungen aus zwei Tabs und verwendet den Originalschlüssel', async ({ page, context }) => {
+  const exam = curriculum.exams[0];
+  const items = allItems.filter(item => item.bank === exam.id);
+  const hash = '#probeklausur/' + exam.id;
+  const readAttempt = tab => tab.evaluate(() => JSON.parse(localStorage.getItem('mgn-learn-exams-v1')));
+  const mark = (tab, points) => tab.locator('.probe-score').getByRole('button', { name: String(points), exact: true }).click();
+
+  await open(page, hash);
+  await btn(page, 'Probeklausur starten').click();
+  page.once('dialog', dialog => dialog.accept());
+  await btn(page, 'Abgeben und bewerten').click();
+  await page.locator('.probe-score').waitFor();
+
+  const other = await context.newPage();
+  await open(other, hash);
+  await btn(other, 'Nächste Aufgabe').click();
+  await mark(page, 1);
+  await mark(other, 1);
+  assert.deepEqual((await readAttempt(other)).active.points, { [items[0].id]: 1, [items[1].id]: 1 });
+
+  let remaining = 16;
+  for (const item of items.slice(2)) {
+    assert.equal(await other.locator('.probe-task-view h3').innerText(), item.title);
+    const points = Math.min(remaining, item.points);
+    await mark(other, points);
+    remaining -= points;
+  }
+  assert.equal(remaining, 0);
+  assert.match(await panelText(other), /Note laut Klausurschlüssel: Genügend \(4\)/);
+  assert.equal((await readAttempt(other)).history.at(-1).total, 18);
+
+  await mark(page, 2);
+  const completed = await readAttempt(other);
+  assert.equal(completed.active, null);
+  assert.equal(completed.history.at(-1).total, 18);
+  assert.equal(completed.history.length, 1);
+});
+
 test('Probeklausur: abgelaufene Zeit gibt automatisch ab', async ({ page }) => {
   const exam = curriculum.exams[0];
   await open(page, '#altfragen');
@@ -756,10 +895,83 @@ test('Hell/Dunkel-Umschaltung wird gemerkt', async ({ page }) => {
   assert.equal(await page.locator('.theme-btn').getAttribute('aria-pressed'), String(after === 'dark'));
 });
 
+test('Lineare Algebra nutzt die gemeinsame Lernoberfläche und speichert getrennt von Analysis', async ({ page }) => {
+  await open(page, '#lernen/4.1/continuity-definition');
+  await compareAndRate(page, 'Selbstständig');
+  const analysis = await stored(page);
+
+  await page.setViewportSize({ width: 360, height: 800 });
+  const la = BASE + 'lineare-algebra-1/';
+  await page.goto(la);
+  await ready(page);
+  assert.match(await heading(page), /Kapitel 1 · Lösung linearer Gleichungssysteme/);
+  const chapters = page.locator('#chapter-select');
+  assert.equal(await chapters.locator('option').count(), 6);
+  await chapters.selectOption('0');
+  await page.getByRole('link', { name: /Lineare Modelle und ihre Geometrie/ }).click();
+  await page.getByRole('heading', { name: 'Lineare Modelle und ihre Geometrie' }).waitFor();
+  assert.equal(await page.locator('.solution').count(), 0);
+
+  await page.getByRole('button', { name: /Fragenübersicht öffnen/ }).click();
+  const picker = page.getByRole('dialog', { name: 'Fragenübersicht' });
+  assert.equal(await picker.isVisible(), true);
+  await picker.getByLabel('Nummer oder Titel').fill('2');
+  await picker.getByLabel('Nummer oder Titel').press('Enter');
+  await page.getByRole('heading', { name: 'Aus Bedingungen ein Gleichungssystem bilden' }).waitFor();
+  assert.equal(await picker.count(), 0);
+  await link(page, 'Vorherige Frage').click();
+  await page.getByRole('heading', { name: 'Lineare Modelle und ihre Geometrie' }).waitFor();
+
+  await btn(page, 'Mit Lösung vergleichen').click();
+  assert.equal(await page.locator('.solution a').getAttribute('href'), '/lineare-algebra-1/#was-ist-lineare-algebra');
+  await btn(page, 'Lösung ausblenden').click();
+  assert.equal(await page.locator('.solution').count(), 0);
+  await btn(page, 'Lösung erneut ansehen').click();
+  await btn(page, 'Selbstständig').click();
+  await page.locator('.attempt-result').waitFor();
+  await reload(page);
+  assert.equal(await heading(page), 'Lineare Modelle und ihre Geometrie');
+  const laProgress = await page.evaluate(() => JSON.parse(localStorage.getItem('mgn-learn-la1-v1')));
+  assert.equal(laProgress.records['la-grundidee-lineare-algebra'].rating, 'independent');
+  assert.match(await page.locator('#overall-progress .progress-label').innerText(), /1 von \d+ bearbeitet/);
+  assert.deepEqual(await stored(page), analysis);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+
+  await page.getByRole('link', { name: 'Prüfungsfragen', exact: true }).click();
+  await page.getByRole('heading', { name: 'Prüfungsfragen', exact: true }).waitFor();
+  assert.equal(await page.getByRole('link', { name: /Als Probeklausur schreiben/ }).count(), 0);
+  await page.goto(la + '#probeklausur/la-pruefung-grundlagen');
+  await page.waitForURL(la + '#altfragen');
+  await page.getByRole('button', { name: /^Fragen starten · / }).first().click();
+  assert.equal(await link(page, '‹ Zu den Prüfungsfragen').isVisible(), true);
+  const pdf = await page.getByRole('link', { name: 'Alle Fragen als PDF' }).getAttribute('href');
+  const response = await page.request.get(new URL(pdf, la).href);
+  assert.equal(response.ok(), true);
+  assert.equal((await response.body()).subarray(0, 5).toString(), '%PDF-');
+});
+
+test('Fragenfinder scrollt auch bei geringer Höhe bis zu den Fragen', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 265 });
+  await page.goto(BASE + 'lineare-algebra-1/#lernen/3/la-unabhaengigkeit-set-familie');
+  await ready(page);
+  await page.getByRole('button', { name: /Fragenübersicht öffnen/ }).click();
+  const picker = page.getByRole('dialog', { name: 'Fragenübersicht' });
+  assert.equal(await picker.evaluate(element => {
+    const list = element.querySelector('.question-picker-results');
+    return element.scrollHeight > element.clientHeight &&
+      list.clientHeight >= list.querySelector('.question-picker-row').clientHeight;
+  }), true);
+  const first = picker.locator('.question-picker-row').first();
+  const position = await first.locator('.number-label').innerText();
+  await first.click();
+  await page.getByRole('button', { name: new RegExp('^Frage ' + position + ' von 74') }).waitFor();
+  assert.equal(await picker.count(), 0);
+});
+
 // ---------- Ausführung ----------
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
 await ensureServer();
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.LEARN_TEST_BROWSER });
 let failed = 0;
 for (const { name, fn } of tests) {
   if (only && !name.includes(only)) continue;

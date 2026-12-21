@@ -17,15 +17,16 @@ export function readExams(storage) {
 }
 
 export function writeExams(storage, data) {
-  try { storage?.setItem(EXAM_KEY, JSON.stringify(data)); return true; } catch { return false; }
+  if (!storage) return false;
+  try { storage.setItem(EXAM_KEY, JSON.stringify(data)); return true; } catch { return false; }
 }
 
-export function gradeFor(share) {
-  // Orientierung nach dem üblichen Notenschlüssel 87,5 / 75 / 62,5 / 50 Prozent.
-  if (share >= .875) return 'Sehr gut (1)';
-  if (share >= .75) return 'Gut (2)';
-  if (share >= .625) return 'Befriedigend (3)';
-  if (share >= .5) return 'Genügend (4)';
+export function gradeFor(value, thresholds = [.875, .75, .625, .5]) {
+  const [excellent, good, satisfactory, sufficient] = thresholds;
+  if (value >= excellent) return 'Sehr gut (1)';
+  if (value >= good) return 'Gut (2)';
+  if (value >= satisfactory) return 'Befriedigend (3)';
+  if (value >= sufficient) return 'Genügend (4)';
   return 'Nicht genügend (5)';
 }
 
@@ -37,18 +38,37 @@ export function formatClock(ms) {
 
 export function createExamMode({ panel, status, node, button, focusElement, renderMath, storage, exams, itemsFor, onLeave }) {
   let data = readExams(storage);
+  let persistent = Boolean(storage);
   let tick = null;
-  const save = () => writeExams(storage, data);
+  // Ein im Tab fortgeführter Stand darf später keine neueren Punkte eines anderen Tabs ersetzen.
+  const save = () => { if (persistent) persistent = writeExams(storage, data); };
+  const refresh = () => { if (persistent) data = readExams(storage); };
   const examById = id => exams.find(exam => exam.id === id);
   const sum = values => values.reduce((a, b) => a + b, 0);
 
   function stopTick() { clearInterval(tick); tick = null; }
+
+  function currentAttempt(expected) {
+    refresh();
+    const current = data.active;
+    return current?.examId === expected.examId && current.startedAt === expected.startedAt &&
+      current.phase === expected.phase ? current : null;
+  }
+
+  function moveTo(expected, index, focusSelector) {
+    const current = currentAttempt(expected);
+    if (current) { current.index = index; save(); }
+    render(focusSelector);
+  }
 
   function header(exam, items) {
     const head = node('div', 'probe-head');
     head.append(node('h2', '', 'Probeklausur · ' + exam.title));
     const max = sum(items.map(item => item.points ?? 0));
     head.append(node('p', 'muted', `${items.length} Aufgaben · ${max} Punkte`));
+    if (!persistent) {
+      head.append(node('p', 'notice', 'Die Probeklausur bleibt nur in dieser Sitzung verfügbar. Beim Neuladen geht der aktuelle Stand verloren.'));
+    }
     return head;
   }
 
@@ -71,6 +91,8 @@ export function createExamMode({ panel, status, node, button, focusElement, rend
     }
     panel.append(field);
     panel.append(button('Probeklausur starten', () => {
+      refresh();
+      if (data.active?.examId === exam.id) { render(); return; }
       const minutes = Number(panel.querySelector('input[name=probe-time]:checked')?.value ?? 0);
       const now = Date.now();
       data.active = { examId: exam.id, startedAt: now, deadline: minutes ? now + minutes * 60000 : null, index: 0, phase: 'write', points: {} };
@@ -102,7 +124,7 @@ export function createExamMode({ panel, status, node, button, focusElement, rend
         const left = active.deadline - now;
         el.textContent = 'Restzeit ' + formatClock(left);
         el.classList.toggle('probe-late', left < 5 * 60000);
-        if (left <= 0 && data.active?.phase === 'write') { submit(true); }
+        if (left <= 0 && data.active?.phase === 'write') { submit(active, true); }
       } else el.textContent = 'Zeit ' + formatClock(now - active.startedAt);
     };
     update();
@@ -111,9 +133,9 @@ export function createExamMode({ panel, status, node, button, focusElement, rend
     return el;
   }
 
-  function submit(timeUp = false) {
-    const active = data.active;
-    if (!active) return;
+  function submit(expected, timeUp = false) {
+    const active = currentAttempt(expected);
+    if (!active) { render(); return; }
     active.phase = 'grade';
     active.index = 0;
     active.submittedAt = Date.now();
@@ -128,7 +150,7 @@ export function createExamMode({ panel, status, node, button, focusElement, rend
     const nav = node('nav', 'probe-tasks');
     nav.setAttribute('aria-label', 'Aufgaben');
     items.forEach((item, i) => {
-      const b = button(labelFor(item, i), () => { active.index = i; save(); render(); }, 'probe-task');
+      const b = button(labelFor(item, i), () => moveTo(active, i), 'probe-task');
       if (i === active.index) b.setAttribute('aria-current', 'step');
       if (active.phase === 'grade' && Number.isFinite(active.points[item.id])) b.classList.add('probe-done');
       nav.append(b);
@@ -144,13 +166,14 @@ export function createExamMode({ panel, status, node, button, focusElement, rend
     task.append(node('h3', '', item.title), node('p', 'muted exam-points', `${item.points} ${item.points === 1 ? 'Punkt' : 'Punkte'}`), node('p', 'task-question', item.question));
     panel.append(task);
     const actions = node('div', 'actions');
-    if (active.index > 0) actions.append(button('Vorherige Aufgabe', () => { active.index -= 1; save(); render('.probe-task-view h3'); }));
-    if (active.index < items.length - 1) actions.append(button('Nächste Aufgabe', () => { active.index += 1; save(); render('.probe-task-view h3'); }, 'button primary'));
+    if (active.index > 0) actions.append(button('Vorherige Aufgabe', () => moveTo(active, active.index - 1, '.probe-task-view h3')));
+    if (active.index < items.length - 1) actions.append(button('Nächste Aufgabe', () => moveTo(active, active.index + 1, '.probe-task-view h3'), 'button primary'));
     actions.append(button('Abgeben und bewerten', () => {
-      if (confirm('Probeklausur jetzt abgeben? Danach siehst du die Musterlösungen.')) submit();
+      if (confirm('Probeklausur jetzt abgeben? Danach siehst du die Musterlösungen.')) submit(active);
     }, active.index === items.length - 1 ? 'button primary' : 'button'));
     actions.append(button('Abbrechen', () => {
       if (!confirm('Probeklausur abbrechen? Der Versuch wird nicht gespeichert.')) return;
+      if (!currentAttempt(active)) { render(); return; }
       data.active = null; save(); stopTick(); showStart(exam);
     }, 'text-button'));
     panel.append(actions);
@@ -180,13 +203,18 @@ export function createExamMode({ panel, status, node, button, focusElement, rend
     const row = node('div', 'probe-score-row');
     for (let p = 0; p <= item.points; p += .5) {
       const b = button(String(p).replace('.', ','), () => {
-        active.points[item.id] = p;
-        const next = items.findIndex((entry, i) => i > active.index && !Number.isFinite(active.points[entry.id]));
-        const any = items.findIndex(entry => !Number.isFinite(active.points[entry.id]));
-        active.index = next >= 0 ? next : any >= 0 ? any : active.index;
-        save();
-        if (any < 0) finishGrading(exam, items);
-        else render('.probe-task-view h3');
+        const current = currentAttempt(active);
+        if (!current) { render(); return; }
+        current.points[item.id] = p;
+        const next = items.findIndex((entry, i) => i > active.index && !Number.isFinite(current.points[entry.id]));
+        const first = items.findIndex(entry => !Number.isFinite(current.points[entry.id]));
+        if (first < 0) {
+          finishGrading(exam, items, current);
+        } else {
+          current.index = next >= 0 ? next : first;
+          save();
+          render('.probe-task-view h3');
+        }
       }, 'probe-point');
       b.setAttribute('aria-pressed', String(active.points[item.id] === p));
       row.append(b);
@@ -195,14 +223,17 @@ export function createExamMode({ panel, status, node, button, focusElement, rend
     view.append(scale);
     panel.append(view);
     const actions = node('div', 'actions');
-    if (active.index > 0) actions.append(button('Vorherige Aufgabe', () => { active.index -= 1; save(); render('.probe-task-view h3'); }));
-    if (active.index < items.length - 1) actions.append(button('Nächste Aufgabe', () => { active.index += 1; save(); render('.probe-task-view h3'); }));
-    if (graded.length === items.length) actions.append(button('Ergebnis anzeigen', () => finishGrading(exam, items), 'button primary'));
+    if (active.index > 0) actions.append(button('Vorherige Aufgabe', () => moveTo(active, active.index - 1, '.probe-task-view h3')));
+    if (active.index < items.length - 1) actions.append(button('Nächste Aufgabe', () => moveTo(active, active.index + 1, '.probe-task-view h3')));
+    if (graded.length === items.length) actions.append(button('Ergebnis anzeigen', () => {
+      const current = currentAttempt(active);
+      if (current && items.every(entry => Number.isFinite(current.points[entry.id]))) finishGrading(exam, items, current);
+      else render();
+    }, 'button primary'));
     panel.append(actions);
   }
 
-  function finishGrading(exam, items) {
-    const active = data.active;
+  function finishGrading(exam, items, active) {
     const total = sum(items.map(item => active.points[item.id] ?? 0));
     const max = sum(items.map(item => item.points ?? 0));
     const entry = { examId: exam.id, startedAt: active.startedAt, finishedAt: Date.now(),
@@ -226,7 +257,10 @@ export function createExamMode({ panel, status, node, button, focusElement, rend
     fill.style.width = (share * 100).toFixed(1) + '%';
     bar.append(fill);
     box.append(bar);
-    box.append(node('p', '', `${Math.round(share * 100)} % · Orientierung: ${gradeFor(share)} · Bearbeitungszeit ${formatClock(entry.durationMs)}${entry.timeUp ? ' (Zeit abgelaufen)' : ''}`));
+    const grade = exam.gradeThresholds
+      ? 'Note laut Klausurschlüssel: ' + gradeFor(entry.total, exam.gradeThresholds)
+      : 'Orientierung: ' + gradeFor(share);
+    box.append(node('p', '', `${Math.round(share * 100)} % · ${grade} · Bearbeitungszeit ${formatClock(entry.durationMs)}${entry.timeUp ? ' (Zeit abgelaufen)' : ''}`));
     panel.append(box);
     const table = node('table', 'probe-table');
     const headRow = node('tr');
@@ -250,14 +284,14 @@ export function createExamMode({ panel, status, node, button, focusElement, rend
   }
 
   function render(focusSelector = 'h2') {
-    data = readExams(storage);
+    refresh();
     const active = data.active;
     const exam = active && examById(active.examId);
     if (!exam) { data.active = null; save(); onLeave(); return; }
     const items = itemsFor(exam.id);
     if (active.phase === 'grade') renderGrade(exam, items, active);
     else {
-      if (active.deadline && Date.now() >= active.deadline) { submit(true); return; }
+      if (active.deadline && Date.now() >= active.deadline) { submit(active, true); return; }
       renderWrite(exam, items, active);
     }
     renderMath(panel);
@@ -266,10 +300,10 @@ export function createExamMode({ panel, status, node, button, focusElement, rend
   }
 
   return {
-    get active() { data = readExams(storage); return data.active; },
-    lastResult(examId) { data = readExams(storage); return [...data.history].reverse().find(entry => entry.examId === examId) ?? null; },
+    get active() { refresh(); return data.active; },
+    lastResult(examId) { refresh(); return [...data.history].reverse().find(entry => entry.examId === examId) ?? null; },
     open(examId) {
-      data = readExams(storage);
+      refresh();
       const exam = examById(examId);
       if (!exam) return;
       if (data.active?.examId === examId) render();

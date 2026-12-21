@@ -37,7 +37,8 @@
     {
       "id": "exam-2021",
       "title": "Analysis 1a · Klausur vom 27.01.2021",
-      "description": "Originale Aufgabenfolge mit 40 erreichbaren Punkten."
+      "description": "Originale Aufgabenfolge mit 40 erreichbaren Punkten.",
+      "gradeThresholds": [35, 30, 25, 18]
     }
   ],
   "chapters": [

@@ -1,7 +1,11 @@
-import { createExamMode } from './exam-mode.mjs?v=probe-1';
-import { STORAGE_KEY, LEARNING_FORMATS, RATINGS, readProgress, recordAttempt, masteryLevel, dueItems, nextItem, itemsForFormat, allowedRatings } from './study-state.mjs?v=lernstand-1';
+import { createExamMode } from './exam-mode.mjs?v=probe-2';
+import { STORAGE_KEY, LEARNING_FORMATS, RATINGS, readProgress, recordAttempt, masteryLevel, dueItems, nextItem, itemsForFormat, allowedRatings } from './study-state.mjs?v=lernstand-2';
 
 const $ = id => document.getElementById(id);
+const { curriculum: curriculumFile = 'vo-kapitel.json', sourcePath = '/analysis-1/',
+  storageKey = STORAGE_KEY } = document.documentElement.dataset;
+const pageTitle = document.title;
+const examLabel = $('learn-nav').querySelector('[data-mode="exam"]').textContent;
 const typeNames = { card: 'Karte', quiz: 'Quiz', proof: 'Beweis' };
 const masteryLabels = { open: 'Offen', practice: 'Üben', building: 'Im Aufbau', secure: 'Sicher' };
 const masteryCountLabels = { practice: 'zum Üben', building: 'im Aufbau', secure: 'sicher' };
@@ -23,6 +27,7 @@ let round;
 let selectedArea;
 let mode = 'learn';
 let examMode;
+let mockExams;
 const chapterBars = new Map();
 
 function node(tag, className, value) {
@@ -58,9 +63,9 @@ function navLink(label, href, className) {
 }
 
 function sourceLink(item, onOpen) {
-  const link = node('a', '', item.sourceLabel);
-  const path = item.sourcePath ?? areaByNumber?.get(item.voSection)?.sourcePath ?? curriculum?.sourcePath ?? '/analysis-1/';
-  link.href = path + '#' + encodeURIComponent(item.source);
+  const link = node('a', '', item.sourceLabel ?? 'Mitschrift öffnen');
+  const path = item.sourcePath ?? areaByNumber?.get(item.voSection)?.sourcePath ?? curriculum?.sourcePath ?? sourcePath;
+  link.href = item.source ? path + '#' + encodeURIComponent(item.source) : path;
   link.target = '_blank';
   link.rel = 'noopener';
   if (onOpen) {
@@ -105,7 +110,7 @@ themeButton.addEventListener('click', () => {
 syncTheme();
 
 function restoreProgress() {
-  const empty = () => readProgress({ getItem: () => null }, allItems);
+  const empty = () => readProgress({ getItem: () => null }, allItems, storageKey);
   try {
     storage = window.localStorage;
   } catch {
@@ -115,13 +120,13 @@ function restoreProgress() {
     return;
   }
   try {
-    progress = readProgress(storage, allItems);
+    progress = readProgress(storage, allItems, storageKey);
   } catch {
     progress = empty();
     try {
       // Keep the unreadable value for recovery and continue with a fresh, saved state.
-      storage.setItem(STORAGE_KEY + '-defekt', storage.getItem(STORAGE_KEY));
-      storage.removeItem(STORAGE_KEY);
+      storage.setItem(storageKey + '-defekt', storage.getItem(storageKey));
+      storage.removeItem(storageKey);
       showStorageNotice('Der gespeicherte Lernstand war nicht lesbar. Du beginnst mit einem leeren Lernstand, neue Versuche werden wieder gespeichert.');
     } catch {
       storage = null;
@@ -137,7 +142,13 @@ function showStorageNotice(text) {
   $('storage-status').hidden = false;
 }
 
+function recordVersion(record) {
+  return record ? `${record.completedAt}/${record.rating}/${record.due}/${record.independentStreak}` : null;
+}
+
 function applyProgressChange(target, { record, draft, resume, ...preferences }) {
+  const attempt = record ?? draft;
+  if (attempt && attempt.version !== recordVersion(target.records[attempt.id])) return false;
   Object.assign(target, preferences);
   if (record) {
     target.records[record.id] = recordAttempt(record.rating, record.now, target.records[record.id]);
@@ -145,6 +156,7 @@ function applyProgressChange(target, { record, draft, resume, ...preferences }) 
   }
   if (draft) target.drafts[draft.id] = mergeDraft(target.drafts[draft.id], draft.value);
   if (resume) target.lastByArea[resume.area] = resume.id;
+  return true;
 }
 
 // Help used for the same unfinished attempt in another tab still counts: hints, source and an
@@ -156,7 +168,7 @@ function mergeDraft(saved, draft) {
 }
 
 function readSharedProgress() {
-  const saved = readProgress(storage, allItems);
+  const saved = readProgress(storage, allItems, storageKey);
   for (const change of pendingProgress) applyProgressChange(saved, change);
   return saved;
 }
@@ -167,21 +179,29 @@ function useSharedProgress(saved) {
   progress.lastByArea = saved.lastByArea;
 }
 
+function refreshSharedProgress() {
+  if (storage) {
+    try { useSharedProgress(readSharedProgress()); } catch {}
+  }
+}
+
 function saveProgress(changes) {
-  applyProgressChange(progress, changes);
-  if (!storage) return;
-  pendingProgress.push(changes);
+  let accepted = applyProgressChange(progress, changes);
+  if (!storage) return accepted;
   try {
     const saved = readSharedProgress();
-    storage.setItem(STORAGE_KEY, JSON.stringify(saved));
-    pendingProgress.length = 0;
+    accepted = applyProgressChange(saved, changes);
     useSharedProgress(saved);
+    storage.setItem(storageKey, JSON.stringify(saved));
+    pendingProgress.length = 0;
     if (saveFailed) $('storage-status').hidden = true;
     saveFailed = false;
   } catch {
+    if (accepted) pendingProgress.push(changes);
     saveFailed = true;
     showStorageNotice('Dein Fortschritt bleibt für diese Sitzung verfügbar. Der Browser speichert ihn nicht über das Verlassen der Seite hinaus.');
   }
+  return accepted;
 }
 
 function inArea(item, number) {
@@ -208,7 +228,9 @@ function buildCatalog() {
   for (const [index, part] of curriculum.parts.entries()) {
     const list = node('ul', 'chapter-list');
     const nextPart = curriculum.parts[index + 1];
-    const range = nextPart ? `Kapitel ${part.fromChapter}–${nextPart.fromChapter - 1}` : `ab Kapitel ${part.fromChapter}`;
+    const range = part.rangeLabel ?? (nextPart
+      ? `Kapitel ${part.fromChapter}–${nextPart.fromChapter - 1}`
+      : `ab Kapitel ${part.fromChapter}`);
     const band = node('div', 'chapter-band');
     band.append(node('h3', 'chapter-band-title', part.title), node('p', 'chapter-band-range', range));
     const options = node('optgroup');
@@ -264,7 +286,7 @@ function setNeutral(neutral) {
   $('intro').hidden = neutral;
   $('learn-nav').hidden = neutral;
   $('learn-layout').classList.toggle('neutral', neutral);
-  document.title = neutral ? 'Transferprobe · math.grazer.net' : 'Analysis 1 lernen · math.grazer.net';
+  document.title = neutral ? 'Transferprobe · math.grazer.net' : pageTitle;
 }
 
 function showOverview(title, message, focus = true) {
@@ -289,7 +311,13 @@ function renderLocation(focus = true) {
     active = null;
     setNeutral(false);
     refreshOverview();
-    examMode.open(number || examMode.active?.examId || curriculum.exams[0]?.id);
+    const examId = number || examMode.active?.examId || mockExams[0]?.id;
+    if (mockExams.some(exam => exam.id === examId)) {
+      examMode.open(examId);
+    } else {
+      history.replaceState(null, '', '#altfragen');
+      showExamOverview(focus);
+    }
     return;
   }
   if (route === 'altfragen' || route === 'wiederholen') {
@@ -517,13 +545,17 @@ function appendQuestionList(title, list) {
 }
 
 function showExamOverview(focus = true) {
-  showOverview('Altfragen', '', focus);
+  showOverview(examLabel, '', focus);
   const exams = curriculum.exams;
   const examIds = new Set(exams.map(exam => exam.id));
   const anki = allItems.filter(item => item.bank && !examIds.has(item.bank));
   const groups = node('ul', 'exam-groups');
   const examGroups = [
-    ...exams.map(exam => ({ ...exam, items: allItems.filter(item => item.bank === exam.id) })),
+    ...exams.map(exam => ({
+      ...exam,
+      items: exam.itemIds ? exam.itemIds.map(id => itemById.get(id)).filter(Boolean)
+        : allItems.filter(item => item.bank === exam.id)
+    })),
     ...curriculum.parts.flatMap(part => {
       const cards = anki.filter(item => partForItem(item)?.id === part.id);
       return [
@@ -554,7 +586,7 @@ function showExamOverview(focus = true) {
     const summary = masterySummary(items);
     if (summary) row.append(summary);
     row.append(start);
-    if (group.id && exams.some(exam => exam.id === group.id)) {
+    if (mockExams.some(exam => exam.id === group.id)) {
       const running = examMode.active?.examId === group.id;
       const last = examMode.lastResult(group.id);
       if (last) row.append(node('p', 'muted probe-last', `Letzte Probeklausur: ${String(last.total).replace('.', ',')} von ${last.max} Punkten`));
@@ -632,16 +664,19 @@ function startItem(item, inRound = false, focus = true) {
   if (!inRound) round = null;
   const attempts = round?.attempts ?? practiceAttempts;
   if (!attempts.has(item.id)) {
+    refreshSharedProgress();
     const saved = round?.kind === 'extra' ? null : progress.drafts[item.id];
     const previous = !round && history.state?.learningResult;
     attempts.set(item.id, {
       item,
-      draft: saved ?? { hints: 0, source: false, reveal: null },
-      result: previous?.id === item.id && !saved ? previous.result : null
+      draft: { ...(saved ?? { hints: 0, source: false, reveal: null }) },
+      result: previous?.id === item.id ? previous.result : null,
+      version: recordVersion(progress.records[item.id])
     });
   }
   active = attempts.get(item.id);
   active.item = item;
+  if (active.version === undefined) active.version = recordVersion(progress.records[item.id]);
   if (!round && !item.reserved) {
     saveProgress({ lastId: item.id, resume: { area: selectedArea, id: item.id } });
   }
@@ -662,7 +697,8 @@ function startRound(ids, kind, title = '') {
 
 function saveRound() {
   const { attempts, ...state } = round;
-  const savedAttempts = new Map([...attempts].map(([id, { draft, result }]) => [id, { draft, result }]));
+  const savedAttempts = new Map([...attempts].map(([id, { draft, result, version, superseded }]) =>
+    [id, { draft, result, version, superseded }]));
   history.replaceState({ learningRound: { ...state, attempts: savedAttempts } }, '');
 }
 
@@ -693,17 +729,38 @@ function showRoundSummary(focus = true) {
   showOverview('Runde abgeschlossen', answered === total ? count :
     count + ' Übersprungene Fragen behalten ihren bisherigen Lernstand.', focus);
   const actions = node('div', 'task-actions');
-  actions.append(navLink(mode === 'exam' ? 'Zu den Altfragen' : 'Zur Wiederholung', mode === 'exam' ? '#altfragen' : '#wiederholen', 'button primary'));
+  actions.append(navLink(mode === 'exam' ? `Zu den ${examLabel}` : 'Zur Wiederholung', mode === 'exam' ? '#altfragen' : '#wiederholen', 'button primary'));
   if (kind !== 'extra' && errors.length) actions.append(button('Fehler noch einmal üben', () => startRound(errors, 'extra')));
   panel.append(actions);
 }
 
+function supersedeAttempt() {
+  active.superseded = true;
+  if (round) saveRound();
+  renderItem('.attempt-superseded');
+  refreshOverview();
+  return false;
+}
+
 function storeDraft() {
   if (round?.kind !== 'extra') {
-    saveProgress({ draft: { id: active.item.id, value: { ...active.draft } } });
-    Object.assign(active.draft, progress.drafts[active.item.id]);
+    const { id } = active.item;
+    const saved = saveProgress({ draft: { id, version: active.version, value: { ...active.draft } } });
+    if (!saved) return supersedeAttempt();
+    Object.assign(active.draft, progress.drafts[id]);
   }
   if (round) saveRound();
+  return true;
+}
+
+// Bewertet wird mit der bis zu diesem Klick genutzten Hilfe, auch aus anderen Tabs.
+function syncAttemptHelp() {
+  if (round?.kind === 'extra') return true;
+  refreshSharedProgress();
+  const { id } = active.item;
+  if (active.version !== recordVersion(progress.records[id])) return supersedeAttempt();
+  Object.assign(active.draft, mergeDraft(progress.drafts[id], active.draft));
+  return true;
 }
 
 function finish(rating, feedback = null) {
@@ -715,7 +772,8 @@ function finish(rating, feedback = null) {
   let kept = false;
   if (!extra) {
     const before = JSON.stringify(progress.records[item.id] ?? null);
-    saveProgress({ record: { id: item.id, rating, now: new Date() } });
+    const saved = saveProgress({ record: { id: item.id, rating, now: new Date(), version: active.version } });
+    if (!saved) { supersedeAttempt(); return; }
     kept = before !== 'null' && JSON.stringify(progress.records[item.id]) === before;
     if (round) {
       practiceAttempts.delete(item.id);
@@ -768,7 +826,7 @@ function renderSolution(item) {
 function revealSolution(kind) {
   status.textContent = '';
   active.draft.reveal = kind;
-  storeDraft();
+  if (!storeDraft()) return;
   active.showAnswer = true;
   renderItem('.solution h3');
 }
@@ -781,7 +839,7 @@ function appendHintControls(item, actions) {
     active.showHints = !showHints;
     if (active.showHints && !draft.hints) {
       draft.hints = 1;
-      storeDraft();
+      if (!storeDraft()) return;
     }
     status.textContent = active.showHints ? item.hints[draft.hints - 1] : '';
     renderItem('.hint-toggle');
@@ -799,7 +857,7 @@ function appendHintControls(item, actions) {
     if (draft.hints < total) {
       box.append(button('Nächster Hinweis', () => {
         draft.hints += 1;
-        storeDraft();
+        if (!storeDraft()) return;
         status.textContent = item.hints[draft.hints - 1];
         renderItem(draft.hints < total ? '.next-hint' : '[data-answer-action]');
       }, 'text-button next-hint'));
@@ -850,7 +908,17 @@ function renderOpen(item, draft) {
   const assessment = node('div', 'assessment');
   const controls = node('div', 'rating-actions');
   for (const rating of allowedRatings(draft)) {
-    controls.append(button(RATINGS[rating], () => finish(rating)));
+    controls.append(button(RATINGS[rating], () => {
+      if (!syncAttemptHelp()) return;
+      if (allowedRatings(active.draft).includes(rating)) {
+        finish(rating);
+        return;
+      }
+      renderItem('.rating-actions button');
+      const message = 'In einem anderen Tab wurde Hilfe verwendet. Wähle eine passende Einstufung.';
+      panel.querySelector('.assessment').prepend(node('p', 'notice', message));
+      status.textContent = message;
+    }));
   }
   assessment.append(node('h3', '', 'Wie lief dein Versuch?'),
     node('p', 'muted rating-help', draft.reveal === 'direct'
@@ -901,6 +969,7 @@ function renderQuiz(item) {
     event.preventDefault();
     const selection = new FormData(form);
     if (!selection.has('answer')) return;
+    if (!syncAttemptHelp()) return;
     const index = Number(selection.get('answer'));
     const correct = index === item.correct;
     const guessed = selection.has('guessed');
@@ -1105,6 +1174,7 @@ function openQuestionPicker({ sequence, index }) {
   const viewport = window.visualViewport;
   const updateViewport = () => {
     dialog.style.setProperty('--picker-visible-height', viewport.height + 'px');
+    dialog.classList.toggle('short-viewport', viewport.height < 340);
     const inset = Math.max(0, innerHeight - viewport.height - viewport.offsetTop);
     dialog.style.setProperty('--picker-keyboard-inset', inset + 'px');
   };
@@ -1175,7 +1245,7 @@ function renderItem(focusSelector = 'h2') {
   } else {
     if (round) {
       const exam = mode === 'exam';
-      panel.append(navLink(exam ? '‹ Zu den Altfragen' : '‹ Zur Wiederholung', exam ? '#altfragen' : '#wiederholen', 'back-link'));
+      panel.append(navLink(exam ? `‹ Zu den ${examLabel}` : '‹ Zur Wiederholung', exam ? '#altfragen' : '#wiederholen', 'back-link'));
       if (round.title) panel.append(node('p', 'round-title', round.title));
     } else {
       const chapter = selectedArea.includes('.') ? 'Abschnitt ' + selectedArea : 'Kapitel ' + selectedArea;
@@ -1199,7 +1269,10 @@ function renderItem(focusSelector = 'h2') {
   panel.append(node('h2', '', item.title));
   if (item.points) panel.append(node('p', 'muted exam-points', `${item.points} ${item.points === 1 ? 'Punkt' : 'Punkte'} in der Altklausur`));
   panel.append(node('p', 'task-question', item.question));
-  if (result && active.showAnswer) renderResult(item, result);
+  if (active.superseded) {
+    panel.append(node('p', 'notice attempt-superseded', 'Diese Frage wurde inzwischen in einem anderen Tab bewertet.'));
+    appendRetry(panel, 'button primary');
+  } else if (result && active.showAnswer) renderResult(item, result);
   else if (result) renderCompletedQuestion();
   else if (item.type === 'quiz') renderQuiz(item);
   else renderOpen(item, draft);
@@ -1227,13 +1300,13 @@ function updateFormulaFocus() {
 }
 
 async function loadContent(filename) {
-  const response = await fetch('./content/' + filename, { cache: 'no-cache' });
+  const response = await fetch(new URL('./content/' + filename, import.meta.url), { cache: 'no-cache' });
   if (!response.ok) throw new Error('Lerninhalte konnten nicht geladen werden: ' + filename);
   return response.json();
 }
 
 try {
-  curriculum = await loadContent('vo-kapitel.json');
+  curriculum = await loadContent(curriculumFile);
   areaByNumber = new Map(curriculum.chapters.flatMap(chapter => [
     chapter,
     ...chapter.sections.map(section => ({ ...section, sourcePath: section.sourcePath ?? chapter.sourcePath }))
@@ -1244,9 +1317,14 @@ try {
   itemById = new Map(allItems.map(item => [item.id, item]));
   if (itemById.size !== allItems.length) throw new Error('Doppelte Lernfragen-ID');
   restoreProgress();
+  const examItems = id => allItems.filter(item => item.bank === id);
+  mockExams = curriculum.exams.filter(exam => {
+    const items = examItems(exam.id);
+    return items.length > 0 && items.every(item => Number.isFinite(item.points) && item.points > 0);
+  });
   examMode = createExamMode({
-    panel, status, node, button, focusElement, storage, exams: curriculum.exams ?? [],
-    itemsFor: id => allItems.filter(item => item.bank === id),
+    panel, status, node, button, focusElement, storage: mockExams.length ? storage : null, exams: mockExams,
+    itemsFor: examItems,
     renderMath: element => { globalThis.renderMathInElement?.(element, { trust: false }); updateFormulaFocus(); },
     onLeave: () => { location.hash = '#altfragen'; }
   });
@@ -1261,7 +1339,7 @@ try {
   window.addEventListener('resize', updateFormulaFocus);
   document.fonts?.ready.then(updateFormulaFocus);
   window.addEventListener('storage', event => {
-    if (event.key !== STORAGE_KEY || event.storageArea !== storage) return;
+    if (event.key !== storageKey || event.storageArea !== storage) return;
     try {
       const saved = readSharedProgress();
       const changed = allItems.some(({ id }) =>
@@ -1281,6 +1359,6 @@ try {
   renderLocation(false);
 } catch (error) {
   $('load-status').textContent = 'Die Lerneinheit konnte nicht geladen werden. Lade die Seite erneut oder nutze die Mitschrift.';
-  $('load-status').append(' ', sourceLink({ source: 'stetigkeit-und-folgenkriterium', sourceLabel: 'Mitschrift öffnen' }));
+  $('load-status').append(' ', sourceLink({ source: document.documentElement.dataset.sourceAnchor }));
   console.error(error);
 }

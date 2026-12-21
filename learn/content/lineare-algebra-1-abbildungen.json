@@ -1,0 +1,1196 @@
+[
+  {
+    "id": "la-4-linearitaet",
+    "voSection": "4",
+    "type": "card",
+    "title": "Lineare Abbildungen erkennen",
+    "source": "nr-4.2",
+    "question": "Welche Bedingungen muss eine Abbildung \\(F:M\\to N\\) zwischen Moduln über demselben kommutativen Ring \\(R\\) mit Eins erfüllen, um \\(R\\)-linear zu sein? Wie lautet das zusammengefasste Kriterium? Was sind \\(\\operatorname{Hom}_R(M,N)\\) und \\(M^*\\)?",
+    "hints": [
+      "Unterscheide, welche Operationen mit der Abbildung verträglich sein müssen."
+    ],
+    "solution": [
+      "Linearität bedeutet Additivität \\(F(u+v)=F(u)+F(v)\\) und Homogenität \\(F(au)=aF(u)\\) für alle \\(u,v\\in M\\), \\(a\\in R\\).",
+      "Zusammen genügt \\(F(au+bv)=aF(u)+bF(v)\\) für alle \\(u,v\\) und alle \\(a,b\\in R\\). Mit \\(a=b=1\\) bzw. \\(b=0\\) erhält man die Einzelbedingungen.",
+      "\\(\\operatorname{Hom}_R(M,N)\\) ist die Menge der linearen Abbildungen \\(M\\to N\\). Der duale Modul \\(M^*=\\operatorname{Hom}_R(M,R)\\) besteht aus den linearen Abbildungen mit Werten im Skalarenring. Über einem Körper heißen diese Abbildungen Vektorraumhomomorphismen bzw. lineare Funktionale, wenn der Zielraum der Körper ist."
+    ],
+    "checks": [
+      "Beide Operationen mit Quantoren benannt",
+      "Äquivalenz mit dem kombinierten Kriterium erklärt",
+      "Hom und Dual unterschieden"
+    ]
+  },
+  {
+    "id": "la-4-endomorphismus-isomorphismus",
+    "voSection": "4",
+    "type": "card",
+    "title": "Typen linearer Abbildungen unterscheiden",
+    "source": "nr-4.3",
+    "question": "Was bedeuten Monomorphismus, Epimorphismus, Isomorphismus, Endomorphismus und Automorphismus in der Terminologie der Vorlesung? Gib einen Endomorphismus von \\(\\mathbb R^2\\) an, der kein Automorphismus ist.",
+    "hints": [
+      "Prüfe getrennt den Zielraum und die Bijektivität."
+    ],
+    "solution": [
+      "Die Vorlesung nennt injektive lineare Abbildungen Monomorphismen und surjektive lineare Abbildungen Epimorphismen.",
+      "Ein Endomorphismus ist eine lineare Abbildung \\(F:M\\to M\\). Ein Isomorphismus ist eine bijektive lineare Abbildung zwischen zwei Moduln über demselben Ring. Ein Automorphismus ist ein bijektiver Endomorphismus.",
+      "Die Abbildung \\(F(x,y)=(x,0)\\) ist linear und hat denselben Ausgangs- und Zielraum. Die Vektoren \\((0,0)\\) und \\((0,1)\\) haben dasselbe Bild. Daher ist \\(F\\) kein Automorphismus."
+    ],
+    "checks": [
+      "Injektivität und Surjektivität den passenden Begriffen zugeordnet",
+      "Endomorphismus über die Räume definiert",
+      "Isomorphismus über Linearität und Bijektivität definiert",
+      "Gegenbeispiel begründet"
+    ]
+  },
+  {
+    "id": "la-4-aus-matrix-lineare-abbildung",
+    "voSection": "4",
+    "type": "proof",
+    "title": "Lineare Abbildungen und ihre Matrizen",
+    "source": "nr-4.1",
+    "question": "Sei \\(A\\) eine \\(m\\times n\\)-Matrix über einem Körper \\(K\\). Beweise, dass \\(F_A:K^n\\to K^m\\) mit \\(F_A(x)=Ax\\) linear ist. Was sind die Bilder der Standardbasisvektoren? Wie erhältst du umgekehrt aus einer linearen Abbildung \\(F:K^n\\to K^m\\) ihre eindeutige Matrix?",
+    "hints": [
+      "Schreibe eine Koordinate des Produkts als endliche Summe."
+    ],
+    "solution": [
+      "Für \\(x,y\\in K^n\\) und \\(\\lambda,\\mu\\in K\\) ist die \\(i\\)-te Koordinate von \\(A(\\lambda x+\\mu y)\\) gleich \\(\\sum_j a_{ij}(\\lambda x_j+\\mu y_j)\\).",
+      "Ausmultiplizieren und Ausklammern liefert \\(\\lambda\\sum_j a_{ij}x_j+\\mu\\sum_j a_{ij}y_j\\). Somit gilt \\(F_A(\\lambda x+\\mu y)=\\lambda F_A(x)+\\mu F_A(y)\\).",
+      "Der Standardbasisvektor \\(e_j\\) hat genau an Position \\(j\\) den Eintrag \\(1\\), also ist \\(Ae_j\\) die \\(j\\)-te Spalte.",
+      "Für \\(x=\\sum_j x_j e_j\\) gilt \\(F(x)=\\sum_j x_jF(e_j)\\). Die Matrix mit den Spalten \\(F(e_j)\\) beschreibt daher \\(F\\), und jede Matrix, die \\(F\\) beschreibt, muss diese Spalten haben. Umgekehrt definiert jede Wahl von \\(n\\) Bildern in \\(K^m\\) über diese Matrix eine lineare Abbildung."
+    ],
+    "checks": [
+      "Matrix-Vektor-Produkt komponentenweise verwendet",
+      "Beide Linearitätsbedingungen zusammen geprüft",
+      "Standardbasisvektor mit Spalte verknüpft",
+      "Existenz und Eindeutigkeit der Matrix aus den Basisbildern erklärt"
+    ]
+  },
+  {
+    "id": "la-4-linearitaets-diagnose",
+    "voSection": "4",
+    "type": "quiz",
+    "title": "Welche Vorschrift ist linear?",
+    "source": "nr-4.1",
+    "question": "Welche der folgenden Abbildungen ist über \\(\\mathbb R\\) linear?",
+    "hints": [
+      "Jede lineare Abbildung bildet Null auf Null ab. Welche Vorschrift besteht auch den Test für Addition und Skalare?"
+    ],
+    "solution": [
+      "Das Ableiten von Polynomen ist linear. Die Ableitung einer Linearkombination \\(ap+bq\\) ist \\(ap^\\prime+bq^\\prime\\)."
+    ],
+    "options": [
+      {
+        "label": "\\(\\mathbb R\\to\\mathbb R,\\ x\\mapsto 3x-2\\)",
+        "feedback": "Die Null geht auf \\(-2\\)."
+      },
+      {
+        "label": "\\(\\mathbb R^2\\to\\mathbb R,\\ (x,y)\\mapsto xy\\)",
+        "feedback": "Die Bilder von \\((1,0)\\) und \\((0,1)\\) sind beide null, das Bild ihrer Summe ist \\(1\\)."
+      },
+      {
+        "label": "\\(\\mathbb R[X]\\to\\mathbb R[X],\\ p\\mapsto p^\\prime\\)",
+        "feedback": "Ableiten verträgt sich mit Addition und Skalarmultiplikation."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "id": "la-4-linearitaet-grundkoerper",
+    "voSection": "4",
+    "type": "proof",
+    "title": "Linearität hängt vom Skalarenkörper ab",
+    "source": "nr-4.4",
+    "question": "Betrachte die komplexe Konjugation \\(F:\\mathbb C\\to\\mathbb C,\\ z\\mapsto\\overline z\\). Beweise, dass sie \\(\\mathbb R\\)-linear ist, und gib einen konkreten Gegenbeleg für \\(\\mathbb C\\)-Linearität.",
+    "hints": [
+      "Prüfe, was mit einem reellen Skalar und mit dem Skalar i beim Konjugieren passiert."
+    ],
+    "solution": [
+      "Für \\(a,b\\in\\mathbb R\\) gilt \\(\\overline{az+bw}=a\\overline z+b\\overline w\\), weil Konjugation Summen erhält und reelle Skalare fest lässt. Daher ist \\(F\\) reell linear.",
+      "Für den komplexen Skalar \\(\\mathrm i\\) gilt \\(F(\\mathrm i\\cdot1)=-\\mathrm i\\), aber \\(\\mathrm iF(1)=\\mathrm i\\). Die Homogenität scheitert über \\(\\mathbb C\\)."
+    ],
+    "checks": [
+      "Reelle Skalare beim Konjugieren korrekt behandelt",
+      "Komplexe Homogenität konkret widerlegt"
+    ]
+  },
+  {
+    "id": "la-4-transposition-linear",
+    "voSection": "4",
+    "type": "proof",
+    "title": "Transposition als lineare Abbildung",
+    "source": "nr-4.1",
+    "question": "Sei \\(T:M_{m\\times n}(K)\\to M_{n\\times m}(K)\\) durch \\(T(A)=A^{\\mathsf T}\\) gegeben. Definiere die Einträge von \\(A^{\\mathsf T}\\), zeige Linearität und gib die Umkehrabbildung an.",
+    "hints": [
+      "Nimm auf beiden Seiten der Linearitätsgleichung denselben Matrixeintrag."
+    ],
+    "solution": [
+      "Zeilen- und Spaltenindex werden getauscht: \\((A^{\\mathsf T})_{ji}=a_{ij}\\).",
+      "Deshalb ist \\(((\\lambda A+\\mu B)^{\\mathsf T})_{ji}=\\lambda a_{ij}+\\mu b_{ij}=(\\lambda A^{\\mathsf T}+\\mu B^{\\mathsf T})_{ji}\\) für \\(\\lambda,\\mu\\in K\\) und Matrizen \\(A,B\\) mit Einträgen \\(a_{ij},b_{ij}\\).",
+      "Zweimal transponieren bringt jeden Eintrag zurück an seine Ausgangsposition. Somit ist die Transposition \\(M_{n\\times m}(K)\\to M_{m\\times n}(K)\\) die Umkehrabbildung."
+    ],
+    "checks": [
+      "Eintragsindizes vertauscht",
+      "Linearität eintragsweise gezeigt",
+      "Doppelte Transposition als Identität verwendet"
+    ]
+  },
+  {
+    "id": "la-4-abhaengigkeit-und-rangschranke",
+    "voSection": "4",
+    "type": "proof",
+    "title": "Wie lineare Abbildungen Familien verändern",
+    "source": "nr-4.5",
+    "question": "Sei \\(F:V\\to W\\) linear. Beweise, dass eine abhängige Familie abhängige Bilder hat. Was folgt daraus für Urbilder einer unabhängigen Familie im Bild und für \\(\\dim F(V)\\)? Zeige mit einem Beispiel, dass unabhängige Vektoren abhängige Bilder haben können.",
+    "hints": [
+      "Wende die Abbildung auf eine nichttriviale Nullkombination an."
+    ],
+    "solution": [
+      "Es gilt \\(F(0)=0\\), \\(F(u-v)=F(u)-F(v)\\) und durch wiederholte Linearität \\(F(\\sum_i c_i v_i)=\\sum_i c_iF(v_i)\\) für jede endliche Summe.",
+      "Ist \\(\\sum_i c_iv_i=0\\) mit nicht lauter verschwindenden \\(c_i\\), dann ist \\(\\sum_i c_iF(v_i)=0\\) mit denselben Koeffizienten. Also besteht auch eine Abhängigkeit der Bilder.",
+      "Per Kontraposition sind zu einer unabhängigen Bildfamilie gewählte Urbilder unabhängig. Bei \\(\\dim V=d<\\infty\\) könnte das Bild deshalb keine unabhängige Familie mit \\(d+1\\) Vektoren enthalten. Somit gilt \\(\\dim F(V)\\leq\\dim V\\). Bei unendlicher Dimension von \\(V\\) gilt die Schranke in der VO-Konvention ebenfalls, in der jede unendliche Dimension als \\(\\infty\\) notiert wird.",
+      "Bei \\(F:\\mathbb R^2\\to\\mathbb R,\\ (x,y)\\mapsto x\\) ist der einzelne Vektor \\((0,1)\\) unabhängig, sein Bild \\(0\\) aber abhängig."
+    ],
+    "checks": [
+      "Nichttriviale Nullkombination auf die Bilder übertragen",
+      "Kontraposition und Wahl von Urbildern erklärt",
+      "Gegenrichtung widerlegt"
+    ]
+  },
+  {
+    "id": "la-4-unterraeume-bild-urbild",
+    "voSection": "4",
+    "type": "proof",
+    "title": "Bilder und Urbilder von Unterräumen",
+    "source": "nr-4.5",
+    "question": "Sei \\(F:V\\to W\\) linear und seien \\(U\\leq V\\), \\(Z\\leq W\\). Beweise, dass \\(F(U)\\) und \\(F^{-1}(Z)\\) Unterräume ihrer jeweiligen Räume sind. Braucht man dafür eine Umkehrabbildung?",
+    "hints": [
+      "Finde in beiden Mengen den Nullvektor. Formuliere den Test für zwei beliebige Elemente."
+    ],
+    "solution": [
+      "\\(F(0)=0\\) zeigt \\(0\\in F(U)\\) und \\(0\\in F^{-1}(Z)\\).",
+      "Sind \\(F(u),F(u^\\prime)\\in F(U)\\) mit \\(u,u^\\prime\\in U\\), dann ist ihre Linearkombination \\(F(au+bu^\\prime)\\). Das Argument liegt in \\(U\\), also liegt das Ergebnis in \\(F(U)\\).",
+      "Für \\(v,v^\\prime\\in F^{-1}(Z)\\) liegen \\(F(v),F(v^\\prime)\\) in \\(Z\\). Daher liegt auch \\(F(av+bv^\\prime)=aF(v)+bF(v^\\prime)\\) dort und \\(av+bv^\\prime\\in F^{-1}(Z)\\).",
+      "\\(F^{-1}(Z)\\) bezeichnet das Urbild der Menge \\(Z\\). Diese Menge ist für jede Abbildung definiert."
+    ],
+    "checks": [
+      "Null in beiden Mengen gezeigt",
+      "Abgeschlossenheit beider Mengen gezeigt",
+      "Urbild ohne Bijektivität erklärt"
+    ]
+  },
+  {
+    "id": "la-4-inverse-linear",
+    "voSection": "4",
+    "type": "proof",
+    "title": "Warum die Umkehrabbildung linear ist",
+    "source": "nr-4.5",
+    "question": "Sei \\(F:V\\to W\\) ein Isomorphismus. Zeige, dass \\(F^{-1}\\) linear ist und dass ein Isomorphismus Basen auf Basen abbildet.",
+    "hints": [
+      "Schreibe zwei Vektoren in W als Bilder. Welche Eigenschaft garantiert, dass ihre Urbilder eindeutig sind?"
+    ],
+    "solution": [
+      "Zu \\(w,w^\\prime\\in W\\) gibt es genau ein \\(v\\) und genau ein \\(v^\\prime\\) mit den entsprechenden Bildern. Die Gleichung \\(aw+bw^\\prime=F(av+bv^\\prime)\\) liefert nach Anwenden von \\(F^{-1}\\) die Linearität.",
+      "Bilder einer Basis erzeugen \\(W\\) durch Surjektivität und Linearität. Aus \\(\\sum_i c_iF(v_i)=0\\) folgt wegen der Injektivität \\(\\sum_i c_iv_i=0\\), also verschwinden alle Koeffizienten. Die Bilder sind damit auch unabhängig.",
+      "Folglich gilt \\(\\dim V=\\dim W\\)."
+    ],
+    "checks": [
+      "Eindeutige Urbilder verwendet",
+      "Erzeugung und Unabhängigkeit getrennt bewiesen",
+      "Gleiche Dimension gefolgert"
+    ]
+  },
+  {
+    "id": "la-4-verkettung-linear",
+    "voSection": "4",
+    "type": "proof",
+    "title": "Verkettung linearer Abbildungen",
+    "source": "nr-4.6",
+    "question": "Seien \\(G:U\\to V\\) und \\(F:V\\to W\\) linear. Gib die Reihenfolge der Anwendungen für \\(F\\circ G\\) an und beweise die Linearität.",
+    "hints": [
+      "Setze eine Linearkombination zuerst in die innere Abbildung ein."
+    ],
+    "solution": [
+      "Die Abbildung \\(F\\circ G:U\\to W\\) schickt \\(u\\) zuerst auf \\(G(u)\\in V\\) und dann auf \\(F(G(u))\\in W\\).",
+      "Für \\(u,u^\\prime\\in U\\) gilt \\((F\\circ G)(au+bu^\\prime)=F(aG(u)+bG(u^\\prime))=a(F\\circ G)(u)+b(F\\circ G)(u^\\prime)\\).",
+      "Das Argument gilt auch für lineare Abbildungen zwischen Moduln über demselben Ring."
+    ],
+    "checks": [
+      "Reihenfolge und Räume korrekt angegeben",
+      "Linearität beider Abbildungen eingesetzt"
+    ]
+  },
+  {
+    "id": "la-4-hom-vektorraum",
+    "voSection": "4",
+    "type": "proof",
+    "title": "Der Vektorraum der linearen Abbildungen",
+    "source": "nr-4.7",
+    "question": "Wie sind Addition und Skalarmultiplikation auf \\(\\operatorname{Hom}_K(V,W)\\) definiert? Zeige, dass die linearen Abbildungen einen Unterraum aller Abbildungen \\(V\\to W\\) bilden.",
+    "hints": [
+      "Prüfe, ob jede Linearkombination zweier linearer Abbildungen wieder linear ist."
+    ],
+    "solution": [
+      "Die Operationen sind punktweise definiert. Es gilt \\((aF+bG)(v)=aF(v)+bG(v)\\). Die Nullabbildung ist linear.",
+      "Für \\(H=aF+bG\\) erhält man durch Einsetzen \\(H(\\lambda v+\\mu v^\\prime)=a[\\lambda F(v)+\\mu F(v^\\prime)]+b[\\lambda G(v)+\\mu G(v^\\prime)]\\). Umordnen ergibt \\(\\lambda H(v)+\\mu H(v^\\prime)\\).",
+      "Damit ist \\(\\operatorname{Hom}_K(V,W)\\) unter Linearkombinationen abgeschlossen. Mit demselben Argument gilt die Untermodulaussage über einem kommutativen Ring mit Eins."
+    ],
+    "checks": [
+      "Punktweise Operationen definiert",
+      "Nullabbildung erkannt",
+      "Linearität der Linearkombination gezeigt"
+    ]
+  },
+  {
+    "id": "la-4-endomorphismenring",
+    "voSection": "4",
+    "type": "proof",
+    "title": "Wieso Endomorphismen einen Ring bilden",
+    "source": "nr-4.8",
+    "question": "Welche Addition, Multiplikation und Einselement hat \\(\\operatorname{End}_R(M)\\)? Begründe die Ringregeln und widerlege Kommutativität durch zwei lineare Abbildungen auf \\(\\mathbb R^2\\).",
+    "hints": [
+      "Nutze die Linearität der äußeren Abbildung für eines der Distributivgesetze."
+    ],
+    "solution": [
+      "Addition ist punktweise und macht \\(\\operatorname{End}_R(M)\\) zu einer abelschen Gruppe. Die Multiplikation \\(FG=F\\circ G\\) ist abgeschlossen und assoziativ. Ihr neutrales Element ist \\(\\operatorname{id}_M\\).",
+      "\\((F+G)\\circ H=F\\circ H+G\\circ H\\) gilt durch Einsetzen. Für \\(F\\circ(G+H)=F\\circ G+F\\circ H\\) benutzt man, dass \\(F\\) Summen erhält.",
+      "Sei \\(P(x,y)=(x,0)\\) und \\(S(x,y)=(y,x)\\). Dann gilt \\((P\\circ S)(x,y)=(y,0)\\), aber \\((S\\circ P)(x,y)=(0,x)\\).",
+      "Für \\(K^n\\) erhält man nach Wahl einer Basis den Matrizenring: Die Verkettung von Endomorphismen entspricht der Multiplikation ihrer Matrizen."
+    ],
+    "checks": [
+      "Beide Operationen und Identität genannt",
+      "Assoziativität und beide Distributivgesetze begründet",
+      "Kompositionen in beiden Reihenfolgen ausgewertet"
+    ]
+  },
+  {
+    "id": "la-4-algebra-struktur",
+    "voSection": "4",
+    "type": "card",
+    "title": "Wann ein Ring eine K-Algebra ist",
+    "source": "nr-4.9",
+    "question": "Was muss zusätzlich zur Ringstruktur gelten, damit \\(A\\) eine \\(K\\)-Algebra ist? Wie sieht das bei \\(K[X]\\) und \\(\\operatorname{End}_K(V)\\) aus?",
+    "hints": [
+      "Prüfe, wie ein Skalar durch ein Produkt verschoben werden kann."
+    ],
+    "solution": [
+      "Die abelsche Gruppe \\((A,+)\\) ist mit derselben Addition ein \\(K\\)-Vektorraum. Die Skalarmultiplikation muss mit dem Ringprodukt verträglich sein: \\(\\lambda(ab)=(\\lambda a)b=a(\\lambda b)\\).",
+      "In \\(K[X]\\) ist die Multiplikation das Polynomprodukt und Skalare multiplizieren die Koeffizienten. In \\(\\operatorname{End}_K(V)\\) ist das Produkt die Verkettung. Die Verträglichkeit rechts folgt aus der Homogenität \\(F(\\lambda G(v))=\\lambda F(G(v))\\)."
+    ],
+    "checks": [
+      "Ring- und Vektorraumstruktur auf derselben Addition genannt",
+      "Beide Verträglichkeitsgleichungen angegeben",
+      "Beispiele erklärt"
+    ]
+  },
+  {
+    "id": "la-4-summe-von-unterraeumen",
+    "voSection": "4.1",
+    "type": "proof",
+    "title": "Die Summe als kleinster Unterraum",
+    "source": "nr-4.12",
+    "question": "Definiere die Summe zweier Unterräume \\(U,W\\leq V\\). Beweise \\(U+W=\\{u+w:u\\in U,\\ w\\in W\\}\\). Wie lautet die entsprechende Formel für endlich viele Unterräume?",
+    "hints": [
+      "Zeige zuerst, dass die Menge rechts selbst ein Unterraum ist, der beide Unterräume enthält."
+    ],
+    "solution": [
+      "Definitionsgemäß ist \\(U+W=\\operatorname{span}(U\\cup W)\\), der kleinste Unterraum von \\(V\\), der \\(U\\) und \\(W\\) enthält.",
+      "Die Menge der Summen enthält \\(U\\) und \\(W\\), weil man den jeweils anderen Summanden null setzen kann. Linearkombinationen zweier Summen lassen sich wieder in einen Summanden aus \\(U\\) und einen aus \\(W\\) gruppieren. Damit ist die Menge ein Unterraum.",
+      "Jeder Unterraum mit \\(U\\cup W\\) enthält wegen der Abgeschlossenheit unter Addition auch alle Summen. Daher ist die Menge der Summen der gesuchte kleinste Unterraum.",
+      "Allgemein gilt \\(U_1+\\cdots+U_m=\\{\\sum_{i=1}^m u_i:u_i\\in U_i\\}=\\operatorname{span}(\\bigcup_{i=1}^mU_i)\\)."
+    ],
+    "checks": [
+      "Erzeugter Unterraum definiert",
+      "Abgeschlossenheit und Minimalität nachgewiesen",
+      "Endliche Summe formuliert"
+    ]
+  },
+  {
+    "id": "la-4-dimension-summe",
+    "voSection": "4.1",
+    "type": "proof",
+    "title": "Dimensionsformel für die Summe",
+    "source": "nr-4.15",
+    "question": "Seien \\(U,W\\) endlichdimensionale Unterräume desselben \\(K\\)-Vektorraums \\(V\\). Beweise \\(\\dim(U+W)=\\dim U+\\dim W-\\dim(U\\cap W)\\) durch eine Basis des Schnitts. Welche drei Teile des Basisaufbaus liefern eine eindeutige Zerlegung in \\(U+W\\)?",
+    "hints": [
+      "Ergänze dieselbe Schnittbasis unabhängig zu einer Basis von U und zu einer Basis von W."
+    ],
+    "solution": [
+      "Sei \\(B_0\\) eine Basis von \\(U\\cap W\\). Ergänze sie mit Vektoren \\(B_U\\) zu einer Basis von \\(U\\) und mit \\(B_W\\) zu einer Basis von \\(W\\). Die drei Listen zusammen erzeugen \\(U+W\\).",
+      "In einer Nullkombination der drei Listen liegt die Teilsumme aus \\(B_W\\) auch in \\(U\\) und damit in \\(U\\cap W\\). Die Unabhängigkeit von \\(B_0,B_W\\) erzwingt null für alle Koeffizienten von \\(B_W\\). Die Basis \\(B_0,B_U\\) erzwingt dasselbe für die übrigen Koeffizienten.",
+      "Die gemeinsame Liste ist eine Basis. Beim Addieren von \\(\\dim U\\) und \\(\\dim W\\) ist \\(B_0\\) doppelt gezählt. Ein Vektor hat bezüglich dieser Wahl genau einen Anteil im Schnitt, einen in \\(\\operatorname{span}(B_U)\\) und einen in \\(\\operatorname{span}(B_W)\\)."
+    ],
+    "checks": [
+      "Schnittbasis in beiden Räumen ergänzt",
+      "Unabhängigkeit der zusammengesetzten Basis bewiesen",
+      "Schnitt einmal gezählt und Wahl der Ergänzungen benannt"
+    ]
+  },
+  {
+    "id": "la-4-summe-von-ebenen",
+    "voSection": "4.1",
+    "type": "quiz",
+    "title": "Schnitt und Summe zweier Ebenen",
+    "source": "nr-4.13",
+    "question": "Seien \\(U=\\{(x,y,0):x,y\\in\\mathbb R\\}\\) und \\(W=\\{(x,0,z):x,z\\in\\mathbb R\\}\\). Welche Aussage trifft zu?",
+    "hints": [
+      "Welche Koordinaten müssen in beiden Ebenen gleichzeitig null sein?"
+    ],
+    "solution": [
+      "Im Schnitt müssen \\(y=z=0\\) gelten. Die Summe ist ganz \\(\\mathbb R^3\\), denn \\((x,y,z)=(x,y,0)+(0,0,z)\\). Da die gemeinsame \\(x\\)-Achse nichttrivial ist, ist die Summe nicht direkt."
+    ],
+    "options": [
+      {
+        "label": "\\(U+W=\\mathbb R^3\\) und \\(U\\cap W\\) ist die \\(x\\)-Achse.",
+        "feedback": "Die gemeinsame Achse trägt genau eine Dimension bei."
+      },
+      {
+        "label": "\\(U+W=\\mathbb R^3\\) und \\(U\\cap W=\\{0\\}\\).",
+        "feedback": "Die beiden Ebenen enthalten etwa den gemeinsamen Vektor \\((1,0,0)\\)."
+      },
+      {
+        "label": "\\(U+W=U\\cup W\\).",
+        "feedback": "\\((0,1,1)\\) ist eine Summe aus den Ebenen, liegt aber in keiner der beiden Ebenen."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "id": "la-4-direkte-summe-schnitt",
+    "voSection": "4.1",
+    "type": "proof",
+    "title": "Wann eine Summe direkt ist",
+    "source": "nr-4.18",
+    "question": "Was bedeutet \\(U\\oplus W\\)? Beweise für zwei Unterräume, dass \\(U+W\\) genau dann direkt ist, wenn \\(U\\cap W=\\{0\\}\\).",
+    "hints": [
+      "Vergleiche bei zwei Zerlegungen die Differenzen der jeweiligen Anteile."
+    ],
+    "solution": [
+      "In einer direkten Summe hat jeder Vektor von \\(U+W\\) genau eine Zerlegung \\(u+w\\) mit \\(u\\in U\\), \\(w\\in W\\).",
+      "Ist die Summe direkt und \\(s\\in U\\cap W\\), sind \\(s+0\\) und \\(0+s\\) zwei Zerlegungen desselben Vektors. Die Eindeutigkeit erzwingt \\(s=0\\).",
+      "Gilt \\(U\\cap W=\\{0\\}\\) und \\(u+w=u^\\prime+w^\\prime\\), liegt \\(u-u^\\prime=w^\\prime-w\\) im Schnitt. Beide Differenzen sind daher null."
+    ],
+    "checks": [
+      "Eindeutigkeit definiert",
+      "Schnittvektor mit zwei Zerlegungen verglichen",
+      "Differenzargument für die Rückrichtung geführt"
+    ]
+  },
+  {
+    "id": "la-4-direkte-summe-dimension",
+    "voSection": "4.1",
+    "type": "proof",
+    "title": "Direkte Zerlegung eines ganzen Raums prüfen",
+    "source": "nr-4.19",
+    "question": "Seien \\(U,W\\leq V\\) mit \\(\\dim V<\\infty\\). Zeige, dass bei \\(\\dim V=\\dim U+\\dim W\\) jede der Bedingungen \\(V=U+W\\) und \\(U\\cap W=\\{0\\}\\) bereits \\(V=U\\oplus W\\) erzwingt. Warum ist die Dimensionsgleichheit notwendig?",
+    "hints": [
+      "Verwende dieselbe Dimensionsformel in beiden Richtungen."
+    ],
+    "solution": [
+      "Ist \\(V=U+W\\), ergibt \\(\\dim(U+W)+\\dim(U\\cap W)=\\dim U+\\dim W\\), dass der Schnitt Dimension null hat. Die Summe ist damit direkt.",
+      "Ist der Schnitt trivial, hat \\(U+W\\) nach der Formel dieselbe Dimension wie \\(V\\). Ein Unterraum gleicher endlicher Dimension ist der ganze Raum.",
+      "Für \\(V=U\\oplus W\\) gilt gleichzeitig \\(U+W=V\\) und \\(U\\cap W=\\{0\\}\\). Die Dimensionsgleichheit folgt dann ebenfalls aus der Formel.",
+      "In \\(V=\\mathbb R^2\\) zeigen \\(U=V\\) und \\(W=\\operatorname{span}\\{(1,0)\\}\\), dass \\(U+W=V\\) allein nicht genügt. Für \\(U=\\operatorname{span}\\{(1,0)\\}\\) und \\(W=\\{0\\}\\) ist der Schnitt trivial, doch die Summe ist kleiner als \\(V\\)."
+    ],
+    "checks": [
+      "Summenbedingung in Schnittbedingung übersetzt",
+      "Schnittbedingung in Spannbedingung übersetzt",
+      "Notwendigkeit bewiesen"
+    ]
+  },
+  {
+    "id": "la-4-komplementaerraum",
+    "voSection": "4.1",
+    "type": "proof",
+    "title": "Ein Komplement konstruieren",
+    "source": "nr-4.20",
+    "question": "Beweise, dass jeder Unterraum \\(U\\) eines endlichdimensionalen Raums \\(V\\) ein Komplement \\(W\\) mit \\(V=U\\oplus W\\) besitzt. Zeige an einem Beispiel, dass es mehrere Komplemente geben kann.",
+    "hints": [
+      "Ergänze eine Basis von U zu einer Basis von V und verwende die neu hinzugekommenen Vektoren."
+    ],
+    "solution": [
+      "Solange \\(U+\\operatorname{span}(w_1,\\ldots,w_j)\\) noch nicht ganz \\(V\\) ist, wähle \\(w_{j+1}\\) außerhalb dieser Summe. Damit wächst die Dimension der Summe um eins, und der Schnitt von \\(U\\) mit dem Spann der gewählten Vektoren bleibt trivial. Wegen der endlichen Dimension endet das Verfahren.",
+      "Ergänze eine Basis von \\(U\\) um \\(w_1,\\ldots,w_k\\) zu einer Basis von \\(V\\) und setze \\(W=\\operatorname{span}(w_1,\\ldots,w_k)\\). Die vollständige Basis zeigt \\(V=U+W\\).",
+      "Ein Vektor im Schnitt hätte eine Darstellung in der Basis von \\(U\\) und eine in den Ergänzungsvektoren. Subtraktion und lineare Unabhängigkeit zeigen, dass der Vektor null ist.",
+      "Für \\(U=\\operatorname{span}\\{(1,0)\\}\\) in \\(\\mathbb R^2\\) sind \\(\\operatorname{span}\\{(1,1)\\}\\) und \\(\\operatorname{span}\\{(1,2)\\}\\) zwei verschiedene Komplemente. Beide sind Geraden mit trivialem Schnitt mit \\(U\\), und die Dimensionssumme ist \\(2\\)."
+    ],
+    "checks": [
+      "Basis ergänzt und W definiert",
+      "Erzeugung und trivialen Schnitt gezeigt",
+      "Zwei verschiedene Komplemente genannt"
+    ]
+  },
+  {
+    "id": "la-4-untermodul-komplement",
+    "voSection": "4.1",
+    "type": "proof",
+    "title": "Warum Komplemente bei Moduln scheitern können",
+    "source": "nr-4.21.2",
+    "question": "Beweise, dass der Untermodul \\(2\\mathbb Z\\) des \\(\\mathbb Z\\)-Moduls \\(\\mathbb Z\\) kein Komplement besitzt. Welche zusätzliche Unterscheidung ist in unendlichdimensionalen topologischen Vektorräumen wichtig?",
+    "hints": [
+      "Was passiert mit dem Doppelten eines Elements eines möglichen Komplements?"
+    ],
+    "solution": [
+      "Ist \\(W\\) ein Untermodul und \\(w\\in W\\), so liegt \\(2w\\) zugleich in \\(W\\) und in \\(2\\mathbb Z\\). Ein Komplement müsste einen trivialen Schnitt haben. Dann wäre \\(2w=0\\) und damit \\(w=0\\) für jedes \\(w\\in W\\).",
+      "Folglich käme nur \\(W=\\{0\\}\\) infrage. Die Summe mit \\(2\\mathbb Z\\) wäre dann lediglich \\(2\\mathbb Z\\) und nicht ganz \\(\\mathbb Z\\).",
+      "In unendlichdimensionalen topologischen Vektorräumen unterscheidet man ein rein algebraisches Komplement von einem Komplement, das zusätzlich abgeschlossen sein soll."
+    ],
+    "checks": [
+      "Abgeschlossenheit eines Untermoduls unter ganzzahligen Skalaren verwendet",
+      "Trivialer Schnitt erzwingt den Nulluntermodul",
+      "Algebraisches und abgeschlossenes Komplement unterschieden"
+    ]
+  },
+  {
+    "id": "la-4-viele-summanden-projektionen",
+    "voSection": "4.1",
+    "type": "proof",
+    "title": "Projektionen aus einer direkten Summe",
+    "source": "nr-4.22",
+    "question": "Was bedeutet \\(W=U_1\\oplus\\cdots\\oplus U_m\\)? Definiere die Projektion \\(p_i:W\\to U_i\\) und zeige ihre Linearität. Welche Formel rekonstruiert \\(w\\) aus seinen Projektionen?",
+    "hints": [
+      "Addiere und skaliere die einzelnen Anteile einer Zerlegung getrennt."
+    ],
+    "solution": [
+      "Jedes \\(w\\in W\\) besitzt genau eine Zerlegung \\(w=u_1+\\cdots+u_m\\) mit \\(u_i\\in U_i\\). Die Projektion übernimmt den zugehörigen Anteil: \\(p_i(w)=u_i\\).",
+      "Für zwei Zerlegungen von \\(w,w^\\prime\\) ist \\(\\lambda w+\\mu w^\\prime=\\sum_j(\\lambda u_j+\\mu u_j^\\prime)\\). Jeder Summand liegt in \\(U_j\\). Die Eindeutigkeit gibt \\(p_i(\\lambda w+\\mu w^\\prime)=\\lambda p_i(w)+\\mu p_i(w^\\prime)\\).",
+      "In \\(W\\) gilt \\(w=\\sum_i p_i(w)\\). Die Projektion wirkt als Identität auf \\(U_i\\) und verschwindet auf \\(U_j\\) für \\(j\\ne i\\)."
+    ],
+    "checks": [
+      "Existenz und Eindeutigkeit der Zerlegung genannt",
+      "Projektion anhand der i-ten Komponente definiert",
+      "Linearität und Rekonstruktion begründet"
+    ]
+  },
+  {
+    "id": "la-4-direkte-summe-basen",
+    "voSection": "4.1",
+    "type": "proof",
+    "title": "Basen einer endlichen direkten Summe",
+    "source": "nr-4.23",
+    "question": "Seien \\(U_1,\\ldots,U_m\\leq V\\) und \\(\\dim V<\\infty\\). Zeige die Äquivalenz: \\(V\\) ist ihre direkte Summe, die aneinandergehängten Basen der \\(U_i\\) bilden eine Basis von \\(V\\), und \\(V=\\sum_iU_i\\) mit \\(\\dim V=\\sum_i\\dim U_i\\).",
+    "hints": [
+      "Gruppiere eine Nullkombination nach Summanden und verwende die Eindeutigkeit der Nullzerlegung."
+    ],
+    "solution": [
+      "Ist die Summe direkt, erzeugen die zusammengefügten Basen \\(V\\). In einer Nullkombination müssen die nach \\(U_i\\) gruppierten Anteile alle null sein. In jeder Teilbasis verschwinden deshalb alle Koeffizienten.",
+      "Bilden die Teilbasen zusammen eine Basis, so erzeugen die Unterräume \\(V\\), und die Anzahl der Vektoren ist \\(\\sum_i\\dim U_i\\).",
+      "Gelten Summe und Dimensionsgleichheit, ist die gemeinsame Liste ein Erzeugendensystem mit genau \\(\\dim V\\) Vektoren, also eine Basis. Die Koordinaten bezüglich dieser Basis bestimmen die Anteile in den einzelnen \\(U_i\\) eindeutig."
+    ],
+    "checks": [
+      "Erzeugung und gruppierte Nullkombination erklärt",
+      "Dimension durch Anzahl der Basisvektoren begründet",
+      "Eindeutigkeit aus Basiskoordinaten gefolgert"
+    ]
+  },
+  {
+    "id": "la-4-paarweiser-schnitt-reicht-nicht",
+    "voSection": "4.1",
+    "type": "quiz",
+    "title": "Reichen paarweise triviale Schnitte?",
+    "source": "nr-4.22",
+    "question": "In \\(\\mathbb R^2\\) liegen die drei Geraden \\(U_1=\\operatorname{span}\\{(1,0)\\}\\), \\(U_2=\\operatorname{span}\\{(0,1)\\}\\) und \\(U_3=\\operatorname{span}\\{(1,1)\\}\\). Ist ihre Summe direkt?",
+    "hints": [
+      "Versuche, (1,1) erst allein und dann mit zwei Summanden darzustellen."
+    ],
+    "solution": [
+      "Die Summe ist nicht direkt: \\((1,1)=0+0+(1,1)=(1,0)+(0,1)+0\\). Paarweise triviale Schnitte reichen bei drei Summanden nicht. Man muss jeden Summanden gegen die Summe aller übrigen prüfen."
+    ],
+    "options": [
+      {
+        "label": "Ja, weil alle paarweisen Schnitte \\(\\{0\\}\\) sind.",
+        "feedback": "Die drei Anteile zusammen können sich gegenseitig aufheben, obwohl das bei je zwei Anteilen ausgeschlossen ist."
+      },
+      {
+        "label": "Nein, denn \\((1,1)\\in U_3\\) ist bereits Summe zweier Vektoren aus \\(U_1\\) und \\(U_2\\).",
+        "feedback": "Daraus folgen zwei verschiedene Zerlegungen desselben Vektors."
+      },
+      {
+        "label": "Nein, denn \\(U_1\\cap U_2\\) enthält \\((1,1)\\).",
+        "feedback": "Die beiden Koordinatenachsen treffen sich nur im Ursprung. Die Summe scheitert an der dritten Geraden."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "id": "la-4-bild-kern-faser-rang",
+    "voSection": "4.2",
+    "type": "card",
+    "title": "Bild, Kern, Faser und Rang",
+    "source": "nr-4.24",
+    "question": "Definiere Bild, Kern und Faser einer linearen Abbildung \\(F:V\\to W\\). In welchen Räumen liegen diese Mengen? Wann ist eine Faser nichtleer und was misst der Rang von \\(F\\)?",
+    "hints": [
+      "Unterscheide erreichbare Zielvektoren und Vektoren, die zu einem Zielvektor führen."
+    ],
+    "solution": [
+      "Das Bild \\(\\operatorname{im}F=\\{F(v):v\\in V\\}\\) liegt in \\(W\\). Der Rang ist \\(\\dim(\\operatorname{im}F)\\).",
+      "Die Faser über \\(w\\in W\\) ist \\(F^{-1}(\\{w\\})=\\{v\\in V:F(v)=w\\}\\). Sie liegt in \\(V\\) und ist genau dann nichtleer, wenn \\(w\\in\\operatorname{im}F\\).",
+      "Der Kern \\(\\ker F=F^{-1}(\\{0\\})=\\{v\\in V:F(v)=0\\}\\) ist die Faser über dem Nullvektor."
+    ],
+    "checks": [
+      "Mengen mit korrektem Ausgangs- oder Zielraum definiert",
+      "Nichtleere Faser mit Bild verknüpft",
+      "Rang als Bilddimension definiert"
+    ]
+  },
+  {
+    "id": "la-4-faserung-aequivalenzklassen",
+    "voSection": "4.2",
+    "type": "card",
+    "title": "Nichtleere Fasern zerlegen den Definitionsbereich",
+    "source": "nr-4.27",
+    "question": "Sei \\(f:X\\to Y\\) eine beliebige Abbildung. Warum bilden die nichtleeren Fasern von \\(f\\) eine Partition von \\(X\\)? Welche Äquivalenzrelation gehört dazu?",
+    "hints": [
+      "Jedes Element hat genau einen Bildwert. Überlege, welche Elemente denselben Bildwert haben."
+    ],
+    "solution": [
+      "Jedes \\(x\\in X\\) liegt in der Faser über \\(f(x)\\). Fasern über verschiedenen Zielwerten sind disjunkt, weil ein Argument nur einen Bildwert haben kann.",
+      "Verwende \\(x\\sim x^\\prime\\) genau dann, wenn \\(f(x)=f(x^\\prime)\\). Reflexivität, Symmetrie und Transitivität folgen aus der Gleichheit der Bildwerte. Die Äquivalenzklasse von \\(x\\) ist genau die Faser \\(f^{-1}(\\{f(x)\\})\\)."
+    ],
+    "checks": [
+      "Abdeckung aller Argumente und Disjunktheit begründet.",
+      "Äquivalenzrelation und Fasern miteinander verbunden."
+    ]
+  },
+  {
+    "id": "la-4-kern-injektivitaet",
+    "voSection": "4.2",
+    "type": "proof",
+    "title": "Wie der Kern Injektivität erkennt",
+    "source": "nr-4.26",
+    "question": "Sei \\(F:V\\to W\\) linear. Begründe, dass Bild und Kern Unterräume sind und dass \\(F\\) genau dann injektiv ist, wenn \\(\\ker F=\\{0\\}\\). Welches Bild kennzeichnet Surjektivität? Warum erhält eine injektive lineare Abbildung die lineare Unabhängigkeit?",
+    "hints": [
+      "Was folgt aus F(v)=F(u) für die Differenz v−u?"
+    ],
+    "solution": [
+      "Das Bild von \\(V\\) und das Urbild von \\(\\{0\\}\\) sind Unterräume, da lineare Abbildungen Linearkombinationen erhalten und \\(F(0)=0\\).",
+      "Ist \\(F\\) injektiv, folgt aus \\(F(v)=0=F(0)\\), dass \\(v=0\\).",
+      "Ist der Kern trivial und \\(F(v)=F(u)\\), so ist \\(F(v-u)=0\\). Folglich ist \\(v-u=0\\), also \\(v=u\\).",
+      "\\(F\\) ist genau dann surjektiv, wenn \\(\\operatorname{im}F=W\\), weil dann jeder Zielvektor angenommen wird.",
+      "Ist \\(F\\) injektiv und ist \\((v_i)\\) linear unabhängig, folgt aus einer endlichen Nullkombination \\(\\sum_i c_iF(v_i)=0\\), dass \\(\\sum_i c_i v_i\\) im trivialen Kern liegt. Die Unabhängigkeit der \\(v_i\\) erzwingt alle \\(c_i=0\\)."
+    ],
+    "checks": [
+      "Unterraumeigenschaft aus Linearität begründet",
+      "Aus Injektivität trivialen Kern hergeleitet",
+      "Rückrichtung mit Differenzargument bewiesen",
+      "Surjektivität über das Bild und Unabhängigkeit der Bilder über den trivialen Kern erklärt."
+    ]
+  },
+  {
+    "id": "la-4-faser-verschobener-kern",
+    "voSection": "4.2",
+    "type": "proof",
+    "title": "Eine Faser ist ein verschobener Kern",
+    "source": "nr-4.28",
+    "question": "Sei \\(F:V\\to W\\) linear und \\(F(v_0)=w\\). Beweise \\(F^{-1}(\\{w\\})=v_0+\\ker F\\). Wann ist eine nichtleere Faser selbst ein linearer Unterraum?",
+    "hints": [
+      "Vergleiche F(v) mit F(v₀) und bilde die Differenz."
+    ],
+    "solution": [
+      "Für \\(v\\in V\\) sind \\(F(v)=w\\), \\(F(v-v_0)=0\\) und \\(v-v_0\\in\\ker F\\) äquivalent. Die letzte Bedingung bedeutet \\(v\\in v_0+\\ker F\\).",
+      "Die nichtleere Faser ist genau dann ein linearer Unterraum, wenn \\(w=0\\). Bei \\(w=0\\) ist sie der Kern. Bei \\(w\\ne0\\) enthält sie den Nullvektor nicht."
+    ],
+    "checks": [
+      "Zugehörigkeitskriterium in beide Richtungen gezeigt",
+      "Verschiebung durch ein Urbild erklärt",
+      "Genau die Faser über Null als Unterraum erkannt"
+    ]
+  },
+  {
+    "id": "la-4-kern-faser-lesen",
+    "voSection": "4.2",
+    "type": "quiz",
+    "title": "Welche Faser hat die lineare Abbildung?",
+    "source": "nr-4.25",
+    "question": "Für \\(F:\\mathbb R^3\\to\\mathbb R^2\\) gelte \\(F(x,y,z)=(x+z,2x+2z)\\). Welche Aussage trifft zu?",
+    "hints": [
+      "Jeder Bildvektor hat die Form (s,2s). Prüfe erst, welche Zielvektoren erreichbar sind."
+    ],
+    "solution": [
+      "Es gilt \\(\\operatorname{im}F=\\{(s,2s):s\\in\\mathbb R\\}\\) und \\(\\ker F=\\{(x,y,z):x+z=0\\}\\). Die Faser über \\((1,2)\\) ist die affine Ebene \\(x+z=1\\)."
+    ],
+    "options": [
+      {
+        "label": "Die Faser über \\((1,0)\\) hat Dimension \\(2\\).",
+        "feedback": "\\((1,0)\\) gehört nicht zum Bild. Die Faser ist leer."
+      },
+      {
+        "label": "Die Faser über \\((1,2)\\) ist identisch mit dem Kern.",
+        "feedback": "Die Gleichung der Faser lautet \\(x+z=1\\). Im Kern gilt \\(x+z=0\\)."
+      },
+      {
+        "label": "Die Faser über \\((1,2)\\) ist \\((1,0,0)+\\ker F\\).",
+        "feedback": "Weil \\(F(1,0,0)=(1,2)\\) ist, erhält man alle Urbilder durch Addition von Kernvektoren."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "id": "la-4-affiner-unterraum-darstellungen",
+    "voSection": "4.2",
+    "type": "proof",
+    "title": "Richtung und Stützvektor eines affinen Unterraums",
+    "source": "nr-4.31",
+    "question": "Definiere einen affinen Unterraum \\(X\\) von \\(V\\). Zeige, dass bei \\(X=v+U\\) jedes \\(v^\\prime\\in X\\) als Stützvektor dienen kann und der Richtungsraum \\(U\\) eindeutig ist. Wie definiert man die Dimension von \\(X\\)? Wann ist ein affiner Unterraum auch ein linearer Unterraum?",
+    "hints": [
+      "Betrachte die Differenzen aller Paare von Punkten aus X."
+    ],
+    "solution": [
+      "Ein affiner Unterraum hat die Form \\(v+U=\\{v+u:u\\in U\\}\\) für einen linearen Unterraum \\(U\\leq V\\). Es gilt \\(x\\in X\\) genau dann, wenn \\(x-v\\in U\\).",
+      "Ist \\(v^\\prime\\in X\\), dann liegt \\(v^\\prime-v\\) in \\(U\\). Wegen \\(v^\\prime-v+U=U\\) gilt \\(v^\\prime+U=v+U\\).",
+      "Alle Differenzen \\(x-y\\) mit \\(x,y\\in X\\) liegen in \\(U\\). Umgekehrt ist jedes \\(u\\in U\\) die Differenz \\((v+u)-v\\) zweier Punkte aus \\(X\\). Somit hängt \\(U=X-X\\) nur von \\(X\\) ab.",
+      "Daher definiert man \\(\\dim X=\\dim U\\), unabhängig von der Wahl des Stützvektors.",
+      "Ein affiner Unterraum ist genau dann linear, wenn er den Nullvektor enthält: Aus \\(0\\in v+U\\) folgt \\(-v\\in U\\), also \\(v\\in U\\) und \\(v+U=U\\). Ein linearer Unterraum enthält stets den Nullvektor."
+    ],
+    "checks": [
+      "Verschiebung als Definition angegeben",
+      "Wechsel des Stützvektors begründet",
+      "Eindeutige Richtung über Differenzen bewiesen",
+      "Affine Dimension erklärt",
+      "Den Nullvektor als Kriterium für Linearität begründet."
+    ]
+  },
+  {
+    "id": "la-4-rang-nullitaet-beweis",
+    "voSection": "4.2",
+    "type": "proof",
+    "title": "Rang und Kerndimension ergeben die Ausgangsdimension",
+    "source": "nr-4.33",
+    "question": "Sei \\(F:V\\to W\\) linear und \\(V\\) endlichdimensional. Wähle eine Basis des Kerns und je ein Urbild jedes Vektors einer Bildbasis. Zeige, dass diese Vektoren zusammen eine Basis von \\(V\\) bilden, und folgere die Dimensionsformel.",
+    "hints": [
+      "Für Erzeugung korrigierst du einen beliebigen Vektor um die passenden Urbilder. Für Unabhängigkeit wendest du F auf eine Nullkombination an."
+    ],
+    "solution": [
+      "Seien \\(v_1,\\ldots,v_k\\) eine Kernbasis und \\(w_1,\\ldots,w_r\\) eine Bildbasis mit \\(F(u_j)=w_j\\). Für \\(v\\in V\\) schreibe \\(F(v)=\\sum_j a_jw_j\\). Dann liegt \\(v-\\sum_j a_ju_j\\) im Kern und ist eine Linearkombination der \\(v_i\\). Die gemeinsame Liste erzeugt also \\(V\\).",
+      "Wendet man \\(F\\) auf \\(\\sum_j a_ju_j+\\sum_i b_iv_i=0\\) an, bleibt \\(\\sum_j a_jw_j=0\\). Das erzwingt \\(a_j=0\\) für alle \\(j\\). Die Kernbasis erzwingt danach \\(b_i=0\\) für alle \\(i\\).",
+      "Abzählen liefert \\(\\dim V=\\dim\\ker F+\\dim\\operatorname{im}F\\). Dafür genügt die Endlichdimensionalität von \\(V\\)."
+    ],
+    "checks": [
+      "Urbilder der Bildbasis und Kernbasis gewählt",
+      "Erzeugung durch verbleibenden Kernanteil bewiesen",
+      "Unabhängigkeit zuerst im Bild und dann im Kern gezeigt"
+    ]
+  },
+  {
+    "id": "la-4-dimension-fasern",
+    "voSection": "4.2",
+    "type": "card",
+    "title": "Warum alle nichtleeren Fasern gleich groß sind",
+    "source": "nr-4.34",
+    "question": "Sei \\(F:V\\to W\\) linear, \\(\\dim V=n<\\infty\\) und \\(\\operatorname{rg}(F)=r\\). Welche Dimension hat jede nichtleere Faser? Welche Aussagen folgen bei \\(n=r\\)?",
+    "hints": [
+      "Vergleiche die Richtung einer Faser mit dem Kern."
+    ],
+    "solution": [
+      "Jede nichtleere Faser ist \\(v_0+\\ker F\\) für ein passendes Urbild \\(v_0\\), hat also Dimension \\(\\dim\\ker F=n-r\\).",
+      "Für \\(n=r\\) ist der Kern trivial, also ist \\(F\\) injektiv und jede nichtleere Faser besteht aus genau einem Punkt. Zielvektoren außerhalb des Bilds haben weiterhin eine leere Faser."
+    ],
+    "checks": [
+      "Faserdimension über Richtung bestimmt",
+      "Dimensionsformel eingesetzt",
+      "Einelementige und leere Fasern unterschieden"
+    ]
+  },
+  {
+    "id": "la-4-isomorphie-und-dimension",
+    "voSection": "4.2",
+    "type": "proof",
+    "title": "Gleiche endliche Dimension bedeutet Isomorphie",
+    "source": "nr-4.35",
+    "question": "Beweise: Zwei endlichdimensionale Vektorräume über demselben Körper \\(K\\) sind genau dann isomorph, wenn ihre Dimensionen übereinstimmen. Gib einen konkreten Isomorphismus von \\(K^n\\) auf einen \\(n\\)-dimensionalen Raum \\(V\\) an.",
+    "hints": [
+      "Ordne die Standardbasis von Kⁿ einer Basis des Zielraums zu."
+    ],
+    "solution": [
+      "Ein Isomorphismus bildet jede Basis wegen Linearität und Bijektivität auf eine Basis ab. Somit bleibt die Anzahl der Basisvektoren erhalten.",
+      "Haben \\(V,W\\) dieselbe Dimension, wähle geordnete Basen \\((v_i)\\), \\((w_i)\\). Die Vorschrift \\(\\sum_i a_iv_i\\mapsto\\sum_i a_iw_i\\) ist wohldefiniert, linear und bijektiv, weil Basisdarstellungen eindeutig und alle Koeffiziententupel erlaubt sind.",
+      "Für \\(K^n\\to V\\) ergibt sich entsprechend \\((a_1,\\ldots,a_n)\\mapsto\\sum_i a_iv_i\\). Die Umkehrabbildung liest die Koordinaten bezüglich der gewählten Basis ab."
+    ],
+    "checks": [
+      "Notwendigkeit über Bild einer Basis gezeigt",
+      "Abbildung über Basiskoordinaten konstruiert",
+      "Wohldefiniertheit und Bijektivität begründet"
+    ]
+  },
+  {
+    "id": "la-4-injektiv-surjektiv-gleiche-dimension",
+    "voSection": "4.2",
+    "type": "proof",
+    "title": "Injektivität und Surjektivität bei gleicher Dimension",
+    "source": "nr-4.36",
+    "question": "Seien \\(V,W\\) endlichdimensional mit \\(\\dim V=\\dim W\\) und \\(F:V\\to W\\) linear. Beweise, dass Injektivität, Surjektivität und Bijektivität äquivalent sind. Welche Folgerung liefert dieselbe Rechnung bei verschiedenen Dimensionen?",
+    "hints": [
+      "Setze den Rang und die Kerndimension in die Dimensionsformel ein."
+    ],
+    "solution": [
+      "Ist \\(F\\) injektiv, so gilt \\(\\dim\\ker F=0\\). Daher ist \\(\\dim\\operatorname{im}F=\\dim V=\\dim W\\), also \\(\\operatorname{im}F=W\\).",
+      "Ist \\(F\\) surjektiv, dann ist \\(\\dim\\operatorname{im}F=\\dim W=\\dim V\\), sodass die Kerndimension null ist. Dies ergibt Injektivität und damit zusammen mit Surjektivität Bijektivität.",
+      "Allgemein setzt Injektivität \\(\\dim V\\leq\\dim W\\) voraus, Surjektivität hingegen \\(\\dim W\\leq\\dim V\\)."
+    ],
+    "checks": [
+      "Kern und Bild in beiden Richtungen verwendet",
+      "Gleiche Dimension als Annahme sichtbar gemacht",
+      "Dimensionsschranken für verschiedene Räume hergeleitet"
+    ]
+  },
+  {
+    "id": "la-4-faktorisierung-ueber-komplement",
+    "voSection": "4.2",
+    "type": "proof",
+    "title": "Faktorisierung über ein Komplement des Kerns",
+    "source": "nr-4.37",
+    "question": "Sei \\(F:V\\to W\\) linear mit \\(V=U\\oplus\\ker F\\). Zeige, dass \\(F|_U:U\\to\\operatorname{im}F\\) ein Isomorphismus ist. Wie lässt sich \\(F\\) aus Projektion, Einschränkung und Inklusion zusammensetzen? Wie viele Punkte hat eine nichtleere Faser mit \\(U\\) gemeinsam?",
+    "hints": [
+      "Schreibe v=u+k mit k aus dem Kern und berechne F(v)."
+    ],
+    "solution": [
+      "Für \\(v=u+k\\) gilt \\(F(v)=F(u)\\), weil \\(F(k)=0\\). Daher ist \\(F|_U\\) auf das Bild surjektiv. Ihr Kern \\(U\\cap\\ker F\\) ist trivial, also ist sie injektiv.",
+      "Für die Projektion \\(P:V\\to U,\\ u+k\\mapsto u\\) und die Inklusion \\(i:\\operatorname{im}F\\hookrightarrow W\\) gilt \\(F=i\\circ(F|_U)\\circ P\\), wie man an \\(v=u+k\\) prüft.",
+      "Das eindeutige Urbild von \\(F(v)\\) unter \\(F|_U\\) ist \\(P(v)\\). Also schneidet jede nichtleere Faser \\(U\\) in genau einem Punkt. In endlicher Dimension erhält man ein solches \\(U\\) durch Basisergänzung im Kern."
+    ],
+    "checks": [
+      "Injektivität aus trivialem Schnitt bewiesen",
+      "Surjektivität auf das Bild bewiesen",
+      "Projektion und Inklusion in richtiger Reihenfolge verwendet",
+      "Eindeutigen Schnitt der Faser erklärt"
+    ]
+  },
+  {
+    "id": "la-4-homomorphiesatz-quotient",
+    "voSection": "4.2",
+    "type": "proof",
+    "title": "Das Bild als Quotient nach dem Kern",
+    "source": "nr-4.38",
+    "question": "Beweise, dass \\(\\widetilde F:V/\\ker F\\to\\operatorname{im}F,\\ v+\\ker F\\mapsto F(v)\\) für lineares \\(F:V\\to W\\) ein Isomorphismus ist. Welche Eigenschaft macht die Vorschrift unabhängig vom Repräsentanten?",
+    "hints": [
+      "Wann sind zwei Nebenklassen gleich? Vergleiche ihre Bilder."
+    ],
+    "solution": [
+      "Zwei Klassen \\(v+\\ker F\\) und \\(u+\\ker F\\) stimmen genau dann überein, wenn \\(v-u\\in\\ker F\\). Das gilt genau dann, wenn \\(F(v)=F(u)\\).",
+      "Die Vorwärtsrichtung zeigt Wohldefiniertheit, die Rückrichtung zeigt Injektivität. Surjektivität gilt, weil zu jedem Element des Bilds ein Urbild in \\(V\\) existiert.",
+      "Addition und Skalarmultiplikation von Klassen erfolgen über ihre Repräsentanten. Die Linearität von \\(F\\) überträgt sich so auf \\(\\widetilde F\\)."
+    ],
+    "checks": [
+      "Klassengleichheit und Bildgleichheit verknüpft",
+      "Wohldefiniertheit und Injektivität getrennt begründet",
+      "Surjektivität und Linearität gezeigt"
+    ]
+  },
+  {
+    "id": "la-4-freie-und-pivotvariablen",
+    "voSection": "4.3",
+    "type": "card",
+    "title": "Lösungen durch freie Koordinaten beschreiben",
+    "source": "nr-4.41",
+    "question": "Ein lösbares System \\(Ax=b\\) liegt in Zeilenstufenform vor. Wie bestimmst du die freien und die Pivotvariablen? Warum beschreibt jede Belegung der freien Koordinaten genau eine Lösung, auch wenn die Pivotspalten nicht aufeinanderfolgen?",
+    "hints": [
+      "Die Pivotspalten werden durch die jeweils ersten von null verschiedenen Einträge der Nichtnullzeilen festgelegt."
+    ],
+    "solution": [
+      "Sind \\(j_1<\\cdots<j_r\\) die Pivotspalten von \\(A\\), dann sind \\(x_{j_1},\\ldots,x_{j_r}\\) die Pivotvariablen. Alle übrigen Koordinaten sind frei.",
+      "Nach Wahl der freien Koordinaten löst man die Nichtnullzeilen von unten nach oben. In jeder Zeile ist der Pivotkoeffizient von null verschieden. Variablen rechts vom Pivot sind bereits gewählt oder bestimmt, Variablen links davon treten in der Zeile nicht auf.",
+      "Dadurch liefert jede Belegung genau eine Lösung. Umgekehrt lässt sich aus jeder Lösung ihre Belegung direkt ablesen. Bei \\(b=0\\) hängt die Lösung linear von den Parametern ab."
+    ],
+    "checks": [
+      "Pivotspalten identifiziert",
+      "Rückwärtseinsetzen begründet",
+      "Eindeutigkeit der Parameterbelegung erklärt"
+    ]
+  },
+  {
+    "id": "la-4-zeilenrang-spaltenrang",
+    "voSection": "4.3",
+    "type": "proof",
+    "title": "Warum Zeilenrang und Spaltenrang gleich sind",
+    "source": "nr-4.42",
+    "question": "Beweise die Gleichheit von Zeilenrang und Spaltenrang für eine beliebige \\(m\\times n\\)-Matrix \\(A\\) über einem Körper. Verwende die Anzahl der Pivotzeilen und die Dimensionsformel für \\(F_A(x)=Ax\\).",
+    "hints": [
+      "Die nichtverschwindenden Stufenzeilen bilden eine Basis des Zeilenraums. Warum bestimmt n minus die Anzahl der Pivots die Kerndimension?"
+    ],
+    "solution": [
+      "Bringe \\(A\\) durch elementare Zeilenumformungen in Zeilenstufenform. Die Umformungen erhalten den Zeilenraum. Die \\(r\\) Nichtnullzeilen erzeugen ihn und sind aufgrund ihrer unterschiedlichen Pivotpositionen unabhängig.",
+      "Das homogene System hat unabhängig von der Position der Pivots \\(n-r\\) freie Koordinaten. Für jede Wahl erhält man eindeutig eine Lösung. Rückwärtseinsetzen erfolgt linear, also liefern die freien Koordinaten einen Isomorphismus von \\(K^{n-r}\\) zum Kern von \\(F_A\\).",
+      "Die Spalten sind \\(F_A(e_j)\\) und erzeugen daher das Bild. Aus der Dimensionsformel folgt für den Spaltenrang \\(\\dim\\operatorname{im}F_A=n-(n-r)=r\\). Beide Ränge stimmen überein."
+    ],
+    "checks": [
+      "Zeilenrang mit Stufenzeilen bestimmt",
+      "Kern über freie Variablen dimensioniert",
+      "Spaltenraum als Bild erkannt",
+      "Dimensionsformel eingesetzt"
+    ]
+  },
+  {
+    "id": "la-4-matrixrang-und-abbildungsrang",
+    "voSection": "4.3",
+    "type": "card",
+    "title": "Vier Sichtweisen auf den Rang einer Matrix",
+    "source": "nr-4.44",
+    "question": "Wie hängen Zeilenraum, Spaltenraum, Bild von \\(F_A(x)=Ax\\) und die Anzahl der Pivots mit \\(\\operatorname{rg}(A)\\) zusammen? Welche Schranke gilt bei einer \\(m\\times n\\)-Matrix? Was passiert mit dem Rang beim Transponieren?",
+    "hints": [
+      "Frage dich, wie eine Basis des Zeilenraums nach dem Gaußverfahren aussieht."
+    ],
+    "solution": [
+      "Der Rang ist die gemeinsame Dimension von Zeilen- und Spaltenraum. Die Pivotanzahl der Zeilenstufenform gibt die Dimension des Zeilenraums an.",
+      "Der Spaltenraum ist das Bild von \\(F_A:K^n\\to K^m\\): Jede Spalte ist \\(F_A(e_j)\\) und jedes \\(Ax\\) eine Linearkombination aller Spalten. Also ist \\(\\operatorname{rg}(A)=\\operatorname{rg}(F_A)\\).",
+      "Es gilt \\(0\\leq\\operatorname{rg}(A)\\leq\\min(m,n)\\).",
+      "Transponieren vertauscht Zeilen- und Spaltenraum nach Identifikation von Zeilen- und Spaltenvektoren. Da ihre Dimensionen übereinstimmen, ist \\(\\operatorname{rg}(A^{\\mathsf T})=\\operatorname{rg}(A)\\)."
+    ],
+    "checks": [
+      "Zeilenrang, Spaltenrang und Pivotanzahl verknüpft",
+      "Bild durch Standardbasis erklärt",
+      "Rangschranke angegeben",
+      "Rang unter Transposition durch Tausch der Räume erklärt"
+    ]
+  },
+  {
+    "id": "la-4-hauptsatz-loesbarkeit",
+    "voSection": "4.3",
+    "type": "proof",
+    "title": "Wann ein inhomogenes Gleichungssystem lösbar ist",
+    "source": "nr-4.45",
+    "question": "Seien \\(A\\) eine \\(m\\times n\\)-Matrix und \\(b\\) ein Spaltenvektor mit \\(m\\) Einträgen über einem Körper. Beweise, dass \\(Ax=b\\) genau dann lösbar ist, wenn \\(\\operatorname{rg}(A\\mid b)=\\operatorname{rg}(A)\\). Wie prüfst du das bei Zeilenstufenform und warum bleiben Lösungsmenge und Ränge beim gemeinsamen Zeilenumformen erhalten?",
+    "hints": [
+      "Beim Erweitern um b kann der bisherige Spaltenraum nur gleich bleiben oder wachsen."
+    ],
+    "solution": [
+      "Eine Lösung existiert genau dann, wenn \\(b\\in\\operatorname{im}F_A\\), also wenn \\(b\\) im Spaltenraum von \\(A\\) liegt. Das ist genau der Fall, in dem Anfügen von \\(b\\) den Spaltenraum und damit seine Dimension unverändert lässt.",
+      "Formt man \\((A\\mid b)\\) zu \\((\\widetilde A\\mid\\widetilde b)\\) mit \\(\\widetilde A\\) in Zeilenstufenform und \\(r\\) Nichtnullzeilen um, lauten die letzten Gleichungen \\(0=\\widetilde b_{r+1},\\ldots,0=\\widetilde b_m\\). Sind sie erfüllt, liefert jede Wahl der freien Variablen durch Rückwärtseinsetzen eine Lösung.",
+      "Elementare Zeilenoperationen an der erweiterten Matrix sind umkehrbar und erhalten so die Lösungsmenge. Sie erhalten sowohl den Zeilenraum von \\(A\\) als auch den der erweiterten Matrix. Daher bleiben beide Ränge gleich."
+    ],
+    "checks": [
+      "Lösbarkeit mit Spaltenraum verknüpft",
+      "Rangtest in beiden Richtungen begründet",
+      "Stufenformtest und Rückwärtseinsetzen erklärt",
+      "Erhaltung von Lösung und Rängen begründet"
+    ]
+  },
+  {
+    "id": "la-4-hauptsatz-parametergestalt",
+    "voSection": "4.3",
+    "type": "proof",
+    "title": "Wie alle Lösungen eines Systems aufgebaut sind",
+    "source": "nr-4.45",
+    "question": "Sei \\(A\\) eine \\(m\\times n\\)-Matrix über einem Körper \\(K\\). Es sei \\(Ax=b\\) lösbar und \\(r=\\operatorname{rg}(A)\\). Beweise, dass die Lösungsmenge affine Dimension \\(n-r\\) hat. Erkläre in Zeilenstufenform die Darstellung \\(x=Cb_*+D\\lambda\\) mit \\(\\lambda\\in K^{n-r}\\), wobei \\(b_*\\) die ersten \\(r\\) Einträge der umgeformten rechten Seite enthält. Zeige \\(\\operatorname{rg}(D)=n-r\\). Wie erhältst du diese Darstellung explizit, wenn die ersten \\(r\\) Spalten die Pivotspalten sind?",
+    "hints": [
+      "Betrachte zuerst den homogenen Fall und danach eine beliebige spezielle Lösung. Auf welchen Zeilen von D findet sich eine Einheitsmatrix?"
+    ],
+    "solution": [
+      "Für eine Lösung \\(c\\) gilt \\(\\{x:Ax=b\\}=c+\\ker F_A\\), denn \\(Ax=Ac\\) ist gleichbedeutend mit \\(A(x-c)=0\\). Die Richtung ist der Kern mit Dimension \\(n-r\\). Genau für \\(b=0\\) ist die Lösungsmenge ein linearer Unterraum.",
+      "Bringe \\((A\\mid b)\\) durch gemeinsame Zeilenumformungen auf \\((\\widetilde A\\mid\\widetilde b)\\) mit \\(\\widetilde A\\) in Zeilenstufenform. Für die Nichtnullzeilen setze \\(b_*=(\\widetilde b_1,\\ldots,\\widetilde b_r)^{\\mathsf T}\\). Rückwärtseinsetzen ergibt jede Pivotvariable als Linearkombination von \\(b_*\\) und den freien Koordinaten \\(\\lambda\\). Diese Abhängigkeit schreibt man \\(Cb_*+D\\lambda\\).",
+      "In den Zeilen von \\(D\\), die den freien Koordinaten entsprechen, steht bei gleicher Reihenfolge die Einheitsmatrix. Daher sind die Spalten von \\(D\\) unabhängig und \\(\\operatorname{rg}(D)=n-r\\). Sie bilden eine Basis des homogenen Lösungsraums.",
+      "In diesem Fall lässt sich die obere Zeilengruppe als \\(Py+Q\\lambda=b_*\\) schreiben, wobei \\(y\\) die Pivotkoordinaten enthält. Weil \\(P\\) obere Dreiecksform und von null verschiedene Diagonaleinträge hat, gilt \\(y=P^{-1}b_*-P^{-1}Q\\lambda\\). Damit erhält man \\(C=\\begin{pmatrix}P^{-1}\\\\0\\end{pmatrix}\\) und \\(D=\\begin{pmatrix}-P^{-1}Q\\\\I_{n-r}\\end{pmatrix}\\)."
+    ],
+    "checks": [
+      "Affine Verschiebung und Kerndimension bewiesen",
+      "Bedeutung beider Summanden der Parametrisierung erklärt",
+      "Vollen Spaltenrang über freie Koordinaten gezeigt",
+      "Explizite Blockformel aus der Gleichung für Pivotkoordinaten hergeleitet"
+    ]
+  },
+  {
+    "id": "la-4-beispiel-pivots-mit-luecke",
+    "voSection": "4.3",
+    "type": "card",
+    "title": "Ein System mit freien Variablen vor und nach einem Pivot",
+    "source": "nr-4.46",
+    "question": "Parametrisiere die Lösungen von \\(x_1+2x_2-x_4=3\\) und \\(x_3+2x_4=5\\) über \\(\\mathbb R\\). Gib eine spezielle Lösung, eine Basis des Kerns und die affine Dimension an.",
+    "hints": [
+      "Lies die Pivotspalten aus der Reihenfolge der ersten von null verschiedenen Koeffizienten ab."
+    ],
+    "solution": [
+      "Die Pivotspalten sind \\(1,3\\) und frei wählbar sind \\(x_2=s,\\ x_4=t\\). Rückwärtseinsetzen ergibt \\(x_3=5-2t\\) und \\(x_1=3-2s+t\\).",
+      "Alle Lösungen sind \\((3,0,5,0)+s(-2,1,0,0)+t(1,0,-2,1)\\). Der erste Vektor ist eine spezielle Lösung. Die beiden Richtungsvektoren sind eine Kernbasis, da ihre freien Koordinaten die Standardbasis von \\(\\mathbb R^2\\) bilden.",
+      "Die Lösungsmenge hat affine Dimension 2."
+    ],
+    "checks": [
+      "Nicht zusammenhängende Pivotspalten erkannt",
+      "Freie Variablen eingesetzt",
+      "Spezielle Lösung, Kernbasis und Dimension angegeben"
+    ]
+  },
+  {
+    "id": "la-4-eindeutigkeit-universelle-loesbarkeit",
+    "voSection": "4.3",
+    "type": "card",
+    "title": "Eindeutig oder für jede rechte Seite lösbar?",
+    "source": "nr-4.47",
+    "question": "Sei \\(K\\) ein Körper, \\(A\\) eine \\(m\\times n\\)-Matrix über \\(K\\) und \\(b\\in K^m\\). Gib Rangkriterien an für eine eindeutige Lösung von \\(Ax=b\\), für die Lösbarkeit für jedes \\(b\\in K^m\\) und für die Invertierbarkeit von \\(A\\), falls \\(m=n\\) ist. Wie lauten die Lösungen im invertierbaren Fall?",
+    "hints": [
+      "Eindeutigkeit betrifft die Kerndimension. Existenz für alle rechten Seiten betrifft die Bilddimension."
+    ],
+    "solution": [
+      "Für eine feste rechte Seite ist das System genau dann eindeutig lösbar, wenn \\(\\operatorname{rg}(A\\mid b)=\\operatorname{rg}(A)=n\\). Ranggleichheit gibt Existenz. Rang \\(n\\) ergibt trivialen Kern.",
+      "Für jedes \\(b\\in K^m\\) ist \\(Ax=b\\) genau dann lösbar, wenn \\(\\operatorname{rg}(A)=m\\), denn dann ist der Spaltenraum ganz \\(K^m\\).",
+      "Für \\(m=n\\) ist \\(A\\) genau dann invertierbar, wenn \\(\\operatorname{rg}(A)=n\\). Dann ist für jede rechte Seite \\(x=A^{-1}b\\) die eindeutige Lösung."
+    ],
+    "checks": [
+      "Rangbedingung für feste rechte Seite genannt",
+      "Bildkriterium für alle rechten Seiten angegeben",
+      "Quadratischen Fall mit Inverser formuliert"
+    ]
+  },
+  {
+    "id": "la-4-voller-spaltenrang-quiz",
+    "voSection": "4.3",
+    "type": "quiz",
+    "title": "Voller Spaltenrang bei einer hohen Matrix",
+    "source": "nr-4.47",
+    "question": "Eine reelle \\(5\\times3\\)-Matrix \\(A\\) hat Rang \\(3\\). Was gilt für \\(Ax=b\\) mit \\(b\\in\\mathbb R^5\\)?",
+    "hints": [
+      "Vergleiche den Rang sowohl mit der Anzahl der Zeilen als auch mit der Anzahl der Spalten."
+    ],
+    "solution": [
+      "Wegen \\(\\dim\\ker F_A=3-3=0\\) ist jede lösbare rechte Seite eindeutig lösbar. Der Spaltenraum hat aber Dimension \\(3<5\\), daher sind nicht alle rechten Seiten lösbar."
+    ],
+    "options": [
+      {
+        "label": "Für jede rechte Seite gibt es genau eine Lösung.",
+        "feedback": "Dafür müsste der Rang auch der Zeilenzahl 5 entsprechen."
+      },
+      {
+        "label": "Für rechte Seiten im Spaltenraum existiert genau eine Lösung, für alle übrigen keine.",
+        "feedback": "Der volle Spaltenrang bedeutet einen trivialen Kern. Der Spaltenraum hat jedoch nicht die volle Zieldimension."
+      },
+      {
+        "label": "Für jede lösbare rechte Seite gibt es zwei freie Variablen.",
+        "feedback": "Die Zahl der freien Variablen ist Spaltenzahl minus Rang, also 3−3."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "id": "la-5-matrixprodukt-warum",
+    "voSection": "5",
+    "type": "card",
+    "title": "Matrixprodukte als Verkettung lesen",
+    "source": "nr-5.8",
+    "question": "Seien \\(B\\) eine \\(n\\times r\\)-Matrix und \\(A\\) eine \\(m\\times n\\)-Matrix, beide über einem Körper \\(K\\). Welche Räume durchläuft \\(x\\) beim Berechnen von \\(A(Bx)\\)? Welche Matrix beschreibt die ganze Verkettung?",
+    "hints": [
+      "Bestimme den Raum des Zwischenvektors Bx."
+    ],
+    "solution": [
+      "Starte mit \\(x\\in K^r\\). Die Matrix \\(B\\) erzeugt \\(Bx\\in K^n\\). Darauf wirkt \\(A\\) und liefert \\(A(Bx)\\in K^m\\).",
+      "Die gesamte Abbildung ist \\(F_A\\circ F_B\\), beschrieben durch die \\(m\\times r\\)-Matrix \\(AB\\). Der rechte Faktor wirkt zuerst. Betrachtet man \\(x\\) als Matrix mit einer Spalte, ist \\(A(Bx)=(AB)x\\) ein Spezialfall der Assoziativität."
+    ],
+    "checks": [
+      "Ausgangs-, Zwischen- und Zielraum angegeben",
+      "Reihenfolge der Abbildungen und der Faktoren richtig zugeordnet"
+    ]
+  },
+  {
+    "id": "la-5-matrixprodukt-definition",
+    "voSection": "5.1",
+    "type": "card",
+    "title": "Zeile mal Spalte beim Matrixprodukt",
+    "source": "nr-5.1",
+    "question": "Für welche Größen von \\(A\\) und \\(B\\) ist \\(AB\\) definiert? Wie groß ist das Produkt und wie berechnest du \\((AB)_{ik}\\)? Wann ist auch \\(BA\\) definiert? Über welcher Art von Skalarenring ist diese Rechenregel möglich?",
+    "hints": [
+      "Beide Faktoren teilen dieselbe innere Größe."
+    ],
+    "solution": [
+      "Für \\(A\\in M_{m\\times n}(R)\\) und \\(B\\in M_{n\\times r}(R)\\) ist \\(AB\\in M_{m\\times r}(R)\\) definiert. Die Anzahl der Spalten von \\(A\\) muss zur Anzahl der Zeilen von \\(B\\) passen.",
+      "Der Eintrag \\((AB)_{ik}=\\sum_{j=1}^n a_{ij}b_{jk}\\) entsteht aus Zeile \\(i\\) von \\(A\\) und Spalte \\(k\\) von \\(B\\). Die Definition funktioniert über einem beliebigen Ring \\(R\\). Die Reihenfolge der Faktoren im Summanden gehört zur Vorschrift.",
+      "Bei diesen Größen ist \\(BA\\) genau dann definiert, wenn \\(r=m\\). Über einem Ring mit Eins wählt \\(Ae_j\\) die \\(j\\)-te Spalte und \\(e_i^{\\mathsf T}A\\) die \\(i\\)-te Zeile von \\(A\\). Hier sind die Einheitsvektoren jeweils passend dimensioniert."
+    ],
+    "checks": [
+      "Bedingung an die inneren Größen genannt",
+      "Äußere Größen korrekt gelesen",
+      "Eintragsformel und Faktorenreihenfolge angegeben",
+      "Bedingung für das umgekehrte Produkt angegeben"
+    ]
+  },
+  {
+    "id": "la-5-matrixprodukt-aus-verkettung",
+    "voSection": "5.1",
+    "type": "proof",
+    "title": "Matrixprodukt aus der Verkettung herleiten",
+    "source": "nr-5.1",
+    "question": "Seien \\(A\\in M_{m\\times n}(K)\\) und \\(B\\in M_{n\\times r}(K)\\). Leite die Formel \\((AB)_{ik}=\\sum_{j=1}^n a_{ij}b_{jk}\\) aus der Abbildung \\(x\\mapsto A(Bx)\\) her.",
+    "hints": [
+      "Was ist die j-te Koordinate von Bx? Setze sie in die i-te Koordinate von A(Bx) ein."
+    ],
+    "solution": [
+      "Es gilt \\((Bx)_j=\\sum_{k=1}^r b_{jk}x_k\\). Durch Einsetzen folgt \\((A(Bx))_i=\\sum_{j=1}^n a_{ij}\\sum_{k=1}^r b_{jk}x_k\\).",
+      "Verteile die Faktoren und gruppiere die endliche Summe nach \\(k\\). Das ergibt \\(\\sum_{k=1}^r(\\sum_{j=1}^n a_{ij}b_{jk})x_k\\).",
+      "Der Koeffizient von \\(x_k\\) in der \\(i\\)-ten Zielkoordinate ist der Matrixeintrag an Stelle \\((i,k)\\). Somit gilt \\(F_{AB}=F_A\\circ F_B\\)."
+    ],
+    "checks": [
+      "Zwischenkoordinate korrekt eingesetzt",
+      "Endliche Doppelsumme nach Zielkoeffizienten gruppiert",
+      "Multiplikation als Darstellung der Verkettung identifiziert"
+    ]
+  },
+  {
+    "id": "la-5-matrixaddition-skalar",
+    "voSection": "5.1",
+    "type": "card",
+    "title": "Matrizen gleicher Größe addieren und skalieren",
+    "source": "nr-5.3",
+    "question": "Wie sind Addition und Skalarmultiplikation auf \\(M_{m\\times n}(R)\\) für einen kommutativen Ring \\(R\\) mit Eins definiert? Warum erhält man damit einen Modul? Sind \\(A+B\\) mit \\(A\\) von Größe \\(2\\times3\\) und \\(B\\) von Größe \\(3\\times2\\) oder \\(AB\\) definiert?",
+    "hints": [
+      "Für Addition müssen dieselben Positionen in beiden Matrizen vorhanden sein."
+    ],
+    "solution": [
+      "Man addiert eintragsweise, also \\((A+B)_{ij}=a_{ij}+b_{ij}\\), und skaliert eintragsweise, also \\((\\lambda A)_{ij}=\\lambda a_{ij}\\). Die Modulaxiome gelten an jeder Position aufgrund der Ringregeln.",
+      "Im Größenbeispiel ist \\(A+B\\) nicht definiert. \\(AB\\) ist definiert und ist eine \\(2\\times2\\)-Matrix."
+    ],
+    "checks": [
+      "Eintragsweise Operationen definiert",
+      "Modulstruktur auf Ringregeln zurückgeführt",
+      "Addition und Produkt anhand der Größen unterschieden"
+    ]
+  },
+  {
+    "id": "la-5-rechteckiges-matrixprodukt-rechnen",
+    "voSection": "5.1",
+    "type": "quiz",
+    "title": "Ein rechteckiges Matrixprodukt berechnen",
+    "source": "nr-5.4",
+    "question": "Seien die reellen Matrizen \\(A=\\begin{pmatrix}1&-1&2\\\\0&1&3\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}2&1\\\\1&0\\\\-1&2\\end{pmatrix}\\). Was ist \\(AB\\)?",
+    "hints": [
+      "Die erste Zeile von A ergibt mit der ersten Spalte von B den Eintrag oben links."
+    ],
+    "solution": [
+      "Die Einträge von \\(AB\\) entstehen als \\(2-1-2=-1,\\ 1+0+4=5,\\ 0+1-3=-2,\\ 0+0+6=6\\). Somit ist \\(AB=\\begin{pmatrix}-1&5\\\\-2&6\\end{pmatrix}\\)."
+    ],
+    "options": [
+      {
+        "label": "\\(\\begin{pmatrix}-1&5\\\\-2&6\\end{pmatrix}\\)",
+        "feedback": "Form und alle vier Zeile-mal-Spalte-Rechnungen stimmen."
+      },
+      {
+        "label": "\\(\\begin{pmatrix}-1&-2\\\\5&6\\end{pmatrix}\\)",
+        "feedback": "Die Einträge oben rechts und unten links sind vertauscht."
+      },
+      {
+        "label": "\\(\\begin{pmatrix}2&-1&7\\\\1&-1&2\\\\-1&3&4\\end{pmatrix}\\)",
+        "feedback": "Diese Größe passt zu \\(BA\\). Bei \\(AB\\) geben die äußeren Dimensionen ein Produkt der Größe \\(2\\times2\\)."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "id": "la-5-zeile-spalte-und-spalte-zeile",
+    "voSection": "5.1",
+    "type": "card",
+    "title": "Zeile mal Spalte und Spalte mal Zeile",
+    "source": "nr-5.5",
+    "question": "Betrachte den Zeilenvektor \\(r=(2,-1)\\) und den Spaltenvektor \\(c=(3,4)^{\\mathsf T}\\). Berechne \\(rc\\) und \\(cr\\). Wie lässt sich dieser Unterschied mit den jeweiligen Matrixgrößen erklären?",
+    "hints": [
+      "Schreibe die beiden Größenpaare nebeneinander und lies bei jeder Reihenfolge die äußeren Zahlen ab."
+    ],
+    "solution": [
+      "Der Zeilenvektor ist \\(1\\times2\\) und der Spaltenvektor \\(2\\times1\\). Also ist \\(rc\\) eine \\(1\\times1\\)-Matrix, identifiziert mit \\(2\\cdot3+(-1)\\cdot4=2\\).",
+      "Das Produkt \\(cr\\) ist \\(2\\times2\\). Seine Einträge haben die Form \\(c_i r_j\\), also \\(cr=\\begin{pmatrix}6&-3\\\\8&-4\\end{pmatrix}\\)."
+    ],
+    "checks": [
+      "Dimensionen beider Vektortypen genannt",
+      "Skalarprodukt in der gegebenen Reihenfolge berechnet",
+      "Spalte-mal-Zeile-Produkt eintragsweise berechnet"
+    ]
+  },
+  {
+    "id": "la-5-matrixring-nullteiler",
+    "voSection": "5.1",
+    "type": "proof",
+    "title": "Warum Matrixmultiplikation nicht kommutativ ist",
+    "source": "nr-5.5",
+    "question": "Gib reelle \\(2\\times2\\)-Matrizen \\(A,B\\ne0\\) mit \\(AB=0\\) und \\(BA\\ne0\\) an. Was zeigt das über den Ring der quadratischen Matrizen?",
+    "hints": [
+      "Wähle passende Projektionen oder zwei Matrizen mit jeweils nur einem von null verschiedenen Eintrag."
+    ],
+    "solution": [
+      "Wähle \\(A=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}\\). \\(B\\) bildet auf die zweite Koordinatenachse ab. \\(A\\) verschwindet auf dieser Achse, daher ist \\(AB=0\\).",
+      "Die Bilder unter \\(A\\) liegen in der zweiten Koordinatenachse und \\(B\\) hält diese fest. Daher ist \\(BA=A\\ne0\\). Das Produkt ist im Allgemeinen nicht kommutativ und der Matrizenring besitzt Nullteiler."
+    ],
+    "checks": [
+      "Beide Matrizen sind von null verschieden",
+      "Beide Produkte richtig begründet",
+      "Nullteiler und Nichtkommutativität gefolgert"
+    ]
+  },
+  {
+    "id": "la-5-jacobi-kettenregel",
+    "voSection": "5.1",
+    "type": "card",
+    "title": "Die Matrizenform der Kettenregel",
+    "source": "nr-5.6",
+    "question": "Seien \\(g:\\mathbb R^p\\to\\mathbb R^n\\) und \\(f:\\mathbb R^n\\to\\mathbb R^m\\) differenzierbar mit \\(g(0)=0\\). Was steht in Zeile \\(i\\) und Spalte \\(j\\) der Jacobi-Matrix \\(J_f(0)\\)? Welche Formel gibt \\(J_{f\\circ g}(0)\\) an und welche Größen haben die Matrizen?",
+    "hints": [
+      "Die Zeile gehört zu einer Ausgabekomponente, die Spalte zu einer Eingabevariable."
+    ],
+    "solution": [
+      "Der Eintrag \\((J_f(0))_{ij}\\) ist \\(\\partial f_i/\\partial x_j\\) an der Stelle \\(0\\). Also ist \\(J_f(0)\\) eine \\(m\\times n\\)-Matrix und \\(J_g(0)\\) eine \\(n\\times p\\)-Matrix.",
+      "Die Kettenregel lautet \\(J_{f\\circ g}(0)=J_f(g(0))J_g(0)=J_f(0)J_g(0)\\). Die Produktmatrix hat Größe \\(m\\times p\\).",
+      "Der Eintrag \\((i,k)\\) ist die Summe \\(\\sum_{j=1}^n (\\partial f_i/\\partial x_j)(0)(\\partial g_j/\\partial y_k)(0)\\). Der innere Index läuft über die Zwischenvariablen."
+    ],
+    "checks": [
+      "Partielle Ableitungen korrekt angeordnet",
+      "Reihenfolge und Auswertungsstelle der Matrizen richtig angegeben",
+      "Maße und Summationsindex erklärt"
+    ]
+  },
+  {
+    "id": "la-5-drehungen-verkettung",
+    "voSection": "5.1",
+    "type": "card",
+    "title": "Zwei Drehungen um den Ursprung verketten",
+    "source": "nr-5.7",
+    "question": "Welche Matrix \\(R_\\alpha\\) beschreibt eine Drehung von \\(\\mathbb R^2\\) um den Ursprung um den Winkel \\(\\alpha\\)? Berechne, welcher Drehung \\(R_\\beta R_\\alpha\\) entspricht, und erkläre, warum die Reihenfolge in diesem speziellen Fall getauscht werden kann.",
+    "hints": [
+      "Drehe die beiden Standardbasisvektoren und verwende die Additionstheoreme auf die Produkteinträge."
+    ],
+    "solution": [
+      "Die Bilder der Standardbasisvektoren sind \\((\\cos\\alpha,\\sin\\alpha)^{\\mathsf T}\\) und \\((-\\sin\\alpha,\\cos\\alpha)^{\\mathsf T}\\). Sie bilden die Spalten von \\(R_\\alpha=\\begin{pmatrix}\\cos\\alpha&-\\sin\\alpha\\\\\\sin\\alpha&\\cos\\alpha\\end{pmatrix}\\).",
+      "Im Produkt ist der Eintrag oben links \\(\\cos\\beta\\cos\\alpha-\\sin\\beta\\sin\\alpha=\\cos(\\beta+\\alpha)\\) und unten links steht \\(\\sin\\beta\\cos\\alpha+\\cos\\beta\\sin\\alpha=\\sin(\\beta+\\alpha)\\). Die zweite Spalte ist \\((-\\sin(\\beta+\\alpha),\\cos(\\beta+\\alpha))^{\\mathsf T}\\), ebenfalls nach den Additionsformeln.",
+      "Daher ist \\(R_\\beta R_\\alpha=R_{\\beta+\\alpha}=R_{\\alpha+\\beta}=R_\\alpha R_\\beta\\). Das folgt aus der Winkeladdition für Drehungen um denselben Ursprung."
+    ],
+    "checks": [
+      "Drehmatrix über Bilder der Standardbasis erklärt",
+      "Produkt mit Additionstheoremen ausgewertet",
+      "Vertauschbarkeit durch Winkeladdition begründet"
+    ]
+  },
+  {
+    "id": "la-5-matrixprodukt-regeln",
+    "voSection": "5.1",
+    "type": "proof",
+    "title": "Rechenregeln für Matrixprodukte",
+    "source": "nr-5.9",
+    "question": "Formuliere die Distributivgesetze, die Verträglichkeit mit Skalaren und die Rolle der Einheitsmatrizen beim Matrixprodukt über einem kommutativen Ring \\(R\\) mit Eins. Beweise die Assoziativität \\((AB)C=A(BC)\\) für passende Größen.",
+    "hints": [
+      "Vergleiche bei der Assoziativität beide Arten, die Faktoren als lineare Abbildungen zu verketten. Alternativ kannst du die endliche Doppelsumme eintragsweise auswerten."
+    ],
+    "solution": [
+      "Für passende Größen gilt \\(A(B+B^\\prime)=AB+AB^\\prime\\), \\((A+A^\\prime)B=AB+A^\\prime B\\), \\(A(\\lambda B)=(\\lambda A)B=\\lambda(AB)\\) sowie \\(I_mA=AI_n=A\\) für \\(A\\in M_{m\\times n}(R)\\). Die Distributivgesetze folgen aus dem Verteilen jedes Summanden, die Skalarregel aus Ausklammern und die Identitätsregel aus den Einträgen \\(0,1\\) der Einheitsmatrizen.",
+      "Für eine Matrix \\(A\\) bezeichne \\(F_A\\) die Abbildung \\(x\\mapsto Ax\\) zwischen den freien Moduln passender Dimension. Dann gilt \\(F_{(AB)C}=(F_A\\circ F_B)\\circ F_C=F_A\\circ(F_B\\circ F_C)=F_{A(BC)}\\). Beide Abbildungen stimmen daher auf jedem Einheitsvektor \\(e_j\\) überein. Das vergleicht direkt die \\(j\\)-te Spalte beider Matrizen und liefert \\((AB)C=A(BC)\\).",
+      "Eintragsweise geht es ebenso. Für \\(A\\in M_{m\\times n}(R), B\\in M_{n\\times r}(R), C\\in M_{r\\times s}(R)\\) ist \\(((AB)C)_{i\\ell}=\\sum_{k=1}^r\\sum_{j=1}^n(a_{ij}b_{jk})c_{k\\ell}\\).",
+      "Mit Assoziativität im Ring und Umordnen der endlichen Summen ergibt sich \\(\\sum_{j=1}^n a_{ij}(\\sum_{k=1}^r b_{jk}c_{k\\ell})=(A(BC))_{i\\ell}\\). Die Reihenfolge der Faktoren in jedem Summanden bleibt gleich."
+    ],
+    "checks": [
+      "Kompatible Größen und Identitäten auf beiden Seiten angegeben",
+      "Distributivität und Skalarregel formuliert",
+      "Assoziativität über Verkettung und Spaltenauswertung oder durch Umordnen der endlichen Summen begründet."
+    ]
+  },
+  {
+    "id": "la-5-transponiertes-produkt",
+    "voSection": "5.1",
+    "type": "proof",
+    "title": "Warum Transponieren die Faktorfolge umkehrt",
+    "source": "nr-5.9",
+    "question": "Beweise \\((AB)^{\\mathsf T}=B^{\\mathsf T}A^{\\mathsf T}\\) für passende Matrizen über einem kommutativen Ring. Wo verwendest du die Kommutativität des Rings?",
+    "hints": [
+      "Der Eintrag (k,i) der transponierten Matrix ist der Eintrag (i,k) der Ausgangsmatrix."
+    ],
+    "solution": [
+      "Für \\(A\\) der Größe \\(m\\times n\\) und \\(B\\) der Größe \\(n\\times r\\) sind beide Seiten \\(r\\times m\\). Es gilt \\(((AB)^{\\mathsf T})_{ki}=\\sum_{j=1}^n a_{ij}b_{jk}\\).",
+      "Vertausche \\(a_{ij}\\) und \\(b_{jk}\\) mit der Kommutativität im Ring. Dann ist die Summe \\(\\sum_{j=1}^n (B^{\\mathsf T})_{kj}(A^{\\mathsf T})_{ji}\\), also genau \\((B^{\\mathsf T}A^{\\mathsf T})_{ki}\\).",
+      "Für die Assoziativität, die Distributivgesetze und die Neutralität der Einheitsmatrizen braucht man diese Vertauschung nicht."
+    ],
+    "checks": [
+      "Faktorfolge und Größen stimmen",
+      "Transponierte Einträge korrekt eingesetzt",
+      "Kommutativität nur beim Vertauschen zweier Ringelemente verwendet"
+    ]
+  }
+]

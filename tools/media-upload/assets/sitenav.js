@@ -15,11 +15,13 @@
       { t: 'Analysis 1', s: 'Mitschrift Grabner · WiSe 2026', links: [
         ['Skriptum öffnen', '/analysis-1/', 'pri'], ['Lernen', '/learn/'], ['Suchen', '/analysis-1/#suche'], ['PDF', 'https://media.grazer.net/downloads/Analysis1-Skriptum.pdf?download=1', 'dl'], ['LaTeX (ZIP)', 'https://media.grazer.net/downloads/Analysis1-LaTeX.zip?download=1', 'dl']] },
       { t: 'Lineare Algebra 1', s: 'Mitschrift Faber · WiSe 2026', links: [
-        ['Skriptum öffnen', '/lineare-algebra-1/', 'pri'], ['Suchen', '/lineare-algebra-1/#suche'], ['PDF', 'https://media.grazer.net/downloads/LineareAlgebra1-Skriptum.pdf?download=1', 'dl'], ['LaTeX (ZIP)', 'https://media.grazer.net/downloads/LineareAlgebra1-LaTeX.zip?download=1', 'dl']] },
+        ['Skriptum öffnen', '/lineare-algebra-1/', 'pri'], ['Lernen', '/learn/lineare-algebra-1/'], ['Suchen', '/lineare-algebra-1/#suche'], ['PDF', 'https://media.grazer.net/downloads/LineareAlgebra1-Skriptum.pdf?download=1', 'dl'], ['LaTeX (ZIP)', 'https://media.grazer.net/downloads/LineareAlgebra1-LaTeX.zip?download=1', 'dl']] },
     ] },
     { key: 'lernen', label: 'Lernen', all: ['/learn/', 'Lernbereich öffnen'], items: [
       { t: 'Analysis 1', s: '336 Lernfragen · Kapitel 1–6 · Altfragen', links: [
         ['Lernen starten', '/learn/', 'pri'], ['Wiederholen', '/learn/#wiederholen'], ['Altfragen', '/learn/#altfragen']] },
+      { t: 'Lineare Algebra 1', s: 'Karteikarten, Quiz und Beweise', links: [
+        ['Lernen starten', '/learn/lineare-algebra-1/', 'pri'], ['Wiederholen', '/learn/lineare-algebra-1/#wiederholen'], ['Prüfungsfragen', '/learn/lineare-algebra-1/#altfragen']] },
     ] },
     { key: 'modelle', label: 'Modelle', all: ['/#modelle', 'Alle Modelle ansehen'], items: [
       { t: "Dandelin'sche Kugeln", s: 'Kreis, Ellipse, Parabel und Hyperbel in 3D', links: [['Modell öffnen', '/dandelin/', 'pri']] },
