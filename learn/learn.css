@@ -278,6 +278,8 @@ body:has(.question-picker[open]) { overflow: hidden; }
   overscroll-behavior: contain;
 }
 .question-picker-results:empty { padding: 0; border-top: 0; }
+.question-picker.short-viewport[open] { overflow-y: auto; overscroll-behavior: contain; }
+.question-picker.short-viewport .question-picker-results { flex: 0 0 auto; overflow: visible; }
 .question-picker-list { padding: 0; margin: 0; list-style: none; }
 .question-picker-list li + li { margin-top: .18rem; }
 .question-picker-row {

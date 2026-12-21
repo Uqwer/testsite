@@ -310,7 +310,7 @@
     "type": "proof",
     "title": "Dimensionsformel für die Summe",
     "source": "nr-4.15",
-    "question": "Seien \\(U,W\\) endlichdimensionale Unterräume. Beweise \\(\\dim(U+W)=\\dim U+\\dim W-\\dim(U\\cap W)\\) durch eine Basis des Schnitts. Welche drei Teile des Basisaufbaus liefern eine eindeutige Zerlegung in \\(U+W\\)?",
+    "question": "Seien \\(U,W\\) endlichdimensionale Unterräume desselben \\(K\\)-Vektorraums \\(V\\). Beweise \\(\\dim(U+W)=\\dim U+\\dim W-\\dim(U\\cap W)\\) durch eine Basis des Schnitts. Welche drei Teile des Basisaufbaus liefern eine eindeutige Zerlegung in \\(U+W\\)?",
     "hints": [
       "Ergänze dieselbe Schnittbasis unabhängig zu einer Basis von U und zu einer Basis von W."
     ],
@@ -913,7 +913,7 @@
     "type": "card",
     "title": "Eindeutig oder für jede rechte Seite lösbar?",
     "source": "nr-4.47",
-    "question": "Gib Rangkriterien an für eine eindeutige Lösung von \\(Ax=b\\), für die Lösbarkeit für jedes \\(b\\in K^m\\) und für die Invertierbarkeit von \\(A\\), falls \\(m=n\\) ist. Wie lauten die Lösungen im invertierbaren Fall?",
+    "question": "Sei \\(K\\) ein Körper, \\(A\\) eine \\(m\\times n\\)-Matrix über \\(K\\) und \\(b\\in K^m\\). Gib Rangkriterien an für eine eindeutige Lösung von \\(Ax=b\\), für die Lösbarkeit für jedes \\(b\\in K^m\\) und für die Invertierbarkeit von \\(A\\), falls \\(m=n\\) ist. Wie lauten die Lösungen im invertierbaren Fall?",
     "hints": [
       "Eindeutigkeit betrifft die Kerndimension. Existenz für alle rechten Seiten betrifft die Bilddimension."
     ],

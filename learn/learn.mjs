@@ -142,7 +142,13 @@ function showStorageNotice(text) {
   $('storage-status').hidden = false;
 }
 
+function recordVersion(record) {
+  return record ? `${record.completedAt}/${record.rating}/${record.due}/${record.independentStreak}` : null;
+}
+
 function applyProgressChange(target, { record, draft, resume, ...preferences }) {
+  const attempt = record ?? draft;
+  if (attempt && attempt.version !== recordVersion(target.records[attempt.id])) return false;
   Object.assign(target, preferences);
   if (record) {
     target.records[record.id] = recordAttempt(record.rating, record.now, target.records[record.id]);
@@ -150,6 +156,7 @@ function applyProgressChange(target, { record, draft, resume, ...preferences }) 
   }
   if (draft) target.drafts[draft.id] = mergeDraft(target.drafts[draft.id], draft.value);
   if (resume) target.lastByArea[resume.area] = resume.id;
+  return true;
 }
 
 // Help used for the same unfinished attempt in another tab still counts: hints, source and an
@@ -172,21 +179,29 @@ function useSharedProgress(saved) {
   progress.lastByArea = saved.lastByArea;
 }
 
+function refreshSharedProgress() {
+  if (storage) {
+    try { useSharedProgress(readSharedProgress()); } catch {}
+  }
+}
+
 function saveProgress(changes) {
-  applyProgressChange(progress, changes);
-  if (!storage) return;
-  pendingProgress.push(changes);
+  let accepted = applyProgressChange(progress, changes);
+  if (!storage) return accepted;
   try {
     const saved = readSharedProgress();
+    accepted = applyProgressChange(saved, changes);
+    useSharedProgress(saved);
     storage.setItem(storageKey, JSON.stringify(saved));
     pendingProgress.length = 0;
-    useSharedProgress(saved);
     if (saveFailed) $('storage-status').hidden = true;
     saveFailed = false;
   } catch {
+    if (accepted) pendingProgress.push(changes);
     saveFailed = true;
     showStorageNotice('Dein Fortschritt bleibt für diese Sitzung verfügbar. Der Browser speichert ihn nicht über das Verlassen der Seite hinaus.');
   }
+  return accepted;
 }
 
 function inArea(item, number) {
@@ -649,16 +664,19 @@ function startItem(item, inRound = false, focus = true) {
   if (!inRound) round = null;
   const attempts = round?.attempts ?? practiceAttempts;
   if (!attempts.has(item.id)) {
+    refreshSharedProgress();
     const saved = round?.kind === 'extra' ? null : progress.drafts[item.id];
     const previous = !round && history.state?.learningResult;
     attempts.set(item.id, {
       item,
-      draft: saved ?? { hints: 0, source: false, reveal: null },
-      result: previous?.id === item.id && !saved ? previous.result : null
+      draft: { ...(saved ?? { hints: 0, source: false, reveal: null }) },
+      result: previous?.id === item.id ? previous.result : null,
+      version: recordVersion(progress.records[item.id])
     });
   }
   active = attempts.get(item.id);
   active.item = item;
+  if (active.version === undefined) active.version = recordVersion(progress.records[item.id]);
   if (!round && !item.reserved) {
     saveProgress({ lastId: item.id, resume: { area: selectedArea, id: item.id } });
   }
@@ -679,7 +697,8 @@ function startRound(ids, kind, title = '') {
 
 function saveRound() {
   const { attempts, ...state } = round;
-  const savedAttempts = new Map([...attempts].map(([id, { draft, result }]) => [id, { draft, result }]));
+  const savedAttempts = new Map([...attempts].map(([id, { draft, result, version, superseded }]) =>
+    [id, { draft, result, version, superseded }]));
   history.replaceState({ learningRound: { ...state, attempts: savedAttempts } }, '');
 }
 
@@ -715,21 +734,33 @@ function showRoundSummary(focus = true) {
   panel.append(actions);
 }
 
+function supersedeAttempt() {
+  active.superseded = true;
+  if (round) saveRound();
+  renderItem('.attempt-superseded');
+  refreshOverview();
+  return false;
+}
+
 function storeDraft() {
   if (round?.kind !== 'extra') {
-    saveProgress({ draft: { id: active.item.id, value: { ...active.draft } } });
-    Object.assign(active.draft, progress.drafts[active.item.id]);
+    const { id } = active.item;
+    const saved = saveProgress({ draft: { id, version: active.version, value: { ...active.draft } } });
+    if (!saved) return supersedeAttempt();
+    Object.assign(active.draft, progress.drafts[id]);
   }
   if (round) saveRound();
+  return true;
 }
 
 // Bewertet wird mit der bis zu diesem Klick genutzten Hilfe, auch aus anderen Tabs.
 function syncAttemptHelp() {
-  if (round?.kind === 'extra') return;
-  if (storage) {
-    try { useSharedProgress(readSharedProgress()); } catch {}
-  }
-  Object.assign(active.draft, mergeDraft(progress.drafts[active.item.id], active.draft));
+  if (round?.kind === 'extra') return true;
+  refreshSharedProgress();
+  const { id } = active.item;
+  if (active.version !== recordVersion(progress.records[id])) return supersedeAttempt();
+  Object.assign(active.draft, mergeDraft(progress.drafts[id], active.draft));
+  return true;
 }
 
 function finish(rating, feedback = null) {
@@ -741,7 +772,8 @@ function finish(rating, feedback = null) {
   let kept = false;
   if (!extra) {
     const before = JSON.stringify(progress.records[item.id] ?? null);
-    saveProgress({ record: { id: item.id, rating, now: new Date() } });
+    const saved = saveProgress({ record: { id: item.id, rating, now: new Date(), version: active.version } });
+    if (!saved) { supersedeAttempt(); return; }
     kept = before !== 'null' && JSON.stringify(progress.records[item.id]) === before;
     if (round) {
       practiceAttempts.delete(item.id);
@@ -794,7 +826,7 @@ function renderSolution(item) {
 function revealSolution(kind) {
   status.textContent = '';
   active.draft.reveal = kind;
-  storeDraft();
+  if (!storeDraft()) return;
   active.showAnswer = true;
   renderItem('.solution h3');
 }
@@ -807,7 +839,7 @@ function appendHintControls(item, actions) {
     active.showHints = !showHints;
     if (active.showHints && !draft.hints) {
       draft.hints = 1;
-      storeDraft();
+      if (!storeDraft()) return;
     }
     status.textContent = active.showHints ? item.hints[draft.hints - 1] : '';
     renderItem('.hint-toggle');
@@ -825,7 +857,7 @@ function appendHintControls(item, actions) {
     if (draft.hints < total) {
       box.append(button('Nächster Hinweis', () => {
         draft.hints += 1;
-        storeDraft();
+        if (!storeDraft()) return;
         status.textContent = item.hints[draft.hints - 1];
         renderItem(draft.hints < total ? '.next-hint' : '[data-answer-action]');
       }, 'text-button next-hint'));
@@ -877,7 +909,7 @@ function renderOpen(item, draft) {
   const controls = node('div', 'rating-actions');
   for (const rating of allowedRatings(draft)) {
     controls.append(button(RATINGS[rating], () => {
-      syncAttemptHelp();
+      if (!syncAttemptHelp()) return;
       if (allowedRatings(active.draft).includes(rating)) {
         finish(rating);
         return;
@@ -937,7 +969,7 @@ function renderQuiz(item) {
     event.preventDefault();
     const selection = new FormData(form);
     if (!selection.has('answer')) return;
-    syncAttemptHelp();
+    if (!syncAttemptHelp()) return;
     const index = Number(selection.get('answer'));
     const correct = index === item.correct;
     const guessed = selection.has('guessed');
@@ -1142,6 +1174,7 @@ function openQuestionPicker({ sequence, index }) {
   const viewport = window.visualViewport;
   const updateViewport = () => {
     dialog.style.setProperty('--picker-visible-height', viewport.height + 'px');
+    dialog.classList.toggle('short-viewport', viewport.height < 340);
     const inset = Math.max(0, innerHeight - viewport.height - viewport.offsetTop);
     dialog.style.setProperty('--picker-keyboard-inset', inset + 'px');
   };
@@ -1236,7 +1269,10 @@ function renderItem(focusSelector = 'h2') {
   panel.append(node('h2', '', item.title));
   if (item.points) panel.append(node('p', 'muted exam-points', `${item.points} ${item.points === 1 ? 'Punkt' : 'Punkte'} in der Altklausur`));
   panel.append(node('p', 'task-question', item.question));
-  if (result && active.showAnswer) renderResult(item, result);
+  if (active.superseded) {
+    panel.append(node('p', 'notice attempt-superseded', 'Diese Frage wurde inzwischen in einem anderen Tab bewertet.'));
+    appendRetry(panel, 'button primary');
+  } else if (result && active.showAnswer) renderResult(item, result);
   else if (result) renderCompletedQuestion();
   else if (item.type === 'quiz') renderQuiz(item);
   else renderOpen(item, draft);

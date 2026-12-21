@@ -457,17 +457,21 @@
     "type": "card",
     "title": "Eine Gruppentafel lesen",
     "source": "nr-2.9",
-    "question": "Was steht in Zeile \\(x\\), Spalte \\(y\\) einer Gruppentafel? Wie findest du damit das neutrale Element und das Inverse zu \\(x\\)?",
+    "question": "Was steht in Zeile \\(x\\), Spalte \\(y\\) der Gruppentafel einer endlichen Gruppe? Wie liest du neutrales Element und Inverse ab? Warum kommt jedes Element in jeder Zeile und Spalte genau einmal vor, und wann ist die Tafel symmetrisch?",
     "hints": [
       "Suche nach einer Zeile und Spalte, in denen man die Überschriften unverändert wiederfindet."
     ],
     "solution": [
       "Im Feld von Zeile \\(x\\) und Spalte \\(y\\) steht \\(xy\\). Die Zeile des neutralen Elements gibt die Spaltenköpfe wieder, und seine Spalte gibt die Zeilenköpfe wieder.",
-      "Steht \\(e\\) in Zeile \\(x\\) und Spalte \\(y\\), ist \\(y=x^{-1}\\). In einer Gruppentafel kann man das zusätzlich am Feld in Zeile \\(y\\), Spalte \\(x\\) überprüfen."
+      "Steht \\(e\\) in Zeile \\(x\\) und Spalte \\(y\\), ist \\(y=x^{-1}\\). In einer Gruppentafel kann man das zusätzlich am Feld in Zeile \\(y\\), Spalte \\(x\\) überprüfen.",
+      "Für ein beliebiges \\(z\\) hat \\(xy=z\\) bei festem \\(x\\) genau die Lösung \\(y=x^{-1}z\\) und bei festem \\(y\\) genau die Lösung \\(x=zy^{-1}\\). Deshalb steht \\(z\\) genau einmal in jeder Zeile und Spalte.",
+      "Bei derselben Anordnung der Zeilen- und Spaltenköpfe stehen einander die Einträge \\(xy\\) und \\(yx\\) gegenüber. Genau für abelsche Gruppen ist die Tafel symmetrisch."
     ],
     "checks": [
       "Ich ordne Zeilen- und Spaltenfaktor korrekt zu.",
-      "Ich kann \\(e\\) und \\(x^{-1}\\) aus der Tafel ablesen."
+      "Ich kann \\(e\\) und \\(x^{-1}\\) aus der Tafel ablesen.",
+      "Ich begründe, warum jedes Element pro Zeile und Spalte genau einmal vorkommt.",
+      "Ich erkläre, wann die Tafel symmetrisch ist."
     ]
   },
   {

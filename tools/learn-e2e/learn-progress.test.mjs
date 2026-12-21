@@ -540,6 +540,42 @@ test('Selbsteinstufung berücksichtigt eine später im zweiten Tab geöffnete L�
   assert.equal((await stored(page)).records['continuity-definition'].rating, 'repeat');
 });
 
+test('Ein späterer Quizentwurf aus einem alten Tab verdeckt das Ergebnis nach Neuladen nicht', async ({ page, context }) => {
+  const id = 'la-unabhaengigkeit-set-familie';
+  const url = BASE + 'lineare-algebra-1/#lernen/3.2/' + id;
+  const other = await context.newPage();
+  for (const tab of [page, other]) { await tab.goto(url); await ready(tab); }
+  await answerQuiz(page, 2);
+  await other.getByRole('checkbox', { name: 'Ich habe geraten' }).click();
+  await other.locator('.attempt-superseded').waitFor();
+  const state = () => page.evaluate(() => JSON.parse(localStorage.getItem('mgn-learn-la1-v1')));
+  assert.equal((await state()).drafts[id], undefined);
+  assert.equal((await state()).records[id].rating, 'independent');
+  await btn(other, 'Erneut versuchen').click();
+  await other.locator('.choice-form input[type=radio]').nth(0).check();
+  assert.equal((await state()).drafts[id]?.choice, 0);
+  await reload(page);
+  await btn(page, 'Antwort ansehen').click();
+  assert.match(await page.locator('.attempt-result').innerText(), /Richtig/);
+});
+
+test('Ältere parallele Abgabe behält die bewertete Frage und erlaubt einen bewussten neuen Versuch', async ({ page, context }) => {
+  const id = 'la-unabhaengigkeit-set-familie';
+  const url = BASE + 'lineare-algebra-1/#lernen/3.2/' + id;
+  const state = tab => tab.evaluate(() => JSON.parse(localStorage.getItem('mgn-learn-la1-v1')));
+  const other = await context.newPage();
+  for (const tab of [page, other]) { await tab.goto(url); await ready(tab); }
+  await other.locator('.choice-form input[type=radio]').nth(0).check();
+  await answerQuiz(page, 2);
+  const first = (await state(page)).records[id];
+  await btn(other, 'Antwort prüfen').click();
+  await other.locator('.attempt-superseded').waitFor();
+  assert.deepEqual((await state(other)).records[id], first);
+  await btn(other, 'Erneut versuchen').click();
+  await answerQuiz(other, 0);
+  assert.equal((await state(other)).records[id].rating, 'repeat');
+});
+
 test('Beschädigter Lernstand: kein Absturz, Hinweis erscheint, neue Versuche werden wieder gespeichert', async ({ page, errors }) => {
   await open(page, '#lernen/4.1');
   for (const raw of ['{kaputt', 'null', '{"version":1,"records":[],"drafts":{}}', '"x"']) {
@@ -912,6 +948,24 @@ test('Lineare Algebra nutzt die gemeinsame Lernoberfläche und speichert getrenn
   const response = await page.request.get(new URL(pdf, la).href);
   assert.equal(response.ok(), true);
   assert.equal((await response.body()).subarray(0, 5).toString(), '%PDF-');
+});
+
+test('Fragenfinder scrollt auch bei geringer Höhe bis zu den Fragen', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 265 });
+  await page.goto(BASE + 'lineare-algebra-1/#lernen/3/la-unabhaengigkeit-set-familie');
+  await ready(page);
+  await page.getByRole('button', { name: /Fragenübersicht öffnen/ }).click();
+  const picker = page.getByRole('dialog', { name: 'Fragenübersicht' });
+  assert.equal(await picker.evaluate(element => {
+    const list = element.querySelector('.question-picker-results');
+    return element.scrollHeight > element.clientHeight &&
+      list.clientHeight >= list.querySelector('.question-picker-row').clientHeight;
+  }), true);
+  const first = picker.locator('.question-picker-row').first();
+  const position = await first.locator('.number-label').innerText();
+  await first.click();
+  await page.getByRole('button', { name: new RegExp('^Frage ' + position + ' von 74') }).waitFor();
+  assert.equal(await picker.count(), 0);
 });
 
 // ---------- Ausführung ----------
