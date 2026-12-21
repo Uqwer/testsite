@@ -968,6 +968,30 @@ test('Fragenfinder scrollt auch bei geringer Höhe bis zu den Fragen', async ({ 
   assert.equal(await picker.count(), 0);
 });
 
+test('Quiz-Anweisung nutzt die verfügbare Breite und Antwortoptionen bleiben untereinander', async ({ page }) => {
+  for (const width of [393, 1100]) {
+    const { height } = page.viewportSize();
+    await page.setViewportSize({ width, height });
+    await page.goto(BASE + 'lineare-algebra-1/#altfragen');
+    await ready(page);
+    await page.getByRole('button', { name: /Fragen starten · Vektorräume, Basen und Gauß-Verfahren/ }).click();
+    const group = page.getByRole('group', { name: 'Wähle die passendste Antwort.' });
+    await group.waitFor();
+    const layout = await group.evaluate(fieldset => {
+      const legend = fieldset.querySelector('legend');
+      const range = document.createRange();
+      range.selectNodeContents(legend);
+      const options = [...fieldset.querySelectorAll('label.option')];
+      return {
+        fullWidth: Math.abs(legend.clientWidth - fieldset.clientWidth) <= 1,
+        lines: new Set([...range.getClientRects()].map(rect => Math.round(rect.top))).size,
+        optionRows: new Set(options.map(option => Math.round(option.getBoundingClientRect().top))).size
+      };
+    });
+    assert.deepEqual(layout, { fullWidth: true, lines: 1, optionRows: 3 });
+  }
+});
+
 // ---------- Ausführung ----------
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
 await ensureServer();
