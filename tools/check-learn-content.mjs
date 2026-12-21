@@ -21,14 +21,25 @@ const manifest = process.argv[2] ?? 'vo-kapitel.json';
 const curriculum = JSON.parse(readFileSync(join(learn, 'content', manifest), 'utf8'));
 const notes = readFileSync(join(site, curriculum.sourcePath ?? '/analysis-1/', 'index.html'), 'utf8');
 const anchors = new Set([...notes.matchAll(/id="([^"]+)"/g)].map(m => m[1]));
+const notesNumbers = new Map([...notes.matchAll(/<h[12] data-number="([^"]+)" id="([^"]+)"/g)]
+  .map(([, number, anchor]) => [anchor, number]));
 
 const sections = new Map();
+const visibleNumbers = new Set();
+function checkArea(area, label) {
+  const number = area.displayNumber ?? area.number;
+  sections.set(area.number, area);
+  if (!anchors.has(area.anchor)) err(label + number, `Anker fehlt: ${area.anchor}`);
+  if (area.displayNumber && notesNumbers.get(area.anchor) !== number) {
+    err(label + number, `Nummer stimmt nicht mit der Mitschrift überein: ${area.anchor}`);
+  }
+  if (visibleNumbers.has(number)) err(label + number, 'Doppelte sichtbare Nummer');
+  visibleNumbers.add(number);
+}
 for (const chapter of curriculum.chapters) {
-  sections.set(chapter.number, chapter);
-  if (!anchors.has(chapter.anchor)) err(`Kapitel ${chapter.number}`, `Anker fehlt: ${chapter.anchor}`);
+  checkArea(chapter, 'Kapitel ');
   for (const section of chapter.sections ?? []) {
-    sections.set(section.number, section);
-    if (!anchors.has(section.anchor)) err(`§ ${section.number}`, `Anker fehlt: ${section.anchor}`);
+    checkArea(section, '§ ');
   }
 }
 

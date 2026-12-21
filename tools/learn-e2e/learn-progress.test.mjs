@@ -904,10 +904,20 @@ test('Lineare Algebra nutzt die gemeinsame Lernoberfläche und speichert getrenn
   const la = BASE + 'lineare-algebra-1/';
   await page.goto(la);
   await ready(page);
-  assert.match(await heading(page), /Kapitel 1 · Lösung linearer Gleichungssysteme/);
+  assert.equal(await heading(page), 'Kapitel 1 · Was ist Lineare Algebra?');
+  assert.equal(new URL(page.url()).hash, '#lernen/kapitel-1');
   const chapters = page.locator('#chapter-select');
-  assert.equal(await chapters.locator('option').count(), 6);
-  await chapters.selectOption('0');
+  assert.deepEqual((await chapters.locator('option').allTextContents()).map(text => text.split(' · ')[0]),
+    ['1', '2', '3', '4', '5', '6']);
+  await chapters.selectOption('3');
+  await page.getByRole('heading', { name: 'Kapitel 4 · Vektorräume und Moduln' }).waitFor();
+  await page.getByRole('link', { name: /^4\.1 Untervektorräume/ }).click();
+  await page.getByRole('heading', { name: '§ 4.1 · Untervektorräume' }).waitFor();
+  assert.equal(new URL(page.url()).hash, '#lernen/kapitel-4.1');
+  assert.equal(await page.locator('#study-panel .back-link').getAttribute('href'), '#lernen/kapitel-4');
+  await page.goto(la + '#lernen/0');
+  await page.getByRole('heading', { name: 'Kapitel 1 · Was ist Lineare Algebra?' }).waitFor();
+  assert.equal(new URL(page.url()).hash, '#lernen/kapitel-1');
   await page.getByRole('link', { name: /Lineare Modelle und ihre Geometrie/ }).click();
   await page.getByRole('heading', { name: 'Lineare Modelle und ihre Geometrie' }).waitFor();
   assert.equal(await page.locator('.solution').count(), 0);
@@ -934,6 +944,11 @@ test('Lineare Algebra nutzt die gemeinsame Lernoberfläche und speichert getrenn
   const laProgress = await page.evaluate(() => JSON.parse(localStorage.getItem('mgn-learn-la1-v1')));
   assert.equal(laProgress.records['la-grundidee-lineare-algebra'].rating, 'independent');
   assert.match(await page.locator('#overall-progress .progress-label').innerText(), /1 von \d+ bearbeitet/);
+  await page.goto(la + '#lernen/0/la-grundidee-lineare-algebra');
+  await page.waitForFunction(() => location.hash === '#lernen/kapitel-1/la-grundidee-lineare-algebra');
+  assert.equal(await heading(page), 'Lineare Modelle und ihre Geometrie');
+  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('mgn-learn-la1-v1')).records),
+    laProgress.records);
   assert.deepEqual(await stored(page), analysis);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 

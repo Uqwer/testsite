@@ -203,6 +203,12 @@ root = soup.find(id='root')
 BOXES = set(KLASSE.values())
 
 
+def statement_anchor(number):
+    """Keep the original fragment IDs after changing the visible numbering."""
+    chapter, suffix = number.split('.', 1)
+    return f'nr-{int(chapter) - 1}.{suffix}'
+
+
 def group_boxes(container):
     kids = list(container.children)
     i = 0
@@ -219,7 +225,7 @@ def group_boxes(container):
                 label = 'Lernbeispiel: ' + title
             box = soup.new_tag('div', attrs={'class': KLASSE.get(typ, 'bem')})
             if nr:
-                box['id'] = 'nr-' + nr
+                box['id'] = statement_anchor(nr)
             bt = BeautifulSoup(f'<div class="bt">{label}</div>', 'html.parser')
             box.append(bt)
             k.replace_with(box)
@@ -270,13 +276,13 @@ soup = BeautifulSoup(text, 'html.parser')
 root = soup.find(id='root')
 
 # --- Überschriften nummerieren, Inhaltsverzeichnis ---
-toc, ch_i, sub_n, chap = [], -1, 0, None
+toc, ch_i, sub_n, subsub_n, chap = [], -1, 0, 0, None
 for h in root.find_all(['h1', 'h2', 'h3']):
     title = h.decode_contents()
     if h.name == 'h1':
         ch_i += 1
         if ch_i < len(chapter_numbers):
-            chap, sub_n = chapter_numbers[ch_i], 0
+            chap, sub_n, subsub_n = chapter_numbers[ch_i], 0, 0
             num = chap
         else:
             num = ''
@@ -287,15 +293,18 @@ for h in root.find_all(['h1', 'h2', 'h3']):
             h.insert(0, BeautifulSoup(f'<span class="header-section-number">{num}</span> ', 'html.parser'))
         toc.append(('h1', hid, num, title, []))
     elif h.name == 'h2':
-        h.name = 'h2'
         sub_n += 1
+        subsub_n = 0
         num = f'{chap}.{sub_n}'
         hid = h.get('id') or re.sub(r'\W+', '-', h.get_text().lower()).strip('-')
         h['id'], h['data-number'] = hid, num
         h.insert(0, BeautifulSoup(f'<span class="header-section-number">{num}</span> ', 'html.parser'))
         toc[-1][4].append((hid, num, title))
-    else:
-        h.name = 'h3'
+    elif sub_n and 'unnumbered' not in h.get('class', []):
+        subsub_n += 1
+        num = f'{chap}.{sub_n}.{subsub_n}'
+        h['data-number'] = num
+        h.insert(0, BeautifulSoup(f'<span class="header-section-number">{num}</span> ', 'html.parser'))
 
 # --- Inhalt in .cv-Blöcke je Überschrift teilen ---
 blocks, cur = [], []
@@ -330,7 +339,9 @@ fs.writeFileSync({json.dumps(str(WORK / 'content.html'))},h);console.error('KaTe
 (WORK / 'render.js').write_text(render, encoding='utf-8')
 subprocess.run(['node', str(WORK / 'render.js')], check=True)
 content = (WORK / 'content.html').read_text(encoding='utf-8')
-content = re.sub(r'@@QUER:([^:@]+):([^@]+)@@', lambda m: f'<a href="#nr-{m.group(1)}">{m.group(2)}&nbsp;{m.group(1)}</a>', content)
+content = re.sub(r'@@QUER:([^:@]+):([^@]+)@@',
+                 lambda m: f'<a href="#{statement_anchor(m.group(1))}">{m.group(2)}&nbsp;{m.group(1)}</a>',
+                 content)
 assert '@@' not in content, re.findall(r'@@[^@]{0,40}', content)[:5]
 
 # --- Seite aus der Analysis-Vorlage zusammensetzen ---
@@ -338,7 +349,7 @@ tpl = (ROOT / 'analysis-1' / 'index.html').read_text(encoding='utf-8')
 head, rest = tpl.split('<body', 1)
 title = 'Lineare Algebra 1 – Mitschrift Faber'
 desc = ('Lineare Algebra 1 – Mitschrift Faber (WiSe 2026): das komplette Skriptum im Browser mit Definitionen, '
-        'Sätzen, Beweisen, Beispielen und Abbildungen, nummeriert wie in der Vorlesung.')
+        'Sätzen, Beweisen, Beispielen und Abbildungen.')
 head = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', head)
 head = re.sub(r'(<meta property="og:title" content=")[^"]*', r'\g<1>' + title, head)
 head = re.sub(r'(<meta property="og:description" content=")[^"]*', r'\g<1>' + desc, head)
@@ -385,7 +396,7 @@ for line in (SRC / 'auftakt.tex').read_text(encoding='utf-8').splitlines():
         vorlesungen.append(f'<li><a href="#vo-{m.group(1)}">{m.group(1)}. Vorlesung · {m.group(2)}</a> – {html.escape(m.group(3))}</li>')
 hero = f'''<article class="doc">
 <header class="hero">
-  <nav class="crumbs" aria-label="Lernen und Downloads"><span><a href="/learn/lineare-algebra-1/">Lernen</a><a href="https://media.grazer.net/downloads/LineareAlgebra1-Skriptum.pdf?download=1" download>PDF ↓</a><a href="https://media.grazer.net/downloads/LineareAlgebra1-LaTeX.zip?download=1" download>LaTeX (ZIP) ↓</a></span></nav>
+  <nav class="crumbs" aria-label="Lernen und Downloads"><span><a href="/learn/lineare-algebra-1/">Lernen</a><a href="/tools/media-upload/downloads/LineareAlgebra1-Skriptum.pdf" download>PDF ↓</a><a href="/tools/media-upload/downloads/LineareAlgebra1-LaTeX.zip" download>LaTeX (ZIP) ↓</a></span></nav>
   <h1>Lineare Algebra 1</h1>
   <p class="sub">Mitschrift Faber</p>
   <p class="who">22. Oktober bis 17. Dezember · WiSe 2026</p>
@@ -399,7 +410,7 @@ hero = f'''<article class="doc">
     <span style="border-color:var(--lb-c);background:var(--lb-b)">Beispiele</span>
   </div>
   <details class="vz"><summary>Vorlesungsverzeichnis</summary><ol class="vzl">{''.join(vorlesungen)}</ol>
-  <p class="note">Die 13. Vorlesung (Lemma 4.26 bis Korollar 4.36) stammt aus einer zweiten Mitschrift. Die Nummer 4.39 kommt in den Mitschriften nicht vor.</p></details>
+  <p class="note">Die 13. Vorlesung (Lemma 5.26 bis Korollar 5.36) stammt aus einer zweiten Mitschrift. Die Nummer 5.39 wurde in der Vorlage übersprungen.</p></details>
 </header>
 '''
 extra_css = '''<style>

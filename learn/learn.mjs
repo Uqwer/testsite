@@ -18,6 +18,7 @@ const practiceAttempts = new Map();
 const pendingProgress = [];
 let curriculum;
 let areaByNumber;
+let areaByRoute;
 let allItems;
 let itemById;
 let progress;
@@ -44,8 +45,18 @@ function button(label, onClick, className = 'button') {
   return element;
 }
 
+function displayNumber(number) {
+  return areaByNumber.get(number)?.displayNumber ?? number;
+}
+
+function areaRoute(area) {
+  // The original numbers remain the keys used by saved progress and older links.
+  return area.displayNumber ? 'kapitel-' + area.displayNumber : area.number;
+}
+
 function areaHref(number = selectedArea, item) {
-  return '#lernen/' + number + (item ? '/' + encodeURIComponent(item.id) : '');
+  const route = areaRoute(areaByNumber.get(number));
+  return '#lernen/' + route + (item ? '/' + encodeURIComponent(item.id) : '');
 }
 
 function handleCurrentLink(event) {
@@ -238,14 +249,14 @@ function buildCatalog() {
     for (const chapter of curriculum.chapters.filter(entry => partForArea(entry.number)?.id === part.id)) {
       const row = node('li', 'chapter-row');
       const control = navLink('', areaHref(chapter.number), 'chapter-button');
-      control.append(node('span', 'number-label', chapter.number), node('span', '', chapter.title));
+      control.append(node('span', 'number-label', displayNumber(chapter.number)), node('span', '', chapter.title));
       const slot = node('span', 'chapter-progress');
       control.append(slot);
       chapterBars.set(chapter.number, slot);
       navigation.set(chapter.number, control);
       row.append(control);
       list.append(row);
-      const option = node('option', '', `${chapter.number} · ${chapter.title}`);
+      const option = node('option', '', `${displayNumber(chapter.number)} · ${chapter.title}`);
       option.value = chapter.number;
       options.append(option);
     }
@@ -338,12 +349,18 @@ function renderLocation(focus = true) {
   if (route && route !== 'lernen') return;
 
   mode = 'learn';
-  if (areaByNumber.has(number)) {
-    selectedArea = number;
-    if (number !== progress.lastArea) saveProgress({ lastArea: number });
+  const areaNumber = areaByRoute.get(number) ?? number;
+  if (areaByNumber.has(areaNumber)) {
+    selectedArea = areaNumber;
+    if (areaNumber !== progress.lastArea) saveProgress({ lastArea: areaNumber });
   }
   const item = itemById.get(itemId);
-  if (item && inArea(item, selectedArea)) startItem(item, false, focus);
+  const belongsToArea = item && inArea(item, selectedArea);
+  if (areaByNumber.get(areaNumber)?.displayNumber) {
+    const href = areaHref(areaNumber, belongsToArea ? item : undefined);
+    if (location.hash !== href) history.replaceState(history.state, '', href);
+  }
+  if (belongsToArea) startItem(item, false, focus);
   else showAreaOverview(focus);
 }
 
@@ -464,11 +481,11 @@ function showAreaOverview(focus = true) {
   const items = itemsForFormat(allInArea, progress.format);
   const completed = items.filter(item => progress.records[item.id]).length;
   const section = selectedArea.includes('.');
-  const label = (section ? '§ ' : 'Kapitel ') + selectedArea;
+  const label = (section ? '§ ' : 'Kapitel ') + displayNumber(selectedArea);
   showOverview(`${label} · ${area.title}`, '', focus);
   if (section) {
     const chapter = selectedArea.split('.')[0];
-    panel.prepend(navLink(`‹ Kapitel ${chapter} · ${areaByNumber.get(chapter).title}`, areaHref(chapter), 'back-link'));
+    panel.prepend(navLink(`‹ Kapitel ${displayNumber(chapter)} · ${areaByNumber.get(chapter).title}`, areaHref(chapter), 'back-link'));
   }
   const meta = node('div', 'area-meta');
   meta.append(node('span', 'area-part', partForArea(selectedArea)?.title));
@@ -501,7 +518,7 @@ function showAreaOverview(focus = true) {
       const count = sectionItems.length;
       const status = count ? questionCount(count) : content.length ? 'Andere Formate' : 'Mitschrift';
       appendRow(entries, areaHref(part.number), part.title, {
-        status, number: part.number, mastery: masterySummary(sectionItems)
+        status, number: displayNumber(part.number), mastery: masterySummary(sectionItems)
       });
     }
     if (entries.childElementCount) panel.append(node('h3', 'list-heading', 'Abschnitte'), entries);
@@ -1102,7 +1119,7 @@ function openQuestionPicker({ sequence, index }) {
       const end = group.at(-1).position + 1;
       const range = start === end ? String(start) : `${start}–${end}`;
       const title = section === selectedArea ? `${range} · Fragen zum ganzen Kapitel` :
-        `${section} · ${range} · ${sectionInfo?.title ?? 'Abschnitt'}`;
+        `${displayNumber(section)} · ${range} · ${sectionInfo?.title ?? 'Abschnitt'}`;
       const option = node('option', '', title);
       option.value = section;
       sectionSelect.append(option);
@@ -1249,7 +1266,7 @@ function renderItem(focusSelector = 'h2') {
       panel.append(navLink(exam ? `‹ Zu den ${examLabel}` : '‹ Zur Wiederholung', exam ? '#altfragen' : '#wiederholen', 'back-link'));
       if (round.title) panel.append(node('p', 'round-title', round.title));
     } else {
-      const chapter = selectedArea.includes('.') ? 'Abschnitt ' + selectedArea : 'Kapitel ' + selectedArea;
+      const chapter = (selectedArea.includes('.') ? 'Abschnitt ' : 'Kapitel ') + displayNumber(selectedArea);
       panel.append(navLink('‹ ' + chapter, areaHref(), 'back-link'));
     }
     const type = typeNames[item.type] + (item.bank ? ' · Altfrage' : '');
@@ -1312,6 +1329,7 @@ try {
     chapter,
     ...chapter.sections.map(section => ({ ...section, sourcePath: section.sourcePath ?? chapter.sourcePath }))
   ]).map(entry => [entry.number, entry]));
+  areaByRoute = new Map([...areaByNumber.values()].map(area => [areaRoute(area), area.number]));
   const collections = await Promise.all(curriculum.contentFiles.map(loadContent));
   allItems = collections.flatMap(collection => Array.isArray(collection) ? collection :
     collection.items.map(item => ({ ...item, voSection: item.voSection ?? collection.voSection })));

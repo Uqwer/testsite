@@ -5,10 +5,10 @@
       "id": "lineare-algebra-1",
       "title": "Lineare Algebra 1",
       "fromChapter": 0,
-      "rangeLabel": "Kapitel 0–5"
+      "rangeLabel": "Kapitel 1–6"
     }
   ],
-  "defaultArea": "1",
+  "defaultArea": "0",
   "sourcePath": "/lineare-algebra-1/",
   "pdfDescription": "Fragen zur Vorlesung",
   "contentFiles": [
@@ -68,28 +68,33 @@
   "chapters": [
     {
       "number": "0",
+      "displayNumber": "1",
       "anchor": "was-ist-lineare-algebra",
       "title": "Was ist Lineare Algebra?",
       "sections": []
     },
     {
       "number": "1",
+      "displayNumber": "2",
       "anchor": "lösung-linearer-gleichungssysteme",
       "title": "Lösung linearer Gleichungssysteme",
       "sections": []
     },
     {
       "number": "2",
+      "displayNumber": "3",
       "anchor": "algebraische-strukturen",
       "title": "Algebraische Strukturen",
       "sections": [
         {
           "number": "2.1",
+          "displayNumber": "3.1",
           "anchor": "gruppen",
           "title": "Gruppen"
         },
         {
           "number": "2.2",
+          "displayNumber": "3.2",
           "anchor": "ringe-und-körper",
           "title": "Ringe und Körper"
         }
@@ -97,26 +102,31 @@
     },
     {
       "number": "3",
+      "displayNumber": "4",
       "anchor": "vektorräume-und-moduln",
       "title": "Vektorräume und Moduln",
       "sections": [
         {
           "number": "3.1",
+          "displayNumber": "4.1",
           "anchor": "untervektorräume",
           "title": "Untervektorräume"
         },
         {
           "number": "3.2",
+          "displayNumber": "4.2",
           "anchor": "lineare-unabhängigkeit",
           "title": "Lineare Unabhängigkeit"
         },
         {
           "number": "3.3",
+          "displayNumber": "4.3",
           "anchor": "basis-und-dimension",
           "title": "Basis und Dimension"
         },
         {
           "number": "3.4",
+          "displayNumber": "4.4",
           "anchor": "elementare-umformungen-von-matrizen",
           "title": "Elementare Umformungen von Matrizen"
         }
@@ -124,21 +134,25 @@
     },
     {
       "number": "4",
+      "displayNumber": "5",
       "anchor": "lineare-abbildungen",
       "title": "Lineare Abbildungen",
       "sections": [
         {
           "number": "4.1",
+          "displayNumber": "5.1",
           "anchor": "summen-von-vektorräumen",
           "title": "Summen von Vektorräumen"
         },
         {
           "number": "4.2",
+          "displayNumber": "5.2",
           "anchor": "bild-faser-und-kern",
           "title": "Bild, Faser und Kern"
         },
         {
           "number": "4.3",
+          "displayNumber": "5.3",
           "anchor": "lineare-gleichungssysteme-und-rang-einer-matrix",
           "title": "Lineare Gleichungssysteme und Rang einer Matrix"
         }
@@ -146,11 +160,13 @@
     },
     {
       "number": "5",
+      "displayNumber": "6",
       "anchor": "matrizenrechnung",
       "title": "Matrizenrechnung",
       "sections": [
         {
           "number": "5.1",
+          "displayNumber": "6.1",
           "anchor": "matrizenprodukte-und-die-verkettung-linearer-abbildungen",
           "title": "Matrizenprodukte und die Verkettung linearer Abbildungen"
         }
