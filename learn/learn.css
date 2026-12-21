@@ -627,3 +627,48 @@ body:has(.question-picker[open]) { overflow: hidden; }
   .item-meta { max-width: none; text-align: left; }
   .row-arrow { position: absolute; inset: 50% .4rem auto auto; transform: translateY(-50%); }
 }
+
+/* Fortschrittsbalken */
+.progress { display: flex; flex-direction: column; gap: .3rem; margin: 0 0 .9rem; }
+.progress-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--surface-alt); border: 1px solid var(--line); }
+.progress-bar .seg { height: 100%; }
+.seg-secure { background: var(--correct-ink); }
+.seg-building { background: var(--building-ink); opacity: .75; }
+.seg-practice { background: var(--incorrect-ink); opacity: .75; }
+.progress-label { color: var(--mute); font-size: .86rem; }
+.overall-progress { max-width: 26rem; margin-top: .8rem; }
+.overall-progress .progress { margin: 0; }
+.progress-mini { margin: .1rem 0 .6rem; }
+.progress-mini .progress-bar { height: 6px; }
+.chapter-progress { grid-column: 2; display: block; }
+.chapter-progress .progress { margin: .35rem 0 0; }
+.chapter-progress .progress-bar { height: 4px; border: 0; }
+
+/* Probeklausur */
+.probe-head h2 { margin-bottom: .2rem; }
+.probe-clock { position: sticky; top: .5rem; z-index: 2; display: inline-block; margin: 0 0 .8rem; padding: .3rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font: 600 1rem var(--font-sans); font-variant-numeric: tabular-nums; }
+.probe-clock.probe-late { color: var(--incorrect-ink); border-color: currentColor; }
+.probe-time { border: 1px solid var(--line); border-radius: 10px; padding: .6rem .9rem .8rem; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.probe-time legend { padding: 0 .3rem; font-weight: 600; }
+.probe-option { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; }
+.probe-tasks { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+.probe-task { min-width: 3rem; min-height: 40px; padding: 0 .7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--button-bg); color: var(--ink); font: 500 .95rem var(--font-sans); cursor: pointer; }
+.probe-task[aria-current="step"] { border-color: var(--primary); color: var(--primary); font-weight: 700; }
+.probe-task.probe-done { background: var(--correct-bg); color: var(--correct-ink); }
+.probe-task-view h3 { font: 400 1.35rem/1.2 var(--font-serif); margin: 0 0 .3rem; }
+.probe-score { border: 1px solid var(--line); border-radius: 10px; padding: .6rem .9rem .9rem; margin: 1rem 0; }
+.probe-score legend { padding: 0 .3rem; font-weight: 600; }
+.probe-score-row { display: flex; flex-wrap: wrap; gap: .4rem; }
+.probe-point { min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--button-bg); color: var(--ink); font: 500 1rem var(--font-sans); cursor: pointer; }
+.probe-point[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--primary-ink); }
+.probe-result { border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1rem; }
+.probe-total { font: 400 2rem/1.1 var(--font-serif); margin: 0 0 .6rem; }
+.probe-bar { height: 14px; margin-bottom: .6rem; }
+.probe-table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; }
+.probe-table th, .probe-table td { text-align: left; padding: .45rem .3rem; border-bottom: 1px solid var(--line); }
+.probe-table td:last-child, .probe-table th:last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.probe-weak { color: var(--incorrect-ink); font-weight: 600; }
+.probe-history { padding-left: 1.1rem; color: var(--mute); }
+.probe-last { margin: 0 0 .5rem; }
+.exam-groups li > .button + .button { margin-top: .5rem; }
+.study-panel > .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1rem; }
