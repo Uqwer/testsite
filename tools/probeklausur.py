@@ -75,9 +75,11 @@ class Handler(BaseHTTPRequestHandler):
         name = urlsplit(self.path).path.lstrip('/') or 'probeklausur.html'
         path = (ROOT / name).resolve()
         if name == 'probeklausur.html':
-            return self.reply(200, path.read_text(encoding='utf-8').replace('data-session=""', f'data-session="{TOKEN}"'))
+            return self.reply(200, path.read_text(encoding='utf-8').replace('class="logo" href="/"', 'class="logo" href="https://math.grazer.net/"').replace('data-session=""', f'data-session="{TOKEN}"'))
         vendor = ROOT / 'vendor' / 'katex-0.16.11'
-        if name not in FILES and vendor not in path.parents:
+        if name == 'tools/media-upload/assets/sitenav.js':
+            path = ROOT.parent / name
+        elif name != 'learn.css' and name not in FILES and vendor not in path.parents:
             return self.reply(404, {})
         if not path.is_file():
             return self.reply(404, {})
