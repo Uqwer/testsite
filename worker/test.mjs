@@ -80,3 +80,22 @@ test('Browser preflight allows JSON grading only from the learning site', async 
   assert.match(response.headers.get('Access-Control-Allow-Headers'), /content-type/i);
   assert.equal((await preflight('https://example.org')).status, 403);
 });
+
+test('Groq uses manual redirect handling and reports failures without exposing upstream data', async t => {
+  let response;
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    if (url.includes('siteverify')) return Response.json({success:true,hostname:'math.grazer.net',action:'grade'});
+    calls.push(options.redirect);
+    if (options.redirect === 'error') throw new TypeError('Unsupported redirect mode');
+    return response;
+  });
+  const grade = () => post(exam[0].id);
+  response = Response.redirect('https://example.org/');
+  assert.deepEqual(await (await grade()).json(), {error:'Groq-Weiterleitung abgelehnt.'});
+  response = Response.json({choices:[{message:{content:'unreadable'}}]});
+  assert.match((await (await grade()).json()).error, /keine lesbare Bewertung/);
+  response = Response.json({choices:[{message:{content:JSON.stringify({units:2,strength:'Gut',gap:'Lücke'})}}]});
+  assert.equal((await (await grade()).json()).points, 1);
+  assert.deepEqual(calls, ['manual','manual','manual']);
+});
