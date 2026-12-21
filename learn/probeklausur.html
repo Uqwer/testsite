@@ -23,19 +23,32 @@
   <style>
     .exam { max-width: 56rem; margin-inline: auto; }
     .row { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
-    .exam-options { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.8fr) minmax(0,1.4fr) auto;
-      align-items:end; gap:.75rem; margin-block:1.2rem .65rem; }
-    .exam-options label { min-width:0; font-size:.94rem; font-weight:500; }
-    .exam-options select, textarea {
-      padding: .55rem .75rem; min-height: 46px; border: 1px solid var(--control-line);
+    .exam-options {
+      display: grid;
+      grid-template-columns: 10rem minmax(0, 1fr) 12.5rem auto;
+      align-items: end;
+      gap: .85rem;
+      margin-block: 1.2rem .65rem;
+    }
+    .exam-options label { min-width: 0; font-size: .94rem; font-weight: 500; }
+    .exam-options .select-control { display: block; margin-top: .35rem; font-size: 1rem; }
+    .exam-options option { color: var(--ink); background: var(--button-bg); }
+    .exam-options option:disabled { color: var(--mute); }
+    .exam-options select:disabled { cursor: default; opacity: .7; }
+    .exam-options:has(#course-label[hidden]) { grid-template-columns: minmax(0, 1fr) 12.5rem auto; }
+    #pick-label { grid-column: 1 / -1; }
+    @media (max-width: 56rem) {
+      .exam-options, .exam-options:has(#course-label[hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .exam-options:has(#course-label[hidden]) #topic-label { grid-column: 1 / -1; }
+    }
+    @media (max-width: 38rem) {
+      .exam-options, .exam-options:has(#course-label[hidden]) { grid-template-columns: minmax(0, 1fr); }
+      .exam-options select, #start { min-height: 48px; }
+    }
+    textarea {
+      padding: .55rem .75rem; border: 1px solid var(--control-line);
       border-radius: 8px; background: var(--button-bg); color: var(--ink); font: inherit;
     }
-    .exam-options select { display:block; width:100%; min-width:0; margin-top:.25rem; font-size:1rem;
-      text-overflow:ellipsis; cursor:pointer; }
-    .exam-options option { color:var(--ink); background:var(--button-bg); }
-    #pick-label { grid-column:1/-1; }
-    @media (max-width: 52rem) { .exam-options {grid-template-columns:repeat(2,minmax(0,1fr));} }
-    @media (max-width: 36rem) { .exam-options {grid-template-columns:minmax(0,1fr);} }
     .row { justify-content: space-between; color: var(--link); margin-bottom: .65rem; }
     .row small, .row b { font-size: .94rem; font-weight: 500; }
     textarea { display: block; width: 100%; min-height: 8rem; resize: vertical; }
@@ -85,18 +98,19 @@
       <p>Die KI-Beurteilung erfolgt mithilfe von Groq. Bei Punktabzug erhältst du eine Begründung. Die Punkte dienen der Selbsteinschätzung.</p>
       <div class="exam-options" role="group" aria-label="Prüfung zusammenstellen">
         <label id="course-label">Fach
-          <select id="course"><option value="1a">Analysis 1a</option><option value="1b">Analysis 1b</option></select>
+          <span class="select-control"><select id="course"><option value="1a">Analysis 1a</option><option value="1b">Analysis 1b</option></select></span>
         </label>
-        <label>Thema<select id="group"><option value="">Alle Themen</option></select></label>
+        <label id="topic-label">Thema
+          <span class="select-control"><select id="group"><option value="">Alle Themen</option></select></span></label>
         <label>Umfang
-          <select id="count">
+          <span class="select-control"><select id="count">
             <option value="3">3 zufällige Fragen</option><option value="5">5 zufällige Fragen</option>
-            <option value="10">10 zufällige Fragen</option><option value="all">Alle der Auswahl</option>
+            <option value="10">10 zufällige Fragen</option><option value="all">Alle Fragen</option>
             <option value="one">Einzelfrage</option>
-          </select>
+          </select></span>
         </label>
         <button class="button primary" disabled id="start">Neue Prüfung</button>
-        <label id="pick-label" hidden>Einzelfrage<select id="pick"></select></label>
+        <label id="pick-label" hidden>Einzelfrage<span class="select-control"><select id="pick"></select></span></label>
       </div>
 <p class="muted"><span id="info">Die Online-Bewertung ist aktuell nicht verbunden. Du kannst deine Antworten lokal speichern.</span></p>
 <button class="button" id="retry" type="button" hidden>Verbindung erneut prüfen</button>
@@ -232,8 +246,8 @@ function choose() {
 
 function topics() {
   collections.clear();
-  group.replaceChildren(new Option('Alle Themen', ''));
-  const all = pool();
+  const all = bank.filter(q => q.course === course.value);
+  group.replaceChildren(new Option('Alle Themen (' + all.length + ')', ''));
   const names = [...new Set(all.map(q => q.group))].sort();
   if (!algebra) {
     const anki = all.filter(q => !q.group.startsWith('Klausur') && q.section)
@@ -241,20 +255,20 @@ function topics() {
     if (anki.length) collections.set('anki', anki);
     const extra = all.filter(q => !q.section && !q.group.startsWith('Klausur'));
     if (extra.length) collections.set('extra', extra);
-    if (anki.length) group.add(new Option('Anki-Fragen', 'anki'));
-    if (extra.length) group.add(new Option('Weitere Anki-Fragen', 'extra'));
+    if (anki.length) group.add(new Option('Anki-Fragen (' + anki.length + ')', 'anki'));
+    if (extra.length) group.add(new Option('Weitere Anki-Fragen (' + extra.length + ')', 'extra'));
   }
   for (const name of names) {
     const subset = all.filter(q => q.group === name);
     if (name.startsWith('Klausur') || algebra) collections.set(name, subset);
-    group.add(new Option(name, name));
+    group.add(new Option(name + ' (' + subset.length + ')', name));
   }
   if (selection.length && selection[0].course === course.value) {
     const exact = [...collections].find(([,subset]) =>
       subset.length === selection.length && subset.every((q,i) => q.id === selection[i].id));
     if (!exact) {
       collections.set('selection', selection);
-      group.add(new Option(selectionLabel, 'selection'));
+      group.add(new Option(selectionLabel + ' (' + selection.length + ')', 'selection'));
     }
     group.value = exact?.[0] || 'selection';
     count.value = 'all';
@@ -279,6 +293,8 @@ function change(control) {
 }
 
 function draw() {
+  group.title = group.selectedOptions?.[0]?.text || '';
+  pick.title = pick.selectedOptions?.[0]?.text || '';
   current = controls.map(field => field.value);
   let list = pool();
   if (count.value === 'one') list = list.filter(q => q.id === pick.value);
@@ -425,6 +441,7 @@ try {
     el('back').textContent = '‹ Zu den Prüfungsfragen';
     course.replaceChildren(new Option('Lineare Algebra 1', 'la'));
     course.disabled = true;
+    el('course-label').hidden = true;
     const syllabus = await content('lineare-algebra-1.json');
     const rows = await Promise.all(syllabus.contentFiles.map(content));
     const byId = new Map(rows.flat().map(q => [q.id, q]));

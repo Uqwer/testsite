@@ -974,7 +974,7 @@ test('Lineare Algebra nutzt die gemeinsame Lernoberfläche und speichert getrenn
 
   await page.getByRole('link', { name: 'Prüfungsfragen', exact: true }).click();
   await page.getByRole('heading', { name: 'Prüfungsfragen', exact: true }).waitFor();
-  assert.equal(await page.getByRole('link', { name: /Als Probeklausur schreiben/ }).count(), 3);
+  assert.equal(await page.getByRole('link', { name: /^Probeklausur · / }).count(), 3);
   await page.goto(la + '#probeklausur/la-pruefung-grundlagen');
   await page.locator('#paper article').first().waitFor();
   assert.equal(await page.locator('#paper article').count(), 8);
