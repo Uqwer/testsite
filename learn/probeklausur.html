@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Probeklausuren für Analysis 1a und 1b mit Altfragen und optionaler KI-Beurteilung durch Groq.">
+  <title>Probeklausur · Analysis 1 · math.grazer.net</title>
+  <script>
+    try {
+      const theme = localStorage.getItem('mgn-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="./vendor/katex-0.16.11/katex.min.css">
+  <link rel="stylesheet" href="https://media.grazer.net/assets/sitenav.css">
+  <link rel="stylesheet" href="./learn.css?v=quiz-layout-1">
+  <script src="./vendor/katex-0.16.11/katex.min.js" defer></script>
+  <script src="./vendor/katex-0.16.11/contrib/auto-render.min.js" defer></script>
+  <script src="/tools/media-upload/assets/sitenav.js" defer></script>
+  <style>
+    .exam { max-width: 56rem; margin-inline: auto; }
+    .exam-options, .row { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+    .exam-options { margin-block: 1.2rem .65rem; }
+    .exam-options select { flex: 1 1 auto; min-width: 0; max-width: 100%; }
+    .exam-options select, textarea {
+      padding: .55rem .75rem; min-height: 46px; border: 1px solid var(--control-line);
+      border-radius: 8px; background: var(--button-bg); color: var(--ink); font: inherit;
+    }
+    #pick { flex-basis: 100%; }
+    .row { justify-content: space-between; color: var(--link); margin-bottom: .65rem; }
+    .row small, .row b { font-size: .94rem; font-weight: 500; }
+    textarea { display: block; width: 100%; min-height: 8rem; resize: vertical; }
+    textarea:read-only { background: var(--surface-alt); }
+    article { margin-block: 1rem; }
+    aside { padding: .8rem 1rem; margin-top: 1rem; border-radius: 8px;
+      color: var(--correct-ink); background: var(--correct-bg); }
+    aside.bad { color: var(--building-ink); background: var(--building-bg); }
+    aside p { margin: .45rem 0 0; }
+    #notice:not(:empty) { position: sticky; top: 0; z-index: 3; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 8px; padding: .75rem; margin-block: 1rem; }
+    #submission-info { margin: .4rem 0 1rem; }
+    #paper .button { margin-bottom: .55rem; }
+    footer { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.6rem; }
+    @media (max-width: 36rem) {
+      .exam-options > *, #paper .button { width: 100%; }
+    }
+  </style>
+</head>
+<body data-session="">
+  <a class="skip" href="#main">Zum Lernbereich</a>
+  <header class="site-header">
+    <a class="logo" href="/">math<b>.</b>grazer<b>.</b>net</a>
+    <div class="menus">
+      <div class="sitenav" data-sitenav data-active="lernen" data-default="light" data-compact></div>
+      <button class="theme-btn" type="button" aria-label="Dunkles Design">
+        <svg class="theme-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.2"/>
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>
+        </svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <path d="M20.2 14.6A8.2 8.2 0 0 1 9.4 3.8a8.2 8.2 0 1 0 10.8 10.8z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="exam">
+      <section class="intro">
+        <p class="eyebrow">Analysis 1 · Altfragen</p>
+        <h1>Probeklausur</h1>
+        <div class="learn-toolbar">
+          <a id="back" class="back-link" href="./#altfragen">‹ Zu den Altfragen</a>
+          <span id="summary" class="muted"></span>
+        </div>
+      </section>
+      <p>Die KI-Beurteilung erfolgt mithilfe von Groq. Bei Punktabzug erhältst du eine Begründung. Die Punkte dienen der Selbsteinschätzung.</p>
+      <div class="exam-options" role="group" aria-label="Prüfung zusammenstellen">
+<select id="course" aria-label="Kursteil"><option value="1a">Analysis 1a</option><option value="1b">Analysis 1b</option></select>
+<select id="group" aria-label="Thema"><option value="">Alle Themen</option></select>
+<select id="count" aria-label="Umfang"><option value="3">3 zufällige Fragen</option><option value="5">5 zufällige Fragen</option><option value="10">10 zufällige Fragen</option><option value="all">Alle der Auswahl</option><option value="one">Einzelfrage</option></select>
+<button class="button primary" disabled id="start">Neue Prüfung</button><select id="pick" hidden aria-label="Einzelfrage"></select></div>
+<p class="muted">Auswahl mit „Neue Prüfung“ übernehmen. <span id="info">Die Online-Bewertung ist aktuell nicht verbunden. Du kannst deine Antworten lokal speichern.</span></p>
+<button class="button" id="retry" type="button" hidden>Verbindung erneut prüfen</button>
+<div id="challenge"></div><div id="notice" role="status">Lade Aufgaben …</div><form id="paper"></form>
+<footer class="muted">Die Fragen stammen aus dem Klausurarchiv und den historischen Lernzielen der Vorlesung. Einige Aufgaben sind neu formuliert.</footer>
+</div></main>
+<script>
+  const themeButton = document.querySelector('.theme-btn');
+  function syncTheme() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    themeButton.setAttribute('aria-pressed', String(dark));
+    themeButton.title = dark ? 'Zu hellem Design wechseln' : 'Zu dunklem Design wechseln';
+  }
+  themeButton.addEventListener('click', () => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('mgn-theme', theme); } catch {}
+    syncTheme();
+  });
+  syncTheme();
+</script>
+<script type="module">
+const el = id => document.getElementById(id);
+const [course, group, count, pick, start, paper, notice] =
+  ['course','group','count','pick','start','paper','notice'].map(el);
+const session = document.body.dataset.session;
+let bank = [], tasks = [], busy = false;
+
+const api = 'https://math-api.grazer.net';
+const hosted = !session && location.origin === 'https://math.grazer.net';
+let ready = false;
+let loading;
+
+async function challenge() {
+  loading ??= new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.onload = resolve;
+    script.onerror = () => {
+      loading = undefined;
+      reject(Error('Turnstile konnte nicht geladen werden.'));
+    };
+    document.head.append(script);
+  });
+  await loading;
+  const container = el('challenge');
+  let widget;
+  let timeout;
+  try {
+    return await new Promise((resolve,reject) => {
+      const fail = () => reject(Error('Sicherheitsprüfung bitte wiederholen.'));
+      timeout = setTimeout(fail, 150000);
+      widget = window.turnstile.render(container, {
+        sitekey:'0x4AAAAAAG6t_gILhLaiq2bu', action:'grade', appearance:'interaction-only',
+        callback:resolve, 'error-callback':fail, 'expired-callback':fail,
+        'before-interactive-callback':() => container.scrollIntoView({block:'center'})
+      });
+    });
+  } finally {
+    clearTimeout(timeout);
+    if (widget !== undefined) window.turnstile.remove(widget);
+  }
+}
+
+function updateMode() {
+  const button = paper.querySelector('button[type=submit]');
+  if (button && !busy) {
+    button.hidden = !(session || ready);
+    button.disabled = button.hidden;
+    el('transfer-info').hidden = button.hidden;
+  }
+  if (ready) el('info').textContent = 'Bei Abgabe prüft Cloudflare Turnstile die Anfrage. Antworten gehen einzeln an Groq. Keine persönlichen Daten eingeben. Der Download bleibt lokal.';
+}
+
+async function checkApi() {
+  const retry = el('retry');
+  retry.hidden = true;
+  el('info').textContent = 'Verbindung zur Bewertung wird geprüft …';
+  try {
+    const response = await fetch(api + '/health', {cache:'no-store', signal:AbortSignal.timeout(10000)});
+    ready = response.ok && (await response.json()).ready === true;
+  } catch {
+    ready = false;
+  }
+  updateMode();
+  if (!ready) {
+    el('info').textContent = 'Bewertung aktuell nicht verfügbar. Deine Eingaben bleiben beim erneuten Prüfen erhalten.';
+    retry.hidden = false;
+  }
+}
+
+if (hosted) {
+  el('retry').onclick = checkApi;
+  checkApi();
+}
+
+if (session) {
+  el('back').hidden = true;
+  el('info').textContent = 'Bei Abgabe gehen deine Antworten einzeln an Groq. Keine persönlichen Daten eingeben.';
+}
+function prepare(q) {
+  const chapter = parseInt(q.voSection, 10);
+  return {
+    id: q.id, title: q.title, question: q.question,
+    course: chapter ? (chapter < 4 ? '1a' : '1b') : q.coursePart.slice(-2),
+    group: q.bank === 'exam-2021' ? 'Klausur 27.01.2021' :
+      chapter ? 'Kapitel ' + chapter : 'Differenzialrechnung',
+    points: q.points ?? (q.type === 'proof' ? 4 : 3)
+  };
+}
+
+function pool() {
+  return bank.filter(q => q.course === course.value && (!group.value || group.value === q.group));
+}
+
+function choose() {
+  pick.hidden = count.value !== 'one';
+  pick.replaceChildren(...pool().map(q => new Option(q.title, q.id)));
+}
+
+function topics() {
+  group.replaceChildren(new Option('Alle Themen', ''));
+  for (const name of [...new Set(pool().map(q => q.group))].sort()) {
+    group.add(new Option(name, name));
+  }
+  choose();
+}
+
+function draw() {
+  if (busy || (tasks.some(t => t.box.value) && !confirm('Aktuelle Antworten verwerfen?'))) return;
+  let list = pool();
+  if (count.value === 'one') list = list.filter(q => q.id === pick.value);
+  else if (count.value !== 'all') {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    list = list.slice(0, Number(count.value));
+  }
+  paper.replaceChildren();
+  notice.textContent = '';
+  const total = list.reduce((s,q) => s + q.points, 0);
+  el('summary').textContent = 'Analysis ' + course.value + ' · ' + list.length + ' Aufgaben · ' + total + ' Punkte';
+  tasks = list.map((q,i) => {
+    const card = document.createElement('article');
+    card.className = 'study-panel';
+    card.innerHTML = '<div class="row"><small></small><b></b></div><h2></h2><p></p><textarea maxlength="5000" placeholder="Deine Antwort …"></textarea><div></div>';
+    card.querySelector('small').textContent = (i+1) + ' / ' + list.length + ' · ' + q.group;
+    card.querySelector('b').textContent = q.points + ' P.';
+    card.querySelector('h2').textContent = q.title;
+    const prompt = card.querySelector('p');
+    prompt.textContent = q.question;
+    const box = card.querySelector('textarea');
+    box.setAttribute('aria-label', q.title);
+    paper.append(card);
+    window.renderMathInElement?.(prompt, {trust:false, throwOnError:false});
+    return {q, box, out:card.lastChild, score:null};
+  });
+  const button = document.createElement('button');
+  button.className = 'button primary';
+  button.type = 'submit';
+  button.textContent = 'Abgeben und bewerten';
+  const save = document.createElement('button');
+  save.className = 'button';
+  save.type = 'button';
+  save.onclick = download;
+  save.textContent = 'Antworten herunterladen';
+  const warning = document.createElement('p');
+  warning.className = 'muted';
+  warning.id = 'submission-info';
+  warning.textContent = 'Beim Schließen oder Neuladen gehen Eingaben und Bewertungen verloren. Speichere deine Antworten bei Bedarf vorher als Textdatei.';
+  const transfer = document.createElement('strong');
+  transfer.id = 'transfer-info';
+  transfer.textContent = 'Mit der Abgabe sendest du deine Antworten zur KI-Beurteilung an Groq. Bitte keine persönlichen Daten eingeben.';
+  button.setAttribute('aria-describedby', 'transfer-info submission-info');
+  paper.append(transfer, warning, button, ' ', save);
+  updateMode();
+  window.scrollTo(0,0);
+}
+
+function download() {
+  const text = tasks.map(({q,box,out}) =>
+    [q.title, q.question, box.value, ...Array.from(out.children, note => note.innerText)]
+      .join('\n')).join('\n\n');
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([text], {type:'text/plain;charset=utf-8'}));
+  link.download = 'Analysis-' + tasks[0].q.course + '.txt';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+}
+
+async function grade(task) {
+  const answer = task.box.value.trim();
+  let result = {points:0, reasons:['Nicht beantwortet']};
+  if (answer) {
+    const payload = {id:task.q.id, answer};
+    const headers = {'Content-Type':'application/json'};
+    if (session) headers['X-Local'] = session;
+    else payload.token = await challenge();
+    const r = await fetch(session ? '/grade' : api + '/grade', {
+      method:'POST', headers, body:JSON.stringify(payload), signal:AbortSignal.timeout(75000)
+    });
+    result = await r.json().catch(() => null);
+    if (!r.ok) throw Error(result?.error || 'Bewertungsdienst nicht erreichbar.');
+    if (!Number.isFinite(result?.points) || result.points < 0 || result.points > task.q.points ||
+        !Array.isArray(result.reasons)) throw Error('Ungültige Bewertung. Bitte erneut versuchen.');
+  }
+  task.score = result.points;
+  const note = document.createElement('aside');
+  note.textContent = (answer ? 'Groq · ' : '') + task.score.toLocaleString('de-AT') + ' / ' + task.q.points + ' Punkte';
+  if (task.score < task.q.points) {
+    note.className = 'bad';
+    for (const text of [result.strength, ...result.reasons].filter(Boolean)) {
+      const p = document.createElement('p');
+      p.textContent = text;
+      note.append(p);
+    }
+  }
+  task.out.append(note);
+}
+
+paper.onsubmit = async event => {
+  event.preventDefault();
+  if (!session && !ready) return download();
+  if (busy) return;
+  const btn = paper.querySelector('button[type=submit]');
+  busy = btn.disabled = start.disabled = true;
+  tasks.forEach(t => t.box.readOnly = true);
+  window.scrollTo(0,0);
+  let sent = false;
+  try {
+    for (const [i,t] of tasks.entries()) {
+      if (t.score !== null) continue;
+      notice.textContent = 'Bewertung läuft · ' + (i+1) + ' / ' + tasks.length;
+      if (t.box.value.trim()) {
+        if (sent) await new Promise(resolve => setTimeout(resolve, 6200));
+        sent = true;
+      }
+      await grade(t);
+    }
+    const total = tasks.reduce((s,t) => s + t.score, 0);
+    const max = tasks.reduce((s,t) => s + t.q.points, 0);
+    notice.textContent = (sent || tasks.some(t => t.box.value.trim()) ? 'KI-Beurteilung mit Groq · ' : '') + 'Gesamt · ' + total.toLocaleString('de-AT') + ' / ' + max + ' Punkte';
+    btn.remove();
+  } catch (error) {
+    const message = error.name === 'TimeoutError' || error instanceof TypeError
+      ? 'Verbindung unterbrochen. Bitte versuche es erneut.' : error.message;
+    const done = tasks.filter(t => t.score !== null).length;
+    notice.textContent = message + ' ' + done + ' von ' + tasks.length + ' Bewertungen erhalten.';
+    btn.textContent = 'Bewertung fortsetzen';
+    btn.disabled = false;
+    tasks.forEach(t => { if (t.score === null) t.box.readOnly = false; });
+  } finally {
+    busy = start.disabled = false;
+  }
+};
+
+try {
+  const files = ['altfragen-anki', 'altklausur-2021-01-27'];
+  const rows = await Promise.all(files.map(async file => {
+    const r = await fetch('./content/' + file + '.json');
+    if (!r.ok) throw Error(file);
+    return r.json();
+  }));
+  bank = rows.flat().map(prepare);
+  course.onchange = topics;
+  group.onchange = () => {
+    if (group.value.startsWith('Klausur')) count.value = 'all';
+    choose();
+  };
+  count.onchange = choose;
+  start.onclick = draw;
+  topics();
+  draw();
+  start.disabled = false;
+} catch {
+  notice.textContent = 'Aufgaben konnten nicht geladen werden. Bitte lade die Seite erneut.';
+}
+</script></body></html>
