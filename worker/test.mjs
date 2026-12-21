@@ -45,3 +45,38 @@ test('Verify Turnstile and score all questions without returning reference solut
   units = 100;
   assert.equal((await post(cards[0].id)).status,502);
 });
+
+test('Exam, deployment and Worker agree on the HTTPS endpoint', async () => {
+  const page = await readFile(new URL('../learn/probeklausur.html', import.meta.url), 'utf8');
+  const config = await loadConfig();
+  const api = 'https://math-api.grazer.net';
+  assert.ok(page.includes("const api = '" + api + "'"));
+  assert.ok(config.routes.some(route => route.custom_domain && route.pattern === new URL(api).hostname));
+  const health = new Request(api + '/health', {headers:{Origin:origin}});
+  for (const missing of [null, 'GROQ_API_KEY', 'TURNSTILE_SECRET', 'LIMITER']) {
+    const bindings = {...env};
+    if (missing) delete bindings[missing];
+    const response = await worker.fetch(health, bindings);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('Access-Control-Allow-Origin'), origin);
+    assert.equal(response.headers.get('Cache-Control'), 'no-store');
+    assert.deepEqual(await response.json(), {ready:!missing});
+  }
+});
+
+async function loadConfig() {
+  return JSON.parse(await readFile(new URL('./wrangler.jsonc', import.meta.url), 'utf8'));
+}
+
+test('Browser preflight allows JSON grading only from the learning site', async () => {
+  const preflight = from => worker.fetch(new Request('https://math-api.grazer.net/grade', {
+    method:'OPTIONS',
+    headers:{Origin:from, 'Access-Control-Request-Method':'POST', 'Access-Control-Request-Headers':'content-type'}
+  }), env);
+  const response = await preflight(origin);
+  assert.equal(response.status, 204);
+  assert.equal(response.headers.get('Access-Control-Allow-Origin'), origin);
+  assert.match(response.headers.get('Access-Control-Allow-Methods'), /\bPOST\b/);
+  assert.match(response.headers.get('Access-Control-Allow-Headers'), /content-type/i);
+  assert.equal((await preflight('https://example.org')).status, 403);
+});
