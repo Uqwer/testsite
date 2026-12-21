@@ -931,8 +931,9 @@ function renderOpen(item, draft) {
 function renderQuiz(item) {
   const { draft } = active;
   const form = node('form', 'choice-form');
-  const options = node('fieldset');
-  options.append(node('legend', '', 'Wähle die passendste Antwort.'));
+  const choices = node('fieldset');
+  const options = node('div', 'quiz-options');
+  choices.append(node('legend', '', 'Wähle die passendste Antwort.'), options);
   item.options.forEach((option, index) => {
     const radio = node('input');
     radio.type = 'radio';
@@ -964,7 +965,7 @@ function renderQuiz(item) {
   const actions = node('div', 'task-actions');
   appendHintControls(item, actions);
   actions.append(submit);
-  form.append(options, guessLabel, actions);
+  form.append(choices, guessLabel, actions);
   form.addEventListener('submit', event => {
     event.preventDefault();
     const selection = new FormData(form);

@@ -427,8 +427,9 @@ body:has(.question-picker[open]) { overflow: hidden; }
 .task-help summary { min-height: 36px; padding-block: .38rem; }
 .help-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .8rem; }
 .choice-form { margin-top: 1rem; }
-.choice-form fieldset { display: grid; gap: .55rem; margin: 0 0 .7rem; padding: 0; border: 0; min-width: 0; }
-.choice-form legend { padding: 0; margin-bottom: .55rem; font-weight: 500; }
+.choice-form fieldset { margin: 0 0 .7rem; padding: 0; border: 0; min-width: 0; }
+.choice-form legend { width: 100%; padding: 0; margin-bottom: .55rem; font-weight: 500; }
+.quiz-options { display: grid; gap: .55rem; }
 .study-panel .katex-display {
   max-width: 100%;
   margin-block: .6em;

@@ -290,7 +290,7 @@ a{color:var(--link)}
 
 
 <script>
-{
+(() => {
 /* ---------- Menüs oben rechts: Inhalte und Logik in /assets/sitenav.js ---------- */
 
 /* ---------- Kapitelliste ---------- */
@@ -423,11 +423,11 @@ else{
   },2700);
 }
 
-}
+})();
 </script>
 <script>{const d=document.documentElement,DEF='dark',M={"light": "#f7f7f4", "dark": "#000000"};const cur=()=>d.getAttribute('data-theme')||DEF;const sync=()=>{const c=cur(),lab=c==='dark'?'Zu hellem Design wechseln':'Zu dunklem Design wechseln';document.querySelectorAll('.theme-btn').forEach(b=>{b.setAttribute('aria-label',lab);b.title=lab;b.setAttribute('aria-pressed',c==='dark');});const m=document.querySelector('meta[name=theme-color]');if(m)m.content=M[c];};document.querySelectorAll('.theme-btn').forEach(b=>b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';try{localStorage.setItem('mgn-theme',n);}catch(e){}d.setAttribute('data-theme',n);}));new MutationObserver(()=>{sync();dispatchEvent(new CustomEvent('themechange',{detail:cur()}));}).observe(d,{attributes:true,attributeFilter:['data-theme']});sync();}</script>
 <script>
-{
+(() => {
 /* ---------- Zweite Animation: lineare Abbildung (Lineare Algebra 1), interaktiv ---------- */
 const NS='http://www.w3.org/2000/svg',la=document.getElementById('la'),lbl=document.getElementById('lalbl');
 const ty=document.querySelector('.ty'),plotEls=['plot','lbl','nlbl','clbl'].map(i=>document.getElementById(i));
@@ -501,7 +501,7 @@ let drag=null;
   a.hd.addEventListener('pointerup',()=>{drag=null;});a.hd.addEventListener('pointercancel',()=>{drag=null;});});
 const cycle=k=>{if(!auto)return;show(k);timer=setTimeout(()=>cycle(k==='ana'?'la':'ana'),k==='ana'?14000:SEQ.length*(DUR+HOLD));};
 timer=setTimeout(()=>cycle('la'),14000);
-}
+})();
 </script>
 <script src="/tools/media-upload/assets/sitenav.js" defer></script>
 </body>
