@@ -1,70 +1,107 @@
-<!doctype html><html lang="de"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Probeklausur · Analysis 1</title>
-<link rel="stylesheet" href="./vendor/katex-0.16.11/katex.min.css">
-<script defer src="./vendor/katex-0.16.11/katex.min.js"></script>
-<script defer src="./vendor/katex-0.16.11/contrib/auto-render.min.js"></script>
-<style>
-.katex-display {overflow-x:auto; padding:.4rem 0}
-
-article p {line-height:1.85}
-
-
-*{box-sizing:border-box}
-body{margin:0;background:#f6f6f0;color:#16382f;font:16px/1.55 system-ui}
-main,header{width:min(94%,880px);margin:auto}
-header,section,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header{padding:21px 0;font-weight:700}
-small,b{font-size:13px;letter-spacing:.04em}
-small{color:#527166}
-section{background:#123e34;color:white;padding:30px 34px;border-radius:20px;position:relative;overflow:hidden}
-h1{font:normal clamp(32px,5vw,47px) Georgia;margin:9px 0}
-section b{color:#bcdf9c}
-svg{width:205px}
-article,aside{background:white;border:1px solid #dce2da;border-radius:16px;padding:24px;margin-bottom:16px}
-h2{font:normal 25px Georgia;margin:10px 0}
-button,select,input,textarea,label{font:inherit;color:inherit;padding:10px 14px;border:1px solid #cedad1;border-radius:9px;background:white}
-button,label,select{cursor:pointer}
-button{background:#175a46;color:white;font-weight:600}
-button:hover{background:#24745a}
-label{display:block;margin:7px 0}
-label:has(:checked),aside{background:#e8f4df;border-color:#76a577}
-input{accent-color:#175a46;max-width:100%}
-textarea{width:100%}
-nav{padding:20px 0}
-summary{cursor:pointer}
-footer{padding:22px 0 60px}
-a{color:inherit}
-.math{font:23px Georgia;background:#f5f6ef;padding:14px;text-align:center;border-radius:10px}
-.bad{background:#fff1df;border-color:#ddb681}
-aside{margin:15px 0 0;padding:16px}
- @media(max-width:700px){svg{display:none}
-article,section{padding:18px}
-}
-
-</style>
-<style>nav{display:flex;flex-wrap:wrap;gap:8px}
-select{max-width:100%}
-textarea{min-height:130px}
-article{overflow-wrap:anywhere}
-#notice{position:sticky;top:0;background:#f6f6f0;padding:12px 0;z-index:1}
-#notice:empty{display:none}
-#pick{flex:1 1 100%}
-#pick[hidden]{display:none}
-button:disabled{opacity:.55}
-section{background:linear-gradient(115deg,#113e35,#23624c)}
-h1{margin-bottom:4px}
-</style>
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Probeklausuren für Analysis 1a und 1b mit Altfragen und optionaler KI-Beurteilung durch Groq.">
+  <title>Probeklausur · Analysis 1 · math.grazer.net</title>
+  <script>
+    try {
+      const theme = localStorage.getItem('mgn-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="./vendor/katex-0.16.11/katex.min.css">
+  <link rel="stylesheet" href="https://media.grazer.net/assets/sitenav.css">
+  <link rel="stylesheet" href="./learn.css?v=quiz-layout-1">
+  <script src="./vendor/katex-0.16.11/katex.min.js" defer></script>
+  <script src="./vendor/katex-0.16.11/contrib/auto-render.min.js" defer></script>
+  <script src="/tools/media-upload/assets/sitenav.js" defer></script>
+  <style>
+    .exam { max-width: 56rem; margin-inline: auto; }
+    .exam-options, .row { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+    .exam-options { margin-block: 1.2rem .65rem; }
+    .exam-options select { flex: 1 1 auto; min-width: 0; max-width: 100%; }
+    .exam-options select, textarea {
+      padding: .55rem .75rem; min-height: 46px; border: 1px solid var(--control-line);
+      border-radius: 8px; background: var(--button-bg); color: var(--ink); font: inherit;
+    }
+    #pick { flex-basis: 100%; }
+    .row { justify-content: space-between; color: var(--link); margin-bottom: .65rem; }
+    .row small, .row b { font-size: .94rem; font-weight: 500; }
+    textarea { display: block; width: 100%; min-height: 8rem; resize: vertical; }
+    textarea:read-only { background: var(--surface-alt); }
+    article { margin-block: 1rem; }
+    aside { padding: .8rem 1rem; margin-top: 1rem; border-radius: 8px;
+      color: var(--correct-ink); background: var(--correct-bg); }
+    aside.bad { color: var(--building-ink); background: var(--building-bg); }
+    aside p { margin: .45rem 0 0; }
+    #notice:not(:empty) { position: sticky; top: 0; z-index: 3; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 8px; padding: .75rem; margin-block: 1rem; }
+    #submission-info { margin: .4rem 0 1rem; }
+    #paper .button { margin-bottom: .55rem; }
+    footer { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.6rem; }
+    @media (max-width: 36rem) {
+      .exam-options > *, #paper .button { width: 100%; }
+    }
+  </style>
+</head>
 <body data-session="">
-<header><span>∑ &nbsp; math.grazer.net</span><small><a id="back" href="./#altfragen">Zurück zu den Altfragen</a></small></header>
-<main><section><div><b>ANALYSIS 1</b><h1>Probeklausur</h1><span id="summary"></span></div><svg viewBox="0 0 210 120" aria-hidden="true"><path stroke="#87aa93" fill="none" d="M10 0V110H210M10 82H210" stroke-dasharray="4 3"/><g fill="#c6ef92" id="dots"></g></svg></section>
-<nav>
+  <a class="skip" href="#main">Zum Lernbereich</a>
+  <header class="site-header">
+    <a class="logo" href="/">math<b>.</b>grazer<b>.</b>net</a>
+    <div class="menus">
+      <div class="sitenav" data-sitenav data-active="lernen" data-default="light" data-compact></div>
+      <button class="theme-btn" type="button" aria-label="Dunkles Design">
+        <svg class="theme-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.2"/>
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>
+        </svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <path d="M20.2 14.6A8.2 8.2 0 0 1 9.4 3.8a8.2 8.2 0 1 0 10.8 10.8z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="exam">
+      <section class="intro">
+        <p class="eyebrow">Analysis 1 · Altfragen</p>
+        <h1>Probeklausur</h1>
+        <div class="learn-toolbar">
+          <a id="back" class="back-link" href="./#altfragen">‹ Zu den Altfragen</a>
+          <span id="summary" class="muted"></span>
+        </div>
+      </section>
+      <p>Die KI-Beurteilung erfolgt mithilfe von Groq. Bei Punktabzug erhältst du eine Begründung. Die Punkte dienen der Selbsteinschätzung.</p>
+      <div class="exam-options" role="group" aria-label="Prüfung zusammenstellen">
 <select id="course" aria-label="Kursteil"><option value="1a">Analysis 1a</option><option value="1b">Analysis 1b</option></select>
 <select id="group" aria-label="Thema"><option value="">Alle Themen</option></select>
 <select id="count" aria-label="Umfang"><option value="3">3 zufällige Fragen</option><option value="5">5 zufällige Fragen</option><option value="10">10 zufällige Fragen</option><option value="all">Alle der Auswahl</option><option value="one">Einzelfrage</option></select>
-<button disabled id="start">Neue Prüfung</button><select id="pick" hidden aria-label="Einzelfrage"></select></nav>
-<small>Auswahl mit „Neue Prüfung“ übernehmen. <span id="info">Die Online-Bewertung ist aktuell nicht verbunden. Du kannst deine Antworten lokal speichern.</span></small>
-<button id="retry" type="button" hidden>Verbindung erneut prüfen</button>
+<button class="button primary" disabled id="start">Neue Prüfung</button><select id="pick" hidden aria-label="Einzelfrage"></select></div>
+<p class="muted">Auswahl mit „Neue Prüfung“ übernehmen. <span id="info">Die Online-Bewertung ist aktuell nicht verbunden. Du kannst deine Antworten lokal speichern.</span></p>
+<button class="button" id="retry" type="button" hidden>Verbindung erneut prüfen</button>
 <div id="challenge"></div><div id="notice" role="status">Lade Aufgaben …</div><form id="paper"></form>
-<footer><small>Quelle · Uqwer/testsite · Altfragen und Klausurarchiv. Historische Lernziele wurden teils neu formuliert. KI-Bewertungen sind vorläufig. Beim Schließen gehen Eingaben verloren.</small></footer></main>
+<footer class="muted">Die Fragen stammen aus dem Klausurarchiv und den historischen Lernzielen der Vorlesung. Einige Aufgaben sind neu formuliert.</footer>
+</div></main>
+<script>
+  const themeButton = document.querySelector('.theme-btn');
+  function syncTheme() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    themeButton.setAttribute('aria-pressed', String(dark));
+    themeButton.title = dark ? 'Zu hellem Design wechseln' : 'Zu dunklem Design wechseln';
+  }
+  themeButton.addEventListener('click', () => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('mgn-theme', theme); } catch {}
+    syncTheme();
+  });
+  syncTheme();
+</script>
 <script type="module">
 const el = id => document.getElementById(id);
 const [course, group, count, pick, start, paper, notice] =
@@ -144,10 +181,6 @@ if (session) {
   el('back').hidden = true;
   el('info').textContent = 'Bei Abgabe gehen deine Antworten einzeln an Groq. Keine persönlichen Daten eingeben.';
 }
-for (let i = 1; i <= 13; i++) {
-  el('dots').innerHTML += '<circle cx="'+(i*14+6)+'" cy="'+(82-69/i)+'" r="4"/>';
-}
-
 function prepare(q) {
   const chapter = parseInt(q.voSection, 10);
   return {
@@ -193,6 +226,7 @@ function draw() {
   el('summary').textContent = 'Analysis ' + course.value + ' · ' + list.length + ' Aufgaben · ' + total + ' Punkte';
   tasks = list.map((q,i) => {
     const card = document.createElement('article');
+    card.className = 'study-panel';
     card.innerHTML = '<div class="row"><small></small><b></b></div><h2></h2><p></p><textarea maxlength="5000" placeholder="Deine Antwort …"></textarea><div></div>';
     card.querySelector('small').textContent = (i+1) + ' / ' + list.length + ' · ' + q.group;
     card.querySelector('b').textContent = q.points + ' P.';
@@ -206,18 +240,21 @@ function draw() {
     return {q, box, out:card.lastChild, score:null};
   });
   const button = document.createElement('button');
+  button.className = 'button primary';
   button.type = 'submit';
   button.textContent = 'Abgeben und bewerten';
   const save = document.createElement('button');
+  save.className = 'button';
   save.type = 'button';
   save.onclick = download;
   save.textContent = 'Antworten herunterladen';
   const warning = document.createElement('p');
+  warning.className = 'muted';
   warning.id = 'submission-info';
   warning.textContent = 'Beim Schließen oder Neuladen gehen Eingaben und Bewertungen verloren. Speichere deine Antworten bei Bedarf vorher als Textdatei.';
   const transfer = document.createElement('strong');
   transfer.id = 'transfer-info';
-  transfer.textContent = 'Bei Abgabe werden deine Antworten zur Bewertung an Groq übertragen. Bitte keine persönlichen Daten eingeben.';
+  transfer.textContent = 'Mit der Abgabe sendest du deine Antworten zur KI-Beurteilung an Groq. Bitte keine persönlichen Daten eingeben.';
   button.setAttribute('aria-describedby', 'transfer-info submission-info');
   paper.append(transfer, warning, button, ' ', save);
   updateMode();
@@ -253,7 +290,7 @@ async function grade(task) {
   }
   task.score = result.points;
   const note = document.createElement('aside');
-  note.textContent = task.score.toLocaleString('de-AT') + ' / ' + task.q.points + ' Punkte';
+  note.textContent = (answer ? 'Groq · ' : '') + task.score.toLocaleString('de-AT') + ' / ' + task.q.points + ' Punkte';
   if (task.score < task.q.points) {
     note.className = 'bad';
     for (const text of [result.strength, ...result.reasons].filter(Boolean)) {
@@ -286,7 +323,7 @@ paper.onsubmit = async event => {
     }
     const total = tasks.reduce((s,t) => s + t.score, 0);
     const max = tasks.reduce((s,t) => s + t.q.points, 0);
-    notice.textContent = 'Gesamt · ' + total.toLocaleString('de-AT') + ' / ' + max + ' Punkte';
+    notice.textContent = (sent || tasks.some(t => t.box.value.trim()) ? 'KI-Beurteilung mit Groq · ' : '') + 'Gesamt · ' + total.toLocaleString('de-AT') + ' / ' + max + ' Punkte';
     btn.remove();
   } catch (error) {
     const message = error.name === 'TimeoutError' || error instanceof TypeError
