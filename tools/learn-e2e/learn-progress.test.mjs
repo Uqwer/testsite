@@ -759,12 +759,32 @@ test('Fortschrittsbalken: Gesamt, Kapitel und Abschnitt zeigen den Lernstand', a
   assert.ok(await page.locator('.exam-groups .progress-mini').count() > 0);
 });
 
+test('Jede Probeklausur öffnet alle Aufgaben der Gruppe in der vorgegebenen Reihenfolge', async ({page}) => {
+  for (const [base, count] of [[BASE, 4], [BASE + 'lineare-algebra-1/', 3]]) {
+    await page.goto(base + '#altfragen');
+    await ready(page);
+    const links = await page.locator('.exam-groups a.primary').evaluateAll(nodes => nodes.map(n => n.href));
+    assert.equal(links.length, count);
+    for (const url of links) {
+      await page.goto(url);
+      await page.locator('#paper article').first().waitFor();
+      const ids = await page.locator('#paper article').evaluateAll(nodes => nodes.map(n => n.dataset.questionId));
+      assert.deepEqual(ids, new URL(url).searchParams.get('ids').split(','));
+      await page.selectOption('#count', 'one');
+      await page.selectOption('#pick', ids.at(-1));
+      assert.equal(await page.locator('#paper article').getAttribute('data-question-id'), ids.at(-1));
+      await page.selectOption('#count', 'all');
+      assert.equal(await page.locator('#paper article').count(), ids.length);
+    }
+  }
+});
+
 test('Probeklausur: Zeit, Abgabe, Selbstbewertung, Ergebnis und Fortsetzen nach Neuladen', async ({ page }) => {
   const exam = curriculum.exams[0];
   const items = allItems.filter(item => item.bank === exam.id);
   const max = items.reduce((a, item) => a + item.points, 0);
   await open(page, '#altfragen');
-  await page.locator('#study-panel').getByRole('link', { name: 'Als Probeklausur schreiben · ' + exam.title }).click();
+  await go(page, '#selbsttest/' + exam.id);
   await page.locator('#study-panel h2').filter({ hasText: 'Probeklausur' }).waitFor();
   await page.locator('input[name=probe-time][value="60"]').check();
   await btn(page, 'Probeklausur starten').click();
@@ -810,7 +830,7 @@ test('Probeklausur bleibt bei Speicherfehler im Tab und überschreibt keine ande
   });
   const exam = curriculum.exams[0];
   const items = allItems.filter(item => item.bank === exam.id);
-  await open(page, '#probeklausur/' + exam.id);
+  await open(page, '#selbsttest/' + exam.id);
   await btn(page, 'Probeklausur starten').click();
   await page.locator('.probe-clock').waitFor();
   assert.match(await panelText(page), /Beim Neuladen geht der aktuelle Stand verloren/);
@@ -823,7 +843,7 @@ test('Probeklausur bleibt bei Speicherfehler im Tab und überschreibt keine ande
   assert.equal(await page.evaluate(() => localStorage.getItem('mgn-learn-exams-v1')), null);
 
   const other = await context.newPage();
-  await open(other, '#probeklausur/' + exam.id);
+  await open(other, '#selbsttest/' + exam.id);
   await btn(other, 'Probeklausur starten').click();
   const saved = await other.evaluate(() => localStorage.getItem('mgn-learn-exams-v1'));
   assert.ok(saved);
@@ -836,7 +856,7 @@ test('Probeklausur bleibt bei Speicherfehler im Tab und überschreibt keine ande
 test('Probeklausur addiert Bewertungen aus zwei Tabs und verwendet den Originalschlüssel', async ({ page, context }) => {
   const exam = curriculum.exams[0];
   const items = allItems.filter(item => item.bank === exam.id);
-  const hash = '#probeklausur/' + exam.id;
+  const hash = '#selbsttest/' + exam.id;
   const readAttempt = tab => tab.evaluate(() => JSON.parse(localStorage.getItem('mgn-learn-exams-v1')));
   const mark = (tab, points) => tab.locator('.probe-score').getByRole('button', { name: String(points), exact: true }).click();
 
@@ -877,7 +897,7 @@ test('Probeklausur: abgelaufene Zeit gibt automatisch ab', async ({ page }) => {
   const now = at('2026-12-14').getTime();
   await page.evaluate(([key, value]) => localStorage.setItem(key, value),
     ['mgn-learn-exams-v1', JSON.stringify({ version: 1, history: [], active: { examId: exam.id, startedAt: now - 3600e3, deadline: now - 1000, index: 0, phase: 'write', points: {} } })]);
-  await go(page, '#probeklausur/' + exam.id);
+  await go(page, '#selbsttest/' + exam.id);
   await page.locator('.probe-score').waitFor({ timeout: 3000 });
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('mgn-learn-exams-v1')));
   assert.equal(saved.active.phase, 'grade');
@@ -954,9 +974,12 @@ test('Lineare Algebra nutzt die gemeinsame Lernoberfläche und speichert getrenn
 
   await page.getByRole('link', { name: 'Prüfungsfragen', exact: true }).click();
   await page.getByRole('heading', { name: 'Prüfungsfragen', exact: true }).waitFor();
-  assert.equal(await page.getByRole('link', { name: /Als Probeklausur schreiben/ }).count(), 0);
+  assert.equal(await page.getByRole('link', { name: /Als Probeklausur schreiben/ }).count(), 3);
   await page.goto(la + '#probeklausur/la-pruefung-grundlagen');
-  await page.waitForURL(la + '#altfragen');
+  await page.locator('#paper article').first().waitFor();
+  assert.equal(await page.locator('#paper article').count(), 8);
+  await page.locator('#back').click();
+  await ready(page);
   await page.getByRole('button', { name: /^Fragen starten · / }).first().click();
   assert.equal(await link(page, '‹ Zu den Prüfungsfragen').isVisible(), true);
   const pdf = await page.getByRole('link', { name: 'Alle Fragen als PDF' }).getAttribute('href');
