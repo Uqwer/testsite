@@ -16,7 +16,7 @@ const env = {GROQ_API_KEY:'fake', TURNSTILE_SECRET:'fake', LIMITER:{limit:async(
 function post(id, bindings = env, from = origin) {
   const body = JSON.stringify({id,token:'test',answer:'Antwort'});
   const headers = {origin:from, 'content-type':'application/json','content-length':String(Buffer.byteLength(body))};
-  return worker.fetch(new Request('https://api.math.grazer.net/grade',{method:'POST',headers,body}),bindings);
+  return worker.fetch(new Request('https://math-api.grazer.net/grade',{method:'POST',headers,body}),bindings);
 }
 
 test('Reject requests before forwarding', async () => {
