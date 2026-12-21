@@ -29,6 +29,7 @@ let selectedArea;
 let mode = 'learn';
 let examMode;
 let mockExams;
+let examQuestionIds;
 const chapterBars = new Map();
 
 function node(tag, className, value) {
@@ -318,6 +319,11 @@ function renderLocation(focus = true) {
   round = null;
   examMode.stop();
   if (route === 'probeklausur') {
+    const group = examGroups().find(entry => entry.id === (number || curriculum.exams[0]?.id));
+    location.replace(group?.items.length ? examURL(group.items, group.title) : '#altfragen');
+    return;
+  }
+  if (route === 'selbsttest') {
     mode = 'exam';
     active = null;
     setNeutral(false);
@@ -508,6 +514,8 @@ function showAreaOverview(focus = true) {
   }
 
   renderStudyStart(items, allInArea);
+  const oldQuestions = items.filter(item => item.bank || examQuestionIds.has(item.id));
+  if (oldQuestions.length) panel.append(examLink(oldQuestions, label + ' · ' + area.title));
   if (!allInArea.length) panel.append(node('p', 'muted', 'Hier ist bisher die Mitschrift verfügbar.'));
 
   if (!section) {
@@ -561,13 +569,26 @@ function appendQuestionList(title, list) {
   panel.append(node('h3', 'list-heading', title), entries);
 }
 
-function showExamOverview(focus = true) {
-  showOverview(examLabel, '', focus);
+function examURL(items, title) {
+  const url = new URL('./probeklausur.html', import.meta.url);
+  if (curriculumFile === 'lineare-algebra-1.json') url.searchParams.set('fach', 'la');
+  url.searchParams.set('ids', items.map(item => item.id).join(','));
+  url.searchParams.set('gruppe', title);
+  return url.href;
+}
+
+function examLink(items, title) {
+  const link = node('a', 'button primary', 'Als Probeklausur schreiben');
+  link.href = examURL(items, title);
+  link.setAttribute('aria-label', link.textContent + ' · ' + title);
+  return link;
+}
+
+function examGroups() {
   const exams = curriculum.exams;
   const examIds = new Set(exams.map(exam => exam.id));
   const anki = allItems.filter(item => item.bank && !examIds.has(item.bank));
-  const groups = node('ul', 'exam-groups');
-  const examGroups = [
+  return [
     ...exams.map(exam => ({
       ...exam,
       items: exam.itemIds ? exam.itemIds.map(id => itemById.get(id)).filter(Boolean)
@@ -584,7 +605,12 @@ function showExamOverview(focus = true) {
     }),
     { title: 'Altfragen ohne Kursteil', items: anki.filter(item => !partForItem(item)) }
   ];
-  for (const group of examGroups) {
+}
+
+function showExamOverview(focus = true) {
+  showOverview(examLabel, '', focus);
+  const groups = node('ul', 'exam-groups');
+  for (const group of examGroups()) {
     const { items } = group;
     if (!items.length) continue;
     const remaining = items.filter(item => !progress.records[item.id]);
@@ -602,14 +628,17 @@ function showExamOverview(focus = true) {
     row.append(label, status, progressBar(items, { label: false, className: 'progress-mini' }));
     const summary = masterySummary(items);
     if (summary) row.append(summary);
-    row.append(start);
+    row.append(start, examLink(items, group.title));
     if (mockExams.some(exam => exam.id === group.id)) {
       const running = examMode.active?.examId === group.id;
       const last = examMode.lastResult(group.id);
       if (last) row.append(node('p', 'muted probe-last', `Letzte Probeklausur: ${String(last.total).replace('.', ',')} von ${last.max} Punkten`));
-      const probe = navLink(running ? 'Probeklausur fortsetzen' : 'Als Probeklausur schreiben', '#probeklausur/' + group.id, 'button primary');
-      probe.setAttribute('aria-label', probe.textContent + ' · ' + group.title);
-      row.append(probe);
+      // Preserve unfinished sessions from the former self-assessment mode.
+      if (running) {
+        const resume = navLink('Probeklausur fortsetzen', '#selbsttest/' + group.id, 'button');
+        resume.setAttribute('aria-label', resume.textContent + ' · ' + group.title);
+        row.append(resume);
+      }
     }
     groups.append(row);
   }
@@ -658,7 +687,7 @@ function refreshMasteryView() {
     }
     return;
   }
-  if (round || mode === 'review' || location.hash.startsWith('#probeklausur')) return;
+  if (round || mode === 'review' || location.hash.startsWith('#selbsttest')) return;
   const focused = document.activeElement;
   const hadFocus = panel.contains(focused);
   const buttons = [...panel.querySelectorAll('button')];
@@ -1336,6 +1365,7 @@ try {
   itemById = new Map(allItems.map(item => [item.id, item]));
   if (itemById.size !== allItems.length) throw new Error('Doppelte Lernfragen-ID');
   restoreProgress();
+  examQuestionIds = new Set(curriculum.exams.flatMap(exam => exam.itemIds || []));
   const examItems = id => allItems.filter(item => item.bank === id);
   mockExams = curriculum.exams.filter(exam => {
     const items = examItems(exam.id);
@@ -1370,7 +1400,7 @@ try {
       if (changed) refreshMasteryView();
     } catch {}
   });
-  if (!/^#(?:lernen|altfragen|wiederholen|probeklausur)(?:\/|$)/.test(location.hash)) {
+  if (!/^#(?:lernen|altfragen|wiederholen|probeklausur|selbsttest)(?:\/|$)/.test(location.hash)) {
     history.replaceState(null, '', areaHref());
   }
   $('learn-layout').hidden = false;
