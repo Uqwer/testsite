@@ -578,7 +578,7 @@ function examURL(items, title) {
 }
 
 function examLink(items, title) {
-  const link = node('a', 'button primary', 'Als Probeklausur schreiben');
+  const link = node('a', 'button primary', 'Probeklausur');
   link.href = examURL(items, title);
   link.setAttribute('aria-label', link.textContent + ' · ' + title);
   return link;
