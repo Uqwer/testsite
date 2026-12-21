@@ -22,14 +22,20 @@
   <script src="/tools/media-upload/assets/sitenav.js" defer></script>
   <style>
     .exam { max-width: 56rem; margin-inline: auto; }
-    .exam-options, .row { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
-    .exam-options { margin-block: 1.2rem .65rem; }
-    .exam-options select { flex: 1 1 auto; min-width: 0; max-width: 100%; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+    .exam-options { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.8fr) minmax(0,1.4fr) auto;
+      align-items:end; gap:.75rem; margin-block:1.2rem .65rem; }
+    .exam-options label { min-width:0; font-size:.94rem; font-weight:500; }
     .exam-options select, textarea {
       padding: .55rem .75rem; min-height: 46px; border: 1px solid var(--control-line);
       border-radius: 8px; background: var(--button-bg); color: var(--ink); font: inherit;
     }
-    #pick { flex-basis: 100%; }
+    .exam-options select { display:block; width:100%; min-width:0; margin-top:.25rem; font-size:1rem;
+      text-overflow:ellipsis; cursor:pointer; }
+    .exam-options option { color:var(--ink); background:var(--button-bg); }
+    #pick-label { grid-column:1/-1; }
+    @media (max-width: 52rem) { .exam-options {grid-template-columns:repeat(2,minmax(0,1fr));} }
+    @media (max-width: 36rem) { .exam-options {grid-template-columns:minmax(0,1fr);} }
     .row { justify-content: space-between; color: var(--link); margin-bottom: .65rem; }
     .row small, .row b { font-size: .94rem; font-weight: 500; }
     textarea { display: block; width: 100%; min-height: 8rem; resize: vertical; }
@@ -78,14 +84,24 @@
       </section>
       <p>Die KI-Beurteilung erfolgt mithilfe von Groq. Bei Punktabzug erhältst du eine Begründung. Die Punkte dienen der Selbsteinschätzung.</p>
       <div class="exam-options" role="group" aria-label="Prüfung zusammenstellen">
-<select id="course" aria-label="Kursteil"><option value="1a">Analysis 1a</option><option value="1b">Analysis 1b</option></select>
-<select id="group" aria-label="Thema"><option value="">Alle Themen</option></select>
-<select id="count" aria-label="Umfang"><option value="3">3 zufällige Fragen</option><option value="5">5 zufällige Fragen</option><option value="10">10 zufällige Fragen</option><option value="all">Alle der Auswahl</option><option value="one">Einzelfrage</option></select>
-<button class="button primary" disabled id="start">Neue Prüfung</button><select id="pick" hidden aria-label="Einzelfrage"></select></div>
-<p class="muted">Auswahl mit „Neue Prüfung“ übernehmen. <span id="info">Die Online-Bewertung ist aktuell nicht verbunden. Du kannst deine Antworten lokal speichern.</span></p>
+        <label id="course-label">Fach
+          <select id="course"><option value="1a">Analysis 1a</option><option value="1b">Analysis 1b</option></select>
+        </label>
+        <label>Thema<select id="group"><option value="">Alle Themen</option></select></label>
+        <label>Umfang
+          <select id="count">
+            <option value="3">3 zufällige Fragen</option><option value="5">5 zufällige Fragen</option>
+            <option value="10">10 zufällige Fragen</option><option value="all">Alle der Auswahl</option>
+            <option value="one">Einzelfrage</option>
+          </select>
+        </label>
+        <button class="button primary" disabled id="start">Neue Prüfung</button>
+        <label id="pick-label" hidden>Einzelfrage<select id="pick"></select></label>
+      </div>
+<p class="muted"><span id="info">Die Online-Bewertung ist aktuell nicht verbunden. Du kannst deine Antworten lokal speichern.</span></p>
 <button class="button" id="retry" type="button" hidden>Verbindung erneut prüfen</button>
 <div id="challenge"></div><div id="notice" role="status">Lade Aufgaben …</div><form id="paper"></form>
-<footer class="muted">Die Fragen stammen aus dem Klausurarchiv und den historischen Lernzielen der Vorlesung. Einige Aufgaben sind neu formuliert.</footer>
+<footer class="muted">Fragen aus dem Lernbereich von math.grazer.net.</footer>
 </div></main>
 <script>
   const themeButton = document.querySelector('.theme-btn');
@@ -106,6 +122,12 @@
 const el = id => document.getElementById(id);
 const [course, group, count, pick, start, paper, notice] =
   ['course','group','count','pick','start','paper','notice'].map(el);
+const params = new URLSearchParams(location.search);
+const algebra = params.get('fach') === 'la';
+const requested = params.get('ids')?.split(',');
+const selectionLabel = params.get('gruppe')?.slice(0, 160) || 'Ausgewählte Fragen';
+let selection = [];
+const collections = new Map();
 const session = document.body.dataset.session;
 let bank = [], tasks = [], busy = false;
 
@@ -181,36 +203,83 @@ if (session) {
   el('back').hidden = true;
   el('info').textContent = 'Bei Abgabe gehen deine Antworten einzeln an Groq. Keine persönlichen Daten eingeben.';
 }
-function prepare(q) {
+function prepare(q, topic) {
   const chapter = parseInt(q.voSection, 10);
   return {
-    id: q.id, title: q.title, question: q.question,
-    course: chapter ? (chapter < 4 ? '1a' : '1b') : q.coursePart.slice(-2),
-    group: q.bank === 'exam-2021' ? 'Klausur 27.01.2021' :
+    id: q.id, title: q.title, section: q.voSection,
+    question: q.options ? [q.question, ...q.options.map((o,i) => String.fromCharCode(65+i)+') '+o.label)].join('\n') : q.question,
+    course: algebra ? 'la' : chapter ? (chapter < 4 ? '1a' : '1b') : q.coursePart.slice(-2),
+    group: algebra ? topic : q.bank === 'exam-2021' ? 'Klausur 27.01.2021' :
       chapter ? 'Kapitel ' + chapter : 'Differenzialrechnung',
     points: q.points ?? (q.type === 'proof' ? 4 : 3)
   };
 }
 
 function pool() {
+  if (collections.has(group.value)) return collections.get(group.value);
   return bank.filter(q => q.course === course.value && (!group.value || group.value === q.group));
 }
 
 function choose() {
-  pick.hidden = count.value !== 'one';
-  pick.replaceChildren(...pool().map(q => new Option(q.title, q.id)));
+  const available = pool();
+  el('pick-label').hidden = count.value !== 'one';
+  pick.replaceChildren(...available.map(q => new Option(q.title, q.id)));
+  for (const option of count.options) {
+    option.disabled = Number(option.value) > available.length;
+  }
+  if (Number(count.value) > available.length) count.value = 'all';
 }
 
 function topics() {
+  collections.clear();
   group.replaceChildren(new Option('Alle Themen', ''));
-  for (const name of [...new Set(pool().map(q => q.group))].sort()) {
+  const all = pool();
+  const names = [...new Set(all.map(q => q.group))].sort();
+  if (!algebra) {
+    const anki = all.filter(q => !q.group.startsWith('Klausur') && q.section)
+      .sort((a,b) => a.section.localeCompare(b.section, 'de', {numeric:true}));
+    if (anki.length) collections.set('anki', anki);
+    const extra = all.filter(q => !q.section && !q.group.startsWith('Klausur'));
+    if (extra.length) collections.set('extra', extra);
+    if (anki.length) group.add(new Option('Anki-Fragen', 'anki'));
+    if (extra.length) group.add(new Option('Weitere Anki-Fragen', 'extra'));
+  }
+  for (const name of names) {
+    const subset = all.filter(q => q.group === name);
+    if (name.startsWith('Klausur') || algebra) collections.set(name, subset);
     group.add(new Option(name, name));
+  }
+  if (selection.length && selection[0].course === course.value) {
+    const exact = [...collections].find(([,subset]) =>
+      subset.length === selection.length && subset.every((q,i) => q.id === selection[i].id));
+    if (!exact) {
+      collections.set('selection', selection);
+      group.add(new Option(selectionLabel, 'selection'));
+    }
+    group.value = exact?.[0] || 'selection';
+    count.value = 'all';
   }
   choose();
 }
 
+const controls = [course, group, count, pick];
+let current = [];
+function change(control) {
+  if (busy || (tasks.some(t => t.box.value) && !confirm('Neue Prüfung laden und bisherige Antworten verwerfen?'))) {
+    controls.forEach((field, i) => { field.value = current[i]; });
+    return;
+  }
+  if (control === course) topics();
+  if (control === group) {
+    if (collections.has(group.value)) count.value = 'all';
+    choose();
+  }
+  if (control === count) choose();
+  draw();
+}
+
 function draw() {
-  if (busy || (tasks.some(t => t.box.value) && !confirm('Aktuelle Antworten verwerfen?'))) return;
+  current = controls.map(field => field.value);
   let list = pool();
   if (count.value === 'one') list = list.filter(q => q.id === pick.value);
   else if (count.value !== 'all') {
@@ -223,15 +292,17 @@ function draw() {
   paper.replaceChildren();
   notice.textContent = '';
   const total = list.reduce((s,q) => s + q.points, 0);
-  el('summary').textContent = 'Analysis ' + course.value + ' · ' + list.length + ' Aufgaben · ' + total + ' Punkte';
+  el('summary').textContent = (algebra ? 'Lineare Algebra 1' : 'Analysis ' + course.value) + ' · ' + list.length + ' Aufgaben · ' + total + ' Punkte';
   tasks = list.map((q,i) => {
     const card = document.createElement('article');
     card.className = 'study-panel';
+    card.dataset.questionId = q.id;
     card.innerHTML = '<div class="row"><small></small><b></b></div><h2></h2><p></p><textarea maxlength="5000" placeholder="Deine Antwort …"></textarea><div></div>';
     card.querySelector('small').textContent = (i+1) + ' / ' + list.length + ' · ' + q.group;
     card.querySelector('b').textContent = q.points + ' P.';
     card.querySelector('h2').textContent = q.title;
     const prompt = card.querySelector('p');
+    prompt.style.whiteSpace = 'pre-line';
     prompt.textContent = q.question;
     const box = card.querySelector('textarea');
     box.setAttribute('aria-label', q.title);
@@ -267,7 +338,7 @@ function download() {
       .join('\n')).join('\n\n');
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([text], {type:'text/plain;charset=utf-8'}));
-  link.download = 'Analysis-' + tasks[0].q.course + '.txt';
+  link.download = algebra ? 'Lineare-Algebra-1.txt' : 'Analysis-' + tasks[0].q.course + '.txt';
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 5000);
 }
@@ -308,6 +379,7 @@ paper.onsubmit = async event => {
   if (busy) return;
   const btn = paper.querySelector('button[type=submit]');
   busy = btn.disabled = start.disabled = true;
+  controls.forEach(field => { field.disabled = true; });
   tasks.forEach(t => t.box.readOnly = true);
   window.scrollTo(0,0);
   let sent = false;
@@ -335,24 +407,43 @@ paper.onsubmit = async event => {
     tasks.forEach(t => { if (t.score === null) t.box.readOnly = false; });
   } finally {
     busy = start.disabled = false;
+    controls.forEach(field => { field.disabled = algebra && field === course; });
   }
 };
 
+async function content(filename) {
+  const response = await fetch('./content/' + filename, {cache:'no-cache'});
+  if (!response.ok) throw Error(filename);
+  return response.json();
+}
+
 try {
-  const files = ['altfragen-anki', 'altklausur-2021-01-27'];
-  const rows = await Promise.all(files.map(async file => {
-    const r = await fetch('./content/' + file + '.json');
-    if (!r.ok) throw Error(file);
-    return r.json();
-  }));
-  bank = rows.flat().map(prepare);
-  course.onchange = topics;
-  group.onchange = () => {
-    if (group.value.startsWith('Klausur')) count.value = 'all';
-    choose();
-  };
-  count.onchange = choose;
-  start.onclick = draw;
+  if (algebra) {
+    document.title = 'Probeklausur · Lineare Algebra 1 · math.grazer.net';
+    document.querySelector('.eyebrow').textContent = 'Lineare Algebra 1 · Prüfungsfragen';
+    el('back').href = './lineare-algebra-1/#altfragen';
+    el('back').textContent = '‹ Zu den Prüfungsfragen';
+    course.replaceChildren(new Option('Lineare Algebra 1', 'la'));
+    course.disabled = true;
+    const syllabus = await content('lineare-algebra-1.json');
+    const rows = await Promise.all(syllabus.contentFiles.map(content));
+    const byId = new Map(rows.flat().map(q => [q.id, q]));
+    bank = syllabus.exams.flatMap(e => e.itemIds.map(id => prepare(byId.get(id), e.title)));
+  } else {
+    const rows = await Promise.all(['altfragen-anki.json','altklausur-2021-01-27.json'].map(content));
+    bank = rows.flat().map(q => prepare(q));
+  }
+  if (requested) {
+    const byId = new Map(bank.map(q => [q.id, q]));
+    selection = requested.map(id => byId.get(id));
+    if (new Set(requested).size !== requested.length || selection.some(q => !q || q.course !== selection[0].course)) {
+      throw Error('Auswahl ungültig');
+    }
+    course.value = selection[0].course;
+  }
+  for (const control of controls) control.onchange = () => change(control);
+  if (algebra) count.value = 'all';
+  start.onclick = () => change(start);
   topics();
   draw();
   start.disabled = false;
