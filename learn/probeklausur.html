@@ -113,6 +113,7 @@ function updateMode() {
   if (button && !busy) {
     button.hidden = !(session || ready);
     button.disabled = button.hidden;
+    el('transfer-info').hidden = button.hidden;
   }
   if (ready) el('info').textContent = 'Bei Abgabe prüft Cloudflare Turnstile die Anfrage. Antworten gehen einzeln an Groq. Keine persönlichen Daten eingeben. Der Download bleibt lokal.';
 }
@@ -211,13 +212,22 @@ function draw() {
   save.type = 'button';
   save.onclick = download;
   save.textContent = 'Antworten herunterladen';
-  paper.append(button, ' ', save);
+  const warning = document.createElement('p');
+  warning.id = 'submission-info';
+  warning.textContent = 'Beim Schließen oder Neuladen gehen Eingaben und Bewertungen verloren. Speichere deine Antworten bei Bedarf vorher als Textdatei.';
+  const transfer = document.createElement('strong');
+  transfer.id = 'transfer-info';
+  transfer.textContent = 'Bei Abgabe werden deine Antworten zur Bewertung an Groq übertragen. Bitte keine persönlichen Daten eingeben.';
+  button.setAttribute('aria-describedby', 'transfer-info submission-info');
+  paper.append(transfer, warning, button, ' ', save);
   updateMode();
   window.scrollTo(0,0);
 }
 
 function download() {
-  const text = tasks.map(({q,box}) => [q.title, q.question, box.value].join('\n')).join('\n\n');
+  const text = tasks.map(({q,box,out}) =>
+    [q.title, q.question, box.value, ...Array.from(out.children, note => note.innerText)]
+      .join('\n')).join('\n\n');
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([text], {type:'text/plain;charset=utf-8'}));
   link.download = 'Analysis-' + tasks[0].q.course + '.txt';
@@ -234,7 +244,7 @@ async function grade(task) {
     if (session) headers['X-Local'] = session;
     else payload.token = await challenge();
     const r = await fetch(session ? '/grade' : api + '/grade', {
-      method:'POST', headers, body:JSON.stringify(payload)
+      method:'POST', headers, body:JSON.stringify(payload), signal:AbortSignal.timeout(75000)
     });
     result = await r.json().catch(() => null);
     if (!r.ok) throw Error(result?.error || 'Bewertungsdienst nicht erreichbar.');
@@ -279,7 +289,10 @@ paper.onsubmit = async event => {
     notice.textContent = 'Gesamt · ' + total.toLocaleString('de-AT') + ' / ' + max + ' Punkte';
     btn.remove();
   } catch (error) {
-    notice.textContent = error.message + ' Bisherige Bewertungen bleiben erhalten.';
+    const message = error.name === 'TimeoutError' || error instanceof TypeError
+      ? 'Verbindung unterbrochen. Bitte versuche es erneut.' : error.message;
+    const done = tasks.filter(t => t.score !== null).length;
+    notice.textContent = message + ' ' + done + ' von ' + tasks.length + ' Bewertungen erhalten.';
     btn.textContent = 'Bewertung fortsetzen';
     btn.disabled = false;
     tasks.forEach(t => { if (t.score === null) t.box.readOnly = false; });
