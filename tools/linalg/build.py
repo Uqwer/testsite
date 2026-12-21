@@ -385,7 +385,7 @@ for line in (SRC / 'auftakt.tex').read_text(encoding='utf-8').splitlines():
         vorlesungen.append(f'<li><a href="#vo-{m.group(1)}">{m.group(1)}. Vorlesung · {m.group(2)}</a> – {html.escape(m.group(3))}</li>')
 hero = f'''<article class="doc">
 <header class="hero">
-  <nav class="crumbs" aria-label="Downloads"><span><a href="https://media.grazer.net/downloads/LineareAlgebra1-Skriptum.pdf?download=1" download>PDF ↓</a><a href="https://media.grazer.net/downloads/LineareAlgebra1-LaTeX.zip?download=1" download>LaTeX (ZIP) ↓</a></span></nav>
+  <nav class="crumbs" aria-label="Lernen und Downloads"><span><a href="/learn/lineare-algebra-1/">Lernen</a><a href="https://media.grazer.net/downloads/LineareAlgebra1-Skriptum.pdf?download=1" download>PDF ↓</a><a href="https://media.grazer.net/downloads/LineareAlgebra1-LaTeX.zip?download=1" download>LaTeX (ZIP) ↓</a></span></nav>
   <h1>Lineare Algebra 1</h1>
   <p class="sub">Mitschrift Faber</p>
   <p class="who">22. Oktober bis 17. Dezember · WiSe 2026</p>

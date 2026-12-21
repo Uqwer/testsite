@@ -1,0 +1,1238 @@
+[
+  {
+    "id": "la-grundidee-lineare-algebra",
+    "voSection": "0",
+    "type": "card",
+    "title": "Lineare Modelle und ihre Geometrie",
+    "source": "was-ist-lineare-algebra",
+    "question": "Welche zwei Fragen verbindet die Lineare Algebra, wenn Bedingungen durch ein lineares Gleichungssystem beschrieben werden?",
+    "hints": [
+      "Denke an die Berechnung von Lösungen und an die Form der gesamten Lösungsmenge."
+    ],
+    "solution": [
+      "Ein lineares Gleichungssystem beschreibt mehrere Bedingungen, die gleichzeitig erfüllt sein müssen. Die rechnerische Frage lautet, ob Lösungen existieren und wie man sie bestimmt.",
+      "Die geometrische Frage lautet, welche Form die gesamte Lösungsmenge hat. Zwei lineare Gleichungen mit je einer Geraden als Lösungsmenge führen in der Ebene etwa auf den Schnitt dieser Geraden."
+    ],
+    "checks": [
+      "Ich kann die rechnerische und die geometrische Frage formulieren.",
+      "Ich kann erklären, weshalb die Lösungsmenge der Schnitt der Einzelbedingungen ist."
+    ]
+  },
+  {
+    "id": "la-modell-sachaufgabe",
+    "voSection": "0",
+    "type": "card",
+    "title": "Aus Bedingungen ein Gleichungssystem bilden",
+    "source": "nr-0.1",
+    "question": "Drei Personen buchen zusammen 32 Lernstunden. Ada bucht doppelt so viele Stunden wie Ben, und Cems Zahl liegt um 4 über der von Ben. Stelle ein lineares System auf und bestimme alle drei Stundenanzahlen.",
+    "hints": [
+      "Verwende \\(a,b,c\\) für die Stundenanzahlen. Drücke \\(a\\) und \\(c\\) durch \\(b\\) aus."
+    ],
+    "solution": [
+      "Aus den Bedingungen folgen \\(a+b+c=32,\\ a=2b,\\ c=b+4\\). Einsetzen liefert \\(4b+4=32\\), also \\(b=7\\).",
+      "Daraus folgen \\(a=14,\\ c=11\\). Die Summe ist \\(14+7+11=32\\), und beide Einzelbedingungen sind erfüllt."
+    ],
+    "checks": [
+      "Ich habe jede Aussage in eine Gleichung übersetzt.",
+      "Ich habe \\(a=14,\\ b=7,\\ c=11\\) berechnet und überprüft."
+    ]
+  },
+  {
+    "id": "la-lgs-erweiterte-matrix",
+    "voSection": "1",
+    "type": "card",
+    "title": "Gleichungssystem, Koeffizienten und rechte Seite",
+    "source": "nr-1.1",
+    "question": "Wie schreibt man ein lineares Gleichungssystem aus \\(m\\) Gleichungen und \\(n\\) Unbekannten allgemein und in Matrixform? Was unterscheidet die Koeffizientenmatrix von der erweiterten Matrix?",
+    "hints": [
+      "Schreibe die \\(i\\)-te Gleichung mithilfe einer Summe."
+    ],
+    "solution": [
+      "Für \\(i=1,\\ldots,m\\) lautet die Gleichung \\(\\sum_{j=1}^n a_{ij}x_j=b_i\\). Zusammen ergibt das \\(Ax=b\\), wobei \\(A=(a_{ij})\\) die \\(m\\)-mal-\\(n\\)-Koeffizientenmatrix ist.",
+      "Die erweiterte Matrix \\([A\\mid b]\\) fügt die rechte Seite als letzte Spalte an und hat \\(m\\) Zeilen und \\(n+1\\) Spalten."
+    ],
+    "checks": [
+      "Ich kann die Gleichung einer Zeile mit ihren Indizes schreiben.",
+      "Ich kann \\([A\\mid b]\\) bilden und angeben, welche Spalte keine weitere Unbekannte darstellt."
+    ]
+  },
+  {
+    "id": "la-lgs-lineare-form",
+    "voSection": "1",
+    "type": "quiz",
+    "title": "Lineare Gleichungen erkennen",
+    "source": "nr-1.2",
+    "question": "Welche Gleichung in den reellen Unbekannten \\(x\\) und \\(y\\) ist linear?",
+    "hints": [
+      "Die Unbekannten dürfen nur mit festen Koeffizienten in der ersten Potenz auftreten."
+    ],
+    "solution": [
+      "Eine lineare Gleichung in diesen zwei Unbekannten hat die Form \\(ax+by=c\\) mit festen reellen Zahlen \\(a,b,c\\). Das trifft auf \\(4x-\\tfrac12 y=7\\) zu."
+    ],
+    "options": [
+      {
+        "label": "\\(4x-\\tfrac12 y=7\\)",
+        "feedback": "Beide Unbekannten haben feste Koeffizienten."
+      },
+      {
+        "label": "\\(xy=7\\)",
+        "feedback": "Der Faktor \\(y\\) vor \\(x\\) wäre selbst eine Unbekannte."
+      },
+      {
+        "label": "\\(x^2+y=7\\)",
+        "feedback": "Hier tritt \\(x\\) in der zweiten Potenz auf."
+      },
+      {
+        "label": "\\(\\lvert x\\rvert+y=7\\)",
+        "feedback": "Der Betrag kann über ganz \\(\\mathbb R\\) nicht als ein fester Koeffizient mal \\(x\\) geschrieben werden."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "id": "la-lgs-homogen",
+    "voSection": "1",
+    "type": "card",
+    "title": "Homogene Systeme und gemeinsame Lösungen",
+    "source": "nr-1.3",
+    "question": "Was bedeutet es, dass \\(Ax=b\\) homogen ist? Was muss ein Tupel erfüllen, damit es eine Lösung ist, und welche Lösung ist bei homogenen Systemen garantiert?",
+    "hints": [
+      "Achte auf die gesamte rechte Seite. Setze das Tupel mit ausschließlich Nullen ein."
+    ],
+    "solution": [
+      "Homogen bedeutet \\(b=0\\). Ist mindestens ein Eintrag von \\(b\\) ungleich null, heißt das System inhomogen.",
+      "Ein Lösungstupel erfüllt jede Zeile gleichzeitig. Bei \\(Ax=0\\) ist \\(x=0\\) immer eine Lösung, weil jede Zeile dann auf beiden Seiten null ergibt."
+    ],
+    "checks": [
+      "Ich entscheide Homogenität anhand aller Einträge von \\(b\\).",
+      "Ich kann begründen, weshalb die triviale Lösung existiert und warum einzelne erfüllte Zeilen nicht genügen."
+    ]
+  },
+  {
+    "id": "la-lgs-geometrie-geraden",
+    "voSection": "1",
+    "type": "card",
+    "title": "Zwei Gleichungen als zwei Geraden",
+    "source": "nr-1.4",
+    "question": "Zwei lineare Gleichungen mit je mindestens einem von null verschiedenen Koeffizienten definieren in \\(\\mathbb R^2\\) zwei Geraden. Welche Lösungsmengen sind möglich? Was ändert sich bei einer Zeile mit ausschließlich null auf der linken Seite?",
+    "hints": [
+      "Vergleiche sich schneidende, echt parallele und identische Geraden. Prüfe \\(0x+0y=c\\) separat."
+    ],
+    "solution": [
+      "Sich schneidende Geraden geben genau einen Lösungspunkt. Echt parallele Geraden ergeben die leere Menge. Identische Geraden liefern die ganze gemeinsame Gerade.",
+      "Eine Zeile \\(0x+0y=0\\) wird von allen Punkten erfüllt. Eine Zeile \\(0x+0y=c\\) mit \\(c\\ne0\\) wird von keinem Punkt erfüllt. Haben beide Zeilen nur solche Nullen mit rechter Seite null, ist ganz \\(\\mathbb R^2\\) die Lösungsmenge."
+    ],
+    "checks": [
+      "Ich nenne die drei Schnittbilder für zwei Geraden.",
+      "Ich behandle die beiden Arten von Zeilen mit linker Seite null richtig."
+    ]
+  },
+  {
+    "id": "la-lgs-geometrie-ebenen",
+    "voSection": "1",
+    "type": "card",
+    "title": "Lösungsmengen im Raum",
+    "source": "nr-1.4",
+    "question": "Welche Formen kann die Lösungsmenge eines linearen Gleichungssystems über den reellen Zahlen mit drei Unbekannten annehmen? Begründe, wie eine Zeile mit mindestens einem Koeffizienten ungleich null die geometrische Sicht ermöglicht.",
+    "hints": [
+      "Löse eine Gleichung nach einer Variable mit Nichtnullkoeffizienten auf und betrachte danach den Schnitt der Einzelmengen."
+    ],
+    "solution": [
+      "Die Lösungsmenge einer solchen Zeile ist eine Ebene. Wählt man die beiden anderen Variablen frei, ist die verbleibende Variable über eine lineare Gleichung eindeutig festgelegt.",
+      "Der gemeinsame Schnitt solcher Ebenen kann eine Ebene, eine Gerade, ein einzelner Punkt oder die leere Menge sein. Eine Zeile \\(0=0\\) schränkt den Schnitt nicht ein. Eine Zeile \\(0=c\\) mit \\(c\\ne0\\) macht ihn leer. Sind alle Zeilen vollständig null, ist ganz \\(\\mathbb R^3\\) die Lösungsmenge."
+    ],
+    "checks": [
+      "Ich begründe die Ebenenform einer Einzelgleichung.",
+      "Ich unterscheide die möglichen Schnitte einschließlich des vollständig entarteten Systems."
+    ]
+  },
+  {
+    "id": "la-lgs-umformung-beweis",
+    "voSection": "1",
+    "type": "proof",
+    "title": "Warum Zeilenumformungen die Lösungen erhalten",
+    "source": "nr-1.5",
+    "question": "Warum ändern Zeilentausch, Multiplikation einer Zeile mit einem Skalar ungleich null und Addition eines Vielfachen einer anderen Zeile die Lösungsmenge eines linearen Systems über einem Körper nicht?",
+    "hints": [
+      "Zeige, dass jede alte Lösung auch die neue Gleichung erfüllt. Finde zu jeder Operation die Umkehroperation."
+    ],
+    "solution": [
+      "Ein Zeilentausch ordnet dieselben Bedingungen um. Multiplikation einer Zeile mit \\(c\\ne0\\) multipliziert beide Seiten derselben Bedingung, und Multiplikation mit \\(1/c\\) macht dies rückgängig.",
+      "Beim Schritt \\(Z_i\\leftarrow Z_i+\\lambda Z_j\\) mit \\(i\\ne j\\) erfüllt jede alte Lösung die neue Zeile, weil sie beide alten Gleichungen erfüllt. Die Zeile \\(Z_j\\) bleibt gleich. Der Rückschritt \\(Z_i\\leftarrow Z_i-\\lambda Z_j\\) zeigt die umgekehrte Inklusion der Lösungsmengen."
+    ],
+    "checks": [
+      "Ich erkläre die Lösungsäquivalenz für alle drei Operationen.",
+      "Ich beziehe die rechte Seite ein und begründe die Umkehrbarkeit."
+    ]
+  },
+  {
+    "id": "la-lgs-gauss-ablauf",
+    "voSection": "1",
+    "type": "card",
+    "title": "Elimination, Nullzeilen und Rücksubstitution",
+    "source": "nr-1.6",
+    "question": "Beschreibe für ein Gleichungssystem über einem Körper das Gaußverfahren ausgehend von \\([A\\mid b]\\). Wie eliminiert man mit einem Pivot, wie erkennt man einen Widerspruch und wie liest man die Lösungsmenge ab?",
+    "hints": [
+      "Wähle einen von null verschiedenen Eintrag links in einer unbenutzten Zeile. Frage anschließend, welche Variablen keine Pivotspalte besitzen."
+    ],
+    "solution": [
+      "Wähle in einer unbenutzten Zeile ein Pivotelement \\(a_{ij}\\ne0\\) und markiere Pivotzeile und Pivotspalte. Von jeder anderen unbenutzten Zeile \\(k\\) ziehst du \\(\\frac{a_{kj}}{a_{ij}}\\) mal die Pivotzeile ab, sodass ihr Eintrag in Spalte \\(j\\) null wird. Wiederhole das, solange links in einer unbenutzten Zeile ein Nichtnulleintrag verbleibt.",
+      "Entferne Zeilen \\(0=0\\). Schon eine Zeile \\(0=c\\) mit \\(c\\ne0\\) macht das System unlösbar.",
+      "Gehe die Pivotzeilen in umgekehrter Reihenfolge durch. Gib jeder Variablen ohne Pivotspalte einen freien Parameter und drücke die Pivotvariablen daraus und aus der rechten Seite aus. Ist das System widerspruchsfrei und gibt es keinen freien Parameter, ist die Lösung eindeutig."
+    ],
+    "checks": [
+      "Ich kann Pivot, Pivotzeile und Pivotspalte benennen und den Eliminationsfaktor angeben.",
+      "Ich unterscheide Widerspruch und entbehrliche Nullzeile.",
+      "Ich kann nach dem Eliminieren die freien Variablen und die Pivotvariablen zuordnen."
+    ]
+  },
+  {
+    "id": "la-lgs-freie-variable",
+    "voSection": "1",
+    "type": "card",
+    "title": "Lösungen mit einem freien Parameter",
+    "source": "nr-1.6",
+    "question": "Löse \\(x+y+2z=5,\\ 2x-y+z=1\\) über \\(\\mathbb R\\) mit einer Zeilenumformung und Rücksubstitution. Gib die vollständige Lösungsmenge an.",
+    "hints": [
+      "Ziehe von der zweiten Gleichung das Doppelte der ersten ab und setze \\(z=t\\)."
+    ],
+    "solution": [
+      "Mit \\(Z_2\\leftarrow Z_2-2Z_1\\) erhält man \\(-3y-3z=-9\\), also \\(y=3-z\\). Setze \\(z=t\\) in die erste Gleichung ein. Daraus folgt \\(x=2-t\\).",
+      "Die Lösungsmenge ist \\(\\{(2-t,3-t,t)\\mid t\\in\\mathbb R\\}\\). Einsetzen liefert für jedes \\(t\\) auf der linken Seite der beiden ursprünglichen Gleichungen jeweils \\(5\\) und \\(1\\)."
+    ],
+    "checks": [
+      "Ich erhalte nach der Elimination \\(y+z=3\\).",
+      "Ich gebe alle Lösungen durch \\(t\\in\\mathbb R\\) an."
+    ]
+  },
+  {
+    "id": "la-lgs-widerspruch",
+    "voSection": "1",
+    "type": "quiz",
+    "title": "Unlösbarkeit in der erweiterten Matrix",
+    "source": "nr-1.6",
+    "question": "Die erweiterte Matrix \\([A\\mid b]\\) eines reellen Gleichungssystems hat nach mehreren Zeilenumformungen eine Zeile \\(\\left[\\begin{array}{ccc|c}0&0&0&-2\\end{array}\\right]\\). Welche Aussage gilt?",
+    "hints": [
+      "Lies die Matrixzeile als Gleichung."
+    ],
+    "solution": [
+      "Die Umformungen erhalten die Lösungsmenge. Eine Zeile \\(0=-2\\) ist für jedes Tupel falsch und erzwingt deshalb die leere Lösungsmenge."
+    ],
+    "options": [
+      {
+        "label": "Das System hat unendlich viele Lösungen.",
+        "feedback": "Freie Variablen helfen bei einer unerfüllbaren Gleichung nicht."
+      },
+      {
+        "label": "Das System hat keine Lösung.",
+        "feedback": "Die Zeile fordert \\(0=-2\\), sodass kein Tupel das gesamte System löst."
+      },
+      {
+        "label": "Die Zeile kann man wie eine vollständige Nullzeile streichen.",
+        "feedback": "Beim Streichen einer überflüssigen Nullzeile muss auch rechts null stehen."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "id": "la-verknuepfung-magma",
+    "voSection": "2.1",
+    "type": "card",
+    "title": "Wann eine Rechenvorschrift eine Verknüpfung ist",
+    "source": "nr-2.2",
+    "question": "Was ist eine (innere) Verknüpfung auf \\(X\\) und was ist ein Magma? Prüfe das gewöhnliche Skalarprodukt sowie die komponentenweise Addition auf \\(\\mathbb R^2\\).",
+    "hints": [
+      "Zu einer inneren Verknüpfung gehören zwei Eingaben aus \\(X\\) und eine Ausgabe in \\(X\\)."
+    ],
+    "solution": [
+      "Eine Verknüpfung ist eine Abbildung \\(\\mu\\colon X\\times X\\to X\\). Sie ist auf jedem Paar definiert und liefert ein Element von \\(X\\). Die Menge mit dieser Verknüpfung ist ein Magma.",
+      "Das Skalarprodukt zweier Vektoren gehört zu \\(\\mathbb R\\). Die komponentenweise Summe zweier Vektoren gehört zu \\(\\mathbb R^2\\) und definiert dort eine Verknüpfung."
+    ],
+    "checks": [
+      "Ich kann Definitionsbereich und Zielmenge angeben.",
+      "Ich entscheide beide Beispiele anhand der Zielmenge."
+    ]
+  },
+  {
+    "id": "la-gruppen-strukturstufen",
+    "voSection": "2.1",
+    "type": "card",
+    "title": "Vom Magma zur abelschen Gruppe",
+    "source": "nr-2.3",
+    "question": "Welche zusätzlichen Bedingungen führen von einem Magma über eine Halbgruppe und ein Monoid zu einer Gruppe? Was heißt abelsch?",
+    "hints": [
+      "Unterscheide Umklammern, das neutrale Element, Inverse und Vertauschen."
+    ],
+    "solution": [
+      "Eine Halbgruppe ist ein Magma mit assoziativer Verknüpfung. Es gilt \\((xy)z=x(yz)\\) für alle drei Elemente.",
+      "Ein Monoid besitzt außerdem ein Element \\(e\\) mit \\(ex=xe=x\\) für jedes \\(x\\). In einer Gruppe gibt es zusätzlich zu jedem \\(x\\) ein \\(y\\) mit \\(xy=yx=e\\).",
+      "Abelsch heißt, dass für jedes Paar \\(xy=yx\\) gilt."
+    ],
+    "checks": [
+      "Ich gebe Assoziativität, Neutralität und Inversenbedingung in beiden nötigen Reihenfolgen an.",
+      "Ich unterscheide Assoziativität und Kommutativität."
+    ]
+  },
+  {
+    "id": "la-gruppen-schreibweisen",
+    "voSection": "2.1",
+    "type": "card",
+    "title": "Additive und multiplikative Schreibweise",
+    "source": "nr-2.5",
+    "question": "Wie schreibt man neutrales Element, Inverses und die Inversenbedingung in additiver und in multiplikativer Gruppenschreibweise? Wann darf man Klammern um aufeinanderfolgende Verknüpfungen weglassen?",
+    "hints": [
+      "In einem Fall verwendet man \\(+\\), im anderen schreibt man \\(ab\\) für die Verknüpfung."
+    ],
+    "solution": [
+      "Additiv schreibt man \\(0\\) für das neutrale Element und \\(-a\\) für das Inverse zu \\(a\\). Dann gilt \\(a+(-a)=(-a)+a=0\\).",
+      "Multiplikativ schreibt man etwa \\(e\\) oder \\(1\\), dazu \\(a^{-1}\\) mit \\(aa^{-1}=a^{-1}a=e\\).",
+      "Wegen der Assoziativität ergibt jede Klammerung bei fester Reihenfolge dasselbe Ergebnis."
+    ],
+    "checks": [
+      "Ich kann die Inversenbedingung in beiden Notationen schreiben.",
+      "Ich begründe das Weglassen der Klammern anhand der Assoziativität."
+    ]
+  },
+  {
+    "id": "la-gruppen-beispiele",
+    "voSection": "2.1",
+    "type": "quiz",
+    "title": "Eine additive Gruppe erkennen",
+    "source": "nr-2.4",
+    "question": "Welche Menge bildet mit der gewöhnlichen Addition eine Gruppe?",
+    "hints": [
+      "Die additive Inverse zu \\(x\\) muss ebenfalls in der Menge liegen."
+    ],
+    "solution": [
+      "Die geraden ganzen Zahlen enthalten \\(0\\), und \\(2k+2l=2(k+l)\\), \\(-(2k)=2(-k)\\). Die Assoziativität und Kommutativität folgen aus der Addition ganzer Zahlen."
+    ],
+    "options": [
+      {
+        "label": "\\(\\{0,1,2,\\ldots\\}\\)",
+        "feedback": "Die Summe ist abgeschlossen und \\(0\\) ist neutral. Zu \\(1\\) fehlt \\(-1\\)."
+      },
+      {
+        "label": "\\(\\{1,2,3,\\ldots\\}\\)",
+        "feedback": "Das neutrale Element \\(0\\) fehlt."
+      },
+      {
+        "label": "\\(\\{2k\\mid k\\in\\mathbb Z\\}\\)",
+        "feedback": "Summen und negative Zahlen aus der Menge bleiben gerade. Das neutrale Element ist \\(0\\)."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "id": "la-komposition-monoid-permutationen",
+    "voSection": "2.1",
+    "type": "card",
+    "title": "Abbildungen und Permutationen unter Komposition",
+    "source": "nr-2.4",
+    "question": "Warum bilden alle Selbstabbildungen einer Menge \\(X\\) unter Komposition ein Monoid? Welche seiner Elemente bilden die symmetrische Gruppe \\(S(X)\\)?",
+    "hints": [
+      "Setze \\(f(g(h(x)))\\) in Beziehung zu beiden Klammerungen und erinnere dich, wann eine Umkehrabbildung existiert."
+    ],
+    "solution": [
+      "Die Komposition von Selbstabbildungen ist wieder eine Selbstabbildung. Beide Klammerungen dreier Selbstabbildungen ergeben auf jedem \\(x\\) den Wert \\(f(g(h(x)))\\). Die Identität \\(\\mathrm{id}_X\\) ist neutral.",
+      "Eine Selbstabbildung hat genau dann eine Umkehrabbildung, wenn sie bijektiv ist. Die bijektiven Selbstabbildungen bilden \\(S(X)\\). Die Komposition und die inverse Abbildung liegen wieder in \\(S(X)\\)."
+    ],
+    "checks": [
+      "Ich benenne Assoziativität und Identität im Monoid.",
+      "Ich erkläre, welche Abbildungen invertierbar sind und weshalb die bijektiven Abbildungen eine Gruppe bilden."
+    ]
+  },
+  {
+    "id": "la-gruppen-eindeutigkeit",
+    "voSection": "2.1",
+    "type": "proof",
+    "title": "Eindeutigkeit von Neutralem und Inversem",
+    "source": "nr-2.6",
+    "question": "Beweise, dass in einer Gruppe das neutrale Element eindeutig ist und jedes \\(a\\) höchstens ein beidseitiges Inverses besitzt. Warum gilt Eindeutigkeit auch in einem Monoid?",
+    "hints": [
+      "Vergleiche \\(ee'\\) für zwei neutrale Elemente. Beginne für zwei Inverse \\(b,c\\) von \\(a\\) mit \\(b=b(ac)\\)."
+    ],
+    "solution": [
+      "Sind \\(e,e'\\) beide neutral, so ist \\(ee'=e\\) wegen der Neutralität von \\(e'\\) und \\(ee'=e'\\) wegen der Neutralität von \\(e\\).",
+      "Sind \\(b,c\\) beide invers zu \\(a\\), so gilt \\(b=b e=b(ac)=(ba)c=ec=c\\).",
+      "Der Beweis benötigt nur Assoziativität und eine beidseitige Eins. In einem Monoid gilt er daher für jedes Element, das ein beidseitiges Inverses besitzt."
+    ],
+    "checks": [
+      "Ich setze beide neutralen Elemente in dasselbe Produkt ein.",
+      "Ich verwende die beiden benötigten Inversengleichungen und Assoziativität.",
+      "Ich unterscheide im Monoid Existenz und Eindeutigkeit."
+    ]
+  },
+  {
+    "id": "la-gruppen-inverses-produkt",
+    "voSection": "2.1",
+    "type": "proof",
+    "title": "Inverse zu Produkten und zu Inversen",
+    "source": "nr-2.6",
+    "question": "Welche Formel gilt für \\((ab)^{-1}\\) in einer beliebigen Gruppe? Beweise sie auf beiden Seiten und erkläre, weshalb \\((a^{-1})^{-1}=a\\) gilt.",
+    "hints": [
+      "Welches Element muss direkt neben \\(b\\) stehen, wenn \\((ab)\\) rechts multipliziert wird?"
+    ],
+    "solution": [
+      "Es gilt \\((ab)(b^{-1}a^{-1})=a(bb^{-1})a^{-1}=e\\) und \\((b^{-1}a^{-1})(ab)=b^{-1}(a^{-1}a)b=e\\). Damit ist \\((ab)^{-1}=b^{-1}a^{-1}\\).",
+      "Die Gleichungen \\(aa^{-1}=a^{-1}a=e\\) zeigen zugleich, dass \\(a\\) das beidseitige Inverse zu \\(a^{-1}\\) ist.",
+      "Die Identitäten gelten ebenso für invertierbare Elemente eines Monoids, denn der Nachweis verwendet nur deren beidseitige Inverse, das neutrale Element und Assoziativität."
+    ],
+    "checks": [
+      "Ich gebe die umgekehrte Reihenfolge an.",
+      "Ich prüfe beide Produkte und leite die Formel für das doppelte Inverse her."
+    ]
+  },
+  {
+    "id": "la-gruppen-kuerzungsregeln",
+    "voSection": "2.1",
+    "type": "proof",
+    "title": "Links und rechts kürzen",
+    "source": "nr-2.6",
+    "question": "Wie beweist man in einer Gruppe aus \\(ax=ay\\) die Gleichheit \\(x=y\\) und aus \\(xa=ya\\) ebenfalls \\(x=y\\)? Welche Gleichung erhältst du aus \\(ax=ya\\), wenn du mit \\(a^{-1}\\) links verknüpfst?",
+    "hints": [
+      "Multipliziere jeweils von der Seite, auf der dasselbe \\(a\\) steht."
+    ],
+    "solution": [
+      "Aus \\(ax=ay\\) folgt nach Multiplikation von links \\(a^{-1}(ax)=a^{-1}(ay)\\), also \\(x=y\\). Aus \\(xa=ya\\) folgt nach Multiplikation von rechts \\((xa)a^{-1}=(ya)a^{-1}\\), ebenfalls \\(x=y\\).",
+      "Aus \\(ax=ya\\) folgt \\(x=a^{-1}ya\\). Ob dies \\(y\\) ist, hängt in einer allgemeinen Gruppe davon ab, ob \\(a\\) und \\(y\\) kommutieren."
+    ],
+    "checks": [
+      "Ich multipliziere links und rechts jeweils an der richtigen Stelle.",
+      "Ich erhalte \\(x=a^{-1}ya\\) und kann die nötige Bedingung für \\(x=y\\) angeben."
+    ]
+  },
+  {
+    "id": "la-permutation-reihenfolge",
+    "voSection": "2.1",
+    "type": "quiz",
+    "title": "Permutationen in der richtigen Reihenfolge ausführen",
+    "source": "nr-2.7",
+    "question": "Die Permutation \\(s\\) vertauscht \\(1\\) und \\(2\\), die Permutation \\(t\\) vertauscht \\(2\\) und \\(3\\). Beide lassen den übrigen Punkt fest. Welche Werte haben \\((s\\circ t)(1)\\) und \\((t\\circ s)(1)\\) in dieser Reihenfolge?",
+    "hints": [
+      "Bei \\(s\\circ t\\) wendest du zuerst \\(t\\) auf die Eingabe an."
+    ],
+    "solution": [
+      "\\((s\\circ t)(1)=s(t(1))=s(1)=2\\). \\((t\\circ s)(1)=t(s(1))=t(2)=3\\). Die beiden Kompositionen sind daher verschieden."
+    ],
+    "options": [
+      {
+        "label": "\\(3\\) und \\(2\\)",
+        "feedback": "Diese Werte gehören zur umgekehrten Reihenfolge der beiden Kompositionen."
+      },
+      {
+        "label": "\\(2\\) und \\(3\\)",
+        "feedback": "Bei \\(s\\circ t\\) läuft \\(1\\mapsto1\\mapsto2\\). Bei \\(t\\circ s\\) läuft \\(1\\mapsto2\\mapsto3\\)."
+      },
+      {
+        "label": "\\(2\\) und \\(2\\)",
+        "feedback": "Bei \\(t\\circ s\\) vertauscht \\(t\\) im zweiten Schritt \\(2\\) und \\(3\\)."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "id": "la-einheitengruppe",
+    "voSection": "2.1",
+    "type": "proof",
+    "title": "Die invertierbaren Elemente eines Monoids bilden eine Gruppe",
+    "source": "nr-2.8",
+    "question": "Sei \\(M\\) ein Monoid mit neutralem Element \\(e\\). Beweise, dass die Menge \\(M^*\\) der beidseitig invertierbaren Elemente mit der Verknüpfung von \\(M\\) eine Gruppe ist.",
+    "hints": [
+      "Prüfe Abgeschlossenheit, Identität und Inverse. Verwende für \\(xy\\) das Produkt \\(y^{-1}x^{-1}\\)."
+    ],
+    "solution": [
+      "Für \\(x,y\\in M^*\\) ist \\(y^{-1}x^{-1}\\) ein beidseitiges Inverses von \\(xy\\), denn beide Produkte mit \\(xy\\) vereinfachen sich durch Assoziativität zu \\(e\\). Somit liegt \\(xy\\) in \\(M^*\\).",
+      "Es gilt \\(ee=e\\), also ist \\(e\\) selbst invertierbar. Für \\(x\\in M^*\\) ist \\(x\\) auch das Inverse seines Inversen \\(x^{-1}\\). Deshalb gehört \\(x^{-1}\\) zu \\(M^*\\).",
+      "Die Assoziativität wird aus \\(M\\) übernommen."
+    ],
+    "checks": [
+      "Ich zeige, dass \\(M^*\\) unter der Verknüpfung abgeschlossen ist.",
+      "Ich prüfe das neutrale Element und die Inversenbildung in \\(M^*\\).",
+      "Ich begründe die Assoziativität in der Teilmenge."
+    ]
+  },
+  {
+    "id": "la-gruppentafel-leseregel",
+    "voSection": "2.1",
+    "type": "card",
+    "title": "Eine Gruppentafel lesen",
+    "source": "nr-2.9",
+    "question": "Was steht in Zeile \\(x\\), Spalte \\(y\\) einer Gruppentafel? Wie findest du damit das neutrale Element und das Inverse zu \\(x\\)?",
+    "hints": [
+      "Suche nach einer Zeile und Spalte, in denen man die Überschriften unverändert wiederfindet."
+    ],
+    "solution": [
+      "Im Feld von Zeile \\(x\\) und Spalte \\(y\\) steht \\(xy\\). Die Zeile des neutralen Elements gibt die Spaltenköpfe wieder, und seine Spalte gibt die Zeilenköpfe wieder.",
+      "Steht \\(e\\) in Zeile \\(x\\) und Spalte \\(y\\), ist \\(y=x^{-1}\\). In einer Gruppentafel kann man das zusätzlich am Feld in Zeile \\(y\\), Spalte \\(x\\) überprüfen."
+    ],
+    "checks": [
+      "Ich ordne Zeilen- und Spaltenfaktor korrekt zu.",
+      "Ich kann \\(e\\) und \\(x^{-1}\\) aus der Tafel ablesen."
+    ]
+  },
+  {
+    "id": "la-gruppen-kleine-ordnung",
+    "voSection": "2.1",
+    "type": "card",
+    "title": "Zwei Arten von Gruppen mit vier Elementen",
+    "source": "nr-2.10",
+    "question": "Wie kannst du die additive Gruppe \\(\\mathbb Z_4\\) von der komponentenweisen additiven Gruppe \\(\\mathbb Z_2\\times\\mathbb Z_2\\) anhand ihrer Elemente unterscheiden?",
+    "hints": [
+      "Vergleiche, wie oft man ein Element mit sich selbst addieren muss, um null zu erhalten."
+    ],
+    "solution": [
+      "In \\(\\mathbb Z_4\\) liefert die Klasse \\([1]\\) bei wiederholter Addition nacheinander \\([1],[2],[3],[0]\\). Ihre Ordnung ist vier.",
+      "In \\(\\mathbb Z_2\\times\\mathbb Z_2\\) gilt für jedes \\(a\\) schon \\(a+a=(0,0)\\), sodass jedes von null verschiedene Element Ordnung zwei hat. Ein Isomorphismus erhält wiederholte Summen und deshalb die Elementordnungen."
+    ],
+    "checks": [
+      "Ich finde in \\(\\mathbb Z_4\\) ein Element der Ordnung vier.",
+      "Ich zeige, dass es in \\(\\mathbb Z_2\\times\\mathbb Z_2\\) nur Elemente der Ordnungen eins und zwei gibt."
+    ]
+  },
+  {
+    "id": "la-gruppen-rechteck-symmetrien",
+    "voSection": "2.1",
+    "type": "card",
+    "title": "Die Symmetrien eines Rechtecks",
+    "source": "nr-2.11",
+    "question": "Betrachte ein Rechteck, das kein Quadrat ist. Welche vier starren Selbstabbildungen hat es in der Ebene, und was ergibt die Komposition der beiden Spiegelungen an seinen Mittellinien?",
+    "hints": [
+      "Verfolge einen Punkt \\((x,y)\\), wenn der Mittelpunkt des Rechtecks im Ursprung liegt."
+    ],
+    "solution": [
+      "Die Symmetrien sind die Identität, die Spiegelung \\(h\\) an der horizontalen Mittellinie, die Spiegelung \\(v\\) an der vertikalen Mittellinie und die Drehung \\(d\\) um \\(180^\\circ\\).",
+      "Mit Mittelpunkt im Ursprung gilt \\(h(x,y)=(x,-y)\\) und \\(v(x,y)=(-x,y)\\). Daher gilt \\(h\\circ v=v\\circ h=d\\) mit \\(d(x,y)=(-x,-y)\\)."
+    ],
+    "checks": [
+      "Ich nenne die vier Symmetrien und kann \\(h\\circ v\\) berechnen.",
+      "Ich erkenne die Drehung um \\(180^\\circ\\) in den Koordinaten."
+    ]
+  },
+  {
+    "id": "la-untermonoid-untergruppe",
+    "voSection": "2.1",
+    "type": "card",
+    "title": "Untermonoide und Untergruppen erkennen",
+    "source": "nr-2.12",
+    "question": "Welche Bedingungen muss eine Teilmenge eines Monoids für ein Untermonoid erfüllen? Welche genügen für eine Untergruppe einer Gruppe? Prüfe \\(\\{0,3,6,\\ldots\\}\\) in \\((\\mathbb Z,+)\\).",
+    "hints": [
+      "Für eine Untergruppe brauchst du Nichtleerheit, Abgeschlossenheit und Inverse. Bei einem Untermonoid ist das neutrale Element ausdrücklich Teil der Bedingung."
+    ],
+    "solution": [
+      "Ein Untermonoid enthält das neutrale Element des Monoids und ist unter der Verknüpfung abgeschlossen. Eine Untergruppe ist eine nichtleere Teilmenge, die unter Verknüpfung und Inversenbildung abgeschlossen ist.",
+      "Die nichtnegativen Vielfachen von \\(3\\) enthalten \\(0\\) und ihre Summen sind wieder solche Vielfachen. Das ergibt ein Untermonoid. Das additive Inverse zu \\(3\\) ist \\(-3\\) und liegt außerhalb der Teilmenge."
+    ],
+    "checks": [
+      "Ich kann beide Kriterien vollständig angeben.",
+      "Ich entscheide das Beispiel mit \\(0\\), Abgeschlossenheit und dem Inversen von \\(3\\)."
+    ]
+  },
+  {
+    "id": "la-untergruppen-induzierte-verknuepfung",
+    "voSection": "2.1",
+    "type": "proof",
+    "title": "Warum der Untergruppentest ausreicht",
+    "source": "nr-2.14",
+    "question": "Sei \\(H\\) eine nichtleere Teilmenge einer Gruppe \\(G\\). Angenommen, \\(H\\) ist unter Verknüpfung und Inversen abgeschlossen. Warum ist \\(H\\) mit der eingeschränkten Verknüpfung selbst eine Gruppe?",
+    "hints": [
+      "Wähle \\(h\\in H\\) und verknüpfe es mit \\(h^{-1}\\)."
+    ],
+    "solution": [
+      "Wegen der Abgeschlossenheit ist die Einschränkung eine Verknüpfung auf \\(H\\). Assoziativität gilt bei Elementen aus \\(H\\), weil sie in \\(G\\) gilt.",
+      "Wähle \\(h\\in H\\). Dann liegen \\(h^{-1}\\) und \\(hh^{-1}=e_G\\) in \\(H\\). Das neutrale Element von \\(G\\) ist damit auch in \\(H\\) verfügbar.",
+      "Alle Inversen zu Elementen aus \\(H\\) liegen in \\(H\\) und erfüllen dort dieselben Inversengleichungen."
+    ],
+    "checks": [
+      "Ich verwende Nichtleerheit, um \\(e_G\\in H\\) zu zeigen.",
+      "Ich prüfe die übrigen Gruppenaxiome für die induzierte Verknüpfung."
+    ]
+  },
+  {
+    "id": "la-homomorphismus-gruppen",
+    "voSection": "2.1",
+    "type": "card",
+    "title": "Gruppenhomomorphismen und ihre Typen",
+    "source": "nr-2.15",
+    "question": "Wann ist eine Abbildung \\(\\varphi\\colon(G,\\circ)\\to(H,*)\\) ein Gruppenhomomorphismus? Was bedeuten Mono-, Epi-, Iso-, Endo- und Automorphismus in diesem Zusammenhang?",
+    "hints": [
+      "Die eine Bedingung betrifft die beiden Verknüpfungen. Für die Bezeichnungen sind Injektivität, Surjektivität und die beteiligten Gruppen entscheidend."
+    ],
+    "solution": [
+      "Es muss für alle \\(a,b\\in G\\) gelten, dass \\(\\varphi(a\\circ b)=\\varphi(a)*\\varphi(b)\\).",
+      "Ein Monomorphismus ist injektiv, ein Epimorphismus surjektiv und ein Isomorphismus bijektiv. Ein Isomorphismus zwischen zwei Gruppen macht sie isomorph.",
+      "Ein Endomorphismus ist ein Homomorphismus einer Gruppe in sich. Ein Automorphismus ist ein bijektiver Endomorphismus."
+    ],
+    "checks": [
+      "Ich setze die Verknüpfung jeweils in der richtigen Gruppe ein.",
+      "Ich kann alle fünf Begriffe anhand der Abbildungseigenschaften unterscheiden."
+    ]
+  },
+  {
+    "id": "la-konjugation-automorphismus",
+    "voSection": "2.1",
+    "type": "proof",
+    "title": "Konjugation als Automorphismus",
+    "source": "nr-2.16",
+    "question": "Sei \\(g\\) ein festes Element einer Gruppe \\(G\\). Zeige, dass \\(c_g(x)=gxg^{-1}\\) ein Automorphismus von \\(G\\) ist.",
+    "hints": [
+      "Multipliziere \\(c_g(x)c_g(y)\\) und suche die passende Umkehrabbildung."
+    ],
+    "solution": [
+      "Es gilt \\(c_g(x)c_g(y)=(gxg^{-1})(gyg^{-1})=gxyg^{-1}=c_g(xy)\\). Daher ist \\(c_g\\) ein Endomorphismus.",
+      "Anwenden von \\(c_{g^{-1}}\\) nach \\(c_g\\) liefert \\(g^{-1}(gxg^{-1})g=x\\). Dieselbe Vereinfachung gilt in der anderen Reihenfolge. Somit ist \\(c_g\\) bijektiv."
+    ],
+    "checks": [
+      "Ich zeige den Erhalt der Verknüpfung durch den mittleren Faktor \\(g^{-1}g=e\\).",
+      "Ich gebe \\(c_{g^{-1}}\\) als beidseitige Umkehrabbildung an."
+    ]
+  },
+  {
+    "id": "la-homomorphismus-eins-inverse",
+    "voSection": "2.1",
+    "type": "proof",
+    "title": "Bilder des neutralen Elements und der Inversen",
+    "source": "nr-2.17",
+    "question": "Beweise für einen Gruppenhomomorphismus \\(f\\colon G\\to H\\), dass \\(f(e_G)=e_H\\) und \\(f(a^{-1})=f(a)^{-1}\\) gilt. Zeige außerdem, dass die Umkehrabbildung eines Gruppenisomorphismus wieder ein Gruppenhomomorphismus ist.",
+    "hints": [
+      "Wende \\(f\\) zuerst auf \\(e_Ge_G=e_G\\) und danach auf \\(aa^{-1}=a^{-1}a=e_G\\) an."
+    ],
+    "solution": [
+      "Setze \\(u=f(e_G)\\). Der Homomorphismus liefert \\(u=u u\\). Weil \\(u=ue_H\\), folgt durch linkes Kürzen \\(u=e_H\\).",
+      "Sowohl \\(f(a)f(a^{-1})=f(aa^{-1})=e_H\\) als auch \\(f(a^{-1})f(a)=e_H\\) gelten. Damit ist \\(f(a^{-1})\\) das eindeutige Inverse von \\(f(a)\\).",
+      "Ist \\(f\\) bijektiv, schreibe \\(u=f(a)\\) und \\(v=f(b)\\) für beliebige \\(u,v\\in H\\). Dann gilt \\(f^{-1}(uv)=f^{-1}(f(ab))=ab=f^{-1}(u)f^{-1}(v)\\), also ist \\(f^{-1}\\) ein Homomorphismus."
+    ],
+    "checks": [
+      "Ich leite die Aussage über neutrale Elemente aus der Homomorphismusbedingung her.",
+      "Ich verwende diese Aussage beim Nachweis des Inversen.",
+      "Ich weise die Homomorphie der Umkehrabbildung mit Urbildern nach."
+    ]
+  },
+  {
+    "id": "la-untergruppen-ganze-zahlen",
+    "voSection": "2.1",
+    "type": "proof",
+    "title": "Warum die Untergruppen von \\(\\mathbb Z\\) aus Vielfachen bestehen",
+    "source": "nr-2.18",
+    "question": "Zeige, dass jede Untergruppe der additiven Gruppe \\(\\mathbb Z\\) die Form \\(n\\mathbb Z\\) mit \\(n\\ge0\\) hat. Welche Rolle spielt das kleinste positive Element?",
+    "hints": [
+      "Falls die Untergruppe ein von null verschiedenes Element enthält, besitzt sie auch ein positives. Teile jedes ihrer Elemente mit Rest durch das kleinste positive."
+    ],
+    "solution": [
+      "Für \\(H=\\{0\\}\\) setze \\(n=0\\). Sonst enthält \\(H\\) eine positive Zahl und hat ein kleinstes positives Element \\(n\\). Alle ganzzahligen Vielfachen von \\(n\\) gehören zu \\(H\\).",
+      "Teile \\(a\\in H\\) durch \\(n\\) mit Rest. Dann ist \\(a=qn+r\\) mit \\(0\\le r<n\\). Wegen \\(r=a-qn\\) liegt \\(r\\) in \\(H\\). Ein positives \\(r\\) würde der Wahl von \\(n\\) widersprechen. Also ist \\(r=0\\) und \\(H=n\\mathbb Z\\)."
+    ],
+    "checks": [
+      "Ich behandle \\(H=\\{0\\}\\) und begründe die Existenz des kleinsten positiven Elements im anderen Fall.",
+      "Ich leite \\(r\\in H\\) her und zeige beide Inklusionen."
+    ]
+  },
+  {
+    "id": "la-restklassen-kongruenz",
+    "voSection": "2.1",
+    "type": "card",
+    "title": "Kongruenz und Repräsentanten",
+    "source": "nr-2.19",
+    "question": "Wann sind ganze Zahlen modulo \\(n\\ge2\\) kongruent? Welche Elemente enthält \\([-3]_5\\), und wie bestimmt man den Repräsentanten im Bereich \\(0,\\ldots,4\\)?",
+    "hints": [
+      "Bestimme den Rest von \\(-3\\) bei Division durch \\(5\\) und denke an Vielfache von \\(5\\)."
+    ],
+    "solution": [
+      "Es gilt \\(a\\equiv b\\pmod n\\) genau dann, wenn \\(n\\mid(a-b)\\). Das ist gleichbedeutend damit, dass die beiden Zahlen bei Division durch \\(n\\) denselben Rest haben. Die gemeinsame Klasse ist \\(a+n\\mathbb Z\\).",
+      "Wegen \\(-3=5(-1)+2\\) ist \\([-3]_5=[2]_5=2+5\\mathbb Z\\). Die Reste \\(0,\\ldots,n-1\\) liefern je einen Repräsentanten jeder Klasse."
+    ],
+    "checks": [
+      "Ich gebe Kongruenz als Teilbarkeitsbedingung und als Gleichheit von Resten an.",
+      "Ich finde den Repräsentanten \\(2\\) und beschreibe die ganze Klasse."
+    ]
+  },
+  {
+    "id": "la-restklassen-wohldefiniert",
+    "voSection": "2.1",
+    "type": "proof",
+    "title": "Warum Plus und Mal für Restklassen wohldefiniert sind",
+    "source": "nr-2.20",
+    "question": "Man definiert \\([a]+[b]=[a+b]\\) und \\([a][b]=[ab]\\) modulo \\(n\\ge2\\). Zeige, dass die Ergebnisklassen unabhängig von den gewählten Repräsentanten sind. Welche Strukturen ergeben sich für Addition und Multiplikation?",
+    "hints": [
+      "Zeige, dass \\((a+b)-(a'+b')\\) und \\(ab-a'b'\\) durch \\(n\\) teilbar sind, wenn \\(a\\equiv a'\\) und \\(b\\equiv b'\\) gelten."
+    ],
+    "solution": [
+      "Die Differenz der Summen ist \\((a-a')+(b-b')\\) und die Differenz der Produkte ist \\((a-a')b+a'(b-b')\\). Beide sind Vielfache von \\(n\\).",
+      "Die Addition macht \\(\\mathbb Z_n\\) zu einer abelschen Gruppe mit neutralem Element \\([0]\\) und Inversem \\(-[a]=[-a]\\). Die Multiplikation macht \\(\\mathbb Z_n\\) zu einem kommutativen Monoid mit neutralem Element \\([1]\\). Die Assoziativität und Kommutativität ergeben sich jeweils aus den Rechenregeln der ganzen Zahlen."
+    ],
+    "checks": [
+      "Ich überprüfe beide Differenzen auf Teilbarkeit durch \\(n\\).",
+      "Ich kann die additive und die multiplikative Struktur mit den neutralen Elementen benennen."
+    ]
+  },
+  {
+    "id": "la-restklassen-multiplikativ-gruppe",
+    "voSection": "2.1",
+    "type": "proof",
+    "title": "Wann die Nichtnullklassen eine multiplikative Gruppe bilden",
+    "source": "nr-2.20",
+    "question": "Für welche \\(n\\ge2\\) bilden die von null verschiedenen Restklassen modulo \\(n\\) unter Multiplikation eine Gruppe? Begründe beide Richtungen.",
+    "hints": [
+      "Für zusammengesetztes \\(n\\) betrachte eine Zerlegung \\(n=ab\\) mit \\(1<a,b<n\\). Bei Primzahl \\(p\\) prüfe, ob die Multiplikation mit einer festen Nichtnullklasse auf den Nichtnullklassen injektiv ist.",
+      "Wenn jede Nichtnullklasse höchstens einmal getroffen wird, was folgt auf einer endlichen Menge für die Klasse der Eins?"
+    ],
+    "solution": [
+      "Ist \\(n=ab\\) mit \\(1<a,b<n\\), so sind \\([a]\\) und \\([b]\\) von null verschieden, während \\([a][b]=[0]\\) gilt. Damit fehlt die Abgeschlossenheit.",
+      "Ist \\(p\\) prim, hat ein Produkt zweier Nichtnullklassen wieder eine Nichtnullklasse als Wert. Für festes \\([a]\\ne[0]\\) folgt aus \\([a][x]=[a][y]\\), dass \\(p\\mid a(x-y)\\), also \\(p\\mid(x-y)\\).",
+      "Auf der endlichen Menge der Nichtnullklassen ist die Multiplikation mit \\([a]\\) damit auch surjektiv. Es gibt insbesondere ein \\([x]\\) mit \\([a][x]=[1]\\). Zusammen mit Assoziativität und dem neutralen Element \\([1]\\) ergibt das eine Gruppe."
+    ],
+    "checks": [
+      "Ich zeige die fehlende Abgeschlossenheit bei zusammengesetztem \\(n\\).",
+      "Ich verwende bei Primzahlmodul die Teilbarkeitseigenschaft einer Primzahl.",
+      "Ich begründe die Existenz des Inversen über Endlichkeit und Surjektivität."
+    ]
+  },
+  {
+    "id": "la-zyklische-gruppen",
+    "voSection": "2.1",
+    "type": "card",
+    "title": "Endliche und unendliche zyklische Gruppen",
+    "source": "nr-2.21",
+    "question": "Was bedeutet es, dass eine Gruppe zyklisch ist? Gib jeweils einen Erzeuger für die additiven Gruppen \\(\\mathbb Z_5\\) und \\(\\mathbb Z\\) an und vergleiche ihre Ordnungen.",
+    "hints": [
+      "In additiver Schreibweise werden aus einem Erzeuger seine ganzzahligen Vielfachen gebildet."
+    ],
+    "solution": [
+      "Eine Gruppe ist zyklisch, wenn ein Element \\(g\\) sie erzeugt, also jedes Element eine ganzzahlige Potenz \\(g^k\\) ist. Additiv schreibt man die entsprechende Bedingung mit \\(kg\\).",
+      "In \\(\\mathbb Z_5\\) durchlaufen die Vielfachen von \\([1]\\) alle fünf Klassen. In \\(\\mathbb Z\\) ist jede ganze Zahl ein Vielfaches von \\(1\\), und die Gruppe ist unendlich."
+    ],
+    "checks": [
+      "Ich erkläre Erzeugung durch Potenzen oder ganzzahlige Vielfache.",
+      "Ich gebe die Erzeuger und die Gruppengrößen an."
+    ]
+  },
+  {
+    "id": "la-gruppenhomomorphismen-verkettung",
+    "voSection": "2.1",
+    "type": "proof",
+    "title": "Verkettung von Gruppenhomomorphismen",
+    "source": "nr-2.22",
+    "question": "Seien \\(f\\colon G\\to H\\) und \\(g\\colon H\\to K\\) Gruppenhomomorphismen. Zeige, dass \\(g\\circ f\\) ebenfalls ein Gruppenhomomorphismus ist.",
+    "hints": [
+      "Benutze zuerst die Eigenschaft von \\(f\\), danach die Eigenschaft von \\(g\\)."
+    ],
+    "solution": [
+      "Für \\(x,y\\in G\\) gilt \\((g\\circ f)(xy)=g(f(xy))=g(f(x)f(y))=g(f(x))g(f(y))\\). Der letzte Ausdruck ist \\((g\\circ f)(x)(g\\circ f)(y)\\), jetzt mit der Verknüpfung in \\(K\\)."
+    ],
+    "checks": [
+      "Ich wende beide Homomorphismusbedingungen in der richtigen Reihenfolge an."
+    ]
+  },
+  {
+    "id": "la-gruppenhomomorphismen-untergruppen",
+    "voSection": "2.1",
+    "type": "proof",
+    "title": "Bilder und Urbilder von Untergruppen",
+    "source": "nr-2.22",
+    "question": "Sei \\(f\\colon G\\to H\\) ein Gruppenhomomorphismus mit \\(A\\le G\\) und \\(B\\le H\\). Zeige, dass \\(f(A)\\le H\\) und \\(f^{-1}(B)\\le G\\) gelten.",
+    "hints": [
+      "Verwende für ein Paar \\(u,v\\) in der jeweiligen Menge den Untergruppentest mit \\(uv^{-1}\\). Beim Bild schreibe die Elemente als \\(f(a)\\) und \\(f(a')\\).",
+      "Beim Urbild liegen die Bilder der gegebenen Elemente in derselben Untergruppe. Wende den Homomorphismus auf das Produkt mit dem Inversen an."
+    ],
+    "solution": [
+      "Das Bild \\(f(A)\\) enthält \\(f(e_G)=e_H\\). Für \\(a,a'\\in A\\) gilt \\(f(a)f(a')^{-1}=f(a(a')^{-1})\\in f(A)\\).",
+      "Das Urbild \\(f^{-1}(B)\\) enthält \\(e_G\\), da \\(f(e_G)=e_H\\in B\\). Für \\(x,y\\in f^{-1}(B)\\) liegt \\(f(xy^{-1})=f(x)f(y)^{-1}\\) in \\(B\\), also liegt \\(xy^{-1}\\) im Urbild.",
+      "Beide Mengen erfüllen den Untergruppentest. Der Test mit \\(uv^{-1}\\) ergibt bei \\(u=v\\) das neutrale Element, mit \\(u=e\\) die Inversen und daraus auch Produkte."
+    ],
+    "checks": [
+      "Ich zeige die Nichtleerheit beider Mengen.",
+      "Ich weise die Stabilität unter \\(uv^{-1}\\) für Bild und Urbild nach."
+    ]
+  },
+  {
+    "id": "la-gruppenhomomorphismus-kern-bild",
+    "voSection": "2.1",
+    "type": "card",
+    "title": "Kern und Bild bestimmen",
+    "source": "nr-2.23",
+    "question": "Was sind Kern und Bild eines Gruppenhomomorphismus \\(f\\colon G\\to H\\)? Bestimme beides für \\(f\\colon(\\mathbb Z,+)\\to(\\mathbb Z_6,+)\\) mit \\(f(k)=[2k]_6\\).",
+    "hints": [
+      "Setze \\(f(k)=[0]_6\\) für den Kern. Liste die verschiedenen geraden Restklassen für das Bild."
+    ],
+    "solution": [
+      "Der Kern ist \\(f^{-1}(\\{e_H\\})\\), eine Untergruppe von \\(G\\). Das Bild \\(f(G)\\) ist die Untergruppe der erreichten Elemente in \\(H\\).",
+      "Im Beispiel ist \\([2k]_6=[0]_6\\) genau dann, wenn \\(6\\mid2k\\), also \\(3\\mid k\\). Daher ist \\(\\ker f=3\\mathbb Z\\). Das Bild ist \\(\\{[0]_6,[2]_6,[4]_6\\}\\)."
+    ],
+    "checks": [
+      "Ich unterscheide die beteiligten Gruppen beim Kern und beim Bild.",
+      "Ich bestimme den Kern als \\(3\\mathbb Z\\) und die drei Bildklassen."
+    ]
+  },
+  {
+    "id": "la-gruppen-kern-quotient",
+    "voSection": "2.1",
+    "type": "card",
+    "title": "Was der Quotient nach dem Kern beschreibt",
+    "source": "nr-2.23",
+    "question": "Welchen Zusammenhang stellt der Homomorphiesatz für Gruppen zwischen \\(G/\\ker f\\) und dem Bild eines Gruppenhomomorphismus \\(f\\colon G\\to H\\) her? Welche Eigenschaft des Kerns macht \\(f\\) zu einem Isomorphismus von \\(G\\) auf sein Bild?",
+    "hints": [
+      "Vergleiche \\(f(x)\\) und \\(f(y)\\), indem du \\(f(x^{-1}y)\\) auswertest."
+    ],
+    "solution": [
+      "Für \\(k\\in\\ker f\\) und \\(g\\in G\\) gilt \\(f(gkg^{-1})=f(g)e_Hf(g)^{-1}=e_H\\). Damit ist der Kern normal und \\(G/\\ker f\\) eine Quotientengruppe.",
+      "Es gilt \\(x\\ker f=y\\ker f\\) genau dann, wenn \\(x^{-1}y\\in\\ker f\\), also genau dann, wenn \\(f(x)=f(y)\\). Daher ist \\(x\\ker f\\mapsto f(x)\\) wohldefiniert und injektiv. Die Zuordnung ist surjektiv auf \\(f(G)\\) und erhält als Folge der Homomorphie von \\(f\\) das Produkt. Es gilt also \\(G/\\ker f\\cong f(G)\\).",
+      "Bei trivialem Kern ist \\(f\\) injektiv. Mit Zielgruppe \\(f(G)\\) ist \\(f\\) dann ein Isomorphismus von \\(G\\) auf sein Bild."
+    ],
+    "checks": [
+      "Ich kann die beiden Gruppen im Isomorphiesatz benennen.",
+      "Ich kann erklären, weshalb gleicher Bildwert derselben Kernklasse entspricht.",
+      "Ich begründe die Normalität des Kerns mit Konjugation."
+    ]
+  },
+  {
+    "id": "la-zentrum-gruppe",
+    "voSection": "2.1",
+    "type": "proof",
+    "title": "Das Zentrum einer Gruppe",
+    "source": "nr-2.23",
+    "question": "Das Zentrum \\(Z(G)\\) besteht aus allen Elementen, die mit jedem \\(g\\in G\\) kommutieren. Zeige, dass es eine Untergruppe ist. Was bedeutet \\(Z(G)=G\\)?",
+    "hints": [
+      "Prüfe das neutrale Element, das Produkt zweier zentraler Elemente und das Inverse eines zentralen Elements getrennt."
+    ],
+    "solution": [
+      "Das neutrale Element kommutiert mit jedem \\(g\\). Für \\(x,y\\in Z(G)\\) gilt \\((xy)g=x(yg)=x(gy)=(xg)y=(gx)y=g(xy)\\).",
+      "Aus \\(xg=gx\\) folgt durch Multiplikation mit \\(x^{-1}\\) links und rechts, dass \\(gx^{-1}=x^{-1}g\\). Also gehört \\(x^{-1}\\) zu \\(Z(G)\\).",
+      "Gleichheit \\(Z(G)=G\\) bedeutet, dass jedes Element mit jedem anderen kommutiert, also dass \\(G\\) abelsch ist."
+    ],
+    "checks": [
+      "Ich begründe Abgeschlossenheit unter Produkt und Inversenbildung.",
+      "Ich setze \\(Z(G)=G\\) mit Kommutativität der Gruppenverknüpfung in Beziehung."
+    ]
+  },
+  {
+    "id": "la-ring-axiome",
+    "voSection": "2.2",
+    "type": "card",
+    "title": "Was einen Ring ausmacht",
+    "source": "nr-2.24",
+    "question": "Welche Axiome müssen die Addition und Multiplikation in einem Ring erfüllen? Welche zusätzlichen Eigenschaften haben ein Ring mit Eins und ein kommutativer Ring?",
+    "hints": [
+      "Für die Addition braucht man eine abelsche Gruppe. Frage bei der Multiplikation nach Assoziativität, Eins und Kommutativität jeweils getrennt."
+    ],
+    "solution": [
+      "\\((R,+)\\) ist eine abelsche Gruppe. Die Multiplikation ist eine assoziative Verknüpfung auf \\(R\\). Die beiden Distributivgesetze lauten \\((a+b)c=ac+bc\\) und \\(a(b+c)=ab+ac\\).",
+      "Ein Ring mit Eins hat ein beidseitiges multiplikatives neutrales Element \\(1_R\\). Ein Ring ist kommutativ, wenn \\(ab=ba\\) für alle \\(a,b\\) gilt. Die beiden Eigenschaften sind unabhängig."
+    ],
+    "checks": [
+      "Ich kann die additive und multiplikative Struktur und die beiden Distributivgesetze nennen.",
+      "Ich beschreibe Kommutativität und Existenz der Eins als getrennte Eigenschaften."
+    ]
+  },
+  {
+    "id": "la-ring-beispiele",
+    "voSection": "2.2",
+    "type": "quiz",
+    "title": "Ein Beispiel für einen Ring mit Eins",
+    "source": "nr-2.25",
+    "question": "Welche Menge ist mit den jeweils gewöhnlichen Rechenoperationen ein Ring mit Eins?",
+    "hints": [
+      "Prüfe besonders die additive Inverse und die Abgeschlossenheit unter der Multiplikation."
+    ],
+    "solution": [
+      "Im Polynomring \\(\\mathbb Z[X]\\) bleiben Addition, additive Inversen und Multiplikation innerhalb der Menge. Die Rechenregeln sind die gewöhnlichen Polynomregeln, und \\(1\\) ist das konstante Polynom mit Wert eins."
+    ],
+    "options": [
+      {
+        "label": "Die nichtnegativen ganzen Zahlen",
+        "feedback": "Zu \\(1\\) fehlt \\(-1\\), also bildet die Addition keine Gruppe."
+      },
+      {
+        "label": "Die ungeraden ganzen Zahlen",
+        "feedback": "Die Summe zweier ungerader Zahlen ist gerade."
+      },
+      {
+        "label": "Die Polynome mit ganzzahligen Koeffizienten",
+        "feedback": "Summen, negative Polynome und Produkte haben wieder ganzzahlige Koeffizienten. Das konstante Polynom \\(1\\) ist neutral für die Multiplikation."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "id": "la-unterring-kriterium",
+    "voSection": "2.2",
+    "type": "card",
+    "title": "Einen Unterring prüfen",
+    "source": "nr-2.26",
+    "question": "Welche beiden Bedingungen muss \\(S\\subseteq R\\) erfüllen, um nach der Vorlesungskonvention ein Unterring zu sein? Prüfe \\(3\\mathbb Z\\subseteq\\mathbb Z\\).",
+    "hints": [
+      "Was ergibt \\(3a-3b\\), was ergibt \\((3a)(3b)\\)? Welche Rolle spielt \\(1_\\mathbb Z\\) in der Unterringdefinition?"
+    ],
+    "solution": [
+      "Die Menge \\(S\\) ist ein Unterring, wenn sie unter Addition eine Untergruppe von \\((R,+)\\) ist und unter Multiplikation abgeschlossen ist. Die Ringgesetze gelten dann durch Einschränkung.",
+      "\\(3\\mathbb Z\\) enthält \\(0\\) und ist unter Differenzen abgeschlossen, denn \\(3a-3b=3(a-b)\\). Produkte haben die Form \\(9ab\\) und sind wieder Vielfache von \\(3\\). Somit ist \\(3\\mathbb Z\\) ein Unterring. Zugehörigkeit von \\(1_\\mathbb Z\\) fordert die hier verwendete Konvention nicht."
+    ],
+    "checks": [
+      "Ich prüfe \\(0\\), Differenzen und Produkte.",
+      "Ich kann erläutern, wie sich die Konvention zur übergeordneten Eins auf \\(3\\mathbb Z\\) auswirkt."
+    ]
+  },
+  {
+    "id": "la-ringhomomorphismus-null-eins",
+    "voSection": "2.2",
+    "type": "proof",
+    "title": "Was Ringhomomorphismen mit Null und Eins machen",
+    "source": "nr-2.29",
+    "question": "Welche Operationen erhält ein Ringhomomorphismus \\(f\\colon R\\to S\\) laut der Mitschrift? Zeige \\(f(0_R)=0_S\\) und gib ein Beispiel, das bei zwei Ringen mit Eins zeigt, weshalb die Eins eigens geprüft werden muss.",
+    "hints": [
+      "Wende \\(f\\) auf \\(0_R+0_R\\) an. Teste die konstante Nullabbildung auf \\(\\mathbb Z\\)."
+    ],
+    "solution": [
+      "Für alle \\(a,b\\in R\\) muss \\(f(a+b)=f(a)+f(b)\\) sowie \\(f(ab)=f(a)f(b)\\) gelten.",
+      "Aus \\(f(0_R)=f(0_R+0_R)=f(0_R)+f(0_R)\\) folgt mit additiver Kürzung \\(f(0_R)=0_S\\).",
+      "Die Nullabbildung \\(\\mathbb Z\\to\\mathbb Z\\) bewahrt Addition und Multiplikation, schickt aber \\(1\\) auf \\(0\\). Die Bedingung für einen einserhaltenden Ringhomomorphismus lautet zusätzlich \\(f(1_R)=1_S\\)."
+    ],
+    "checks": [
+      "Ich gebe beide Erhaltungsgleichungen an.",
+      "Ich beweise die Aussage über null.",
+      "Ich zeige an einem Beispiel, dass Erhaltung der Eins eine zusätzliche Bedingung ist."
+    ]
+  },
+  {
+    "id": "la-ringhomomorphismus-auswertung",
+    "voSection": "2.2",
+    "type": "card",
+    "title": "Auswerten als Ringhomomorphismus",
+    "source": "nr-2.30",
+    "question": "Ist \\(f\\colon\\mathbb Z[X]\\to\\mathbb Z\\) mit \\(f(P)=P(2)\\) ein Ringhomomorphismus? Begründe, ob er surjektiv und ob er injektiv ist.",
+    "hints": [
+      "Werte Summe und Produkt an der Stelle \\(2\\) aus. Denke an konstante Polynome und an \\(X-2\\)."
+    ],
+    "solution": [
+      "Es gilt \\((P+Q)(2)=P(2)+Q(2)\\) und \\((PQ)(2)=P(2)Q(2)\\). Also ist die Auswertung ein Ringhomomorphismus.",
+      "Jede ganze Zahl ist der Auswertungswert eines konstanten Polynoms. Damit ist \\(f\\) surjektiv. Es gilt \\(f(X-2)=f(0)=0\\), obwohl \\(X-2\\) ein von null verschiedenes Polynom ist. Damit fehlt die Injektivität."
+    ],
+    "checks": [
+      "Ich begründe den Erhalt beider Operationen.",
+      "Ich prüfe Surjektivität mit konstanten Polynomen und Injektivität mit \\(X-2\\)."
+    ]
+  },
+  {
+    "id": "la-ringhomomorphismus-kern-bild",
+    "voSection": "2.2",
+    "type": "proof",
+    "title": "Warum Kern und Bild eines Ringhomomorphismus Unterringe sind",
+    "source": "nr-2.31",
+    "question": "Sei \\(f\\colon R\\to S\\) ein Ringhomomorphismus. Definiere seinen Kern und sein Bild und zeige, dass beide Unterringe der jeweils passenden Ringe sind.",
+    "hints": [
+      "Prüfe die Null sowie Abgeschlossenheit unter Differenzen und Produkten getrennt."
+    ],
+    "solution": [
+      "\\(\\ker f=\\{x\\in R\\mid f(x)=0_S\\}\\) enthält \\(0_R\\). Für \\(x,y\\in\\ker f\\) gilt \\(f(x-y)=0_S\\) und \\(f(xy)=0_S\\). Der Kern ist daher ein Unterring von \\(R\\).",
+      "\\(\\operatorname{im} f=\\{f(x)\\mid x\\in R\\}\\) enthält \\(0_S=f(0_R)\\). Für Bildwerte gilt \\(f(x)-f(y)=f(x-y)\\) und \\(f(x)f(y)=f(xy)\\). Daher ist das Bild ein Unterring von \\(S\\)."
+    ],
+    "checks": [
+      "Ich ordne Kern und Bild den richtigen Ringen zu.",
+      "Ich überprüfe für beide Mengen Null, Differenzen und Produkte."
+    ]
+  },
+  {
+    "id": "la-ring-einheit-nullteiler",
+    "voSection": "2.2",
+    "type": "card",
+    "title": "Einheiten und Nullteiler auseinanderhalten",
+    "source": "nr-2.32",
+    "question": "Definiere Einheit und Nullteiler in einem Ring mit Eins. Klassifiziere \\([3]\\) und \\([5]\\) modulo \\(12\\) und belege beide Entscheidungen.",
+    "hints": [
+      "Berechne \\([3][4]\\) und \\([5][5]\\)."
+    ],
+    "solution": [
+      "Eine Einheit \\(x\\) hat ein beidseitiges Inverses \\(y\\) mit \\(xy=yx=1\\). Ein Nullteiler ist hier ein \\(x\\ne0\\), für das es ein \\(y\\ne0\\) mit \\(xy=0\\) gibt. Ein Ring ohne solche Elemente heißt nullteilerfrei.",
+      "\\([3][4]=[0]\\) und \\([4]\\ne[0]\\), also ist \\([3]\\) ein Nullteiler. Eine Einheit kann kein Nullteiler sein, weil Linksmultiplikation mit ihrem Inversen aus \\(xy=0\\) sofort \\(y=0\\) ergibt.",
+      "\\([5][5]=[25]=[1]\\). Also ist \\([5]\\) eine Einheit und hier ihr eigenes Inverses."
+    ],
+    "checks": [
+      "Ich schreibe die beidseitige Inversenbedingung auf.",
+      "Ich verwende für den Nullteiler zwei von null verschiedene Faktoren.",
+      "Ich rechne die beiden Klassenprodukte aus."
+    ]
+  },
+  {
+    "id": "la-ring-einheiten-ganze-zahlen",
+    "voSection": "2.2",
+    "type": "proof",
+    "title": "Einheiten in den ganzen Zahlen",
+    "source": "nr-2.33",
+    "question": "Bestimme alle multiplikativ invertierbaren Elemente von \\(\\mathbb Z\\) mit der üblichen Multiplikation. Warum kann \\(\\mathbb Z\\) zugleich nullteilerfrei sein und Elemente ohne Inverses besitzen?",
+    "hints": [
+      "Aus \\(ab=1\\) folgt \\(\\lvert a\\rvert\\lvert b\\rvert=1\\) in den nichtnegativen ganzen Zahlen."
+    ],
+    "solution": [
+      "Aus \\(ab=1\\) folgt \\(\\lvert a\\rvert\\lvert b\\rvert=1\\), also \\(\\lvert a\\rvert=\\lvert b\\rvert=1\\). Sowohl \\(1\\) als auch \\(-1\\) ist in \\(\\mathbb Z\\) sein eigenes Inverses.",
+      "In \\(\\mathbb Z\\) folgt aus \\(ab=0\\), dass mindestens ein Faktor null ist. Nullteilerfreiheit schränkt Nullprodukte ein. Die Frage nach Einheiten betrifft Produkte mit Wert eins, und etwa \\(2\\) kann in \\(\\mathbb Z\\) kein Faktor eines solchen Produkts sein."
+    ],
+    "checks": [
+      "Ich beweise, dass die einzigen Einheiten \\(1\\) und \\(-1\\) sind.",
+      "Ich unterscheide die Bedingungen zum Nullprodukt und zur Invertierbarkeit."
+    ]
+  },
+  {
+    "id": "la-koerper-definition",
+    "voSection": "2.2",
+    "type": "card",
+    "title": "Die Körperaxiome",
+    "source": "nr-2.34",
+    "question": "Welche zusätzlichen Bedingungen machen einen Ring zu einem Körper? Welche zwei Gruppen stecken in einem Körper \\(K\\)? Wie unterscheidet sich die Definition eines Schiefkörpers?",
+    "hints": [
+      "Beachte, welche Elemente ein multiplikatives Inverses brauchen und welchen Ring man durch \\(0\\ne1\\) ausschließt."
+    ],
+    "solution": [
+      "Ein Körper ist ein kommutativer Ring mit Eins, in dem \\(0_K\\ne1_K\\) gilt und jedes \\(a\\ne0_K\\) ein multiplikatives Inverses besitzt.",
+      "\\((K,+)\\) ist eine abelsche Gruppe. Auch \\((K\\setminus\\{0\\},\\cdot)\\) ist eine abelsche Gruppe. Sie ist unter Multiplikation abgeschlossen, denn ein Produkt invertierbarer Elemente ist wieder invertierbar. Der Körper hat mindestens die zwei Elemente \\(0_K\\) und \\(1_K\\).",
+      "Ein Schiefkörper erfüllt dieselben Bedingungen mit Ausnahme der Kommutativität der Multiplikation, die hier nicht vorausgesetzt wird."
+    ],
+    "checks": [
+      "Ich nenne Kommutativität, die Eins, \\(0\\ne1\\) und Inverse für alle Nichtnullelemente.",
+      "Ich unterscheide die Grundmengen der beiden Gruppen.",
+      "Ich kann sagen, welche Bedingung für einen Schiefkörper entfällt."
+    ]
+  },
+  {
+    "id": "la-koerper-beispiele",
+    "voSection": "2.2",
+    "type": "quiz",
+    "title": "Körper unter üblichen Rechenoperationen erkennen",
+    "source": "nr-2.35",
+    "question": "Welche der folgenden Mengen ist mit den üblichen Operationen ein Körper?",
+    "hints": [
+      "Prüfe bei Ringen mit Eins ein von null verschiedenes Element auf ein multiplikatives Inverses im Ring."
+    ],
+    "solution": [
+      "\\(\\mathbb Q\\) ist ein kommutativer Ring mit \\(0\\ne1\\), und für \\(a/b\\ne0\\) ist \\(b/a\\) das multiplikative Inverse. Die übrigen Antwortmöglichkeiten enthalten jeweils ein von null verschiedenes Element ohne Inverses."
+    ],
+    "options": [
+      {
+        "label": "\\(\\mathbb Z\\)",
+        "feedback": "Die ganze Zahl \\(2\\) hat in \\(\\mathbb Z\\) kein multiplikatives Inverses."
+      },
+      {
+        "label": "\\(\\mathbb Q\\)",
+        "feedback": "Jede von null verschiedene rationale Zahl hat ihren Kehrwert in \\(\\mathbb Q\\)."
+      },
+      {
+        "label": "\\(\\mathbb R[X]\\)",
+        "feedback": "Zu \\(X\\) gibt es kein Polynom \\(Q\\) mit \\(XQ=1\\). Das erkennt man am konstanten Term."
+      },
+      {
+        "label": "\\(\\mathbb Z_9\\)",
+        "feedback": "In \\(\\mathbb Z_9\\) ist \\([3]\\ne[0]\\) und \\([3]^2=[0]\\). Damit scheitert die Forderung nach einem Inversen für \\([3]\\)."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "id": "la-ring-null-vorzeichen",
+    "voSection": "2.2",
+    "type": "proof",
+    "title": "Null und Vorzeichen in Produkten",
+    "source": "nr-2.36",
+    "question": "Leite in einem Ring aus den Distributivgesetzen her, dass \\(0a=a0=0\\) und \\((-a)b=a(-b)=-(ab)\\) gelten.",
+    "hints": [
+      "Schreibe \\(0\\) als \\(0+0\\) und \\(a+(-a)\\) ebenfalls als \\(0\\)."
+    ],
+    "solution": [
+      "Aus \\((0+0)a=0a+0a\\) folgt \\(0a=0a+0a\\), also \\(0a=0\\) durch additives Kürzen. Die Gleichung \\(a(0+0)=a0+a0\\) ergibt analog \\(a0=0\\).",
+      "Es gilt \\(ab+(-a)b=(a+(-a))b=0b=0\\). Somit ist \\((-a)b\\) das additive Inverse von \\(ab\\). Aus \\(ab+a(-b)=a(b+(-b))=a0=0\\) folgt \\(a(-b)=-(ab)\\)."
+    ],
+    "checks": [
+      "Ich begründe beide Nullregeln aus der Distributivität.",
+      "Ich interpretiere beide Vorzeichenregeln als Aussagen über das additive Inverse von \\(ab\\)."
+    ]
+  },
+  {
+    "id": "la-ring-null-kein-inverses-koerper-nullteilerfrei",
+    "voSection": "2.2",
+    "type": "proof",
+    "title": "Warum Körper nullteilerfrei sind",
+    "source": "nr-2.36",
+    "question": "Zeige, dass \\(0\\) in einem Ring mit \\(1\\ne0\\) kein multiplikatives Inverses hat. Warum kann es in einem Körper keine Nullteiler geben?",
+    "hints": [
+      "Verwende \\(0a=0\\). Für \\(ab=0\\) und \\(a\\ne0\\) multipliziere links mit \\(a^{-1}\\)."
+    ],
+    "solution": [
+      "Für jedes \\(a\\) gilt \\(0a=0\\), also kann \\(0a\\) nie \\(1\\) sein, sobald \\(1\\ne0\\) ist.",
+      "In einem Körper besitzt jedes \\(a\\ne0\\) ein Inverses. Wenn \\(ab=0\\), dann ist \\(b=(a^{-1}a)b=a^{-1}(ab)=a^{-1}0=0\\). Damit ist ein Nullprodukt mit zwei von null verschiedenen Faktoren ausgeschlossen."
+    ],
+    "checks": [
+      "Ich nutze die Nullregel und \\(1\\ne0\\).",
+      "Ich leite bei \\(a\\ne0\\) aus \\(ab=0\\) die Gleichung \\(b=0\\) ab."
+    ]
+  },
+  {
+    "id": "la-koerper-division",
+    "voSection": "2.2",
+    "type": "card",
+    "title": "Division als Lösen einer Gleichung",
+    "source": "nr-2.37",
+    "question": "Sei \\(K\\) ein Körper. Wie lautet die eindeutige Lösung von \\(ax=b\\) für \\(a\\ne0\\), und weshalb kann der gleiche Schritt bei \\(a=0\\) nicht durchgeführt werden?",
+    "hints": [
+      "Multipliziere für \\(a\\ne0\\) mit \\(a^{-1}\\) und setze das Ergebnis probeweise ein."
+    ],
+    "solution": [
+      "Für \\(a\\ne0\\) folgt aus \\(ax=b\\) durch Multiplikation mit \\(a^{-1}\\), dass \\(x=a^{-1}b\\) gilt. Einsetzen ergibt \\(a(a^{-1}b)=b\\), also existiert diese Lösung und ist eindeutig.",
+      "Für \\(a=0\\) besitzt \\(a\\) kein Inverses. Dann ist \\(ax\\) für jedes \\(x\\) gleich \\(0\\). Bei \\(b=0\\) lösen alle \\(x\\) die Gleichung, bei \\(b\\ne0\\) gibt es keine Lösung."
+    ],
+    "checks": [
+      "Ich liefere die Formel sowie den Nachweis von Existenz und Eindeutigkeit.",
+      "Ich beurteile beide Fälle mit \\(a=0\\)."
+    ]
+  },
+  {
+    "id": "la-koerpererweiterung-quadratwurzel",
+    "voSection": "2.2",
+    "type": "proof",
+    "title": "Eine Wurzel zu den rationalen Zahlen hinzufügen",
+    "source": "nr-2.38",
+    "question": "Zeige, dass \\(K=\\{a+b\\sqrt3\\mid a,b\\in\\mathbb Q\\}\\subseteq\\mathbb R\\) ein Körper ist. Du darfst verwenden, dass \\(\\sqrt3\\) irrational ist. Wie findet man das Inverse eines von null verschiedenen Elements?",
+    "hints": [
+      "Prüfe die Form von Summe und Produkt. Erweitere beim Inversen mit \\(a-b\\sqrt3\\).",
+      "Was würde aus einem verschwindenden Nenner folgen, wenn der Koeffizient von \\(\\sqrt3\\) von null verschieden ist?"
+    ],
+    "solution": [
+      "Es gilt \\((a+b\\sqrt3)+(c+d\\sqrt3)=(a+c)+(b+d)\\sqrt3\\) und \\((a+b\\sqrt3)(c+d\\sqrt3)=(ac+3bd)+(ad+bc)\\sqrt3\\). Auch additive Inverse sowie \\(0\\) und \\(1\\) liegen in \\(K\\). Die Ringgesetze gelten durch Einschränkung aus \\(\\mathbb R\\).",
+      "Für \\(a+b\\sqrt3\\ne0\\) erhält man \\((a+b\\sqrt3)^{-1}=\\frac{a-b\\sqrt3}{a^2-3b^2}\\). Der Nenner ist bei \\(b=0\\) wegen \\(a\\ne0\\) von null verschieden. Bei \\(b\\ne0\\) würde ein verschwindender Nenner \\(\\sqrt3=\\lvert a/b\\rvert\\) ergeben und damit der Irrationalität widersprechen.",
+      "Beide Koeffizienten des Inversen sind rational, also liegt es in \\(K\\)."
+    ],
+    "checks": [
+      "Ich prüfe Addition, additive Inverse, Multiplikation und die Konstanten.",
+      "Ich multipliziere mit dem konjugierten Ausdruck und begründe den von null verschiedenen Nenner."
+    ]
+  },
+  {
+    "id": "la-komplexe-zahlen-operationen",
+    "voSection": "2.2",
+    "type": "card",
+    "title": "Rechnen im komplexen Zahlenkörper",
+    "source": "nr-2.38",
+    "question": "Wie addiert und multipliziert man \\(a+bi\\) und \\(c+di\\) mit \\(i^2=-1\\)? Wie erhältst du das Inverse zu \\(z=a+bi\\ne0\\)?",
+    "hints": [
+      "Beim Ausmultiplizieren wird \\(bd i^2=-bd\\). Verwende für den Kehrwert \\(\\overline z=a-bi\\)."
+    ],
+    "solution": [
+      "Die Summe ist \\((a+c)+(b+d)i\\). Das Produkt ist \\((ac-bd)+(ad+bc)i\\). Identifiziert man \\(a+bi\\) mit \\((a,b)\\), liefern diese Formeln die Operationen auf Paaren von reellen Zahlen.",
+      "Wegen \\(z\\overline z=a^2+b^2>0\\) gilt \\(z^{-1}=\\overline z/(a^2+b^2)\\). Die reellen Zahlen liegen als Zahlen \\(a+0i\\) in \\(\\mathbb C\\), und \\(i\\) löst \\(X^2+1=0\\)."
+    ],
+    "checks": [
+      "Ich berechne Real- und Imaginärteil von Summe und Produkt richtig.",
+      "Ich begründe das Inverse mit \\(z\\overline z\\)."
+    ]
+  },
+  {
+    "id": "la-komplexe-zahlen-polarform",
+    "voSection": "2.2",
+    "type": "card",
+    "title": "Betrag, Winkel und Multiplikation in \\(\\mathbb C\\)",
+    "source": "nr-2.38",
+    "question": "Welche Polardarstellung hat \\(z=x+iy\\ne0\\), und was geschieht mit den Beträgen und Winkeln, wenn man zwei Zahlen multipliziert?",
+    "hints": [
+      "Stelle die beiden Faktoren als \\(r(\\cos\\varphi+i\\sin\\varphi)\\) dar und verwende die Additionstheoreme."
+    ],
+    "solution": [
+      "\\(r=\\lvert z\\rvert=\\sqrt{x^2+y^2}\\), und \\(\\varphi\\) erfüllt \\(\\cos\\varphi=x/r\\), \\(\\sin\\varphi=y/r\\). Dann ist \\(z=r(\\cos\\varphi+i\\sin\\varphi)\\). Der Winkel ist bis auf ganzzahlige Vielfache von \\(2\\pi\\) bestimmt.",
+      "Für \\(z_1,z_2\\ne0\\) multiplizieren sich die Beträge und addieren sich die Winkel. Ausmultiplizieren und die Additionstheoreme liefern \\(z_1z_2=r_1r_2(\\cos(\\varphi_1+\\varphi_2)+i\\sin(\\varphi_1+\\varphi_2))\\)."
+    ],
+    "checks": [
+      "Ich kann \\(r\\) und die Bedingungen an \\(\\varphi\\) angeben.",
+      "Ich kann angeben, wie man Betrag und Winkel eines Produkts erhält."
+    ]
+  },
+  {
+    "id": "la-endliche-nullteilerfreie-ringe",
+    "voSection": "2.2",
+    "type": "proof",
+    "title": "Warum ein endlicher nullteilerfreier Ring ein Körper ist",
+    "source": "nr-2.39",
+    "question": "Sei \\(R\\) ein endlicher kommutativer Ring mit \\(1\\ne0\\) und ohne Nullteiler. Zeige, dass jedes \\(a\\ne0\\) ein multiplikatives Inverses besitzt. An welcher Stelle brauchst du Endlichkeit?",
+    "hints": [
+      "Betrachte die Abbildung \\(x\\mapsto ax\\) von \\(R\\) nach \\(R\\). Zeige zuerst, dass sie injektiv ist."
+    ],
+    "solution": [
+      "Gilt \\(ax=ay\\), dann ist \\(a(x-y)=0\\). Weil \\(a\\ne0\\) und \\(R\\) nullteilerfrei ist, folgt \\(x=y\\). Also ist die Multiplikation mit \\(a\\) injektiv.",
+      "Auf der endlichen Menge \\(R\\) ist eine injektive Abbildung \\(R\\to R\\) auch surjektiv. Es gibt folglich ein \\(x\\) mit \\(ax=1\\). Wegen der Kommutativität gilt auch \\(xa=1\\). Somit erfüllt \\(R\\) alle Körperaxiome."
+    ],
+    "checks": [
+      "Ich zeige Injektivität mithilfe der Nullteilerfreiheit.",
+      "Ich verwende Endlichkeit für die Surjektivität und leite daraus ein beidseitiges Inverses ab."
+    ]
+  },
+  {
+    "id": "la-ring-charakteristik",
+    "voSection": "2.2",
+    "type": "card",
+    "title": "Die Charakteristik eines Rings",
+    "source": "nr-2.40",
+    "question": "Wie ist die Charakteristik eines Rings mit \\(1\\ne0\\) definiert? Bestimme sie für \\(\\mathbb Z\\) und für \\(\\mathbb Z_8\\).",
+    "hints": [
+      "Gemeint ist bei \\(m\\cdot1_R\\) die \\(m\\)-fache Summe der Eins für eine positive ganze Zahl \\(m\\)."
+    ],
+    "solution": [
+      "Hat \\(m\\cdot1_R=0_R\\) eine Lösung mit \\(m>0\\), ist \\(\\operatorname{char}(R)\\) die kleinste solche Zahl. Andernfalls ist \\(\\operatorname{char}(R)=0\\).",
+      "In \\(\\mathbb Z\\) ist \\(m\\cdot1=m\\ne0\\) für jedes \\(m>0\\), also ist die Charakteristik \\(0\\). In \\(\\mathbb Z_8\\) gilt \\(m\\cdot[1]=[m]\\), und \\(8\\) ist die kleinste positive ganze Zahl mit \\([m]=[0]\\). Daher ist die Charakteristik \\(8\\)."
+    ],
+    "checks": [
+      "Ich verwende wiederholte Addition und nenne ausdrücklich die kleinste positive Zahl.",
+      "Ich berechne beide Charakteristiken."
+    ]
+  },
+  {
+    "id": "la-koerper-charakteristik-prim",
+    "voSection": "2.2",
+    "type": "proof",
+    "title": "Warum ein Körper nur Charakteristik null oder eine Primzahl hat",
+    "source": "nr-2.41",
+    "question": "Zeige, dass die Charakteristik eines Körpers entweder \\(0\\) oder eine Primzahl ist.",
+    "hints": [
+      "Angenommen, die kleinste positive Zahl \\(m\\) mit \\(m\\cdot1=0\\) zerfällt als \\(m=ab\\) mit \\(1<a,b<m\\). Bilde ein Produkt zweier Vielfacher der Eins."
+    ],
+    "solution": [
+      "Ist die Charakteristik positiv, gilt \\(m>1\\), weil \\(1\\ne0\\). Ist \\(m\\) zusammengesetzt, wähle \\(m=ab\\) mit \\(1<a,b<m\\). Aus Distributivität folgt \\((a\\cdot1)(b\\cdot1)=(ab)\\cdot1=m\\cdot1=0\\).",
+      "Wegen der Minimalität von \\(m\\) sind \\(a\\cdot1\\) und \\(b\\cdot1\\) beide von null verschieden. Dies widerspricht der Nullteilerfreiheit eines Körpers. Also ist jede positive Körpercharakteristik prim."
+    ],
+    "checks": [
+      "Ich verwende die Minimalität von \\(m\\) für beide Faktoren.",
+      "Ich zeige, wo die Nullteilerfreiheit benötigt wird."
+    ]
+  },
+  {
+    "id": "la-charakteristik-zwei-quadrieren",
+    "voSection": "2.2",
+    "type": "proof",
+    "title": "Additive Inverse und Quadrate in Charakteristik zwei",
+    "source": "nr-2.42",
+    "question": "Sei \\(K\\) ein Körper mit Charakteristik zwei. Zeige für beliebige \\(a,b\\in K\\), dass \\(-a=a\\) und \\((a+b)^2=a^2+b^2\\) gilt.",
+    "hints": [
+      "Multipliziere \\(1+1=0\\) mit \\(a\\). Sammle beim Quadrat die beiden gemischten Terme."
+    ],
+    "solution": [
+      "Es gilt \\(a+a=(1+1)a=0a=0\\). Also ist \\(a\\) sein eigenes additives Inverses.",
+      "Beim Ausmultiplizieren folgt \\((a+b)^2=a^2+ab+ba+b^2=a^2+(ab+ab)+b^2\\). Weil für jedes Element \\(u\\in K\\) die Summe \\(u+u\\) null ist, bleibt \\(a^2+b^2\\)."
+    ],
+    "checks": [
+      "Ich leite \\(a+a=0\\) aus der Charakteristik her.",
+      "Ich verwende Kommutativität und zeige, weshalb der gemischte Term null ist."
+    ]
+  },
+  {
+    "id": "la-endliche-koerper-vier-elemente",
+    "voSection": "2.2",
+    "type": "card",
+    "title": "Vier Elemente im Körper und im Restklassenring",
+    "source": "nr-2.42",
+    "question": "Der Körper \\(\\mathbb F_4\\) kann als \\(\\mathbb F_2[X]/(X^2+X+1)\\) beschrieben werden. Schreibe seine vier Elemente mit \\(u=[X]\\) auf und berechne \\(u^2\\), \\((u+1)^2\\) und \\(u(u+1)\\). Welches Produkt zeigt, weshalb \\(\\mathbb Z_4\\) kein Körper ist?",
+    "hints": [
+      "In \\(\\mathbb F_4\\) gilt \\(u^2+u+1=0\\) und \\(1+1=0\\). In \\(\\mathbb Z_4\\) prüfe \\([2]^2\\)."
+    ],
+    "solution": [
+      "Die vier Elemente sind \\(0,1,u,u+1\\). Die Relation \\(u^2+u+1=0\\) liefert \\(u^2=u+1\\). In Charakteristik zwei gilt \\((u+1)^2=u^2+1=u\\). Außerdem ist \\(u(u+1)=u^2+u=1\\). Somit sind \\(u\\) und \\(u+1\\) zueinander invers.",
+      "Im Restklassenring \\(\\mathbb Z_4\\) ist \\([2]\\ne[0]\\) und \\([2]^2=[4]=[0]\\). Dieses Nullprodukt macht \\([2]\\) zu einem Nullteiler und verhindert, dass \\(\\mathbb Z_4\\) ein Körper ist.",
+      "Allgemein gibt es für jede Primzahl \\(p\\) und jede positive ganze Zahl \\(e\\) einen Körper mit \\(p^e\\) Elementen und Charakteristik \\(p\\). Das Beispiel hier hat \\(p=2\\) und \\(e=2\\). Bis auf Isomorphie ist \\(\\mathbb F_4\\) der einzige Körper mit vier Elementen."
+    ],
+    "checks": [
+      "Ich nenne die vier Elemente, berechne die drei Produkte und erkenne das Inverse zu \\(u\\).",
+      "Ich finde einen von null verschiedenen Nullteiler in \\(\\mathbb Z_4\\)."
+    ]
+  }
+]

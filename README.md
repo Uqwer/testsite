@@ -27,13 +27,11 @@ Alle öffentlichen Dateien außer den HTML-Seiten und den oben genannten Steuerd
 
 Zuerst die Dateien hochladen und über HTTPS prüfen. Dann die HTML-Seite mit absoluten URLs wie `https://media.grazer.net/videos/analysis-1/ue-08/ue08-aufgaben-1-5.mp4` aktualisieren. Für Downloadlinks `?download=1` anhängen. Die Medien separat sichern. Beim Neuerzeugen einer Seite auch Bildpfade und Metadaten prüfen.
 
-## Menü oben rechts (Einheiten · Modelle · Videos)
+## Menü oben rechts (Einheiten · Lernen · Modelle · Videos)
 
-Das Menü ist auf allen Seiten gleich und kommt aus **einer** Datei:
-`assets/sitenav.js` (Einträge und Logik) mit `assets/sitenav.css` (Aussehen, hell und dunkel).
+Alle Seiten laden die Einträge und Logik aus `tools/media-upload/assets/sitenav.js`. Das Stylesheet `assets/sitenav.css` mit hellem und dunklem Design kommt von media.grazer.net.
 
-**Neuer Eintrag** (z. B. ein neues Video oder Modell): nur in `assets/sitenav.js` im Block `NAV` ergänzen,
-dann erscheint er auf jeder Seite.
+**Neuer Eintrag** (z. B. ein neues Video oder Modell): im Block `NAV` dieser JavaScript-Datei ergänzen. Der Eintrag ist nach dem GitHub-Pages-Deployment verfügbar.
 
 **Neue Seite mit Menü:**
 
@@ -45,12 +43,12 @@ dann erscheint er auf jeder Seite.
   <!-- Design-Schalter (button.theme-btn) direkt danach -->
 </div>
 
-<script src="https://media.grazer.net/assets/sitenav.js" defer></script>                    <!-- vor </body> -->
+<script src="/tools/media-upload/assets/sitenav.js" defer></script>                    <!-- vor </body> -->
 ```
 
-- `data-active`: aktuelle Rubrik (`einheiten`, `modelle` oder `videos`), wird unterstrichen.
+- `data-active`: aktuelle Rubrik (`einheiten`, `lernen`, `modelle` oder `videos`), wird unterstrichen.
 - `data-default`: Design der Seite ohne gespeicherte Wahl (`dark` oder `light`).
-- Bei wenig Platz klappen die drei Menüs automatisch zu „☰ Menü“ zusammen.
+- Bei wenig Platz klappen die Menüs automatisch zu „☰ Menü“ zusammen.
 
 ## Hell/Dunkel
 

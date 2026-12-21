@@ -1,6 +1,10 @@
-import { STORAGE_KEY, LEARNING_FORMATS, RATINGS, readProgress, recordAttempt, masteryLevel, dueItems, nextItem, itemsForFormat, allowedRatings } from './study-state.mjs?v=lernstand-1';
+import { STORAGE_KEY, LEARNING_FORMATS, RATINGS, readProgress, recordAttempt, masteryLevel, dueItems, nextItem, itemsForFormat, allowedRatings } from './study-state.mjs?v=lernstand-2';
 
 const $ = id => document.getElementById(id);
+const { curriculum: curriculumFile = 'vo-kapitel.json', sourcePath = '/analysis-1/',
+  storageKey = STORAGE_KEY } = document.documentElement.dataset;
+const pageTitle = document.title;
+const examLabel = $('learn-nav').querySelector('[data-mode="exam"]').textContent;
 const typeNames = { card: 'Karte', quiz: 'Quiz', proof: 'Beweis' };
 const masteryLabels = { open: 'Offen', practice: 'Üben', building: 'Im Aufbau', secure: 'Sicher' };
 const masteryCountLabels = { practice: 'zum Üben', building: 'im Aufbau', secure: 'sicher' };
@@ -55,9 +59,9 @@ function navLink(label, href, className) {
 }
 
 function sourceLink(item, onOpen) {
-  const link = node('a', '', item.sourceLabel);
-  const path = item.sourcePath ?? areaByNumber?.get(item.voSection)?.sourcePath ?? curriculum?.sourcePath ?? '/analysis-1/';
-  link.href = path + '#' + encodeURIComponent(item.source);
+  const link = node('a', '', item.sourceLabel ?? 'Mitschrift öffnen');
+  const path = item.sourcePath ?? areaByNumber?.get(item.voSection)?.sourcePath ?? curriculum?.sourcePath ?? sourcePath;
+  link.href = item.source ? path + '#' + encodeURIComponent(item.source) : path;
   link.target = '_blank';
   link.rel = 'noopener';
   if (onOpen) {
@@ -102,7 +106,7 @@ themeButton.addEventListener('click', () => {
 syncTheme();
 
 function restoreProgress() {
-  const empty = () => readProgress({ getItem: () => null }, allItems);
+  const empty = () => readProgress({ getItem: () => null }, allItems, storageKey);
   try {
     storage = window.localStorage;
   } catch {
@@ -112,13 +116,13 @@ function restoreProgress() {
     return;
   }
   try {
-    progress = readProgress(storage, allItems);
+    progress = readProgress(storage, allItems, storageKey);
   } catch {
     progress = empty();
     try {
       // Keep the unreadable value for recovery and continue with a fresh, saved state.
-      storage.setItem(STORAGE_KEY + '-defekt', storage.getItem(STORAGE_KEY));
-      storage.removeItem(STORAGE_KEY);
+      storage.setItem(storageKey + '-defekt', storage.getItem(storageKey));
+      storage.removeItem(storageKey);
       showStorageNotice('Der gespeicherte Lernstand war nicht lesbar. Du beginnst mit einem leeren Lernstand, neue Versuche werden wieder gespeichert.');
     } catch {
       storage = null;
@@ -153,7 +157,7 @@ function mergeDraft(saved, draft) {
 }
 
 function readSharedProgress() {
-  const saved = readProgress(storage, allItems);
+  const saved = readProgress(storage, allItems, storageKey);
   for (const change of pendingProgress) applyProgressChange(saved, change);
   return saved;
 }
@@ -170,7 +174,7 @@ function saveProgress(changes) {
   pendingProgress.push(changes);
   try {
     const saved = readSharedProgress();
-    storage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    storage.setItem(storageKey, JSON.stringify(saved));
     pendingProgress.length = 0;
     useSharedProgress(saved);
     if (saveFailed) $('storage-status').hidden = true;
@@ -205,7 +209,9 @@ function buildCatalog() {
   for (const [index, part] of curriculum.parts.entries()) {
     const list = node('ul', 'chapter-list');
     const nextPart = curriculum.parts[index + 1];
-    const range = nextPart ? `Kapitel ${part.fromChapter}–${nextPart.fromChapter - 1}` : `ab Kapitel ${part.fromChapter}`;
+    const range = part.rangeLabel ?? (nextPart
+      ? `Kapitel ${part.fromChapter}–${nextPart.fromChapter - 1}`
+      : `ab Kapitel ${part.fromChapter}`);
     const band = node('div', 'chapter-band');
     band.append(node('h3', 'chapter-band-title', part.title), node('p', 'chapter-band-range', range));
     const options = node('optgroup');
@@ -257,7 +263,7 @@ function setNeutral(neutral) {
   $('intro').hidden = neutral;
   $('learn-nav').hidden = neutral;
   $('learn-layout').classList.toggle('neutral', neutral);
-  document.title = neutral ? 'Transferprobe · math.grazer.net' : 'Analysis 1 lernen · math.grazer.net';
+  document.title = neutral ? 'Transferprobe · math.grazer.net' : pageTitle;
 }
 
 function showOverview(title, message, focus = true) {
@@ -466,13 +472,17 @@ function appendQuestionList(title, list) {
 }
 
 function showExamOverview(focus = true) {
-  showOverview('Altfragen', '', focus);
+  showOverview(examLabel, '', focus);
   const exams = curriculum.exams;
   const examIds = new Set(exams.map(exam => exam.id));
   const anki = allItems.filter(item => item.bank && !examIds.has(item.bank));
   const groups = node('ul', 'exam-groups');
   const examGroups = [
-    ...exams.map(exam => ({ ...exam, items: allItems.filter(item => item.bank === exam.id) })),
+    ...exams.map(exam => ({
+      ...exam,
+      items: exam.itemIds ? exam.itemIds.map(id => itemById.get(id)).filter(Boolean)
+        : allItems.filter(item => item.bank === exam.id)
+    })),
     ...curriculum.parts.flatMap(part => {
       const cards = anki.filter(item => partForItem(item)?.id === part.id);
       return [
@@ -634,7 +644,7 @@ function showRoundSummary(focus = true) {
   showOverview('Runde abgeschlossen', answered === total ? count :
     count + ' Übersprungene Fragen behalten ihren bisherigen Lernstand.', focus);
   const actions = node('div', 'task-actions');
-  actions.append(navLink(mode === 'exam' ? 'Zu den Altfragen' : 'Zur Wiederholung', mode === 'exam' ? '#altfragen' : '#wiederholen', 'button primary'));
+  actions.append(navLink(mode === 'exam' ? `Zu den ${examLabel}` : 'Zur Wiederholung', mode === 'exam' ? '#altfragen' : '#wiederholen', 'button primary'));
   if (kind !== 'extra' && errors.length) actions.append(button('Fehler noch einmal üben', () => startRound(errors, 'extra')));
   panel.append(actions);
 }
@@ -1116,7 +1126,7 @@ function renderItem(focusSelector = 'h2') {
   } else {
     if (round) {
       const exam = mode === 'exam';
-      panel.append(navLink(exam ? '‹ Zu den Altfragen' : '‹ Zur Wiederholung', exam ? '#altfragen' : '#wiederholen', 'back-link'));
+      panel.append(navLink(exam ? `‹ Zu den ${examLabel}` : '‹ Zur Wiederholung', exam ? '#altfragen' : '#wiederholen', 'back-link'));
       if (round.title) panel.append(node('p', 'round-title', round.title));
     } else {
       const chapter = selectedArea.includes('.') ? 'Abschnitt ' + selectedArea : 'Kapitel ' + selectedArea;
@@ -1168,13 +1178,13 @@ function updateFormulaFocus() {
 }
 
 async function loadContent(filename) {
-  const response = await fetch('./content/' + filename, { cache: 'no-cache' });
+  const response = await fetch(new URL('./content/' + filename, import.meta.url), { cache: 'no-cache' });
   if (!response.ok) throw new Error('Lerninhalte konnten nicht geladen werden: ' + filename);
   return response.json();
 }
 
 try {
-  curriculum = await loadContent('vo-kapitel.json');
+  curriculum = await loadContent(curriculumFile);
   areaByNumber = new Map(curriculum.chapters.flatMap(chapter => [
     chapter,
     ...chapter.sections.map(section => ({ ...section, sourcePath: section.sourcePath ?? chapter.sourcePath }))
@@ -1196,7 +1206,7 @@ try {
   window.addEventListener('resize', updateFormulaFocus);
   document.fonts?.ready.then(updateFormulaFocus);
   window.addEventListener('storage', event => {
-    if (event.key !== STORAGE_KEY || event.storageArea !== storage) return;
+    if (event.key !== storageKey || event.storageArea !== storage) return;
     try {
       const saved = readSharedProgress();
       const changed = allItems.some(({ id }) =>
@@ -1216,6 +1226,6 @@ try {
   renderLocation(false);
 } catch (error) {
   $('load-status').textContent = 'Die Lerneinheit konnte nicht geladen werden. Lade die Seite erneut oder nutze die Mitschrift.';
-  $('load-status').append(' ', sourceLink({ source: 'stetigkeit-und-folgenkriterium', sourceLabel: 'Mitschrift öffnen' }));
+  $('load-status').append(' ', sourceLink({ source: document.documentElement.dataset.sourceAnchor }));
   console.error(error);
 }

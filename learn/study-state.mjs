@@ -13,9 +13,9 @@ export const RATINGS = {
 
 const isObject = value => Boolean(value && typeof value === 'object' && !Array.isArray(value));
 
-export function readProgress(storage, items) {
+export function readProgress(storage, items, storageKey = STORAGE_KEY) {
   const progress = { version: 1, records: {}, drafts: {}, lastId: null, lastByArea: {}, lastArea: null, format: 'mixed' };
-  const raw = storage.getItem(STORAGE_KEY);
+  const raw = storage.getItem(storageKey);
   if (!raw) return progress;
   const stored = JSON.parse(raw);
   if (stored?.version !== 1 || !isObject(stored.records) || !isObject(stored.drafts)) {

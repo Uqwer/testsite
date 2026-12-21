@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Strukturprüfung der Lernfragen: JSON, IDs, Pflichtfelder, Quellenanker,
-// Abschnittszuordnung und KaTeX-Formeln. Aufruf: node tools/check-learn-content.mjs
+// Abschnittszuordnung und KaTeX-Formeln. Aufruf: node tools/check-learn-content.mjs [Curriculum-Dateiname]
 import { readFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
@@ -17,8 +17,9 @@ const warnings = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
-const curriculum = JSON.parse(readFileSync(join(learn, 'content/vo-kapitel.json'), 'utf8'));
-const notes = readFileSync(join(site, 'analysis-1/index.html'), 'utf8');
+const manifest = process.argv[2] ?? 'vo-kapitel.json';
+const curriculum = JSON.parse(readFileSync(join(learn, 'content', manifest), 'utf8'));
+const notes = readFileSync(join(site, curriculum.sourcePath ?? '/analysis-1/', 'index.html'), 'utf8');
 const anchors = new Set([...notes.matchAll(/id="([^"]+)"/g)].map(m => m[1]));
 
 const sections = new Map();
@@ -97,6 +98,15 @@ for (const { file, item } of items) {
 
 const empty = [...sections.entries()].filter(([n, s]) => n.includes('.') && !perSection.get(n)).map(([n]) => n);
 if (empty.length) warn('Abdeckung', `Abschnitte ohne eigene VO-Frage: ${empty.join(', ')}`);
+
+for (const exam of curriculum.exams ?? []) {
+  if (!exam.itemIds) continue;
+  if (!exam.itemIds.length) err(exam.id, 'keine Fragen für diese Runde');
+  if (new Set(exam.itemIds).size !== exam.itemIds.length) err(exam.id, 'doppelte Fragen in dieser Runde');
+  for (const id of exam.itemIds) {
+    if (!ids.has(id)) err(exam.id, `unbekannte Fragen-ID: ${id}`);
+  }
+}
 
 console.log(`${items.length} Einträge, ${ids.size} IDs, ${[...sections.keys()].filter(n => n.includes('.')).length} Abschnitte`);
 for (const w of warnings) console.log('WARNUNG ' + w);

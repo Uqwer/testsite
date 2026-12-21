@@ -22,7 +22,9 @@ function readContent(filename) {
   return JSON.parse(readFileSync(join(content, filename), 'utf8'));
 }
 
-const catalog = readContent('vo-kapitel.json');
+const catalog = readContent(process.argv[3] ?? 'vo-kapitel.json');
+const courseTitle = catalog.title ?? 'Analysis 1';
+const description = catalog.pdfDescription ?? 'Fragen aus der Vorlesung und aus Altfragen';
 const items = catalog.contentFiles.flatMap(filename => {
   const collection = readContent(filename);
   return Array.isArray(collection) ? collection :
@@ -104,12 +106,12 @@ const mathCss = readFileSync(join(katexDirectory, 'katex.min.css'), 'utf8').repl
   (_, name) => 'url(data:font/woff2;base64,' + readFileSync(join(katexDirectory, name)).toString('base64') + ')'
 );
 const html = `<!doctype html>
-<html lang="de"><head><meta charset="utf-8"><title>Analysis 1 · Fragenkatalog</title>
+<html lang="de"><head><meta charset="utf-8"><title>${escapeHtml(courseTitle)} · Fragenkatalog</title>
 <style>${mathCss}
 @page {
   size: A4;
   margin: 16mm 18mm 17mm;
-  @top-left { content: "Analysis 1"; font: 9pt Arial, sans-serif; color: #4a4a50; }
+  @top-left { content: ${JSON.stringify(courseTitle)}; font: 9pt Arial, sans-serif; color: #4a4a50; }
   @top-right { content: "Fragenkatalog"; font: 9pt Arial, sans-serif; color: #4a4a50; }
   @bottom-right { content: "Seite " counter(page) " von " counter(pages); font: 9pt Arial, sans-serif; color: #4a4a50; }
 }
@@ -137,7 +139,7 @@ h4 { margin: 0 0 .45mm; font-size: 11pt; }
 .katex-display > .katex { text-align: left; }
 </style></head>
 <body>
-<header><h1>Analysis 1<br>Fragenkatalog</h1><p>${count} Fragen aus der Vorlesung und aus Altfragen</p></header>
+<header><h1>${escapeHtml(courseTitle)}<br>Fragenkatalog</h1><p>${count} ${escapeHtml(description)}</p></header>
 ${sections}
 </body></html>`;
 

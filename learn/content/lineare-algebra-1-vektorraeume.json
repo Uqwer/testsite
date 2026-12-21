@@ -1,0 +1,1557 @@
+[
+  {
+    "id": "la-modul-axiome",
+    "voSection": "3",
+    "type": "card",
+    "title": "Modul über einem Ring",
+    "source": "nr-3.1",
+    "question": "Sei \\(R\\) ein kommutativer Ring mit Eins. Welche Verknüpfungen und Axiome machen eine Menge \\(M\\) zu einem \\(R\\)-Modul?",
+    "hints": [
+      "Trenne die Eigenschaften der Addition von den Regeln, in denen Skalare vorkommen."
+    ],
+    "solution": [
+      "\\((M,+)\\) ist eine abelsche Gruppe. Die Skalarmultiplikation hat den Typ \\(R\\times M\\to M\\). Für \\(\\lambda,\\mu\\in R\\) und \\(u,v\\in M\\) gilt \\(\\lambda(u+v)=\\lambda u+\\lambda v\\) und \\((\\lambda+\\mu)u=\\lambda u+\\mu u\\).",
+      "Außerdem gilt \\(\\lambda(\\mu u)=(\\lambda\\mu)u\\) und \\(1_Ru=u\\)."
+    ],
+    "checks": [
+      "Abelsche Gruppe und Typ der Skalarmultiplikation genannt.",
+      "Beide Distributivgesetze, Kompatibilität der Skalarprodukte und Einselement genannt."
+    ]
+  },
+  {
+    "id": "la-modul-beispiele",
+    "voSection": "3",
+    "type": "card",
+    "title": "Matrizen, Polynome und Funktionen als Moduln",
+    "source": "nr-3.2",
+    "question": "Sei \\(R\\) ein kommutativer Ring mit Eins und \\(S\\) eine Menge. Wie sind Addition und Skalarmultiplikation auf \\(R^n\\), \\(M_{m\\times n}(R)\\), \\(R[t]\\) und der Menge aller Abbildungen \\(S\\to R\\) definiert? Woraus folgen jeweils die Modulaxiome?",
+    "hints": [
+      "Rechne in einer Koordinate, einem Matrixeintrag, einem Koeffizienten oder an einem einzigen Punkt."
+    ],
+    "solution": [
+      "In \\(R^n\\) und bei den Matrizen rechnet man eintragsweise, bei Polynomen koeffizientenweise und bei Abbildungen punktweise. Beispielsweise gilt \\((f+g)(s)=f(s)+g(s)\\) und \\((\\lambda f)(s)=\\lambda f(s)\\).",
+      "Die Modulregeln gelten an jeder einzelnen Stelle wegen der Ringregeln in \\(R\\). Das neutrale Element hat überall den Wert beziehungsweise Koeffizienten \\(0_R\\)."
+    ],
+    "checks": [
+      "Für jede der vier Mengen ist die Rechenweise angegeben.",
+      "Die Modulaxiome werden auf Rechnungen in \\(R\\) zurückgeführt."
+    ]
+  },
+  {
+    "id": "la-modul-nullregeln",
+    "voSection": "3",
+    "type": "proof",
+    "title": "Mit Null und Minus im Modul rechnen",
+    "source": "nr-3.3",
+    "question": "Sei \\(M\\) ein \\(R\\)-Modul. Beweise für \\(m\\in M\\) und \\(\\lambda\\in R\\), dass \\(0_Rm=0_M\\), \\(\\lambda 0_M=0_M\\) und \\((-\\lambda)m=\\lambda(-m)=-(\\lambda m)\\) gelten.",
+    "hints": [
+      "Schreibe zuerst jede Null als Summe zweier Nullen. Welche additiven Inversen ergeben sich aus den Distributivgesetzen?"
+    ],
+    "solution": [
+      "Aus \\(0_Rm=(0_R+0_R)m=0_Rm+0_Rm\\) folgt durch additive Kürzung \\(0_Rm=0_M\\). Ebenso folgt aus \\(\\lambda 0_M=\\lambda(0_M+0_M)=\\lambda 0_M+\\lambda 0_M\\) die zweite Regel.",
+      "Wegen \\((-\\lambda)m+\\lambda m=0_Rm=0_M\\) ist \\((-\\lambda)m\\) das additive Inverse von \\(\\lambda m\\). Wegen \\(\\lambda(-m)+\\lambda m=\\lambda 0_M=0_M\\) gilt dasselbe für \\(\\lambda(-m)\\)."
+    ],
+    "checks": [
+      "Beide Nullregeln aus Distributivität und additiver Kürzung hergeleitet.",
+      "Beide negativen Ausdrücke als additive Inverse identifiziert."
+    ]
+  },
+  {
+    "id": "la-modul-null-unterscheiden",
+    "voSection": "3",
+    "type": "quiz",
+    "title": "Skalare Null und Vektornull",
+    "source": "nr-3.3",
+    "question": "In einem \\(R\\)-Modul \\(M\\) gilt \\(0_Rm=0_M\\). Mit welchem ersten Schritt kann man diese Aussage unmittelbar aus einem Distributivgesetz herleiten?",
+    "hints": [
+      "Suche eine Gleichung, in der derselbe Vektor auf beiden Seiten addiert wird."
+    ],
+    "solution": [
+      "Es gilt \\(0_Rm=(0_R+0_R)m=0_Rm+0_Rm\\). Weil \\(M\\) unter Addition eine Gruppe ist, kann man \\(0_Rm\\) additiv kürzen und erhält \\(0_M=0_Rm\\)."
+    ],
+    "options": [
+      {
+        "label": "Man multipliziert \\(0_Rm\\) mit \\(0_R^{-1}\\).",
+        "feedback": "Die Modulaxiome garantieren hier keinen multiplikativen Inversionsschritt. Die additive Kürzung funktioniert in jedem Modul."
+      },
+      {
+        "label": "Man setzt \\(0_R=1_R\\) in \\(1_Rm=m\\) ein.",
+        "feedback": "Die Einheitsregel für \\(1_R\\) liefert die gewünschte Aussage über \\(0_R\\) auf diesem Weg nicht."
+      },
+      {
+        "label": "Man verwendet \\((0_R+0_R)m=0_Rm+0_Rm\\).",
+        "feedback": "Hier folgt die Behauptung durch additive Kürzung in der Gruppe."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "id": "la-z-modul-additive-gruppe",
+    "voSection": "3",
+    "type": "card",
+    "title": "Ganze Zahlen wirken durch wiederholte Addition",
+    "source": "nr-3.4",
+    "question": "Warum trägt jede abelsche Gruppe \\(G\\) eine natürliche Struktur als \\(\\mathbb Z\\)-Modul? Wie erkennt man darin einen \\(\\mathbb Z\\)-Untermodul?",
+    "hints": [
+      "Wie muss \\(3g\\) aussehen, wenn \\(1g=g\\) gilt? Was erzwingt die Regel für \\((-3)g\\)?"
+    ],
+    "solution": [
+      "Für \\(n>0\\) ist \\(ng\\) die Summe von \\(n\\) Kopien von \\(g\\), \\(0g=0_G\\) und \\((-n)g=-(ng)\\). Die Gruppenregeln liefern die Modulaxiome. Diese Wirkung ist durch die Modulaxiome vorgegeben.",
+      "Eine additive Untergruppe ist unter diesen ganzzahligen Vielfachen abgeschlossen. Umgekehrt ist ein \\(\\mathbb Z\\)-Untermodul insbesondere eine additive Untergruppe."
+    ],
+    "checks": [
+      "Wirkung für positive, negative und verschwindende Skalare erklärt.",
+      "Untermodul mit additiver Untergruppe verbunden."
+    ]
+  },
+  {
+    "id": "la-untermodul-und-skalareinschraenkung",
+    "voSection": "3",
+    "type": "card",
+    "title": "Untermodul und Einschränkung der Skalare",
+    "source": "nr-3.4",
+    "question": "Wann ist eine Teilmenge \\(U\\) eines \\(R\\)-Moduls ein Untermodul? Was passiert mit den Modulaxiomen, wenn wir die Skalare des ganzen Moduls auf einen Unterring \\(S\\subseteq R\\) mit derselben Eins einschränken?",
+    "hints": [
+      "Prüfe für den Untermodul zuerst die additive Gruppe. Verwende bei der Einschränkung dieselbe Skalarmultiplikation für weniger Skalare."
+    ],
+    "solution": [
+      "\\(U\\) muss eine additive Untergruppe sein und für jedes \\(r\\in R\\) mit jedem \\(u\\in U\\) auch \\(ru\\) enthalten. Dann gelten die Modulaxiome mit den eingeschränkten Operationen in \\(U\\).",
+      "Bei der Einschränkung der Skalare verwendet man nur \\(s\\in S\\). Die Rechenregeln gelten weiterhin. Die Einheitsregel bleibt erhalten, weil \\(1_S=1_R\\). So kann man \\(\\mathbb C^n\\) etwa als reellen oder rationalen Vektorraum und als \\(\\mathbb Z\\)-Modul auffassen."
+    ],
+    "checks": [
+      "Additive Untergruppe und Abschluss unter allen Skalaren genannt.",
+      "Bedeutung derselben Eins bei der Skalareinschränkung erklärt."
+    ]
+  },
+  {
+    "id": "la-vektorraum-axiome",
+    "voSection": "3",
+    "type": "card",
+    "title": "Was einen Vektorraum ausmacht",
+    "source": "nr-3.5",
+    "question": "Definiere einen Vektorraum \\(V\\) über einem Körper \\(K\\). Welche Rolle spielen \\((V,+)\\) und die Skalarmultiplikation?",
+    "hints": [
+      "Die Vektoren werden addiert. Welche Rechenregeln verbinden die Addition der Vektoren mit der Rechnung im Skalarkörper?"
+    ],
+    "solution": [
+      "\\((V,+)\\) ist eine abelsche Gruppe. Die Skalarmultiplikation \\(K\\times V\\to V\\) erfüllt für \\(\\lambda,\\mu\\in K\\) und \\(u,v\\in V\\) die Regeln \\(\\lambda(u+v)=\\lambda u+\\lambda v\\), \\((\\lambda+\\mu)u=\\lambda u+\\mu u\\), \\(\\lambda(\\mu u)=(\\lambda\\mu)u\\) und \\(1_Ku=u\\).",
+      "Damit ist \\(V\\) ein Modul, dessen Skalare aus einem Körper kommen."
+    ],
+    "checks": [
+      "Körper als Skalare und abelsche Gruppe als Vektoraddition genannt.",
+      "Vier Regeln für die Skalarmultiplikation vollständig."
+    ]
+  },
+  {
+    "id": "la-vektorraum-skalarkoerper",
+    "voSection": "3",
+    "type": "card",
+    "title": "Der Skalarkörper gehört zum Vektorraum",
+    "source": "nr-3.6",
+    "question": "Welche Skalare werden in \\(K^n\\) verwendet, und wie wirken sie auf die Vektoren? Warum kann dieselbe Menge \\(\\mathbb C\\) sowohl als reeller als auch als komplexer Vektorraum betrachtet werden?",
+    "hints": [
+      "Die Addition komplexer Zahlen bleibt in beiden Fällen dieselbe. Prüfe, welche Faktoren bei der Skalarmultiplikation erlaubt sind."
+    ],
+    "solution": [
+      "In \\(K^n\\) addiert und skaliert man koordinatenweise mit Skalaren aus \\(K\\).",
+      "Auf \\(\\mathbb C\\) kann man entweder reelle oder komplexe Skalare durch die übliche Multiplikation wirken lassen. In beiden Fällen bleiben Summen und skalierte Vektoren in \\(\\mathbb C\\), und die Rechenregeln folgen aus denen der komplexen Zahlen."
+    ],
+    "checks": [
+      "Koordinatenweise Rechenweise mit \\(K\\)-Skalaren benannt.",
+      "Beide möglichen Skalarkörper für \\(\\mathbb C\\) erklärt."
+    ]
+  },
+  {
+    "id": "la-kuerzen-im-vektorraum",
+    "voSection": "3",
+    "type": "proof",
+    "title": "Kürzungsregeln im Vektorraum",
+    "source": "nr-3.7",
+    "question": "Sei \\(V\\) ein \\(K\\)-Vektorraum. Beweise, dass \\(\\lambda v=0\\) nur bei \\(\\lambda=0\\) oder \\(v=0\\) vorkommt. Leite daraus die Kürzung für \\(\\lambda v=\\mu v\\) bei \\(v\\ne0\\) und für \\(\\lambda u=\\lambda v\\) bei \\(\\lambda\\ne0\\) her.",
+    "hints": [
+      "Verwende \\(\\lambda^{-1}\\), wenn der Skalar von null verschieden ist. Führe die anderen Gleichungen auf ein Produkt mit Ergebnis null zurück."
+    ],
+    "solution": [
+      "Ist \\(\\lambda\\ne0\\), folgt aus \\(\\lambda v=0\\) durch Multiplikation mit \\(\\lambda^{-1}\\), dass \\(v=0\\).",
+      "Aus \\(\\lambda v=\\mu v\\) folgt \\((\\lambda-\\mu)v=0\\). Bei \\(v\\ne0\\) ergibt das \\(\\lambda-\\mu=0\\). Aus \\(\\lambda u=\\lambda v\\) folgt \\(\\lambda(u-v)=0\\), also bei \\(\\lambda\\ne0\\) die Gleichheit \\(u=v\\)."
+    ],
+    "checks": [
+      "Invertierbarkeit des von null verschiedenen Skalars benutzt.",
+      "Beide Kürzungsregeln aus den passenden Differenzen abgeleitet."
+    ]
+  },
+  {
+    "id": "la-vektorraum-kuerzen-annahme",
+    "voSection": "3",
+    "type": "quiz",
+    "title": "Wann darf man einen Faktor kürzen?",
+    "source": "nr-3.7",
+    "question": "Sei \\(V\\) ein \\(K\\)-Vektorraum und \\(\\lambda v=\\mu v\\). Welche Zusatzannahme erlaubt den Schluss \\(\\lambda=\\mu\\) in jedem solchen Raum?",
+    "hints": [
+      "Subtrahiere die rechte Seite und verwende die Nullproduktregel."
+    ],
+    "solution": [
+      "Aus \\(\\lambda v=\\mu v\\) folgt \\((\\lambda-\\mu)v=0\\). Für \\(v\\ne0\\) muss der Skalar \\(\\lambda-\\mu\\) null sein. Bei \\(v=0\\) stimmen beide Produkte unabhängig von den Skalaren überein."
+    ],
+    "options": [
+      {
+        "label": "\\(v\\ne0\\)",
+        "feedback": "Dann erzwingt die Nullproduktregel die Gleichheit der Skalare."
+      },
+      {
+        "label": "\\(v=0\\)",
+        "feedback": "Für den Nullvektor sind beide Produkte immer null."
+      },
+      {
+        "label": "\\(\\lambda\\ne0\\)",
+        "feedback": "Ein beliebiger von null verschiedener Skalar kann den Nullvektor skalieren. Die Produktgleichheit sagt in diesem Fall nichts über \\(\\mu\\) aus."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "id": "la-modul-kuerzung-gegenbeispiel",
+    "voSection": "3",
+    "type": "card",
+    "title": "Warum das Kürzen einen Körper braucht",
+    "source": "nr-3.8",
+    "question": "Gib in \\(\\mathbb Z/6\\mathbb Z\\) als \\(\\mathbb Z\\)-Modul einen von null verschiedenen Skalar \\(n\\) und einen von null verschiedenen Vektor \\(v\\) mit \\(nv=0\\) an. Warum greift das Kürzungsargument aus dem Vektorraum hier nicht?",
+    "hints": [
+      "Suche zwei ganze Zahlen, deren Produkt durch \\(6\\) teilbar ist, obwohl beide Reste von null verschieden sind."
+    ],
+    "solution": [
+      "Für \\(n=2\\) und \\(v=\\overline 3\\) gilt \\(2\\overline 3=\\overline 6=\\overline 0\\). Dabei ist \\(2\\ne0\\) in \\(\\mathbb Z\\) und \\(\\overline 3\\ne\\overline 0\\) im Modul.",
+      "Der Skalar \\(2\\) besitzt in \\(\\mathbb Z\\) kein multiplikatives Inverses."
+    ],
+    "checks": [
+      "Konkretes nichttriviales Nullprodukt in \\(\\mathbb Z/6\\mathbb Z\\).",
+      "Fehlendes Inverses im Skalarring begründet."
+    ]
+  },
+  {
+    "id": "la-untervektorraum-definition",
+    "voSection": "3.1",
+    "type": "card",
+    "title": "Definition eines Untervektorraums",
+    "source": "nr-3.9",
+    "question": "Sei \\(V\\) ein \\(K\\)-Vektorraum. Woran erkennt man an den geerbten Verknüpfungen, ob eine Teilmenge \\(U\\subseteq V\\) ein Untervektorraum ist?",
+    "hints": [
+      "Welche Voraussetzungen stellen sicher, dass Addition und Skalarmultiplikation innerhalb der Teilmenge bleiben?"
+    ],
+    "solution": [
+      "\\(U\\) ist nicht leer. Für alle \\(u,v\\in U\\) gilt \\(u+v\\in U\\), und für alle \\(\\lambda\\in K\\) und \\(u\\in U\\) gilt \\(\\lambda u\\in U\\).",
+      "Mit denselben Operationen wird \\(U\\) dadurch selbst ein \\(K\\)-Vektorraum."
+    ],
+    "checks": [
+      "Nichtleere Teilmenge.",
+      "Abgeschlossenheit unter Addition und Multiplikation mit beliebigen Skalaren aus \\(K\\)."
+    ]
+  },
+  {
+    "id": "la-unterraum-additive-gruppe",
+    "voSection": "3.1",
+    "type": "proof",
+    "title": "Nullvektor und Gegenvektor im Unterraum",
+    "source": "nr-3.10",
+    "question": "Warum ist ein Untervektorraum \\(U\\) eines \\(K\\)-Vektorraums \\(V\\) mit der Addition eine Untergruppe von \\((V,+)\\)? Begründe auch \\(0\\in U\\).",
+    "hints": [
+      "Wende die Skalarmultiplikation mit \\(0\\) und \\(-1\\) auf Elemente von \\(U\\) an."
+    ],
+    "solution": [
+      "Wähle \\(u\\in U\\). Dann ist \\(0_Ku=0_V\\) ebenfalls in \\(U\\). Für jeden Vektor \\(v\\in U\\) gehört auch \\((-1)v=-v\\) zu \\(U\\).",
+      "Summen bleiben per Definition in \\(U\\). Assoziativität und Kommutativität der Addition werden aus \\(V\\) übernommen."
+    ],
+    "checks": [
+      "Nullvektor mit einem Element der nichtleeren Menge erzeugt.",
+      "Gegenvektoren und Summen liegen in \\(U\\)."
+    ]
+  },
+  {
+    "id": "la-unterraum-homogene-gerade",
+    "voSection": "3.1",
+    "type": "quiz",
+    "title": "Welche Gerade ist ein Unterraum?",
+    "source": "nr-3.11",
+    "question": "Welche der folgenden Teilmengen von \\(\\mathbb R^2\\) ist ein reeller Untervektorraum?",
+    "hints": [
+      "Jeder Untervektorraum enthält den Ursprung. Prüfe anschließend Linearkombinationen."
+    ],
+    "solution": [
+      "Die Gerade \\(x+3y=0\\) enthält den Ursprung. Für je zwei Lösungen \\((x_i,y_i)\\) bleibt auch \\(\\lambda(x_1,y_1)+\\mu(x_2,y_2)\\) eine Lösung, da \\(\\lambda(x_1+3y_1)+\\mu(x_2+3y_2)=0\\)."
+    ],
+    "options": [
+      {
+        "label": "\\(\\{(x,y):x+3y=1\\}\\)",
+        "feedback": "Der Ursprung erfüllt die Gleichung nicht."
+      },
+      {
+        "label": "\\(\\{(x,y):x+3y=0\\}\\)",
+        "feedback": "Die homogene Gleichung bleibt unter beliebigen Linearkombinationen erfüllt."
+      },
+      {
+        "label": "\\(\\{(x,0):x\\ge 0\\}\\)",
+        "feedback": "Multiplikation von \\((1,0)\\) mit \\(-1\\) führt aus der Menge."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "id": "la-homogenes-system-unterraum",
+    "voSection": "3.1",
+    "type": "proof",
+    "title": "Die Lösungsmenge eines homogenen Systems",
+    "source": "nr-3.11",
+    "question": "Sei \\(A\\in M_{m\\times n}(K)\\). Beweise, dass \\(\\{x\\in K^n:Ax=0\\}\\) ein Unterraum von \\(K^n\\) ist. Was ändert sich, wenn auf der rechten Seite ein Vektor \\(b\\ne0\\) steht?",
+    "hints": [
+      "Teste den Nullvektor und verteile \\(A\\) auf eine Linearkombination."
+    ],
+    "solution": [
+      "Da \\(A0=0\\), enthält die homogene Lösungsmenge den Nullvektor. Für zwei Lösungen \\(x,y\\) gilt \\(A(\\lambda x+\\mu y)=\\lambda Ax+\\mu Ay=0\\). Damit erfüllt die Menge das Unterraumkriterium.",
+      "Bei rechter Seite \\(b\\ne0\\) ist \\(0\\) keine Lösung. Damit kann die Lösungsmenge kein Unterraum sein."
+    ],
+    "checks": [
+      "Nullvektor und Abschluss für das homogene System nachgewiesen.",
+      "Das inhomogene System über den fehlenden Nullvektor abgegrenzt."
+    ]
+  },
+  {
+    "id": "la-unterraumkriterium",
+    "voSection": "3.1",
+    "type": "proof",
+    "title": "Unterraumkriterium mit zwei Vektoren",
+    "source": "nr-3.12",
+    "question": "Beweise das Unterraumkriterium. \\(U\\subseteq V\\) ist genau dann ein Untervektorraum eines \\(K\\)-Vektorraums \\(V\\), wenn \\(U\\ne\\varnothing\\) gilt und \\(\\lambda u+\\mu v\\) für alle \\(u,v\\in U\\) und \\(\\lambda,\\mu\\in K\\) wieder in \\(U\\) liegt.",
+    "hints": [
+      "Leite Addition und Skalarmultiplikation durch zwei geeignete Wahlen der Skalare zurück."
+    ],
+    "solution": [
+      "Ist \\(U\\) ein Unterraum, so liegen \\(\\lambda u\\) und \\(\\mu v\\) in \\(U\\), also auch ihre Summe.",
+      "Gelten umgekehrt die angeführten Bedingungen, liefert \\(\\lambda=\\mu=1\\) den Abschluss unter Addition. Mit \\(\\mu=0\\) folgt \\(\\lambda u\\in U\\). Damit ist \\(U\\) ein Unterraum."
+    ],
+    "checks": [
+      "Beide Richtungen behandelt.",
+      "Wahlen \\(1,1\\) und \\(\\lambda,0\\) liefern die beiden Abschlüsse."
+    ]
+  },
+  {
+    "id": "la-durchschnitt-unterraeume",
+    "voSection": "3.1",
+    "type": "proof",
+    "title": "Durchschnitt beliebig vieler Unterräume",
+    "source": "nr-3.13",
+    "question": "Sei \\(V\\) ein \\(K\\)-Vektorraum und \\((U_i)_{i\\in I}\\) eine Familie von Untervektorräumen von \\(V\\). Warum ist \\(\\bigcap_{i\\in I}U_i\\) wieder ein Unterraum?",
+    "hints": [
+      "Zeige, dass der Nullvektor in jedem \\(U_i\\) liegt, und prüfe eine Linearkombination in einem beliebigen \\(U_i\\)."
+    ],
+    "solution": [
+      "Der Nullvektor liegt in jedem \\(U_i\\) und damit im Durchschnitt. Sind \\(u,v\\) in allen \\(U_i\\), dann liegt für beliebige Skalare auch \\(\\lambda u+\\mu v\\) in jedem \\(U_i\\). Somit erfüllt der Durchschnitt das Unterraumkriterium.",
+      "Für eine leere Indexmenge ist der Durchschnitt innerhalb von \\(V\\) gleich \\(V\\)."
+    ],
+    "checks": [
+      "Nichtleere des Durchschnitts durch den Nullvektor begründet.",
+      "Abschluss in jedem einzelnen Unterraum und daraus im Durchschnitt gezeigt."
+    ]
+  },
+  {
+    "id": "la-polynom-unterraeume-schnitt",
+    "voSection": "3.1",
+    "type": "card",
+    "title": "Polynome mit Gradschranke und Nullstelle",
+    "source": "nr-3.14",
+    "question": "Sei \\(U\\) die Menge aller reellen Polynome vom Grad höchstens \\(2\\) einschließlich des Nullpolynoms und \\(W=\\{p\\in\\mathbb R[t]:p(1)=0\\}\\). Warum sind beide Unterräume? Beschreibe \\(U\\cap W\\).",
+    "hints": [
+      "Beobachte den Grad unter Linearkombinationen und faktorisiere ein Polynom mit Nullstelle \\(1\\)."
+    ],
+    "solution": [
+      "Linearkombinationen von Polynomen in \\(U\\) haben weiterhin nur Koeffizienten zu \\(1,t,t^2\\). Für \\(p,q\\in W\\) gilt \\((\\lambda p+\\mu q)(1)=\\lambda p(1)+\\mu q(1)=0\\). Beide Mengen enthalten das Nullpolynom.",
+      "Nach dem Faktorsatz ist jedes Polynom im Schnitt durch \\(t-1\\) teilbar. Wegen der Gradgrenze hat der Quotient Grad höchstens eins. Umgekehrt gilt für jedes Produkt \\((t-1)(a+bt)\\) mit \\(a,b\\in\\mathbb R\\) sowohl die Gradgrenze als auch \\(p(1)=0\\)."
+    ],
+    "checks": [
+      "Abschluss und Nullpolynom für beide Teilmengen.",
+      "Gradgrenze und Nullstelle in der Beschreibung des Schnitts berücksichtigt."
+    ]
+  },
+  {
+    "id": "la-vereinigung-unterraeume",
+    "voSection": "3.1",
+    "type": "quiz",
+    "title": "Durchschnitt und Vereinigung von Unterräumen",
+    "source": "achtung-1",
+    "question": "Seien \\(U=\\{(x,0):x\\in\\mathbb R\\}\\) und \\(W=\\{(0,y):y\\in\\mathbb R\\}\\) die Koordinatenachsen im \\(\\mathbb R^2\\). Welche der beiden Mengen \\(U\\cap W\\) und \\(U\\cup W\\) sind Unterräume?",
+    "hints": [
+      "Addiere je einen von null verschiedenen Vektor von den beiden Achsen."
+    ],
+    "solution": [
+      "Der Durchschnitt ist \\(\\{(0,0)\\}\\), also ein Unterraum. In der Vereinigung liegen \\((2,0)\\) und \\((0,3)\\), aber ihre Summe \\((2,3)\\) liegt auf keiner Achse."
+    ],
+    "correct": 1,
+    "options": [
+      {
+        "label": "Durchschnitt und Vereinigung sind beide Unterräume.",
+        "feedback": "Die Vereinigung enthält Summen von Vektoren aus verschiedenen Achsen nicht immer."
+      },
+      {
+        "label": "Der Durchschnitt ist ein Unterraum. Die Vereinigung ist kein Unterraum.",
+        "feedback": "Die Summe von Vektoren verschiedener Achsen kann die Vereinigung verlassen."
+      },
+      {
+        "label": "Die Vereinigung ist ein Unterraum. Der Durchschnitt ist kein Unterraum.",
+        "feedback": "Der Durchschnitt besteht aus dem Nullvektor und ist damit ein Unterraum."
+      }
+    ]
+  },
+  {
+    "id": "la-erzeugter-unterraum-definition",
+    "voSection": "3.1",
+    "type": "card",
+    "title": "Kleinster Unterraum zu einer Menge",
+    "source": "nr-3.15",
+    "question": "Sei \\(M\\subseteq V\\) eine Teilmenge eines \\(K\\)-Vektorraums. Definiere den von \\(M\\) erzeugten Unterraum als Durchschnitt und erläutere, was „kleinster“ bedeutet.",
+    "hints": [
+      "Betrachte alle Unterräume, die \\(M\\) vollständig enthalten."
+    ],
+    "solution": [
+      "Der von \\(M\\) erzeugte Unterraum ist \\([M]=\\bigcap\\{U\\subseteq V:U\\text{ Unterraum und }M\\subseteq U\\}\\).",
+      "Er enthält \\(M\\) und ist selbst in jedem Unterraum enthalten, der \\(M\\) enthält. Damit ist er der bezüglich Inklusion kleinste solche Unterraum."
+    ],
+    "checks": [
+      "Durchschnitt exakt über die passenden Unterräume gebildet.",
+      "Minimalität als Inklusion in jeden solchen Unterraum beschrieben."
+    ]
+  },
+  {
+    "id": "la-erzeugter-unterraum-existenz",
+    "voSection": "3.1",
+    "type": "proof",
+    "title": "Warum der kleinste Unterraum existiert",
+    "source": "nr-3.16",
+    "question": "Warum ist der Durchschnitt aller Unterräume eines \\(K\\)-Vektorraums \\(V\\), die \\(M\\subseteq V\\) enthalten, ein wohldefinierter Unterraum mit \\(M\\) als Teilmenge? Welche praktische Frage lässt diese Beschreibung offen?",
+    "hints": [
+      "Finde zuerst einen Unterraum in der Schnittfamilie. Denke dann an das Kriterium für Durchschnitte."
+    ],
+    "solution": [
+      "Die Schnittfamilie ist nicht leer, denn \\(V\\) ist einer der Unterräume. Der Durchschnitt von Unterräumen ist ein Unterraum. Jedes Element von \\(M\\) liegt in jedem Unterraum der Familie, also auch im Durchschnitt.",
+      "Diese Beschreibung liefert noch keine konkrete Berechnungsmethode, um zu prüfen, ob ein Vektor zu diesem kleinsten Unterraum gehört."
+    ],
+    "checks": [
+      "Existenz der Schnittfamilie über \\(V\\) sowie Unterraumeigenschaft und Einschluss von \\(M\\) begründet.",
+      "Unterschied zwischen abstrakter Definition und konkreter Bestimmung erklärt."
+    ]
+  },
+  {
+    "id": "la-huelle-eines-vektors",
+    "voSection": "3.1",
+    "type": "card",
+    "title": "Der von einem Vektor erzeugte Unterraum",
+    "source": "nr-3.17",
+    "question": "Bestimme den von \\(a=(2,-1,3)\\in\\mathbb R^3\\) erzeugten Unterraum. Warum ist dieser Raum der kleinste Unterraum, der \\(a\\) enthält?",
+    "hints": [
+      "Was muss jeder Unterraum mit \\(a\\) aufgrund der Skalarmultiplikation enthalten?"
+    ],
+    "solution": [
+      "Der Unterraum ist \\(\\{(2t,-t,3t):t\\in\\mathbb R\\}\\), eine Gerade durch den Ursprung. Die Summe zweier Vielfacher und jedes skalierte Vielfache sind wieder Vielfache von \\(a\\). Die Menge enthält \\(a\\).",
+      "Jeder Unterraum mit \\(a\\) enthält alle diese Vielfachen und damit die ganze Gerade."
+    ],
+    "checks": [
+      "Parametrisierung mit allen reellen Vielfachen.",
+      "Unterraumeigenschaft, Enthaltensein von \\(a\\) und Minimalität begründet."
+    ]
+  },
+  {
+    "id": "la-linearkombination-span-definition",
+    "voSection": "3.1",
+    "type": "card",
+    "title": "Linearkombination und lineare Hülle",
+    "source": "nr-3.18",
+    "question": "Sei \\((v_i)_{i\\in I}\\) eine Vektorfamilie über \\(K\\). Was ist eine Linearkombination der Familie und wie lautet die Definition ihrer linearen Hülle, wenn \\(I\\) auch unendlich sein darf?",
+    "hints": [
+      "Wie viele Koeffizienten dürfen von null verschieden sein? Was ergibt die leere Summe?"
+    ],
+    "solution": [
+      "Eine Linearkombination ist eine Summe \\(\\sum_{i\\in J}\\lambda_i v_i\\) mit endlicher Teilmenge \\(J\\subseteq I\\) und \\(\\lambda_i\\in K\\). Die lineare Hülle ist die Menge aller so entstehenden Vektoren.",
+      "Die leere Summe ist \\(0\\), daher ist die lineare Hülle der leeren Familie \\(\\{0\\}\\)."
+    ],
+    "checks": [
+      "Endliche Teilsumme mit Skalaren aus \\(K\\).",
+      "Die Hülle enthält alle derartigen Kombinationen und für die leere Familie genau den Nullvektor."
+    ]
+  },
+  {
+    "id": "la-lineare-huelle-unendliche-summe",
+    "voSection": "3.1",
+    "type": "quiz",
+    "title": "Welche Summe gehört zur linearen Hülle?",
+    "source": "nr-3.18",
+    "question": "Betrachte den Raum aller reellen Folgen und die Folgen \\(e_j\\), deren einziger Eintrag ungleich null eine \\(1\\) an Stelle \\(j\\) ist. Welche Folgen liegen in \\(\\operatorname{Span}(e_1,e_2,\\ldots)\\)?",
+    "hints": [
+      "Jeder einzelne Summand kann nur eine Koordinate beitragen. Wie viele Summanden erlaubt eine Linearkombination?"
+    ],
+    "solution": [
+      "Eine endliche Linearkombination der \\(e_j\\) hat nur endlich viele von null verschiedene Einträge. Umgekehrt ist jede Folge mit dieser Eigenschaft die Kombination der \\(e_j\\) zu ihren von null verschiedenen Koordinaten."
+    ],
+    "options": [
+      {
+        "label": "Alle reellen Folgen.",
+        "feedback": "Für eine Folge mit unendlich vielen von null verschiedenen Einträgen wären unendlich viele Summanden nötig."
+      },
+      {
+        "label": "Nur Folgen mit genau einem von null verschiedenen Eintrag.",
+        "feedback": "Eine Linearkombination darf mehrere solcher Folgen addieren. Auch die Nullfolge gehört dazu."
+      },
+      {
+        "label": "Genau die Folgen mit endlich vielen von null verschiedenen Einträgen.",
+        "feedback": "Jede solche Folge ist eine endliche Kombination der entsprechenden Einheitsfolgen."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "id": "la-lineare-huelle-erzeugter-unterraum",
+    "voSection": "3.1",
+    "type": "proof",
+    "title": "Lineare Hülle als kleinster Unterraum",
+    "source": "nr-3.19",
+    "question": "Zeige für \\(M\\subseteq V\\) in einem \\(K\\)-Vektorraum, dass die Menge \\(\\operatorname{Span}(M)\\) aller endlichen Linearkombinationen aus \\(M\\) der kleinste Unterraum ist, der \\(M\\) enthält.",
+    "hints": [
+      "Zeige zuerst, dass Linearkombinationen von Linearkombinationen wieder solche sind. Prüfe dann, was jeder Unterraum mit \\(M\\) enthalten muss."
+    ],
+    "solution": [
+      "Der Nullvektor ist die leere Summe, und jedes \\(m\\in M\\) ist die Kombination \\(1m\\). Werden zwei endliche Summen aus \\(M\\) skaliert und addiert, so entsteht wieder eine endliche Summe aus \\(M\\). Daher ist \\(\\operatorname{Span}(M)\\) ein Unterraum mit \\(M\\subseteq\\operatorname{Span}(M)\\).",
+      "Ein beliebiger Unterraum, der \\(M\\) enthält, enthält jedes skalierte Element von \\(M\\) und durch wiederholte Addition jede endliche Kombination. Also enthält er \\(\\operatorname{Span}(M)\\)."
+    ],
+    "checks": [
+      "Unterraumeigenschaft und Einschluss von \\(M\\) gezeigt.",
+      "Jeder andere Unterraum mit \\(M\\) enthält alle endlichen Kombinationen."
+    ]
+  },
+  {
+    "id": "la-lineare-huelle-idempotenz",
+    "voSection": "3.1",
+    "type": "card",
+    "title": "Die Hülle einer linearen Hülle",
+    "source": "nr-3.20",
+    "question": "Warum gilt \\(\\operatorname{Span}(U)=U\\), wenn \\(U\\) schon ein Unterraum ist? Was folgt daraus für \\(\\operatorname{Span}(\\operatorname{Span}(M))\\) einer beliebigen Menge \\(M\\)?",
+    "hints": [
+      "Prüfe beide Inklusionen mit der Definition endlicher Linearkombinationen."
+    ],
+    "solution": [
+      "Jedes \\(u\\in U\\) liegt als \\(1u\\) in der linearen Hülle. Umgekehrt liegt jede endliche Linearkombination von Elementen aus \\(U\\) durch Abgeschlossenheit wieder in \\(U\\).",
+      "Da \\(\\operatorname{Span}(M)\\) ein Unterraum ist, gilt \\(\\operatorname{Span}(\\operatorname{Span}(M))=\\operatorname{Span}(M)\\)."
+    ],
+    "checks": [
+      "Beide Inklusionen für \\(U\\) erklärt.",
+      "Abgeschlossenheit der Hülle als Unterraum beim zweiten Anwenden benutzt."
+    ]
+  },
+  {
+    "id": "la-span-ebene-parametrisieren",
+    "voSection": "3.1",
+    "type": "card",
+    "title": "Von zwei Richtungen zur Ebene",
+    "source": "nr-3.21",
+    "question": "Bestimme die lineare Hülle von \\(u=(1,0,2)\\) und \\(v=(0,1,-1)\\) in \\(\\mathbb R^3\\) als Menge von Koordinatentripeln, die eine lineare Gleichung erfüllen. Wann würden zwei Vektoren stattdessen nur eine Gerade aufspannen?",
+    "hints": [
+      "Lies aus \\(au+bv\\) die ersten beiden Koordinaten ab und drücke die dritte damit aus."
+    ],
+    "solution": [
+      "Es gilt \\(au+bv=(a,b,2a-b)\\). Also ist die Hülle die Ebene \\(z=2x-y\\). Umgekehrt entsteht jeder Punkt dieser Ebene mit \\(a=x\\), \\(b=y\\).",
+      "Ist \\(u\\ne0\\), entsteht genau dann eine Gerade, wenn \\(v\\) ein skalares Vielfaches von \\(u\\) ist. Ist \\(u=0\\) und \\(v\\ne0\\), erzeugt \\(v\\) eine Gerade. Sind beide null, entsteht \\(\\{0\\}\\)."
+    ],
+    "checks": [
+      "Parametrisierung und Gleichung samt Umkehrung.",
+      "Bedingung für eine Gerade anhand derselben Richtung erläutert."
+    ]
+  },
+  {
+    "id": "la-span-monotonie",
+    "voSection": "3.1",
+    "type": "card",
+    "title": "Wie sich die Hülle bei mehr Erzeugern ändert",
+    "source": "nr-3.22",
+    "question": "Seien \\(M\\subseteq N\\subseteq V\\) in einem \\(K\\)-Vektorraum. Warum gilt \\(\\operatorname{Span}(M)\\subseteq\\operatorname{Span}(N)\\)? Gib ein Beispiel, in dem \\(M\\subsetneq N\\) gilt und beide Hüllen gleich sind.",
+    "hints": [
+      "Du kannst einen zusätzlichen Vektor wählen, der bereits eine Linearkombination der alten ist."
+    ],
+    "solution": [
+      "Jede endliche Kombination mit Vektoren aus \\(M\\) ist auch eine Kombination mit Vektoren aus \\(N\\).",
+      "In \\(\\mathbb R^2\\) sind \\(M=\\{(1,2)\\}\\) und \\(N=\\{(1,2),(3,6)\\}\\) verschieden. Beide Mengen erzeugen dieselbe Gerade, weil \\((3,6)=3(1,2)\\)."
+    ],
+    "checks": [
+      "Monotonie an Linearkombinationen begründet.",
+      "Echte Inklusion der Mengen mit gleicher Hülle gezeigt."
+    ]
+  },
+  {
+    "id": "la-erzeugendensystem-definition",
+    "voSection": "3.2",
+    "type": "card",
+    "title": "Erzeugendensystem und endliche Erzeugbarkeit",
+    "source": "nr-3.23",
+    "question": "Was bedeutet es, dass eine Familie \\((v_i)_{i\\in I}\\) den \\(K\\)-Vektorraum \\(V\\) erzeugt? Wann heißt \\(V\\) endlich erzeugt?",
+    "hints": [
+      "Formuliere die Forderung an einen beliebigen Vektor aus \\(V\\)."
+    ],
+    "solution": [
+      "Die Familie ist ein Erzeugendensystem, wenn ihr Span gleich \\(V\\) ist. Das heißt, jeder Vektor aus \\(V\\) ist eine endliche Linearkombination aus der Familie.",
+      "Der Vektorraum ist endlich erzeugt, falls mindestens ein Erzeugendensystem mit endlich vielen Gliedern existiert."
+    ],
+    "checks": [
+      "Jeder Vektor ist durch endlich viele Glieder der Familie darstellbar.",
+      "Endliche Erzeugbarkeit als Existenz einer endlichen Familie formuliert."
+    ]
+  },
+  {
+    "id": "la-monome-erzeugen-polynomraum",
+    "voSection": "3.2",
+    "type": "proof",
+    "title": "Warum der ganze Polynomraum nicht endlich erzeugt ist",
+    "source": "nr-3.24",
+    "question": "Zeige, dass \\((1,t,t^2,\\ldots)\\) den Polynomraum \\(K[t]\\) über \\(K\\) erzeugt, aber kein endliches Erzeugendensystem von \\(K[t]\\) existiert.",
+    "hints": [
+      "Betrachte den größten Exponenten, der in einer vorgeschlagenen endlichen Familie tatsächlich vorkommt."
+    ],
+    "solution": [
+      "Jedes Polynom hat nur endlich viele Koeffizienten von null verschieden und ist damit eine endliche Linearkombination der Monome.",
+      "Für eine beliebige endliche Familie gibt es eine gemeinsame obere Gradschranke \\(d\\), auch wenn einzelne Polynome null sind. Ihre lineare Hülle enthält nur Polynome bis Grad \\(d\\). Sie enthält \\(t^{d+1}\\) nicht. Also erzeugt die Familie \\(K[t]\\) nicht."
+    ],
+    "checks": [
+      "Darstellung eines Polynoms durch endlich viele Monome.",
+      "Für beliebige endliche Familie eine gemeinsame Gradschranke und ein fehlendes Polynom angegeben."
+    ]
+  },
+  {
+    "id": "la-erzeugen-polynome-grad",
+    "voSection": "3.2",
+    "type": "quiz",
+    "title": "Warum eine endliche Liste keine hohen Grade erzeugt",
+    "source": "nr-3.24",
+    "question": "In \\(K[t]\\) hat jedes Polynom einer endlichen Liste höchstens Grad \\(d\\), wobei das Nullpolynom erlaubt ist. Welcher Vektor liegt sicher außerhalb der linearen Hülle der Liste?",
+    "hints": [
+      "Die Skalare in einer Linearkombination sind Elemente von \\(K\\)."
+    ],
+    "solution": [
+      "Beim Addieren und Multiplizieren mit konstanten Skalaren bleiben die Koeffizienten zu \\(t^{d+1}\\) und höheren Potenzen null. Also ist \\(t^{d+1}\\) außerhalb der Hülle."
+    ],
+    "options": [
+      {
+        "label": "Das Nullpolynom.",
+        "feedback": "Der Nullvektor liegt in jeder linearen Hülle."
+      },
+      {
+        "label": "\\(t^{d+1}\\).",
+        "feedback": "Sein Koeffizient zum Grad \\(d+1\\) kann in keiner Linearkombination der Liste entstehen."
+      },
+      {
+        "label": "Jedes Polynom der Liste mit Grad \\(d\\).",
+        "feedback": "Ein Polynom der Liste gehört mit dem Koeffizienten \\(1\\) zur Hülle."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "id": "la-lineare-unabhaengigkeit-definition",
+    "voSection": "3.2",
+    "type": "card",
+    "title": "Lineare Unabhängigkeit einer Familie",
+    "source": "nr-3.25",
+    "question": "Definiere lineare Unabhängigkeit für eine endliche und für eine beliebig indizierte Familie von Vektoren über einem Körper \\(K\\). Wie weist man lineare Abhängigkeit nach?",
+    "hints": [
+      "Bei einer beliebigen Familie prüfst du nur Relationen, in denen endlich viele Koeffizienten vorkommen."
+    ],
+    "solution": [
+      "Für eine endliche Familie gilt lineare Unabhängigkeit, wenn aus \\(\\lambda_1v_1+\\cdots+\\lambda_nv_n=0\\) stets \\(\\lambda_1=\\cdots=\\lambda_n=0\\) folgt. Für eine beliebige Familie ist jede endliche Teilfamilie auf diese Bedingung zu prüfen. Die leere Familie ist linear unabhängig, da sie keine nichttriviale Nullrelation enthält.",
+      "Ein Nachweis linearer Abhängigkeit besteht aus einer endlichen Nullrelation mit mindestens einem Koeffizienten ungleich null."
+    ],
+    "checks": [
+      "Alle Koeffizienten einer Nullrelation müssen null sein.",
+      "Endliche Teilfamilien für den allgemeinen Fall.",
+      "Mindestens ein von null verschiedener Koeffizient für Abhängigkeit."
+    ]
+  },
+  {
+    "id": "la-zwei-vektoren-abhaengigkeit",
+    "voSection": "3.2",
+    "type": "card",
+    "title": "Zwei Vektoren auf Abhängigkeit prüfen",
+    "source": "nr-3.26",
+    "question": "Prüfe, ob \\(u=(2,-3,1)\\) und \\(v=(-4,6,-2)\\) in \\(\\mathbb R^3\\) linear unabhängig sind. Welches kurze Kriterium gilt allgemein für zwei von null verschiedene Vektoren in einem Vektorraum?",
+    "hints": [
+      "Suche ein skalares Vielfaches. Begründe das Kriterium, indem du eine zweigliedrige Nullrelation auflöst."
+    ],
+    "solution": [
+      "Es gilt \\(v=-2u\\), also \\(2u+v=0\\) mit nichttrivialen Koeffizienten. Die Vektoren sind linear abhängig.",
+      "Zwei von null verschiedene Vektoren sind genau dann abhängig, wenn einer ein skalares Vielfaches des anderen ist. Aus einer nichttrivialen Nullrelation kann man nach einem Vektor mit von null verschiedenem Koeffizienten auflösen. Eine solche Vielfachendarstellung liefert umgekehrt eine Nullrelation."
+    ],
+    "checks": [
+      "Konkrete nichttriviale Nullrelation angegeben.",
+      "Vielfachenkriterium für zwei von null verschiedene Vektoren in beiden Richtungen erklärt."
+    ]
+  },
+  {
+    "id": "la-modul-abhaengig-ohne-entfernen",
+    "voSection": "3.2",
+    "type": "card",
+    "title": "Abhängigkeit ohne entbehrlichen Erzeuger im Modul",
+    "source": "nr-3.27",
+    "question": "Betrachte \\(2,5\\) als Elemente des \\(\\mathbb Z\\)-Moduls \\(\\mathbb Z\\). Gib eine nichttriviale ganzzahlige Nullrelation an. Lässt sich eines der beiden Elemente mit ganzzahligem Koeffizienten aus dem anderen gewinnen?",
+    "hints": [
+      "Verwende ein gemeinsames Vielfaches und prüfe anschließend die beiden Teilbarkeiten."
+    ],
+    "solution": [
+      "Es gilt \\(5\\cdot2-2\\cdot5=0\\). Somit ist die Familie linear abhängig.",
+      "Weder \\(5\\) ist ein ganzzahliges Vielfaches von \\(2\\) noch \\(2\\) eines von \\(5\\). Die von null verschiedenen Koeffizienten \\(2,5\\) sind in \\(\\mathbb Z\\) nicht invertierbar."
+    ],
+    "checks": [
+      "Nichttriviale Nullrelation mit ganzen Koeffizienten.",
+      "Beide Teilbarkeiten verneint und fehlende Invertierbarkeit erklärt."
+    ]
+  },
+  {
+    "id": "la-unabhaengigkeit-eindeutige-darstellung",
+    "voSection": "3.2",
+    "type": "proof",
+    "title": "Unabhängigkeit und eindeutige Koeffizienten",
+    "source": "nr-3.28",
+    "question": "Sei \\((v_i)_{i\\in I}\\) eine Familie in einem \\(K\\)-Vektorraum. Beweise, dass die Familie genau dann linear unabhängig ist, wenn jeder Vektor ihres Spans genau eine Koeffizientenfamilie mit endlichem Träger besitzt. Der Träger ist die Menge der Indizes mit Koeffizient ungleich null.",
+    "hints": [
+      "Vergleiche zwei Darstellungen durch Subtraktion. Welcher Vektor genügt für den Rückschluss?"
+    ],
+    "solution": [
+      "Dass jeder Vektor des Spans mindestens eine Darstellung hat, folgt aus der Definition. Haben zwei Darstellungen Koeffizienten \\(\\lambda_i\\) und \\(\\mu_i\\), enthält die Vereinigung ihrer Träger nur endlich viele Indizes. Die Differenz ist also eine endliche Nullrelation mit Koeffizienten \\(\\lambda_i-\\mu_i\\). Lineare Unabhängigkeit liefert \\(\\lambda_i=\\mu_i\\) für alle \\(i\\).",
+      "Ist umgekehrt jede Darstellung eindeutig, ist jede endliche Nullrelation mit der Darstellung durch lauter Nullkoeffizienten identisch. Also ist die Familie linear unabhängig."
+    ],
+    "checks": [
+      "Existenz über den Span und Eindeutigkeit über die Differenz begründet.",
+      "Endlichkeit des vereinigten Trägers berücksichtigt.",
+      "Rückrichtung auf die Nulldarstellung angewandt."
+    ]
+  },
+  {
+    "id": "la-unabhaengigkeit-wegnehmen",
+    "voSection": "3.2",
+    "type": "proof",
+    "title": "Unabhängigkeit und Weglassen eines Vektors",
+    "source": "nr-3.29",
+    "question": "Sei \\((v_1,\\ldots,v_n)\\) eine endliche Vektorfamilie über \\(K\\). Zeige, dass sie genau dann linear unabhängig ist, wenn beim Weglassen jedes einzelnen Vektors die lineare Hülle echt kleiner wird.",
+    "hints": [
+      "Wann können die übrigen Vektoren den entfernten Vektor ersetzen? Löse eine nichttriviale Nullrelation nach einem passenden Vektor auf."
+    ],
+    "solution": [
+      "Bei linearer Abhängigkeit gibt es eine Nullrelation mit einem Koeffizienten \\(\\lambda_k\\ne0\\). Das Auflösen nach \\(v_k\\) zeigt, dass \\(v_k\\) von den übrigen Vektoren erzeugt wird. Daher ändert das Weglassen von \\(v_k\\) den Span nicht.",
+      "Bleibt umgekehrt der Span nach Weglassen von \\(v_k\\) gleich, ist \\(v_k\\) eine Kombination der übrigen. Durch Subtraktion ergibt das eine Nullrelation mit dem Koeffizienten \\(1\\) bei \\(v_k\\)."
+    ],
+    "checks": [
+      "Weglassen lässt den Span genau dann unverändert, wenn der entfernte Vektor im übrigen Span liegt.",
+      "Beide Richtungen über eine nichttriviale Relation gezeigt."
+    ]
+  },
+  {
+    "id": "la-abhaengigkeit-nullrelation-aufloesen",
+    "voSection": "3.2",
+    "type": "quiz",
+    "title": "Welcher Vektor lässt sich sicher weglassen?",
+    "source": "nr-3.29",
+    "question": "Für \\(u,v,w\\) in einem reellen Vektorraum gilt \\(2u-3w=0\\). Was folgt sicher für die Familie \\((u,v,w)\\)?",
+    "hints": [
+      "Die angegebene Relation hat bei \\(v\\) den Koeffizienten null."
+    ],
+    "solution": [
+      "Es gilt \\(w=\\frac23u\\). Also wird \\(w\\) schon von \\(u\\) erzeugt und sein Weglassen ändert die lineare Hülle nicht. Über die Beziehung von \\(v\\) zu \\(u\\) ist durch diese Gleichung nichts festgelegt."
+    ],
+    "options": [
+      {
+        "label": "Das Weglassen von \\(w\\) ändert den Span nicht.",
+        "feedback": "Man kann \\(w\\) direkt durch das passende Vielfache von \\(u\\) ersetzen."
+      },
+      {
+        "label": "Das Weglassen von \\(v\\) ändert den Span sicher nicht.",
+        "feedback": "Die Relation sagt nichts darüber, ob \\(v\\) in der Hülle von \\(u,w\\) liegt."
+      },
+      {
+        "label": "Die Familie ist unabhängig.",
+        "feedback": "Die gegebene Nullrelation hat von null verschiedene Koeffizienten."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "id": "la-unabhaengigkeit-parameter",
+    "voSection": "3.2",
+    "type": "card",
+    "title": "Für welchen Parameter entsteht Abhängigkeit?",
+    "source": "nr-3.30",
+    "question": "Für welche \\(s\\in\\mathbb R\\) sind \\(v_1=(1,1,0)\\), \\(v_2=(0,1,2)\\) und \\(v_3=(1,s,4)\\) linear abhängig? Gib für diesen Fall eine nichttriviale Nullrelation an.",
+    "hints": [
+      "Bestimme in \\(\\alpha v_1+\\beta v_2+\\gamma v_3=0\\) aus erster und dritter Koordinate \\(\\alpha\\) und \\(\\beta\\) in Abhängigkeit von \\(\\gamma\\)."
+    ],
+    "solution": [
+      "Die erste und dritte Koordinate erzwingen \\(\\alpha=-\\gamma\\) und \\(\\beta=-2\\gamma\\). Die zweite ergibt \\((s-3)\\gamma=0\\).",
+      "Damit existiert genau für \\(s=3\\) eine nichttriviale Lösung. Dann gilt \\(v_1+2v_2-v_3=0\\)."
+    ],
+    "checks": [
+      "Koordinatengleichungen führen zu \\((s-3)\\gamma=0\\).",
+      "Genau \\(s=3\\) und passende Nullrelation."
+    ]
+  },
+  {
+    "id": "la-unabhaengigkeit-null-doppelt",
+    "voSection": "3.2",
+    "type": "proof",
+    "title": "Nullvektor, Wiederholung und lineare Abhängigkeit",
+    "source": "nr-3.31",
+    "question": "Zeige in einem \\(K\\)-Vektorraum, dass ein einzelner Vektor genau dann linear unabhängig ist, wenn er von null verschieden ist. Warum ist eine Vektorfamilie abhängig, sobald sie den Nullvektor oder einen Vektor an zwei verschiedenen Indizes enthält?",
+    "hints": [
+      "Kürze einen von null verschiedenen Skalar. Baue für die anderen Aussagen eine Nullrelation mit einem beziehungsweise zwei nichttrivialen Koeffizienten."
+    ],
+    "solution": [
+      "Bei \\(v\\ne0\\) folgt aus \\(\\lambda v=0\\) nach der Kürzungsregel \\(\\lambda=0\\). Für \\(v=0\\) gilt dagegen \\(1v=0\\) und damit lineare Abhängigkeit.",
+      "Taucht der Nullvektor in einer Familie auf, wähle den Koeffizienten \\(1\\) an seiner Stelle und sonst \\(0\\). Bei gleichen Vektoren an zwei verschiedenen Stellen wähle \\(1\\) und \\(-1\\), sonst jeweils \\(0\\). Beide Relationen sind nichttrivial."
+    ],
+    "checks": [
+      "Einzelvektor über die Kürzungsregel behandelt.",
+      "Nullrelation für den Nullvektor und für zwei gleiche Familienglieder angegeben."
+    ]
+  },
+  {
+    "id": "la-unabhaengigkeit-set-familie",
+    "voSection": "3.2",
+    "type": "quiz",
+    "title": "Zweimal derselbe Vektor",
+    "source": "nr-3.31",
+    "question": "Sei \\(v\\ne0\\) in einem \\(K\\)-Vektorraum. Welche Aussage über die Familien \\((v)\\) und \\((v,v)\\) stimmt?",
+    "hints": [
+      "Der Span hängt hier nur von der gemeinsamen Richtung ab. Prüfe getrennt, ob eine nichttriviale Nullrelation existiert."
+    ],
+    "solution": [
+      "Beide Familien erzeugen \\(Kv\\). Die erste ist wegen \\(v\\ne0\\) linear unabhängig. Die zweite ist durch \\(1v+(-1)v=0\\) linear abhängig."
+    ],
+    "correct": 2,
+    "options": [
+      {
+        "label": "Beide sind linear unabhängig und haben denselben Span.",
+        "feedback": "Die zweite Familie hat eine Relation zwischen zwei verschiedenen Indizes."
+      },
+      {
+        "label": "Beide sind linear abhängig und haben denselben Span.",
+        "feedback": "Für den einzelnen Vektor erzwingt die Kürzungsregel einen verschwindenden Koeffizienten."
+      },
+      {
+        "label": "Nur die erste ist linear unabhängig. Beide haben denselben Span.",
+        "feedback": "Die Wiederholung ändert den Span nicht und liefert eine Nullrelation."
+      }
+    ]
+  },
+  {
+    "id": "la-vektorraum-basis-definition",
+    "voSection": "3.3",
+    "type": "card",
+    "title": "Basis als unabhängiges Erzeugendensystem",
+    "source": "nr-3.32",
+    "question": "Was bedeutet es, dass eine Familie \\((v_i)_{i\\in I}\\) eine Basis eines \\(K\\)-Vektorraums \\(V\\) ist? Welche beiden Aussagen über die Darstellung eines beliebigen Vektors ergeben sich daraus?",
+    "hints": [
+      "Trenne die Aufgaben der Erzeugendeneigenschaft und der linearen Unabhängigkeit."
+    ],
+    "solution": [
+      "Eine Basis erzeugt \\(V\\) und ist linear unabhängig. Das Erzeugen sichert für jeden Vektor eine Darstellung als endliche Linearkombination. Die lineare Unabhängigkeit sichert die Eindeutigkeit ihrer Koeffizienten.",
+      "Für eine endliche Basis \\((v_1,\\ldots,v_n)\\) ist \\(n\\) ihre Länge."
+    ],
+    "checks": [
+      "Erzeugen und lineare Unabhängigkeit als getrennte Bedingungen.",
+      "Existenz und Eindeutigkeit werden den passenden Eigenschaften zugeordnet."
+    ]
+  },
+  {
+    "id": "la-komplexe-und-reelle-basis",
+    "voSection": "3.3",
+    "type": "proof",
+    "title": "Von einer komplexen zu einer reellen Basis",
+    "source": "nr-3.33",
+    "question": "Sei \\((v_1,\\ldots,v_n)\\) eine komplexe Basis von \\(V\\). Zeige, dass \\((v_1,\\ldots,v_n,iv_1,\\ldots,iv_n)\\) eine reelle Basis desselben Vektorraums ist, wenn nur reelle Skalare verwendet werden.",
+    "hints": [
+      "Zerlege die komplexen Koeffizienten in Real- und Imaginärteil."
+    ],
+    "solution": [
+      "Schreibe einen beliebigen Vektor als \\(\\sum_j(a_j+ib_j)v_j\\) mit \\(a_j,b_j\\in\\mathbb R\\). Daraus wird die reelle Linearkombination \\(\\sum_j a_jv_j+\\sum_j b_j(iv_j)\\).",
+      "Ist diese Summe null, dann ist \\(\\sum_j(a_j+ib_j)v_j=0\\). Die komplexe lineare Unabhängigkeit zwingt \\(a_j+ib_j=0\\) und damit \\(a_j=b_j=0\\) für jedes \\(j\\)."
+    ],
+    "checks": [
+      "Reelle Erzeugendeneigenschaft durch Zerlegen komplexer Koeffizienten.",
+      "Reelle Unabhängigkeit durch Zusammenfassen und komplexe Unabhängigkeit."
+    ]
+  },
+  {
+    "id": "la-basis-charakterisierungen",
+    "voSection": "3.3",
+    "type": "proof",
+    "title": "Vier gleichwertige Beschreibungen einer Basis",
+    "source": "nr-3.34",
+    "question": "Sei \\(B=(v_1,\\ldots,v_n)\\) eine endliche Familie in einem \\(K\\)-Vektorraum \\(V\\ne\\{0\\}\\). Zeige die Gleichwertigkeit der folgenden vier Eigenschaften. \\(B\\) ist eine Basis, \\(B\\) ist ein unverkürzbares Erzeugendensystem, jeder Vektor besitzt genau eine Darstellung durch \\(B\\), und \\(B\\) ist maximal linear unabhängig. Maximal bedeutet hier, dass \\(B\\) linear unabhängig ist und durch keinen weiteren Vektor unabhängig erweitert werden kann.",
+    "hints": [
+      "Verwende eine Nullrelation, um einen überflüssigen Erzeuger zu finden. Untersuche in einer Relation der erweiterten Familie den Koeffizienten des neuen Vektors."
+    ],
+    "solution": [
+      "Eine Basis erzeugt \\(V\\). Könnte man einen Basisvektor weglassen, wäre er eine Kombination der übrigen. Das widerspricht der linearen Unabhängigkeit.",
+      "Ein unverkürzbares Erzeugendensystem gibt eine Darstellung jedes Vektors. Zwei verschiedene Darstellungen liefern durch Subtraktion eine nichttriviale Nullrelation. Löst man sie nach einem Vektor mit von null verschiedenem Koeffizienten auf, könnte man diesen Vektor weglassen. Also sind die Darstellungen eindeutig.",
+      "Die eindeutige Darstellung des Nullvektors sichert lineare Unabhängigkeit. Weil jeder weitere Vektor bereits dargestellt werden kann, macht jedes Anfügen die Familie abhängig.",
+      "Ist \\(B\\) maximal unabhängig, liefert das Anfügen eines beliebigen \\(v\\in V\\) eine nichttriviale Relation. Der Koeffizient bei \\(v\\) muss ungleich null sein, sonst gäbe es eine nichttriviale Relation allein in \\(B\\). Daher kann man nach \\(v\\) auflösen. \\(B\\) ist also auch ein Erzeugendensystem."
+    ],
+    "checks": [
+      "Alle vier Eigenschaften über einen vollständigen Implikationszyklus verbunden.",
+      "Auflösen nach einem von null verschieden gewichteten Vektor begründet.",
+      "Maximalität liefert Erzeugen über den Koeffizienten des neu angefügten Vektors."
+    ]
+  },
+  {
+    "id": "la-basis-erzeugen-oder-unabhaengig",
+    "voSection": "3.3",
+    "type": "quiz",
+    "title": "Maximal unabhängig oder unverkürzbar erzeugend?",
+    "source": "nr-3.34",
+    "question": "Für eine endliche Familie \\(B\\) in einem \\(K\\)-Vektorraum \\(V\\ne\\{0\\}\\) gelten drei Behauptungen. Welche allein genügt, damit \\(B\\) eine Basis ist?",
+    "hints": [
+      "Welche Eigenschaft schließt eine unabhängige Erweiterung aus? Überlege, was ein Vektor außerhalb der erzeugten Hülle bewirken würde."
+    ],
+    "solution": [
+      "Wäre ein Vektor außerhalb der erzeugten Hülle vorhanden, ließe er sich zu einer unabhängigen Familie hinzufügen. Maximal lineare Unabhängigkeit setzt deshalb auch die Erzeugendeneigenschaft voraus."
+    ],
+    "correct": 1,
+    "options": [
+      {
+        "label": "Die Familie erzeugt den Raum.",
+        "feedback": "Ein Erzeugendensystem kann überflüssige Vektoren enthalten."
+      },
+      {
+        "label": "Die Familie ist maximal linear unabhängig.",
+        "feedback": "Die Maximalität erzwingt, dass jeder Vektor bereits in der Hülle liegt."
+      },
+      {
+        "label": "Die Familie ist linear unabhängig.",
+        "feedback": "Unabhängigkeit allein lässt offen, ob die Familie den ganzen Raum erzeugt."
+      }
+    ]
+  },
+  {
+    "id": "la-unendlich-unabhaengige-familie",
+    "voSection": "3.3",
+    "type": "proof",
+    "title": "Unendlich viele unabhängige Vektoren finden",
+    "source": "nr-3.35",
+    "question": "Sei \\(V\\) ein \\(K\\)-Vektorraum ohne endliches Erzeugendensystem. Zeige, wie man Schritt für Schritt eine unendliche linear unabhängige Familie konstruiert.",
+    "hints": [
+      "Wähle zu jedem endlichen Zwischenstand einen Vektor außerhalb seiner linearen Hülle."
+    ],
+    "solution": [
+      "Bei einer bereits gewählten unabhängigen Familie \\(v_1,\\ldots,v_n\\) ist ihre Hülle echt kleiner als \\(V\\). Wähle \\(v_{n+1}\\) außerhalb der Hülle. Eine nichttriviale Nullrelation der erweiterten Familie müsste bei \\(v_{n+1}\\) einen von null verschiedenen Koeffizienten haben, weil die bisherigen Vektoren unabhängig sind. Auflösen würde \\(v_{n+1}\\) in die Hülle bringen.",
+      "So entsteht rekursiv eine Folge, deren Anfangsstücke unabhängig sind. Jede endliche Teilfamilie liegt in einem Anfangsstück, also ist die gesamte Familie unabhängig."
+    ],
+    "checks": [
+      "Wahl außerhalb der Hülle aus fehlender endlicher Erzeugbarkeit begründet.",
+      "Unabhängigkeit bleibt erhalten, und jede endliche Teilfamilie wird erfasst."
+    ]
+  },
+  {
+    "id": "la-basisauswahlsatz",
+    "voSection": "3.3",
+    "type": "proof",
+    "title": "Aus einem endlichen Erzeugendensystem eine Basis auswählen",
+    "source": "nr-3.36",
+    "question": "Zeige, dass man aus jedem endlichen Erzeugendensystem eines \\(K\\)-Vektorraums durch Weglassen von Vektoren eine Basis erhalten kann.",
+    "hints": [
+      "Einen Vektor in der Hülle der übrigen kann man entfernen. Warum endet das Verfahren?"
+    ],
+    "solution": [
+      "Solange die erzeugende Familie abhängig ist, gibt es eine nichttriviale Nullrelation. Löse nach einem Vektor mit von null verschiedenem Koeffizienten auf. Er kann weggelassen werden, weil er bereits von den anderen erzeugt wird.",
+      "Der Span bleibt derselbe und die Zahl der Glieder sinkt. Nach endlich vielen Schritten erhält man ein unabhängiges Erzeugendensystem und damit eine Basis."
+    ],
+    "checks": [
+      "Entfernen eines abhängigen Erzeugers unter Erhalt des Spans erklärt.",
+      "Endlichkeit des Verfahrens und die beiden Basiseigenschaften begründet."
+    ]
+  },
+  {
+    "id": "la-existenz-einer-basis",
+    "voSection": "3.3",
+    "type": "card",
+    "title": "Jeder Vektorraum besitzt eine Basis",
+    "source": "nr-3.37",
+    "question": "Welche Aussage macht der Existenzsatz für Basen? Wie unterscheidet sich die Begründung für endlich erzeugte Vektorräume vom allgemeinen Fall?",
+    "hints": [
+      "Das Entfernen entbehrlicher Mitglieder ist bei einer endlichen Familie ein abbrechendes Verfahren."
+    ],
+    "solution": [
+      "Jeder Vektorraum besitzt eine Basis. Für endlich erzeugte Räume wählt man aus einem endlichen Erzeugendensystem nach dem Basisauswahlsatz eine Basis.",
+      "Für den allgemeinen Fall verwendet die Vorlesung das Auswahlaxiom. Ein auf dem Auswahlaxiom beruhender Zugang über das Zornsche Lemma gewinnt eine maximal unabhängige Familie, die den Raum erzeugt."
+    ],
+    "checks": [
+      "Existenzsatz korrekt formuliert.",
+      "Endliche Auswahl und Einsatz des Auswahlaxioms im allgemeinen Fall unterschieden."
+    ]
+  },
+  {
+    "id": "la-basis-austauschlemma",
+    "voSection": "3.3",
+    "type": "proof",
+    "title": "Wann sich ein Basisvektor ersetzen lässt",
+    "source": "nr-3.38",
+    "question": "Sei \\((v_1,\\ldots,v_n)\\) eine Basis eines \\(K\\)-Vektorraums und \\(w=\\sum_{i=1}^{n}\\lambda_i v_i\\) mit \\(\\lambda_k\\ne0\\). Beweise, dass die Familie nach Ersetzen von \\(v_k\\) durch \\(w\\) wieder eine Basis ist.",
+    "hints": [
+      "Löse einmal nach \\(v_k\\) auf. Untersuche dann in einer Nullrelation der neuen Familie den Koeffizienten bei \\(v_k\\) nach Einsetzen von \\(w\\)."
+    ],
+    "solution": [
+      "Aus der Darstellung folgt \\(v_k=\\lambda_k^{-1}(w-\\sum_{i\\ne k}\\lambda_i v_i)\\). Deshalb lassen sich nach dem Austausch weiterhin alle ursprünglichen Basisvektoren erzeugen.",
+      "In einer Nullrelation \\(\\mu w+\\sum_{i\\ne k}\\mu_i v_i=0\\) ist der Koeffizient bei \\(v_k\\) nach Einsetzen von \\(w\\) gleich \\(\\mu\\lambda_k\\). Die ursprüngliche Basis ist unabhängig, also \\(\\mu\\lambda_k=0\\) und \\(\\mu=0\\). Die restlichen Koeffizienten sind deshalb ebenfalls null."
+    ],
+    "checks": [
+      "Erzeugen durch Auflösen nach dem entfernten Basisvektor.",
+      "Unabhängigkeit über den Koeffizienten bei \\(v_k\\) und \\(\\lambda_k\\ne0\\)."
+    ]
+  },
+  {
+    "id": "la-austauschlemma-basis-koordinaten",
+    "voSection": "3.3",
+    "type": "quiz",
+    "title": "Welchen Basisvektor kann ich austauschen?",
+    "source": "nr-3.38",
+    "question": "\\((e_1,e_2,e_3)\\) ist die Standardbasis von \\(\\mathbb R^3\\) und \\(w=2e_1-e_3\\). Für welche Indizes \\(j\\) darf \\(e_j\\) durch \\(w\\) ersetzt werden, sodass wieder eine Basis entsteht?",
+    "hints": [
+      "Prüfe, welche Koordinaten von \\(w\\) von null verschieden sind."
+    ],
+    "solution": [
+      "In der Basisdarstellung von \\(w\\) sind die Koeffizienten an den Stellen \\(1\\) und \\(3\\) von null verschieden. Diese Stellen sind austauschbar. Bei Austausch an Stelle \\(2\\) hätten alle neuen Basisvektoren zweite Koordinate null und könnten den Raum nicht erzeugen."
+    ],
+    "options": [
+      {
+        "label": "Nur \\(j=2\\).",
+        "feedback": "Gerade bei diesem Index ist der zugehörige Koeffizient null."
+      },
+      {
+        "label": "\\(j=1\\) oder \\(j=3\\).",
+        "feedback": "Bei beiden Indizes kann man den ursprünglichen Basisvektor aus der Darstellung von \\(w\\) zurückgewinnen."
+      },
+      {
+        "label": "Jeder Index ist möglich.",
+        "feedback": "Beim Ersetzen von \\(e_2\\) geht die zweite Koordinatenrichtung verloren."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "id": "la-austauschsatz-steinitz",
+    "voSection": "3.3",
+    "type": "proof",
+    "title": "Austauschsatz von Steinitz",
+    "source": "nr-3.39",
+    "question": "Sei \\((v_1,\\ldots,v_n)\\) eine Basis und \\((w_1,\\ldots,w_r)\\) linear unabhängig im selben \\(K\\)-Vektorraum. Beweise, dass \\(r\\le n\\) gilt und dass man \\(r\\) der alten Basisvektoren so gegen \\(w_1,\\ldots,w_r\\) austauschen kann, dass wieder eine Basis entsteht.",
+    "hints": [
+      "Führe Induktion über die Zahl der bereits eingesetzten Vektoren. In der Darstellung des nächsten \\(w_j\\) muss ein Koeffizient bei einem alten Vektor ungleich null sein."
+    ],
+    "solution": [
+      "Zu Beginn verwende die ursprüngliche Basis. Sei nach \\(j\\) Schritten eine Basis aus \\(w_1,\\ldots,w_j\\) und \\(n-j\\) alten Vektoren gewonnen. Für \\(j<r\\) schreibe \\(w_{j+1}\\) in dieser Basis. Mindestens ein Koeffizient bei einem alten Vektor ist ungleich null. Andernfalls wäre \\(w_{j+1}\\) eine Kombination der ersten \\(j\\) Vektoren, im Widerspruch zur linearen Unabhängigkeit.",
+      "Damit existiert ein alter Vektor und insbesondere gilt \\(j<n\\). Nach dem Austauschlemma darf der ausgewählte alte Vektor durch \\(w_{j+1}\\) ersetzt werden. Induktiv erhält man nach \\(r\\) Schritten die gewünschte Basis. Da in jedem Schritt ein anderer alter Vektor ersetzt wird, ergibt sich \\(r\\le n\\)."
+    ],
+    "checks": [
+      "Induktionsinvariante mit bereits eingesetzten Vektoren und übrigen alten Basisvektoren genannt.",
+      "Nichtverschwindenden Koeffizienten bei einem alten Vektor aus Unabhängigkeit gefolgert.",
+      "Austauschlemma angewandt und \\(r\\le n\\) im Beweis hergeleitet."
+    ]
+  },
+  {
+    "id": "la-endlichkeit-aller-basen",
+    "voSection": "3.3",
+    "type": "proof",
+    "title": "Warum eine endliche Basis alle Basen beschränkt",
+    "source": "nr-3.40",
+    "question": "Sei \\(V\\) ein \\(K\\)-Vektorraum mit einer Basis aus \\(n\\) Vektoren. Warum kann \\(V\\) keine unendliche Basis besitzen?",
+    "hints": [
+      "Wähle aus einer hypothetischen unendlichen Basis eine endliche Teilfamilie, die länger als \\(n\\) ist."
+    ],
+    "solution": [
+      "Aus einer unendlichen Basis ließen sich \\(n+1\\) Glieder auswählen. Diese Teilfamilie wäre linear unabhängig. Der Austauschsatz von Steinitz beschränkt aber die Länge jeder endlichen unabhängigen Familie auf höchstens \\(n\\). Das ist ein Widerspruch."
+    ],
+    "checks": [
+      "Aus der angenommenen unendlichen Basis \\(n+1\\) unabhängige Vektoren gewonnen.",
+      "Widerspruch zur Längenabschätzung des Austauschsatzes erklärt."
+    ]
+  },
+  {
+    "id": "la-basis-laengen-gleichheit",
+    "voSection": "3.3",
+    "type": "proof",
+    "title": "Zwei endliche Basen haben dieselbe Länge",
+    "source": "nr-3.41",
+    "question": "Beweise, dass zwei endliche Basen desselben Vektorraums dieselbe Länge haben.",
+    "hints": [
+      "Verwende jeweils eine Familie als Basis und die andere nur als unabhängige Familie."
+    ],
+    "solution": [
+      "Mit der ersten Familie als Basis liefert der Austauschsatz \\(m\\le n\\), da die zweite Familie linear unabhängig ist. Mit vertauschten Rollen folgt \\(n\\le m\\). Also gilt \\(n=m\\)."
+    ],
+    "checks": [
+      "Austauschsatz in beiden Richtungen eingesetzt.",
+      "Beide Ungleichungen führen zur Gleichheit."
+    ]
+  },
+  {
+    "id": "la-dimension-definition",
+    "voSection": "3.3",
+    "type": "card",
+    "title": "Dimension und Skalarkörper",
+    "source": "nr-3.42",
+    "question": "Definiere die Dimension \\(\\dim_K V\\) eines \\(K\\)-Vektorraums im Sinn der Vorlesung. Warum hängt eine endliche Dimension nicht von der gewählten Basis ab?",
+    "hints": [
+      "Vergleiche die Längen zweier beliebiger endlicher Basen."
+    ],
+    "solution": [
+      "Hat \\(V\\) eine endliche Basis mit \\(n\\) Vektoren, ist \\(\\dim_K V=n\\). Hat \\(V\\) keine endliche Basis, verwendet die Vorlesung den Wert \\(\\dim_K V=\\infty\\).",
+      "Der Austauschsatz liefert für die Längen zweier Basen die Ungleichungen in beiden Richtungen. Diese Längen sind daher gleich. Der Index \\(K\\) gibt den Skalarkörper an."
+    ],
+    "checks": [
+      "Endliche und unendliche Dimension entsprechend der VO definiert.",
+      "Wohldefiniertheit über die Gleichheit der Basislängen erklärt."
+    ]
+  },
+  {
+    "id": "la-dimension-matrizen-und-polynome",
+    "voSection": "3.3",
+    "type": "card",
+    "title": "Dimensionen an konkreten Basen erkennen",
+    "source": "nr-3.43",
+    "question": "Bestimme über \\(K\\) die Dimensionen von \\(\\{0\\}\\), \\(K\\), \\(K^n\\), \\(M_{m\\times n}(K)\\) und \\(K[t]\\). Welche Dimension hat \\(\\mathbb C\\) über \\(\\mathbb R\\)? Begründe deine Antworten anhand von Basen.",
+    "hints": [
+      "Für Matrizen verwende je eine Matrix pro Position, für Polynome die Monome."
+    ],
+    "solution": [
+      "Der Nullraum hat die leere Basis, \\(K\\) die Basis \\((1)\\) und \\(K^n\\) die Standardbasis. Die Dimensionen sind \\(0,1,n\\).",
+      "Die Einheitsmatrizen \\(E_{ij}\\), die jeweils nur an Position \\((i,j)\\) eine \\(1\\) haben, bilden eine Basis des Matrizenraums. Seine Dimension ist \\(mn\\).",
+      "Die Monome bilden eine unendliche Basis von \\(K[t]\\). Der Polynomraum hat somit Dimension \\(\\infty\\). \\(\\mathbb C\\) hat als reeller Vektorraum die Basis \\((1,i)\\) und damit Dimension \\(2\\)."
+    ],
+    "checks": [
+      "Passende Basis und Dimension für Nullraum, \\(K\\) und \\(K^n\\).",
+      "Elementarmatrizen, Monome und reelle Basis der komplexen Zahlen berücksichtigt."
+    ]
+  },
+  {
+    "id": "la-modul-minimale-erzeuger",
+    "voSection": "3.3",
+    "type": "card",
+    "title": "Minimale Erzeugendensysteme im Modul",
+    "source": "nr-3.44",
+    "question": "Zeige für \\(\\mathbb Z\\) als \\(\\mathbb Z\\)-Modul, dass \\((1)\\) und \\((2,5)\\) beide unverkürzbare Erzeugendensysteme sind. Warum ist das zweite keine Basis? Gib zusätzlich einen endlich erzeugten \\(\\mathbb Z\\)-Modul ohne Basis an.",
+    "hints": [
+      "Schreibe \\(1\\) als ganzzahlige Kombination von \\(2\\) und \\(5\\). Für das zweite Beispiel prüfe, ob nichttriviale ganzzahlige Vielfache eines Elements verschwinden."
+    ],
+    "solution": [
+      "Die Zahl \\(1\\) erzeugt \\(\\mathbb Z\\). Auch \\(2\\) und \\(5\\) erzeugen \\(\\mathbb Z\\), weil \\(5-2\\cdot2=1\\) gilt. Jeder der beiden einzeln erzeugt nur seine Vielfachen, also ist die Familie unverkürzbar. Doch \\(5\\cdot2-2\\cdot5=0\\) zeigt lineare Abhängigkeit.",
+      "Der Modul \\(\\mathbb Z/6\\mathbb Z\\) wird von \\(\\overline 1\\) erzeugt. Jedes Element \\(v\\) erfüllt \\(6v=0\\), also kann keine nichtleere Familie linear unabhängig sein. Die leere Familie erzeugt den Modul nicht. Daher besitzt er keine Basis."
+    ],
+    "checks": [
+      "Zwei unverkürzbare Erzeugendensysteme verschiedener Längen nachgewiesen.",
+      "Abhängigkeit des zweiten Systems und Beispiel ohne Basis erklärt."
+    ]
+  },
+  {
+    "id": "la-dimension-unterraum",
+    "voSection": "3.3",
+    "type": "proof",
+    "title": "Dimensionsschranke für Unterräume",
+    "source": "nr-3.45",
+    "question": "Sei \\(W\\subseteq V\\) ein Unterraum und \\(V\\) ein endlich erzeugter \\(K\\)-Vektorraum. Zeige, dass \\(W\\) endlich erzeugt ist und \\(\\dim_KW\\le\\dim_KV\\) gilt. Warum folgt aus Gleichheit der Dimensionen bereits \\(W=V\\)?",
+    "hints": [
+      "Nutze, dass jede unabhängige Familie aus \\(W\\) auch in \\(V\\) unabhängig ist. Prüfe, was ein Vektor außerhalb von \\(W\\) zur Basis von \\(W\\) beitragen würde."
+    ],
+    "solution": [
+      "Ohne endliches Erzeugendensystem hätte \\(W\\) eine unendliche unabhängige Familie. Sie wäre auch in \\(V\\) unabhängig, was wegen der endlichen Basis von \\(V\\) und des Austauschsatzes unmöglich ist. Also besitzt \\(W\\) eine endliche Basis. Der Austauschsatz auf diese Basis als unabhängige Familie in \\(V\\) ergibt \\(\\dim_KW\\le\\dim_KV\\).",
+      "Bei Gleichheit der Dimensionen könnte eine Basis von \\(W\\) durch einen Vektor aus \\(V\\setminus W\\) unabhängig erweitert werden. Sie wäre dann länger als die Dimension von \\(V\\). Daher ist \\(W=V\\)."
+    ],
+    "checks": [
+      "Endliche Erzeugbarkeit von \\(W\\) begründet.",
+      "Dimensionsschranke mit dem Austauschsatz.",
+      "Gleichheit der Dimensionen schließt einen Vektor außerhalb von \\(W\\) aus."
+    ]
+  },
+  {
+    "id": "la-dimension-echte-inklusion",
+    "voSection": "3.3",
+    "type": "quiz",
+    "title": "Gleiche endliche Dimension bei Unterräumen",
+    "source": "nr-3.45",
+    "question": "Sei \\(U\\) ein Unterraum des reellen Vektorraums \\(V\\) und seien \\(\\dim U=\\dim V=3\\). Welche Aussage gilt?",
+    "hints": [
+      "Was passiert, wenn man eine Basis von \\(U\\) um einen Vektor aus \\(V\\setminus U\\) erweitert?"
+    ],
+    "solution": [
+      "Wäre \\(U\\) ein echter Unterraum, ließe sich seine Basis durch einen Vektor aus \\(V\\setminus U\\) zu einer unabhängigen Familie mit vier Vektoren in \\(V\\) erweitern. Dies widerspricht \\(\\dim V=3\\). Also gilt \\(U=V\\)."
+    ],
+    "options": [
+      {
+        "label": "\\(U\\) ist ein echter Unterraum, solange andere Basen gewählt werden.",
+        "feedback": "Die Inklusion und die Dimensionen hängen von der Wahl der Basen nicht ab."
+      },
+      {
+        "label": "\\(U\\) kann ein echter Unterraum gleicher Dimension sein.",
+        "feedback": "Bei endlicher Dimension erzwingt ein zusätzlicher unabhängiger Vektor eine größere Dimension."
+      },
+      {
+        "label": "\\(U=V\\).",
+        "feedback": "Bei einer Inklusion und gleicher endlicher Dimension müssen die Räume gleich sein."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "id": "la-basisergaenzungssatz",
+    "voSection": "3.3",
+    "type": "proof",
+    "title": "Unabhängige Vektoren zu einer Basis ergänzen",
+    "source": "nr-3.46",
+    "question": "Sei \\(V\\) endlich erzeugt und \\((w_1,\\ldots,w_r)\\) eine linear unabhängige Familie in \\(V\\). Zeige, dass sich diese Familie zu einer Basis ergänzen lässt. Wie kann man die Ergänzung aus einem vorgegebenen endlichen Erzeugendensystem wählen?",
+    "hints": [
+      "Wähle zuerst eine Basis aus dem Erzeugendensystem und verwende dann den Austauschsatz."
+    ],
+    "solution": [
+      "Nach dem Basisauswahlsatz enthält das vorgegebene endliche Erzeugendensystem eine Basis \\((v_1,\\ldots,v_n)\\). Der Austauschsatz erlaubt, \\(r\\) Glieder dieser Basis so durch \\(w_1,\\ldots,w_r\\) zu ersetzen, dass das Ergebnis wieder eine Basis ist.",
+      "Die verbleibenden \\(n-r\\) ursprünglichen Basisvektoren ergänzen die gegebene Familie. Sie stammen aus dem vorgegebenen Erzeugendensystem."
+    ],
+    "checks": [
+      "Basis aus dem vorgegebenen Erzeugendensystem gewählt.",
+      "Austauschsatz liefert eine Basis mit allen \\(w_j\\) und verbleibenden Erzeugern."
+    ]
+  },
+  {
+    "id": "la-elementare-zeilenumformungen",
+    "voSection": "3.4",
+    "type": "card",
+    "title": "Vier elementare Zeilenumformungen",
+    "source": "nr-3.47",
+    "question": "Welche vier Typen elementarer Zeilenumformungen unterscheidet die Vorlesung? Gib für jeden Typ an, wie man ihn rückgängig macht. Die Skalare liegen im Körper \\(K\\).",
+    "hints": [
+      "Eine Zeile darf nur mit einem invertierbaren Skalar multipliziert werden. Achte beim Addieren darauf, welche Zeile sich ändert."
+    ],
+    "solution": [
+      "Typ I skaliert eine Zeile mit \\(\\lambda\\ne0\\). Die inverse Operation skaliert sie mit \\(\\lambda^{-1}\\). Typ II addiert Zeile \\(j\\) zu Zeile \\(i\\) mit \\(i\\ne j\\). Die inverse Operation subtrahiert Zeile \\(j\\) wieder.",
+      "Typ III addiert für \\(i\\ne j\\) das \\(\\lambda\\)-Fache von Zeile \\(j\\) zu Zeile \\(i\\), mit \\(\\lambda\\ne0\\). Zur Umkehrung addiert man das \\((-\\lambda)\\)-Fache derselben Zeile \\(j\\). Typ IV vertauscht zwei verschiedene Zeilen. Eine erneute Vertauschung macht den Schritt rückgängig."
+    ],
+    "checks": [
+      "Alle vier Typen mit von null verschiedenem Skalar bei Typ I und III genannt.",
+      "Bei Typ II bis IV sind die beiden Zeilen verschieden. Die Quellzeile bleibt bei Typ II und III unverändert.",
+      "Inverse Operationen korrekt."
+    ]
+  },
+  {
+    "id": "la-zeilenoperationen-zusammensetzen",
+    "voSection": "3.4",
+    "type": "proof",
+    "title": "Zeilenumformungen zusammensetzen",
+    "source": "nr-3.47",
+    "question": "Gegeben ist eine Matrix über einem Körper. Zeige, wie sich das Addieren des \\(\\lambda\\)-Fachen einer anderen Zeile und das Vertauschen zweier Zeilen allein aus Zeilenskalierungen mit von null verschiedenen Faktoren und einfachen Zeilenadditionen zusammensetzen lassen.",
+    "hints": [
+      "Für ein Vielfaches skaliere die Quellzeile vorübergehend. Für eine Vertauschung lege zuerst die Summe beider Zeilen in einer Zeile ab."
+    ],
+    "solution": [
+      "Für \\(\\lambda\\ne0\\) skaliere die Quellzeile mit \\(\\lambda\\), addiere sie zur Zielzeile und skaliere sie mit \\(\\lambda^{-1}\\) zurück. Für \\(\\lambda=0\\) bleibt die Matrix gleich.",
+      "Für eine Vertauschung beginne mit \\((a,b)\\). Addiere \\(b\\) zu \\(a\\), sodass das Paar \\((a+b,b)\\) entsteht. Ersetze die zweite Zeile durch die erste minus die zweite, was durch Skalieren der zweiten mit \\(-1\\) und anschließende Addition der ersten geschieht. So erhältst du \\((a+b,a)\\). Subtrahiere zuletzt die zweite von der ersten. Das ist der bereits erklärte Fall \\(\\lambda=-1\\) und liefert \\((b,a)\\)."
+    ],
+    "checks": [
+      "Quellzeile beim Addieren eines Vielfachen am Ende wiederhergestellt.",
+      "Vertauschung durch eine nachvollziehbare Folge erlaubter Schritte mit Endpaar \\((b,a)\\)."
+    ]
+  },
+  {
+    "id": "la-zeilenraum-definition",
+    "voSection": "3.4",
+    "type": "card",
+    "title": "Der Zeilenraum einer Matrix",
+    "source": "nr-3.48",
+    "question": "Sei \\(A\\in M_{m\\times n}(K)\\) mit Zeilen \\(a_1,\\ldots,a_m\\). Was ist der Zeilenraum \\(\\operatorname{ZR}(A)\\)? In welchem Vektorraum liegt er?",
+    "hints": [
+      "Wie viele Koordinaten hat eine Zeile? Welche Kombinationen werden gebildet?"
+    ],
+    "solution": [
+      "Der Zeilenraum ist \\(\\operatorname{ZR}(A)=\\operatorname{Span}(a_1,\\ldots,a_m)\\subseteq K^n\\). Er besteht aus allen Linearkombinationen der \\(m\\) Zeilen, von denen jede \\(n\\) Koordinaten hat."
+    ],
+    "checks": [
+      "Span der Zeilen definiert.",
+      "Koordinatenraum \\(K^n\\) anhand der Spaltenzahl begründet."
+    ]
+  },
+  {
+    "id": "la-zeilenraum-invarianz",
+    "voSection": "3.4",
+    "type": "proof",
+    "title": "Warum Zeilenumformungen den Zeilenraum erhalten",
+    "source": "nr-3.49",
+    "question": "Sei \\(B\\) aus \\(A\\) durch elementare Zeilenumformungen über \\(K\\) entstanden. Beweise \\(\\operatorname{ZR}(A)=\\operatorname{ZR}(B)\\).",
+    "hints": [
+      "Jede neue Zeile ist eine Kombination alter Zeilen. Verwende für die zweite Inklusion die Umkehrbarkeit."
+    ],
+    "solution": [
+      "Beim Skalieren einer Zeile, beim Addieren einer anderen Zeile oder eines Vielfachen und beim Vertauschen ist jede neue Zeile eine Linearkombination der alten. Daher ist der neue Zeilenraum im alten enthalten.",
+      "Jeder Schritt lässt sich durch elementare Zeilenumformungen rückgängig machen. Damit ist jede alte Zeile auch eine Linearkombination neuer Zeilen, und die umgekehrte Inklusion folgt. Durch Wiederholen gilt die Gleichheit für jede endliche Folge von Umformungen."
+    ],
+    "checks": [
+      "Erste Inklusion über die Zeilendarstellungen begründet.",
+      "Zweite Inklusion aus Umkehrbarkeit hergeleitet."
+    ]
+  },
+  {
+    "id": "la-zeilenstufenform-pivot",
+    "voSection": "3.4",
+    "type": "quiz",
+    "title": "Pivotelemente in Zeilenstufenform",
+    "source": "nr-3.50",
+    "question": "Betrachte die reelle Matrix \\(A=\\begin{pmatrix}0&2&3&0\\\\0&0&0&-4\\\\0&0&0&0\\end{pmatrix}\\). Welche Aussage gilt?",
+    "hints": [
+      "Suche in jeder von null verschiedenen Zeile den ersten Eintrag ungleich null."
+    ],
+    "solution": [
+      "Die Nullzeile steht unten, und die führenden Einträge \\(2\\) und \\(-4\\) liegen in den Spalten \\(2\\) und \\(4\\). Die Pivotspalten wandern streng nach rechts. Die Matrix steht in Zeilenstufenform."
+    ],
+    "correct": 0,
+    "options": [
+      {
+        "label": "\\(A\\) steht in Zeilenstufenform. Die Pivotspalten sind \\(2\\) und \\(4\\).",
+        "feedback": "Die jeweils ersten von null verschiedenen Einträge stehen genau in diesen Spalten."
+      },
+      {
+        "label": "\\(A\\) steht in Zeilenstufenform. Die Pivotspalten sind \\(2\\), \\(3\\) und \\(4\\).",
+        "feedback": "Die \\(3\\) ist ein weiterer Eintrag der ersten Zeile. Pro Nichtnullzeile gibt es genau ein Pivotelement."
+      },
+      {
+        "label": "\\(A\\) steht erst dann in Zeilenstufenform, wenn \\(2\\) und \\(-4\\) zu \\(1\\) normiert sind.",
+        "feedback": "Die gewöhnliche Zeilenstufenform verlangt lediglich von null verschiedene führende Einträge."
+      }
+    ]
+  },
+  {
+    "id": "la-zeilenstufenform-definition",
+    "voSection": "3.4",
+    "type": "card",
+    "title": "Was die Zeilenstufenform verlangt",
+    "source": "nr-3.50",
+    "question": "Definiere die Zeilenstufenform einer Matrix und erkläre, was ein Pivotelement und eine Pivotspalte sind.",
+    "hints": [
+      "Wo stehen die Nullzeilen? Was passiert mit der Position der ersten von null verschiedenen Einträge beim Übergang zur nächsten Zeile?"
+    ],
+    "solution": [
+      "Alle Nullzeilen stehen nach den von null verschiedenen Zeilen. In jeder von null verschiedenen Zeile ist das Pivotelement ihr erster Eintrag ungleich null. Die Spalte, in der es steht, heißt Pivotspalte.",
+      "Die Indizes der Pivotspalten sind von oben nach unten streng aufsteigend."
+    ],
+    "checks": [
+      "Nullzeilen am Ende und erste von null verschiedene Einträge genannt.",
+      "Streng wachsende Pivotspalten berücksichtigt."
+    ]
+  },
+  {
+    "id": "la-gauss-stufenform-beweis",
+    "voSection": "3.4",
+    "type": "proof",
+    "title": "Warum Gauß zur Zeilenstufenform führt",
+    "source": "nr-3.51",
+    "question": "Erkläre, wie man eine beliebige Matrix über einem Körper mit elementaren Zeilenumformungen in Zeilenstufenform bringt. Warum stoppt das Verfahren und warum liegen spätere Pivots weiter rechts?",
+    "hints": [
+      "Suche in den verbleibenden Zeilen ganz links nach einer Spalte mit einem Eintrag ungleich null."
+    ],
+    "solution": [
+      "Wähle die erste Spalte mit einem von null verschiedenen Eintrag in den noch nicht bearbeiteten Zeilen. Tausche eine Zeile mit solchem Eintrag an die erste freie Position. Eliminiere die Einträge darunter durch geeignete Vielfache der Pivotzeile. Der Pivot ist ungleich null, sodass man zur Berechnung der Faktoren durch ihn teilen darf.",
+      "Bearbeite anschließend nur die Zeilen unterhalb dieser Pivotzeile. Dort sind nun die Pivotspalte und alle Spalten links davon null. Jede weitere Pivotspalte liegt also weiter rechts. Mit jedem Schritt sinkt die Zahl der noch zu bearbeitenden Zeilen. Bleiben nur Nullzeilen, ist die Zeilenstufenform erreicht."
+    ],
+    "checks": [
+      "Pivotwahl, Zeilentausch und Eliminierung mit invertierbarem Skalar erklärt.",
+      "Wachsende Pivotspalten und Abbruch begründet."
+    ]
+  },
+  {
+    "id": "la-stufenform-zeilenbasis-beweis",
+    "voSection": "3.4",
+    "type": "proof",
+    "title": "Warum die Nichtnullzeilen eine Basis bilden",
+    "source": "nr-3.51",
+    "question": "Sei \\(B\\) eine durch Zeilenumformungen aus \\(A\\) gewonnene Zeilenstufenform. Beweise, dass die von null verschiedenen Zeilen von \\(B\\) eine Basis von \\(\\operatorname{ZR}(A)\\) bilden.",
+    "hints": [
+      "Prüfe erst den Span und dann die Koeffizienten einer Nullrelation mit Hilfe der Pivotspalten von links nach rechts."
+    ],
+    "solution": [
+      "Die Zeilenumformungen ändern den Zeilenraum nicht. Die Nichtnullzeilen erzeugen \\(\\operatorname{ZR}(B)=\\operatorname{ZR}(A)\\), da das Entfernen von Nullvektoren den Span erhält.",
+      "In einer Nullrelation der Nichtnullzeilen hat in der ersten Pivotspalte nur die oberste Zeile einen von null verschiedenen Eintrag. Ihr Koeffizient muss also null sein. In der zweiten Pivotspalte sind sämtliche tieferen Zeilen null, und die erste Zeile trägt wegen des verschwundenen Koeffizienten nichts mehr bei. Wiederhole das Argument bis zur letzten Pivotspalte. Alle Koeffizienten sind null."
+    ],
+    "checks": [
+      "Erzeugendeneigenschaft aus Invarianz und Weglassen von Nullzeilen.",
+      "Unabhängigkeit durch sukzessives Prüfen aller Pivotspalten."
+    ]
+  },
+  {
+    "id": "la-zeilenbasis-gauss-aufgabe",
+    "voSection": "3.4",
+    "type": "card",
+    "title": "Durch Gauß eine Zeilenraumbasis berechnen",
+    "source": "nr-3.52",
+    "question": "Bestimme durch Zeilenumformungen eine Basis für den Zeilenraum der reellen Matrix \\(A=\\begin{pmatrix}1&2&0&1\\\\2&4&1&3\\\\-1&-2&2&1\\end{pmatrix}\\). Gib auch die Dimension des Zeilenraums an.",
+    "hints": [
+      "Eliminiere mit der ersten Zeile die erste Koordinate der zweiten und dritten Zeile."
+    ],
+    "solution": [
+      "Ziehe das Doppelte der ersten Zeile von der zweiten ab und addiere die erste zur dritten. Die neuen Zeilen sind \\((1,2,0,1)\\), \\((0,0,1,1)\\), \\((0,0,2,2)\\). Ziehe dann von der dritten Zeile das Doppelte der zweiten ab.",
+      "Die Stufenform hat die Nichtnullzeilen \\((1,2,0,1)\\) und \\((0,0,1,1)\\), die eine Basis des Zeilenraums bilden. Die Dimension ist \\(2\\)."
+    ],
+    "checks": [
+      "Zulässige Zeilenumformung zur Stufenform.",
+      "Zwei unabhängige erzeugende Zeilen und Dimension \\(2\\) angegeben."
+    ]
+  },
+  {
+    "id": "la-erweiterte-koeffizientenmatrix",
+    "voSection": "3.4",
+    "type": "card",
+    "title": "Von Gleichungen zur erweiterten Matrix",
+    "source": "nr-3.53",
+    "question": "Wie lautet die erweiterte Koeffizientenmatrix des reellen Systems \\(2x-y=3\\), \\(x+4z=-1\\)? Welche Änderung in der Matrix entspricht dem Addieren des Doppelten der zweiten Gleichung zur ersten?",
+    "hints": [
+      "Trage zu jeder Gleichung alle drei Koeffizienten und danach die rechte Seite ein."
+    ],
+    "solution": [
+      "Die erweiterte Koeffizientenmatrix ist \\(\\left[\\begin{array}{ccc|c}2&-1&0&3\\\\1&0&4&-1\\end{array}\\right]\\). Die fehlenden Koeffizienten sind null.",
+      "Addiert man das Doppelte der zweiten Gleichung zur ersten, so wird die erste Zeile zu \\((4,-1,8\\mid 1)\\). Die zweite Zeile bleibt erhalten. Der Schritt verändert die rechte Seite derselben Zeile mit."
+    ],
+    "checks": [
+      "Koeffizienten und rechte Seite korrekt angeordnet.",
+      "Addition wirkt auf alle Spalten einschließlich der rechten Seite."
+    ]
+  },
+  {
+    "id": "la-gleichungssystem-zeilenoperationen-loesungsmenge",
+    "voSection": "3.4",
+    "type": "proof",
+    "title": "Warum Gauß die Lösungsmenge erhält",
+    "source": "nr-3.54",
+    "question": "Betrachte ein Gleichungssystem über einem Körper. Sei \\((\\widetilde A\\mid\\widetilde b)\\) durch elementare Zeilenumformungen aus der erweiterten Matrix \\((A\\mid b)\\) entstanden. Zeige, dass \\(Ax=b\\) und \\(\\widetilde A x=\\widetilde b\\) dieselbe Lösungsmenge haben.",
+    "hints": [
+      "Fixiere einen Lösungsvektor und betrachte eine umgeformte Gleichung. Warum funktioniert das Argument auch rückwärts?"
+    ],
+    "solution": [
+      "Für einen festen Lösungsvektor \\(x\\) gelten alle ursprünglichen Gleichungen. Eine Zeilenumformung skaliert eine Gleichung mit einem von null verschiedenen Faktor, addiert ein Vielfaches einer anderen Gleichung oder vertauscht Gleichungen. In allen Fällen bleibt die betreffende Gleichheit für \\(x\\) erfüllt, weil beide Seiten gemeinsam umgeformt werden.",
+      "Jede Operation ist umkehrbar. Deshalb löst jeder Vektor des umgeformten Systems auch das ursprüngliche. Beide Inklusionen gelten nach jedem Schritt, also auch nach der gesamten Folge."
+    ],
+    "checks": [
+      "Veränderung beider Gleichungsseiten berücksichtigt.",
+      "Erhaltung in beide Richtungen mit der Umkehrbarkeit begründet."
+    ]
+  },
+  {
+    "id": "la-gauss-widerspruchszeile",
+    "voSection": "3.4",
+    "type": "quiz",
+    "title": "Welche Zeile macht ein System unlösbar?",
+    "source": "nr-3.54",
+    "question": "Ein reelles System mit drei Unbekannten wird durch Gauß gelöst. Welcher der folgenden Zeilentypen in der erweiterten Matrix zeigt einen Widerspruch?",
+    "hints": [
+      "Lies jede Zeile als Gleichung mit ihrer rechten Seite."
+    ],
+    "solution": [
+      "Die Zeile \\((0,0,0\\mid 2)\\) stellt die Gleichung \\(0=2\\) dar. Über \\(\\mathbb R\\) gibt es dafür keine Lösung."
+    ],
+    "options": [
+      {
+        "label": "\\((0,0,0\\mid 2)\\) über \\(\\mathbb R\\).",
+        "feedback": "Die Koeffizienten verschwinden alle, und die rechte Seite ist von null verschieden."
+      },
+      {
+        "label": "\\((0,0,0\\mid 0)\\).",
+        "feedback": "Diese Gleichung ist für jede Wahl der Variablen erfüllt."
+      },
+      {
+        "label": "\\((0,0,2\\mid 0)\\) über \\(\\mathbb R\\).",
+        "feedback": "Diese Gleichung legt lediglich \\(x_3=0\\) fest."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "id": "la-gauss-freie-variablen-algorithmus",
+    "voSection": "3.4",
+    "type": "card",
+    "title": "Freie Variablen und Rücksubstitution",
+    "source": "nr-3.55",
+    "question": "Sei \\((A\\mid b)\\) die erweiterte Matrix eines Systems mit \\(n\\) Unbekannten über einem Körper \\(K\\), das durch Gauß auf Zeilenstufenform gebracht wurde. Wie liest man Unlösbarkeit ab? Wie bekommt man im lösbaren Fall mit \\(r\\) Pivots in den Koeffizientenspalten eine bijektive Parametrisierung?",
+    "hints": [
+      "Prüfe zuerst die Zeilen ohne Pivot unter den Koeffizienten. Setze danach alle Nichtpivotvariablen frei und rechne von unten nach oben."
+    ],
+    "solution": [
+      "Die Pivots für die Variablen werden in den \\(n\\) Koeffizientenspalten gesucht. Die rechte Seite \\(b\\) wird bei jedem Zeilenschritt mitumgeformt.",
+      "Eine Zeile mit lauter Nullkoeffizienten und von null verschiedener rechter Seite stellt einen Widerspruch dar. Wenn es keine solche Zeile gibt, sind die \\(n-r\\) Variablen aus den Koeffizientenspalten ohne Pivot frei wählbar.",
+      "Für jede Wahl der freien Variablen ergibt Rücksubstitution von der letzten bis zur ersten Pivotzeile genau einen Wert für jede Pivotvariable. Umgekehrt lassen sich aus einer Lösung ihre freien Koordinaten direkt ablesen. Damit sind die Lösungen bijektiv durch \\(K^{n-r}\\) parametrisiert."
+    ],
+    "checks": [
+      "Koeffizientenspalten und rechte Seite im Verfahren unterschieden.",
+      "Widerspruchszeile vollständig charakterisiert.",
+      "Genau \\(n-r\\) freie Variablen in den Nichtpivotspalten.",
+      "Rücksubstitution und Eindeutigkeit der Parameter ergeben Bijektivität."
+    ]
+  },
+  {
+    "id": "la-gauss-freie-variablen-rechnung",
+    "voSection": "3.4",
+    "type": "card",
+    "title": "Eine Lösung mit zwei freien Variablen angeben",
+    "source": "nr-3.55",
+    "question": "Parametrisiere die reelle Lösungsmenge von \\(x_1+2x_2-x_3=4\\), \\(2x_3+x_4=6\\). Welche Variablen sind frei?",
+    "hints": [
+      "Beginne in der zweiten Gleichung. Der jeweils erste von null verschiedene Koeffizient legt die Pivotvariable fest."
+    ],
+    "solution": [
+      "Die Pivotspalten sind \\(1\\) und \\(3\\). Wähle \\(x_2=s\\) und \\(x_4=t\\) frei. Aus der zweiten Gleichung folgt \\(x_3=3-t/2\\), aus der ersten \\(x_1=7-2s-t/2\\).",
+      "Die Lösungsmenge ist \\(\\{(7-2s-t/2,s,3-t/2,t):s,t\\in\\mathbb R\\}\\). Die Parameter sind aus der zweiten und vierten Koordinate wieder ablesbar."
+    ],
+    "checks": [
+      "Freie Variablen \\(x_2,x_4\\) korrekt erkannt.",
+      "Rücksubstitution ergibt die richtigen Formelterme für \\(x_1,x_3\\)."
+    ]
+  },
+  {
+    "id": "la-gauss-nichtpivotspalte",
+    "voSection": "3.4",
+    "type": "quiz",
+    "title": "Freie Spalten zwischen Pivotspalten",
+    "source": "nr-3.55",
+    "question": "In einem lösbaren linearen System mit fünf Unbekannten liegen die Pivots der Stufenform in den Koeffizientenspalten \\(1,3,5\\). Welche Koordinaten sind freie Parameter?",
+    "hints": [
+      "Eine freie Variable gehört genau zu einer Koeffizientenspalte ohne Pivot."
+    ],
+    "solution": [
+      "Die Nichtpivotspalten sind \\(2\\) und \\(4\\). Man kann \\(x_2\\) und \\(x_4\\) frei wählen und anschließend \\(x_5,x_3,x_1\\) in dieser Reihenfolge per Rücksubstitution bestimmen."
+    ],
+    "options": [
+      {
+        "label": "\\(x_1,x_3,x_5\\).",
+        "feedback": "Die Variablen aus den Pivotspalten werden per Rücksubstitution bestimmt."
+      },
+      {
+        "label": "\\(x_2,x_4\\).",
+        "feedback": "Nur diese beiden Variablen gehören zu Spalten ohne Pivot."
+      },
+      {
+        "label": "\\(x_4,x_5\\).",
+        "feedback": "\\(x_5\\) gehört zu einer Pivotspalte. Freie Variablen können auch zwischen Pivotspalten stehen."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "id": "la-anzahl-pivots-invariant",
+    "voSection": "3.4",
+    "type": "proof",
+    "title": "Warum die Anzahl der Pivots von der Matrix abhängt",
+    "source": "nr-3.56",
+    "question": "Bei zwei verschiedenen Gauß-Rechnungen wird dieselbe Matrix \\(A\\) in Zeilenstufenform gebracht. Warum haben die beiden Ergebnisse dieselbe Anzahl von Pivotelementen?",
+    "hints": [
+      "Vergleiche die Nichtnullzeilen beider Stufenformen als Basen desselben Raums."
+    ],
+    "solution": [
+      "Beide Stufenformen haben denselben Zeilenraum wie \\(A\\). Ihre jeweiligen Nichtnullzeilen sind Basen dieses Raums. Also haben beide Familien dieselbe Länge \\(\\dim_K\\operatorname{ZR}(A)\\).",
+      "Jede Nichtnullzeile der Stufenform hat genau ein Pivotelement. Somit ist die Pivotanzahl in beiden Fällen dieselbe."
+    ],
+    "checks": [
+      "Invarianz des Zeilenraums und Basis aus Nichtnullzeilen verwendet.",
+      "Pivotanzahl als Dimension desselben Raums erkannt."
+    ]
+  }
+]

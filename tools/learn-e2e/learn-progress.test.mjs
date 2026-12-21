@@ -4,6 +4,7 @@
 // Nutzt einen laufenden Server auf http://127.0.0.1:8001 oder startet selbst einen
 // (python3 -m http.server 8001 --directory .). Exit-Code 1, sobald ein Test scheitert.
 // Voraussetzung: Playwright mit Chromium (über NODE_PATH oder lokal installiert).
+// LEARN_TEST_BROWSER kann auf eine andere Chromium-Installation zeigen.
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -52,8 +53,8 @@ const atSummer = (day, time = '10:00') => new Date(`${day}T${time}:00+02:00`);
 
 async function newContext(browser, { time = at('2026-12-14'), viewport, init } = {}) {
   const context = await browser.newContext({ timezoneId: TZ, locale: 'de-AT', viewport });
-  // Externe Schriften nicht laden (offline-fähiger, deterministischer Test).
-  await context.route(/fonts\.(googleapis|gstatic)\.com/, route => route.abort());
+  // Externe Gestaltungsmittel sollen den lokalen Funktionstest nicht verzögern.
+  await context.route(/fonts\.(googleapis|gstatic)\.com|media\.grazer\.net\/assets\//, route => route.abort());
   await context.clock.setFixedTime(time);
   if (init) await context.addInitScript(init);
   const errors = [];
@@ -685,10 +686,61 @@ test('Hell/Dunkel-Umschaltung wird gemerkt', async ({ page }) => {
   assert.equal(await page.locator('.theme-btn').getAttribute('aria-pressed'), String(after === 'dark'));
 });
 
+test('Lineare Algebra nutzt die gemeinsame Lernoberfläche und speichert getrennt von Analysis', async ({ page }) => {
+  await open(page, '#lernen/4.1/continuity-definition');
+  await compareAndRate(page, 'Selbstständig');
+  const analysis = await stored(page);
+
+  await page.setViewportSize({ width: 360, height: 800 });
+  const la = BASE + 'lineare-algebra-1/';
+  await page.goto(la);
+  await ready(page);
+  assert.match(await heading(page), /Kapitel 1 · Lösung linearer Gleichungssysteme/);
+  const chapters = page.locator('#chapter-select');
+  assert.equal(await chapters.locator('option').count(), 6);
+  await chapters.selectOption('0');
+  await page.getByRole('link', { name: /Lineare Modelle und ihre Geometrie/ }).click();
+  await page.getByRole('heading', { name: 'Lineare Modelle und ihre Geometrie' }).waitFor();
+  assert.equal(await page.locator('.solution').count(), 0);
+
+  await page.getByRole('button', { name: /Fragenübersicht öffnen/ }).click();
+  const picker = page.getByRole('dialog', { name: 'Fragenübersicht' });
+  assert.equal(await picker.isVisible(), true);
+  await picker.getByLabel('Nummer oder Titel').fill('2');
+  await picker.getByLabel('Nummer oder Titel').press('Enter');
+  await page.getByRole('heading', { name: 'Aus Bedingungen ein Gleichungssystem bilden' }).waitFor();
+  assert.equal(await picker.count(), 0);
+  await link(page, 'Vorherige Frage').click();
+  await page.getByRole('heading', { name: 'Lineare Modelle und ihre Geometrie' }).waitFor();
+
+  await btn(page, 'Mit Lösung vergleichen').click();
+  assert.equal(await page.locator('.solution a').getAttribute('href'), '/lineare-algebra-1/#was-ist-lineare-algebra');
+  await btn(page, 'Lösung ausblenden').click();
+  assert.equal(await page.locator('.solution').count(), 0);
+  await btn(page, 'Lösung erneut ansehen').click();
+  await btn(page, 'Selbstständig').click();
+  await page.locator('.attempt-result').waitFor();
+  await reload(page);
+  assert.equal(await heading(page), 'Lineare Modelle und ihre Geometrie');
+  const laProgress = await page.evaluate(() => JSON.parse(localStorage.getItem('mgn-learn-la1-v1')));
+  assert.equal(laProgress.records['la-grundidee-lineare-algebra'].rating, 'independent');
+  assert.deepEqual(await stored(page), analysis);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+
+  await page.getByRole('link', { name: 'Prüfungsfragen', exact: true }).click();
+  await page.getByRole('heading', { name: 'Prüfungsfragen', exact: true }).waitFor();
+  await page.getByRole('button', { name: /^Fragen starten · / }).first().click();
+  assert.equal(await link(page, '‹ Zu den Prüfungsfragen').isVisible(), true);
+  const pdf = await page.getByRole('link', { name: 'Alle Fragen als PDF' }).getAttribute('href');
+  const response = await page.request.get(new URL(pdf, la).href);
+  assert.equal(response.ok(), true);
+  assert.equal((await response.body()).subarray(0, 5).toString(), '%PDF-');
+});
+
 // ---------- Ausführung ----------
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
 await ensureServer();
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.LEARN_TEST_BROWSER });
 let failed = 0;
 for (const { name, fn } of tests) {
   if (only && !name.includes(only)) continue;
