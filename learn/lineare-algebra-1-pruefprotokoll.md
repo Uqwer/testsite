@@ -4,11 +4,11 @@ Der Katalog beruht auf der [VO-Mitschrift Faber, WiSe 2026](../lineare-algebra-1
 
 | Kapitel | Inhalt | Fragen |
 | --- | --- | ---: |
-| 0–1 | Lineare Modelle, Gleichungssysteme und Gauß-Verfahren | 11 |
-| 2.1–2.2 | Gruppen, Ringe und Körper | 49 |
-| 3–3.4 | Vektorräume und Moduln, Unterräume, Unabhängigkeit, Basen, Dimension und Zeilenumformungen | 74 |
-| 4–4.3 | Lineare Abbildungen, direkte Summen, Bild, Faser, Kern, Rang und Lösbarkeit | 43 |
-| 5–5.1 | Matrizenprodukte und Verkettung | 11 |
+| 1–2 | Lineare Modelle, Gleichungssysteme und Gauß-Verfahren | 11 |
+| 3.1–3.2 | Gruppen, Ringe und Körper | 49 |
+| 4–4.4 | Vektorräume und Moduln, Unterräume, Unabhängigkeit, Basen, Dimension und Zeilenumformungen | 74 |
+| 5–5.3 | Lineare Abbildungen, direkte Summen, Bild, Faser, Kern, Rang und Lösbarkeit | 43 |
+| 6–6.1 | Matrizenprodukte und Verkettung | 11 |
 | **Gesamt** | **79 Karteikarten, 83 Beweise, 26 Quizfragen** | **188** |
 
 Die drei Trainingsrunden unter „Prüfungsfragen“ greifen 26 Fragen aus dem Katalog auf. Grundlage sind zentrale Aussagen und prüfungsnahe Anwendungen aus der Mitschrift. Die Abdeckung konzentriert sich auf Definitionen, Sätze, Beweise und zentrale Bemerkungen. Einige Leitbeispiele sind durch eigene Aufgaben mit neuen Zahlen abgebildet.
@@ -22,7 +22,7 @@ Die drei Trainingsrunden unter „Prüfungsfragen“ greifen 26 Fragen aus dem K
 
 5. In der vertieften Runde wurde der vollständige Katalog erneut gegen die Mitschrift gelesen. Die Gruppentafel enthält jetzt alle Kerneigenschaften aus der Einführung. Die Fragen zu Unterraumsummen und Rangkriterien nennen ihre Voraussetzungen im Fragetext.
 
-Fünf Stellen der Mitschrift sind im Fragenkatalog mathematisch präzisiert. Bei der Einschränkung eines unitären Moduls auf einen Unterring bleibt die Einheitsregel durch dieselbe Eins erhalten. Die drei Erzeuger aus dem Beispiel 3.33 sind abhängig und bilden ein unverkürzbares Erzeugendensystem. Der dort beschriebene Modul besitzt die Basis `((1,1),(0,2))`. Eine getrennte Karte verwendet `ℤ/6ℤ` als Beispiel für einen Modul ohne Basis. Für zwei linear unabhängige Vektoren in Beispiel 3.26 gilt etwa `v ≠ 0` und `w ∉ Span(v)`. Das schließt auch einen verschwindenden zweiten Vektor aus. Für maximale lineare Unabhängigkeit in Satz 3.34 muss die Ausgangsfamilie selbst linear unabhängig sein. Die eindeutige Dreierzerlegung in Bemerkung 4.16 verwendet fest gewählte Komplemente des Schnitts in den beiden Unterräumen.
+Fünf Stellen der Mitschrift sind im Fragenkatalog mathematisch präzisiert. Bei der Einschränkung eines unitären Moduls auf einen Unterring bleibt die Einheitsregel durch dieselbe Eins erhalten. Die drei Erzeuger aus dem Beispiel 4.33 sind abhängig und bilden ein unverkürzbares Erzeugendensystem. Der dort beschriebene Modul besitzt die Basis `((1,1),(0,2))`. Eine getrennte Karte verwendet `ℤ/6ℤ` als Beispiel für einen Modul ohne Basis. Für zwei linear unabhängige Vektoren in Beispiel 4.26 gilt etwa `v ≠ 0` und `w ∉ Span(v)`. Das schließt auch einen verschwindenden zweiten Vektor aus. Für maximale lineare Unabhängigkeit in Satz 4.34 muss die Ausgangsfamilie selbst linear unabhängig sein. Die eindeutige Dreierzerlegung in Bemerkung 5.16 verwendet fest gewählte Komplemente des Schnitts in den beiden Unterräumen.
 
 ## Nachprüfung der Anwendung
 

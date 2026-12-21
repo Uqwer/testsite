@@ -15,7 +15,7 @@
       { t: 'Analysis 1', s: 'Mitschrift Grabner · WiSe 2026', links: [
         ['Skriptum öffnen', '/analysis-1/', 'pri'], ['Lernen', '/learn/'], ['Suchen', '/analysis-1/#suche'], ['PDF', 'https://media.grazer.net/downloads/Analysis1-Skriptum.pdf?download=1', 'dl'], ['LaTeX (ZIP)', 'https://media.grazer.net/downloads/Analysis1-LaTeX.zip?download=1', 'dl']] },
       { t: 'Lineare Algebra 1', s: 'Mitschrift Faber · WiSe 2026', links: [
-        ['Skriptum öffnen', '/lineare-algebra-1/', 'pri'], ['Lernen', '/learn/lineare-algebra-1/'], ['Suchen', '/lineare-algebra-1/#suche'], ['PDF', 'https://media.grazer.net/downloads/LineareAlgebra1-Skriptum.pdf?download=1', 'dl'], ['LaTeX (ZIP)', 'https://media.grazer.net/downloads/LineareAlgebra1-LaTeX.zip?download=1', 'dl']] },
+        ['Skriptum öffnen', '/lineare-algebra-1/', 'pri'], ['Lernen', '/learn/lineare-algebra-1/'], ['Suchen', '/lineare-algebra-1/#suche'], ['PDF', '/tools/media-upload/downloads/LineareAlgebra1-Skriptum.pdf', 'dl'], ['LaTeX (ZIP)', '/tools/media-upload/downloads/LineareAlgebra1-LaTeX.zip', 'dl']] },
     ] },
     { key: 'lernen', label: 'Lernen', all: ['/learn/', 'Lernbereich öffnen'], items: [
       { t: 'Analysis 1', s: '336 Lernfragen · Kapitel 1–6 · Altfragen', links: [

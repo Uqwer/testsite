@@ -1,7 +1,8 @@
 # Dateien für media.grazer.net
 
-Diese Dateien gehören in das öffentliche Verzeichnis des Medienservers
-(`/mnt/grazer-media/public/` auf kampfmaschine), nicht auf GitHub Pages.
+Die Website bindet das gemeinsame Menü und die Downloads zur Linearen Algebra
+direkt aus diesem Ordner auf GitHub Pages ein. Die folgenden Pfade auf dem
+Medienserver (`/mnt/grazer-media/public/` auf kampfmaschine) dienen auch bestehenden Direktlinks.
 
 | Datei hier | Ziel auf dem Medienserver | Zweck |
 |---|---|---|

@@ -18,9 +18,9 @@
     const entries = [];
     const normalize = s => s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/\s+/g,' ').trim();
     const add = (node, title, type) => entries.push({node, title, type, key:normalize(title)});
-    for (const node of document.querySelectorAll('.doc h1[id],.doc h2[id],.doc .defn[id],.doc .satz[id],.doc .lem[id],.doc .bem[id],.doc .lernbsp[id],.doc .nebengedanken[id]')) {
+    for (const node of document.querySelectorAll('.doc h1[id],.doc h2[id],.doc h3[data-number][id],.doc .defn[id],.doc .satz[id],.doc .lem[id],.doc .bem[id],.doc .lernbsp[id],.doc .nebengedanken[id]')) {
       const title = (node.querySelector('.bt') || node).textContent.trim();
-      const type = node.matches('h1,h2') ? 'Kapitel' : node.matches('.defn') ? 'Definitionen' : node.matches('.satz,.lem') ? 'Sätze und Lemmata' : node.matches('.lernbsp') ? 'Beispiele' : 'Bemerkungen';
+      const type = node.matches('h1,h2,h3') ? 'Kapitel' : node.matches('.defn') ? 'Definitionen' : node.matches('.satz,.lem') ? 'Sätze und Lemmata' : node.matches('.lernbsp') ? 'Beispiele' : 'Bemerkungen';
       add(node, title, type);
       const proof = node.nextElementSibling;
       if (type === 'Sätze und Lemmata' && proof?.matches('.proof')) {
@@ -30,7 +30,7 @@
     }
     const box = el('dialog', '', 'lh-search');
     box.setAttribute('aria-labelledby','lh-title');
-    box.innerHTML = '<div class="lh-head"><strong id="lh-title">Im Skriptum suchen</strong><button type="button">Schließen</button></div><input type="search" aria-label="Suchbegriff oder Nummer" placeholder="z. B. Basis oder 4.33"><select aria-label="Einträge filtern"><option value="">Alle Einträge</option></select><div role="status"></div><div class="lh-results"></div>';
+    box.innerHTML = '<div class="lh-head"><strong id="lh-title">Im Skriptum suchen</strong><button type="button">Schließen</button></div><input type="search" aria-label="Suchbegriff oder Nummer" placeholder="z. B. Basis oder 5.33"><select aria-label="Einträge filtern"><option value="">Alle Einträge</option></select><div role="status"></div><div class="lh-results"></div>';
     document.body.append(box);
     const input = box.querySelector('input'), filter = box.querySelector('select'), results = box.querySelector('.lh-results');
     for (const type of ['Kapitel','Definitionen','Sätze und Lemmata','Beweise','Beispiele','Bemerkungen']) filter.add(new Option(type,type));
@@ -69,7 +69,7 @@
       let id;
       try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
       const node = document.getElementById(id);
-      if (!node?.matches('.doc .proof,.doc .defn,.doc .satz,.doc .lem,.doc .bem,.doc .lernbsp,.doc .nebengedanken,.doc h1,.doc h2')) return;
+      if (!node?.matches('.doc .proof,.doc .defn,.doc .satz,.doc .lem,.doc .bem,.doc .lernbsp,.doc .nebengedanken,.doc h1,.doc h2,.doc h3[data-number]')) return;
       node.tabIndex = -1;
       node.focus({preventScroll:true});
       const align = () => { if (location.hash.slice(1) === encodeURIComponent(id) || location.hash.slice(1) === id) node.scrollIntoView({block:'start'}); };

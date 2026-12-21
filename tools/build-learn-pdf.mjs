@@ -56,8 +56,8 @@ function typeset(text) {
 }
 
 const areas = new Map(catalog.chapters.flatMap(chapter => [
-  [chapter.number, 'Kapitel ' + chapter.number + ' · ' + chapter.title],
-  ...chapter.sections.map(section => [section.number, '§ ' + section.number + ' · ' + section.title])
+  [chapter.number, 'Kapitel ' + (chapter.displayNumber ?? chapter.number) + ' · ' + chapter.title],
+  ...chapter.sections.map(section => [section.number, '§ ' + (section.displayNumber ?? section.number) + ' · ' + section.title])
 ]));
 
 function orderBySection(list) {
