@@ -510,6 +510,36 @@ test('Zwei Tabs mit derselben Frage: Hilfe aus dem anderen Tab bleibt für den V
   await other.close();
 });
 
+test('Quiz-Wertung übernimmt einen späteren Hinweis aus dem zweiten Tab', async ({ page, context }) => {
+  const id = 'la-unabhaengigkeit-set-familie';
+  const url = BASE + 'lineare-algebra-1/#lernen/3.2/' + id;
+  const other = await context.newPage();
+  for (const tab of [page, other]) { await tab.goto(url); await ready(tab); }
+  await page.locator('.choice-form input[type=radio]').nth(2).check();
+  await btn(other, 'Hinweis anzeigen').click();
+  await btn(page, 'Antwort prüfen').click();
+  assert.match(await page.locator('.attempt-result').innerText(), /Richtig/);
+  const state = await page.evaluate(() => JSON.parse(localStorage.getItem('mgn-learn-la1-v1')));
+  assert.equal(state.records[id]?.rating, 'assisted');
+});
+
+test('Selbsteinstufung berücksichtigt eine später im zweiten Tab geöffnete Lösung', async ({ page, context }) => {
+  const hash = '#lernen/4.1/continuity-definition';
+  const other = await context.newPage();
+  await open(page, hash);
+  await open(other, hash);
+  await btn(page, 'Mit Lösung vergleichen').click();
+  assert.ok((await ratingOptions(page)).includes('Selbstständig'));
+  await other.locator('.task-help summary').click();
+  await btn(other, 'Lösung direkt ansehen').click();
+  await btn(page, 'Selbstständig').click();
+  assert.deepEqual(await ratingOptions(page), ['Wiederholen']);
+  assert.match(await page.locator('.assessment .notice').innerText(), /anderen Tab/);
+  assert.equal((await stored(page)).records['continuity-definition'], undefined);
+  await btn(page, 'Wiederholen').click();
+  assert.equal((await stored(page)).records['continuity-definition'].rating, 'repeat');
+});
+
 test('Beschädigter Lernstand: kein Absturz, Hinweis erscheint, neue Versuche werden wieder gespeichert', async ({ page, errors }) => {
   await open(page, '#lernen/4.1');
   for (const raw of ['{kaputt', 'null', '{"version":1,"records":[],"drafts":{}}', '"x"']) {
@@ -731,6 +761,78 @@ test('Probeklausur: Zeit, Abgabe, Selbstbewertung, Ergebnis und Fortsetzen nach 
   // Lernstand der regulären Fragen bleibt unberührt
   const progress = await stored(page);
   assert.ok(!progress || !items.some(item => progress.records?.[item.id]));
+});
+
+test('Probeklausur bleibt bei Speicherfehler im Tab und überschreibt keine andere Sitzung', async ({ page, context }) => {
+  await page.addInitScript(() => {
+    const originalSet = Storage.prototype.setItem;
+    window.examStorageBlocked = true;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'mgn-learn-exams-v1' && window.examStorageBlocked) throw new DOMException('voll', 'QuotaExceededError');
+      originalSet.call(this, key, value);
+    };
+  });
+  const exam = curriculum.exams[0];
+  const items = allItems.filter(item => item.bank === exam.id);
+  await open(page, '#probeklausur/' + exam.id);
+  await btn(page, 'Probeklausur starten').click();
+  await page.locator('.probe-clock').waitFor();
+  assert.match(await panelText(page), /Beim Neuladen geht der aktuelle Stand verloren/);
+  await btn(page, 'Nächste Aufgabe').click();
+  assert.equal(await page.locator('.probe-task-view h3').innerText(), items[1].title);
+  await go(page, '#altfragen');
+  await link(page, 'Probeklausur fortsetzen · ' + exam.title).click();
+  await page.locator('.probe-clock').waitFor();
+  assert.equal(await page.locator('.probe-task-view h3').innerText(), items[1].title);
+  assert.equal(await page.evaluate(() => localStorage.getItem('mgn-learn-exams-v1')), null);
+
+  const other = await context.newPage();
+  await open(other, '#probeklausur/' + exam.id);
+  await btn(other, 'Probeklausur starten').click();
+  const saved = await other.evaluate(() => localStorage.getItem('mgn-learn-exams-v1'));
+  assert.ok(saved);
+  await page.evaluate(() => { window.examStorageBlocked = false; });
+  await btn(page, 'Nächste Aufgabe').click();
+  assert.equal(await page.locator('.probe-task-view h3').innerText(), items[2].title);
+  assert.equal(await other.evaluate(() => localStorage.getItem('mgn-learn-exams-v1')), saved);
+});
+
+test('Probeklausur addiert Bewertungen aus zwei Tabs und verwendet den Originalschlüssel', async ({ page, context }) => {
+  const exam = curriculum.exams[0];
+  const items = allItems.filter(item => item.bank === exam.id);
+  const hash = '#probeklausur/' + exam.id;
+  const readAttempt = tab => tab.evaluate(() => JSON.parse(localStorage.getItem('mgn-learn-exams-v1')));
+  const mark = (tab, points) => tab.locator('.probe-score').getByRole('button', { name: String(points), exact: true }).click();
+
+  await open(page, hash);
+  await btn(page, 'Probeklausur starten').click();
+  page.once('dialog', dialog => dialog.accept());
+  await btn(page, 'Abgeben und bewerten').click();
+  await page.locator('.probe-score').waitFor();
+
+  const other = await context.newPage();
+  await open(other, hash);
+  await btn(other, 'Nächste Aufgabe').click();
+  await mark(page, 1);
+  await mark(other, 1);
+  assert.deepEqual((await readAttempt(other)).active.points, { [items[0].id]: 1, [items[1].id]: 1 });
+
+  let remaining = 16;
+  for (const item of items.slice(2)) {
+    assert.equal(await other.locator('.probe-task-view h3').innerText(), item.title);
+    const points = Math.min(remaining, item.points);
+    await mark(other, points);
+    remaining -= points;
+  }
+  assert.equal(remaining, 0);
+  assert.match(await panelText(other), /Note laut Klausurschlüssel: Genügend \(4\)/);
+  assert.equal((await readAttempt(other)).history.at(-1).total, 18);
+
+  await mark(page, 2);
+  const completed = await readAttempt(other);
+  assert.equal(completed.active, null);
+  assert.equal(completed.history.at(-1).total, 18);
+  assert.equal(completed.history.length, 1);
 });
 
 test('Probeklausur: abgelaufene Zeit gibt automatisch ab', async ({ page }) => {

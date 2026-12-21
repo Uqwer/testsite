@@ -217,7 +217,7 @@
     "source": "nr-3.8",
     "question": "Gib in \\(\\mathbb Z/6\\mathbb Z\\) als \\(\\mathbb Z\\)-Modul einen von null verschiedenen Skalar \\(n\\) und einen von null verschiedenen Vektor \\(v\\) mit \\(nv=0\\) an. Warum greift das Kürzungsargument aus dem Vektorraum hier nicht?",
     "hints": [
-      "Suche zwei ganze Zahlen, deren Produkt durch \\(6\\) teilbar ist, obwohl beide Reste von null verschieden sind."
+      "Suche eine ganze Zahl \\(n\\ne0\\) und den Repräsentanten einer von null verschiedenen Restklasse, deren Produkt durch \\(6\\) teilbar ist."
     ],
     "solution": [
       "Für \\(n=2\\) und \\(v=\\overline 3\\) gilt \\(2\\overline 3=\\overline 6=\\overline 0\\). Dabei ist \\(2\\ne0\\) in \\(\\mathbb Z\\) und \\(\\overline 3\\ne\\overline 0\\) im Modul.",
@@ -625,7 +625,7 @@
     "type": "quiz",
     "title": "Warum eine endliche Liste keine hohen Grade erzeugt",
     "source": "nr-3.24",
-    "question": "In \\(K[t]\\) hat jedes Polynom einer endlichen Liste höchstens Grad \\(d\\), wobei das Nullpolynom erlaubt ist. Welcher Vektor liegt sicher außerhalb der linearen Hülle der Liste?",
+    "question": "Sei \\(K\\) ein Körper und \\(d\\ge0\\) eine ganze Zahl. In der nichtleeren endlichen Liste \\(p_1,\\ldots,p_n\\) in \\(K[t]\\) hat jedes Polynom höchstens Grad \\(d\\), wobei auch das Nullpolynom erlaubt ist. Welcher Vektor liegt sicher außerhalb der linearen Hülle dieser Liste?",
     "hints": [
       "Die Skalare in einer Linearkombination sind Elemente von \\(K\\)."
     ],
@@ -642,7 +642,7 @@
         "feedback": "Sein Koeffizient zum Grad \\(d+1\\) kann in keiner Linearkombination der Liste entstehen."
       },
       {
-        "label": "Jedes Polynom der Liste mit Grad \\(d\\).",
+        "label": "Das erste Polynom \\(p_1\\) der Liste.",
         "feedback": "Ein Polynom der Liste gehört mit dem Koeffizienten \\(1\\) zur Hülle."
       }
     ],
@@ -801,7 +801,7 @@
     "source": "nr-3.31",
     "question": "Zeige in einem \\(K\\)-Vektorraum, dass ein einzelner Vektor genau dann linear unabhängig ist, wenn er von null verschieden ist. Warum ist eine Vektorfamilie abhängig, sobald sie den Nullvektor oder einen Vektor an zwei verschiedenen Indizes enthält?",
     "hints": [
-      "Kürze einen von null verschiedenen Skalar. Baue für die anderen Aussagen eine Nullrelation mit einem beziehungsweise zwei nichttrivialen Koeffizienten."
+      "Nutze für \\(v\\ne0\\) die Kürzungsregel bei \\(\\lambda v=0v\\). Baue für die anderen Aussagen eine Nullrelation mit einem beziehungsweise zwei nichtverschwindenden Koeffizienten."
     ],
     "solution": [
       "Bei \\(v\\ne0\\) folgt aus \\(\\lambda v=0\\) nach der Kürzungsregel \\(\\lambda=0\\). Für \\(v=0\\) gilt dagegen \\(1v=0\\) und damit lineare Abhängigkeit.",
@@ -1079,7 +1079,7 @@
     "type": "proof",
     "title": "Zwei endliche Basen haben dieselbe Länge",
     "source": "nr-3.41",
-    "question": "Beweise, dass zwei endliche Basen desselben Vektorraums dieselbe Länge haben.",
+    "question": "Ein Vektorraum besitzt zwei endliche Basen mit \\(n\\) und \\(m\\) Vektoren. Beweise, dass \\(n=m\\) gilt.",
     "hints": [
       "Verwende jeweils eine Familie als Basis und die andere nur als unabhängige Familie."
     ],
@@ -1222,7 +1222,7 @@
     "voSection": "3.4",
     "type": "card",
     "title": "Vier elementare Zeilenumformungen",
-    "source": "nr-3.47",
+    "source": "elementare-umformungen-von-matrizen",
     "question": "Welche vier Typen elementarer Zeilenumformungen unterscheidet die Vorlesung? Gib für jeden Typ an, wie man ihn rückgängig macht. Die Skalare liegen im Körper \\(K\\).",
     "hints": [
       "Eine Zeile darf nur mit einem invertierbaren Skalar multipliziert werden. Achte beim Addieren darauf, welche Zeile sich ändert."
@@ -1366,7 +1366,7 @@
     "type": "proof",
     "title": "Warum die Nichtnullzeilen eine Basis bilden",
     "source": "nr-3.51",
-    "question": "Sei \\(B\\) eine durch Zeilenumformungen aus \\(A\\) gewonnene Zeilenstufenform. Beweise, dass die von null verschiedenen Zeilen von \\(B\\) eine Basis von \\(\\operatorname{ZR}(A)\\) bilden.",
+    "question": "Sei \\(B\\) eine durch elementare Zeilenumformungen aus \\(A\\) gewonnene Zeilenstufenform. Beweise, dass die von null verschiedenen Zeilen von \\(B\\) eine Basis von \\(\\operatorname{ZR}(A)\\) bilden.",
     "hints": [
       "Prüfe erst den Span und dann die Koeffizienten einer Nullrelation mit Hilfe der Pivotspalten von links nach rechts."
     ],

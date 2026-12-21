@@ -46,21 +46,23 @@
     "id": "la-4-aus-matrix-lineare-abbildung",
     "voSection": "4",
     "type": "proof",
-    "title": "Warum Matrixabbildungen linear sind",
+    "title": "Lineare Abbildungen und ihre Matrizen",
     "source": "nr-4.1",
-    "question": "Sei \\(A\\) eine \\(m\\times n\\)-Matrix über \\(K\\). Beweise, dass \\(F_A:K^n\\to K^m\\) mit \\(F_A(x)=Ax\\) linear ist. Was sind die Bilder der Standardbasisvektoren?",
+    "question": "Sei \\(A\\) eine \\(m\\times n\\)-Matrix über einem Körper \\(K\\). Beweise, dass \\(F_A:K^n\\to K^m\\) mit \\(F_A(x)=Ax\\) linear ist. Was sind die Bilder der Standardbasisvektoren? Wie erhältst du umgekehrt aus einer linearen Abbildung \\(F:K^n\\to K^m\\) ihre eindeutige Matrix?",
     "hints": [
       "Schreibe eine Koordinate des Produkts als endliche Summe."
     ],
     "solution": [
       "Für \\(x,y\\in K^n\\) und \\(\\lambda,\\mu\\in K\\) ist die \\(i\\)-te Koordinate von \\(A(\\lambda x+\\mu y)\\) gleich \\(\\sum_j a_{ij}(\\lambda x_j+\\mu y_j)\\).",
       "Ausmultiplizieren und Ausklammern liefert \\(\\lambda\\sum_j a_{ij}x_j+\\mu\\sum_j a_{ij}y_j\\). Somit gilt \\(F_A(\\lambda x+\\mu y)=\\lambda F_A(x)+\\mu F_A(y)\\).",
-      "Der Standardbasisvektor \\(e_j\\) hat genau an Position \\(j\\) den Eintrag \\(1\\), also ist \\(Ae_j\\) die \\(j\\)-te Spalte."
+      "Der Standardbasisvektor \\(e_j\\) hat genau an Position \\(j\\) den Eintrag \\(1\\), also ist \\(Ae_j\\) die \\(j\\)-te Spalte.",
+      "Für \\(x=\\sum_j x_j e_j\\) gilt \\(F(x)=\\sum_j x_jF(e_j)\\). Die Matrix mit den Spalten \\(F(e_j)\\) beschreibt daher \\(F\\), und jede Matrix, die \\(F\\) beschreibt, muss diese Spalten haben. Umgekehrt definiert jede Wahl von \\(n\\) Bildern in \\(K^m\\) über diese Matrix eine lineare Abbildung."
     ],
     "checks": [
       "Matrix-Vektor-Produkt komponentenweise verwendet",
       "Beide Linearitätsbedingungen zusammen geprüft",
-      "Standardbasisvektor mit Spalte verknüpft"
+      "Standardbasisvektor mit Spalte verknüpft",
+      "Existenz und Eindeutigkeit der Matrix aus den Basisbildern erklärt"
     ]
   },
   {
@@ -68,7 +70,7 @@
     "voSection": "4",
     "type": "quiz",
     "title": "Welche Vorschrift ist linear?",
-    "source": "nr-4.4",
+    "source": "nr-4.1",
     "question": "Welche der folgenden Abbildungen ist über \\(\\mathbb R\\) linear?",
     "hints": [
       "Jede lineare Abbildung bildet Null auf Null ab. Welche Vorschrift besteht auch den Test für Addition und Skalare?"
@@ -386,7 +388,8 @@
     "solution": [
       "Ist \\(V=U+W\\), ergibt \\(\\dim(U+W)+\\dim(U\\cap W)=\\dim U+\\dim W\\), dass der Schnitt Dimension null hat. Die Summe ist damit direkt.",
       "Ist der Schnitt trivial, hat \\(U+W\\) nach der Formel dieselbe Dimension wie \\(V\\). Ein Unterraum gleicher endlicher Dimension ist der ganze Raum.",
-      "Für \\(V=U\\oplus W\\) gilt gleichzeitig \\(U+W=V\\) und \\(U\\cap W=\\{0\\}\\). Die Dimensionsgleichheit folgt dann ebenfalls aus der Formel."
+      "Für \\(V=U\\oplus W\\) gilt gleichzeitig \\(U+W=V\\) und \\(U\\cap W=\\{0\\}\\). Die Dimensionsgleichheit folgt dann ebenfalls aus der Formel.",
+      "In \\(V=\\mathbb R^2\\) zeigen \\(U=V\\) und \\(W=\\operatorname{span}\\{(1,0)\\}\\), dass \\(U+W=V\\) allein nicht genügt. Für \\(U=\\operatorname{span}\\{(1,0)\\}\\) und \\(W=\\{0\\}\\) ist der Schnitt trivial, doch die Summe ist kleiner als \\(V\\)."
     ],
     "checks": [
       "Summenbedingung in Schnittbedingung übersetzt",
@@ -534,7 +537,7 @@
     "voSection": "4.2",
     "type": "card",
     "title": "Nichtleere Fasern zerlegen den Definitionsbereich",
-    "source": "nr-4.24",
+    "source": "nr-4.27",
     "question": "Sei \\(f:X\\to Y\\) eine beliebige Abbildung. Warum bilden die nichtleeren Fasern von \\(f\\) eine Partition von \\(X\\)? Welche Äquivalenzrelation gehört dazu?",
     "hints": [
       "Jedes Element hat genau einen Bildwert. Überlege, welche Elemente denselben Bildwert haben."
@@ -979,18 +982,20 @@
     "type": "card",
     "title": "Zeile mal Spalte beim Matrixprodukt",
     "source": "nr-5.1",
-    "question": "Für welche Größen von \\(A\\) und \\(B\\) ist \\(AB\\) definiert? Wie groß ist das Produkt und wie berechnest du \\((AB)_{ik}\\)? Über welcher Art von Skalarenring ist diese Rechenregel möglich?",
+    "question": "Für welche Größen von \\(A\\) und \\(B\\) ist \\(AB\\) definiert? Wie groß ist das Produkt und wie berechnest du \\((AB)_{ik}\\)? Wann ist auch \\(BA\\) definiert? Über welcher Art von Skalarenring ist diese Rechenregel möglich?",
     "hints": [
       "Beide Faktoren teilen dieselbe innere Größe."
     ],
     "solution": [
       "Für \\(A\\in M_{m\\times n}(R)\\) und \\(B\\in M_{n\\times r}(R)\\) ist \\(AB\\in M_{m\\times r}(R)\\) definiert. Die Anzahl der Spalten von \\(A\\) muss zur Anzahl der Zeilen von \\(B\\) passen.",
-      "Der Eintrag \\((AB)_{ik}=\\sum_{j=1}^n a_{ij}b_{jk}\\) entsteht aus Zeile \\(i\\) von \\(A\\) und Spalte \\(k\\) von \\(B\\). Die Definition funktioniert über einem beliebigen Ring \\(R\\). Die Reihenfolge der Faktoren im Summanden gehört zur Vorschrift."
+      "Der Eintrag \\((AB)_{ik}=\\sum_{j=1}^n a_{ij}b_{jk}\\) entsteht aus Zeile \\(i\\) von \\(A\\) und Spalte \\(k\\) von \\(B\\). Die Definition funktioniert über einem beliebigen Ring \\(R\\). Die Reihenfolge der Faktoren im Summanden gehört zur Vorschrift.",
+      "Bei diesen Größen ist \\(BA\\) genau dann definiert, wenn \\(r=m\\). Über einem Ring mit Eins wählt \\(Ae_j\\) die \\(j\\)-te Spalte und \\(e_i^{\\mathsf T}A\\) die \\(i\\)-te Zeile von \\(A\\). Hier sind die Einheitsvektoren jeweils passend dimensioniert."
     ],
     "checks": [
       "Bedingung an die inneren Größen genannt",
       "Äußere Größen korrekt gelesen",
-      "Eintragsformel und Faktorenreihenfolge angegeben"
+      "Eintragsformel und Faktorenreihenfolge angegeben",
+      "Bedingung für das umgekehrte Produkt angegeben"
     ]
   },
   {
@@ -1040,7 +1045,7 @@
     "type": "quiz",
     "title": "Ein rechteckiges Matrixprodukt berechnen",
     "source": "nr-5.4",
-    "question": "Seien \\(A=\\begin{pmatrix}1&-1&2\\\\0&1&3\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}2&1\\\\1&0\\\\-1&2\\end{pmatrix}\\). Was ist \\(AB\\)?",
+    "question": "Seien die reellen Matrizen \\(A=\\begin{pmatrix}1&-1&2\\\\0&1&3\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}2&1\\\\1&0\\\\-1&2\\end{pmatrix}\\). Was ist \\(AB\\)?",
     "hints": [
       "Die erste Zeile von A ergibt mit der ersten Spalte von B den Eintrag oben links."
     ],

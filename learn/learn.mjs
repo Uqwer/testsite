@@ -1,4 +1,4 @@
-import { createExamMode } from './exam-mode.mjs?v=probe-1';
+import { createExamMode } from './exam-mode.mjs?v=probe-2';
 import { STORAGE_KEY, LEARNING_FORMATS, RATINGS, readProgress, recordAttempt, masteryLevel, dueItems, nextItem, itemsForFormat, allowedRatings } from './study-state.mjs?v=lernstand-2';
 
 const $ = id => document.getElementById(id);
@@ -723,6 +723,15 @@ function storeDraft() {
   if (round) saveRound();
 }
 
+// Bewertet wird mit der bis zu diesem Klick genutzten Hilfe, auch aus anderen Tabs.
+function syncAttemptHelp() {
+  if (round?.kind === 'extra') return;
+  if (storage) {
+    try { useSharedProgress(readSharedProgress()); } catch {}
+  }
+  Object.assign(active.draft, mergeDraft(progress.drafts[active.item.id], active.draft));
+}
+
 function finish(rating, feedback = null) {
   if (active.result) return;
   status.textContent = '';
@@ -867,7 +876,17 @@ function renderOpen(item, draft) {
   const assessment = node('div', 'assessment');
   const controls = node('div', 'rating-actions');
   for (const rating of allowedRatings(draft)) {
-    controls.append(button(RATINGS[rating], () => finish(rating)));
+    controls.append(button(RATINGS[rating], () => {
+      syncAttemptHelp();
+      if (allowedRatings(active.draft).includes(rating)) {
+        finish(rating);
+        return;
+      }
+      renderItem('.rating-actions button');
+      const message = 'In einem anderen Tab wurde Hilfe verwendet. Wähle eine passende Einstufung.';
+      panel.querySelector('.assessment').prepend(node('p', 'notice', message));
+      status.textContent = message;
+    }));
   }
   assessment.append(node('h3', '', 'Wie lief dein Versuch?'),
     node('p', 'muted rating-help', draft.reveal === 'direct'
@@ -918,6 +937,7 @@ function renderQuiz(item) {
     event.preventDefault();
     const selection = new FormData(form);
     if (!selection.has('answer')) return;
+    syncAttemptHelp();
     const index = Number(selection.get('answer'));
     const correct = index === item.correct;
     const guessed = selection.has('guessed');

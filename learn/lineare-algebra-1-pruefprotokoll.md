@@ -1,6 +1,6 @@
 # Lineare Algebra 1 – Fragenkatalog und Prüfprotokoll
 
-Der Katalog beruht auf der [VO-Mitschrift Faber, WiSe 2026](../lineare-algebra-1/index.html) in der Fassung mit allen 13 dort aufgeführten Vorlesungen. Die Fragen enthalten die benötigten Begriffe, Voraussetzungen und Rechenangaben. Hinweise, Lösungen und Quellenverweise stehen in der [Lernoberfläche](lineare-algebra-1/index.html). Der [Fragenkatalog zum Drucken](lineare-algebra-1/LineareAlgebra1-Fragen.pdf) enthält dieselben Aufgaben und Quizoptionen.
+Der Katalog beruht auf der [VO-Mitschrift Faber, WiSe 2026](../lineare-algebra-1/index.html) in der Fassung mit allen 16 dort aufgeführten Vorlesungen. Die Fragen enthalten die benötigten Begriffe, Voraussetzungen und Rechenangaben. Hinweise, Lösungen und Quellenverweise stehen in der [Lernoberfläche](lineare-algebra-1/index.html). Der [Fragenkatalog zum Drucken](lineare-algebra-1/LineareAlgebra1-Fragen.pdf) enthält dieselben Aufgaben und Quizoptionen.
 
 | Kapitel | Inhalt | Fragen |
 | --- | --- | ---: |
@@ -19,7 +19,15 @@ Die drei Trainingsrunden unter „Prüfungsfragen“ greifen 26 Fragen aus dem K
 2. In der ersten unabhängigen Runde prüfte jeder Agent einen anderen Teilkatalog gegen die Mitschrift. Ergänzt wurden unter anderem die Normalität eines Gruppenkerns, das Untermodulkriterium, die Zerlegung in Fasern und der Beweis der Assoziativität über Verkettung.
 3. In der zweiten unabhängigen Runde prüften die Agenten die überarbeiteten Teilkataloge mit erneut getauschtem Zuständigkeitsbereich. Im Fokus standen vollständige Voraussetzungen, eindeutige Quizantworten und nachvollziehbare Begründungen. Aus dieser Runde stammen unter anderem die expliziten Grundkörper bei Gauß-Aufgaben und die präzise Bezeichnung der umgeformten rechten Seite in der Rangaufgabe. Die abschließende Prüfung bestätigte die Korrekturen.
 
-Zwei Stellen der Mitschrift wurden mathematisch präzisiert. Bei der Einschränkung eines unitären Moduls auf einen Unterring bleibt die Einheitsregel durch dieselbe Eins erhalten. Die drei Erzeuger aus dem Beispiel 3.33 sind abhängig und bilden ein unverkürzbares Erzeugendensystem. Der dort beschriebene Modul besitzt die Basis `((1,1),(0,2))`. Eine getrennte Karte verwendet `ℤ/6ℤ` als Beispiel für einen Modul ohne Basis.
+4. In der Nachprüfung wurden alle 188 Aufgaben erneut auf VO-Bezug, Beweisvoraussetzungen, Quizoptionen, Hinweise und Quellen geprüft. Das Matrixprodukt-Quiz nennt jetzt den reellen Grundkörper. Die Matrixdarstellung einer linearen Abbildung wird in beiden Richtungen erklärt. Weitere Ergänzungen betreffen die Zuordnung von Quellen und die Formulierung einzelner Voraussetzungen.
+
+Vier Stellen der Mitschrift sind im Fragenkatalog mathematisch präzisiert. Bei der Einschränkung eines unitären Moduls auf einen Unterring bleibt die Einheitsregel durch dieselbe Eins erhalten. Die drei Erzeuger aus dem Beispiel 3.33 sind abhängig und bilden ein unverkürzbares Erzeugendensystem. Der dort beschriebene Modul besitzt die Basis `((1,1),(0,2))`. Eine getrennte Karte verwendet `ℤ/6ℤ` als Beispiel für einen Modul ohne Basis. Für maximale lineare Unabhängigkeit in Satz 3.34 muss die Ausgangsfamilie selbst linear unabhängig sein. Die eindeutige Dreierzerlegung in Bemerkung 4.16 verwendet fest gewählte Komplemente des Schnitts in den beiden Unterräumen.
+
+## Nachprüfung der Anwendung
+
+Alle 188 Fragen, sechs Kapitel und zehn Unterabschnitte wurden im Browser bei 320 und 1440 Pixeln aufgerufen. Geprüft wurden auch Tastaturbedienung, Suche nach Fragen, Wechsel des Lernformats, Hinweise, Quiz-Wertungen, Quellenlinks, Wiederholungs- und Prüfungsrunden sowie der PDF-Download.
+
+Hinweise und direkt geöffnete Lösungen aus anderen Tabs zählen jetzt auch dann, wenn sie erst unmittelbar vor der Bewertung hinzukommen. Die Analysis-Probeklausur lässt sich bei einem Speicherfehler in der geöffneten Seite weiterführen. Punkte aus beiden Tabs werden vor dem Speichern zusammengeführt. Für die Altklausur vom 27.01.2021 gilt der Punkteschlüssel des Originals mit „Genügend“ ab 18 von 40 Punkten.
 
 ## Katalog aktualisieren
 

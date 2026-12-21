@@ -611,7 +611,7 @@
     "id": "la-untergruppen-ganze-zahlen",
     "voSection": "2.1",
     "type": "proof",
-    "title": "Warum die Untergruppen von \\(\\mathbb Z\\) aus Vielfachen bestehen",
+    "title": "Warum die Untergruppen der ganzen Zahlen aus Vielfachen bestehen",
     "source": "nr-2.18",
     "question": "Zeige, dass jede Untergruppe der additiven Gruppe \\(\\mathbb Z\\) die Form \\(n\\mathbb Z\\) mit \\(n\\ge0\\) hat. Welche Rolle spielt das kleinste positive Element?",
     "hints": [
@@ -1107,7 +1107,7 @@
     "type": "card",
     "title": "Rechnen im komplexen Zahlenkörper",
     "source": "nr-2.38",
-    "question": "Wie addiert und multipliziert man \\(a+bi\\) und \\(c+di\\) mit \\(i^2=-1\\)? Wie erhältst du das Inverse zu \\(z=a+bi\\ne0\\)?",
+    "question": "Seien \\(a,b,c,d\\in\\mathbb R\\) und \\(i^2=-1\\). Wie addiert und multipliziert man \\(a+bi\\) und \\(c+di\\)? Wie erhältst du das Inverse zu \\(z=a+bi\\ne0\\)?",
     "hints": [
       "Beim Ausmultiplizieren wird \\(bd i^2=-bd\\). Verwende für den Kehrwert \\(\\overline z=a-bi\\)."
     ],
@@ -1124,9 +1124,9 @@
     "id": "la-komplexe-zahlen-polarform",
     "voSection": "2.2",
     "type": "card",
-    "title": "Betrag, Winkel und Multiplikation in \\(\\mathbb C\\)",
+    "title": "Betrag, Winkel und Multiplikation komplexer Zahlen",
     "source": "nr-2.38",
-    "question": "Welche Polardarstellung hat \\(z=x+iy\\ne0\\), und was geschieht mit den Beträgen und Winkeln, wenn man zwei Zahlen multipliziert?",
+    "question": "Welche Polardarstellung hat \\(z=x+iy\\ne0\\) mit \\(x,y\\in\\mathbb R\\), und was geschieht mit den Beträgen und Winkeln, wenn man zwei von null verschiedene komplexe Zahlen multipliziert?",
     "hints": [
       "Stelle die beiden Faktoren als \\(r(\\cos\\varphi+i\\sin\\varphi)\\) dar und verwende die Additionstheoreme."
     ],
