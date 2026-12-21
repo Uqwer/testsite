@@ -61,8 +61,8 @@ h1{margin-bottom:4px}
 <select id="group" aria-label="Thema"><option value="">Alle Themen</option></select>
 <select id="count" aria-label="Umfang"><option value="3">3 zufällige Fragen</option><option value="5">5 zufällige Fragen</option><option value="10">10 zufällige Fragen</option><option value="all">Alle der Auswahl</option><option value="one">Einzelfrage</option></select>
 <button disabled id="start">Neue Prüfung</button><select id="pick" hidden aria-label="Einzelfrage"></select></nav>
-<small>Auswahl mit „Neue Prüfung“ übernehmen. <span id="info">Deine Antworten bleiben im Browser. Du kannst sie als Textdatei speichern.</span></small>
-<div id="notice" role="status">Lade Aufgaben …</div><form id="paper"></form>
+<small>Auswahl mit „Neue Prüfung“ übernehmen. <span id="info">Die Online-Bewertung ist aktuell nicht verbunden. Du kannst deine Antworten lokal speichern.</span></small>
+<div id="challenge"></div><div id="notice" role="status">Lade Aufgaben …</div><form id="paper"></form>
 <footer><small>Quelle · Uqwer/testsite · Altfragen und Klausurarchiv. Historische Lernziele wurden teils neu formuliert. KI-Bewertungen sind vorläufig. Beim Schließen gehen Eingaben verloren.</small></footer></main>
 <script type="module">
 const el = id => document.getElementById(id);
@@ -70,6 +70,58 @@ const [course, group, count, pick, start, paper, notice] =
   ['course','group','count','pick','start','paper','notice'].map(el);
 const session = document.body.dataset.session;
 let bank = [], tasks = [], busy = false;
+
+const api = 'https://api.math.grazer.net';
+const hosted = !session && location.origin === 'https://math.grazer.net';
+let ready = false;
+let loading;
+
+async function challenge() {
+  loading ??= new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.onload = resolve;
+    script.onerror = () => {
+      loading = undefined;
+      reject(Error('Turnstile konnte nicht geladen werden.'));
+    };
+    document.head.append(script);
+  });
+  await loading;
+  const container = el('challenge');
+  let widget;
+  let timeout;
+  try {
+    return await new Promise((resolve,reject) => {
+      const fail = () => reject(Error('Sicherheitsprüfung bitte wiederholen.'));
+      timeout = setTimeout(fail, 150000);
+      widget = window.turnstile.render(container, {
+        sitekey:'0x4AAAAAAG6t_gILhLaiq2bu', action:'grade', appearance:'interaction-only',
+        callback:resolve, 'error-callback':fail, 'expired-callback':fail,
+        'before-interactive-callback':() => container.scrollIntoView({block:'center'})
+      });
+    });
+  } finally {
+    clearTimeout(timeout);
+    if (widget !== undefined) window.turnstile.remove(widget);
+  }
+}
+
+function updateMode() {
+  const button = paper.querySelector('button[type=submit]');
+  if (button && !busy) {
+    button.hidden = !(session || ready);
+    button.disabled = button.hidden;
+  }
+  if (ready) el('info').textContent = 'Bei Abgabe prüft Cloudflare Turnstile die Anfrage. Antworten gehen einzeln an Groq. Keine persönlichen Daten eingeben. Der Download bleibt lokal.';
+}
+
+if (hosted) {
+  fetch(api + '/health').then(r => r.json()).then(status => {
+    ready = status.ready === true;
+    updateMode();
+  }).catch(() => { /* Keep local export available. */ });
+}
 
 if (session) {
   el('back').hidden = true;
@@ -137,8 +189,14 @@ function draw() {
     return {q, box, out:card.lastChild, score:null};
   });
   const button = document.createElement('button');
-  button.textContent = session ? 'Abgeben und bewerten' : 'Antworten herunterladen';
-  paper.append(button);
+  button.type = 'submit';
+  button.textContent = 'Abgeben und bewerten';
+  const save = document.createElement('button');
+  save.type = 'button';
+  save.onclick = download;
+  save.textContent = 'Antworten herunterladen';
+  paper.append(button, ' ', save);
+  updateMode();
   window.scrollTo(0,0);
 }
 
@@ -155,9 +213,12 @@ async function grade(task) {
   const answer = task.box.value.trim();
   let result = {points:0, reasons:['Nicht beantwortet']};
   if (answer) {
-    const r = await fetch('/grade', {
-      method:'POST', headers:{'Content-Type':'application/json','X-Local':session},
-      body:JSON.stringify({id:task.q.id, answer})
+    const payload = {id:task.q.id, answer};
+    const headers = {'Content-Type':'application/json'};
+    if (session) headers['X-Local'] = session;
+    else payload.token = await challenge();
+    const r = await fetch(session ? '/grade' : api + '/grade', {
+      method:'POST', headers, body:JSON.stringify(payload)
     });
     result = await r.json();
     if (!r.ok) throw Error(result.error);
@@ -178,9 +239,9 @@ async function grade(task) {
 
 paper.onsubmit = async event => {
   event.preventDefault();
-  if (!session) return download();
+  if (!session && !ready) return download();
   if (busy) return;
-  const btn = paper.querySelector('button');
+  const btn = paper.querySelector('button[type=submit]');
   busy = btn.disabled = start.disabled = true;
   tasks.forEach(t => t.box.readOnly = true);
   window.scrollTo(0,0);
