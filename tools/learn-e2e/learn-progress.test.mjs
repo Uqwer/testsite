@@ -837,7 +837,9 @@ test('Probeklausur bleibt bei Speicherfehler im Tab und überschreibt keine ande
   await btn(page, 'Nächste Aufgabe').click();
   assert.equal(await page.locator('.probe-task-view h3').innerText(), items[1].title);
   await go(page, '#altfragen');
-  await link(page, 'Probeklausur fortsetzen · ' + exam.title).click();
+  await link(page, 'Probeklausur · ' + exam.title).waitFor();
+  assert.equal(await page.locator('.exam-groups a[href^="#selbsttest/"]').count(), 0);
+  await go(page, '#selbsttest/' + exam.id);
   await page.locator('.probe-clock').waitFor();
   assert.equal(await page.locator('.probe-task-view h3').innerText(), items[1].title);
   assert.equal(await page.evaluate(() => localStorage.getItem('mgn-learn-exams-v1')), null);
