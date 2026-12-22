@@ -630,15 +630,8 @@ function showExamOverview(focus = true) {
     if (summary) row.append(summary);
     row.append(start, examLink(items, group.title));
     if (mockExams.some(exam => exam.id === group.id)) {
-      const running = examMode.active?.examId === group.id;
       const last = examMode.lastResult(group.id);
       if (last) row.append(node('p', 'muted probe-last', `Letzte Probeklausur: ${String(last.total).replace('.', ',')} von ${last.max} Punkten`));
-      // Preserve unfinished sessions from the former self-assessment mode.
-      if (running) {
-        const resume = navLink('Probeklausur fortsetzen', '#selbsttest/' + group.id, 'button');
-        resume.setAttribute('aria-label', resume.textContent + ' · ' + group.title);
-        row.append(resume);
-      }
     }
     groups.append(row);
   }
