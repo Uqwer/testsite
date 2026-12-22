@@ -44,7 +44,9 @@ test('Verify Turnstile and score all questions without returning reference solut
   valid = true;
   for (const q of [...cards,...exam,...algebra]) {
     const response = await post(q.id);
-    assert.deepEqual(await response.json(),{points:0.5,strength:'Ansatz',reasons:['Lücke']});
+    const {signature,expires,...grade} = await response.json();
+    assert.ok(expires > Date.now() && signature.length === 44);
+    assert.deepEqual(grade,{points:0.5,strength:'Ansatz',reasons:['Lücke']});
   }
   units = 100;
   assert.equal((await post(cards[0].id)).status,502);
@@ -102,4 +104,41 @@ test('Groq uses manual redirect handling and reports failures without exposing u
   response = Response.json({choices:[{message:{content:JSON.stringify({units:2,strength:'Gut',gap:'Lücke'})}}]});
   assert.equal((await (await grade()).json()).points, 1);
   assert.deepEqual(calls, ['manual','manual','manual']);
+});
+
+test('Follow-ups require a matching grade and challenge, and omit reference material', async t => {
+  let action = 'grade';
+  let calls = 0;
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    if (url.includes('siteverify')) return Response.json({success:true,hostname:'math.grazer.net',action});
+    const body = JSON.parse(options.body);
+    const follow = body.response_format.json_schema.name === 'followup';
+    if (follow) {
+      calls++;
+      assert.equal(options.redirect,'manual');
+      assert.doesNotMatch(body.messages[0].content, /"solution"|"checks"|"correctIndex"/);
+      assert.equal(JSON.parse(body.messages[1].content).verlauf[0].reply,'Hinweis');
+    }
+    const content = JSON.stringify(follow ? {reply:'Welche Bedingung fehlt?',points:999} :
+      {units:2,strength:'Idee',gap:'Begründung fehlt'});
+    return Response.json({choices:[{message:{content}}]});
+  });
+  for (const {id} of [exam[0],algebra[0]]) {
+    action = 'grade';
+    const {signature,expires,...grade} = await (await post(id)).json();
+    const ask = (changes={}) => {
+      const body = JSON.stringify({id,answer:'Antwort',token:'test',grade,expires,signature,
+        message:'Was fehlt?',history:[{question:'Warum?',reply:'Hinweis'}],...changes});
+      const headers = {origin,'content-type':'application/json','content-length':String(Buffer.byteLength(body))};
+      return worker.fetch(new Request('https://math-api.grazer.net/followup',{method:'POST',headers,body}),env);
+    };
+    assert.equal((await ask()).status,403);
+    action = 'followup';
+    for (const change of [{signature:null},{answer:'Andere Antwort'},{id:cards[0].id},{expires:1},{grade:{...grade,points:3}}])
+      assert.equal((await ask(change)).status,403);
+    assert.equal((await ask({message:'x'.repeat(1001)})).status,400);
+    assert.equal((await ask({history:[{}]})).status,400);
+    assert.deepEqual(await (await ask()).json(),{reply:'Welche Bedingung fehlt?'});
+  }
+  assert.equal(calls,2);
 });
