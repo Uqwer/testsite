@@ -54,7 +54,14 @@
     }
     .row { justify-content: space-between; color: var(--link); margin-bottom: .65rem; }
     .row small, .row b { font-size: .94rem; font-weight: 500; }
-    textarea { display: block; width: 100%; min-height: 8rem; resize: vertical; }
+    textarea { display: block; width: 100%; min-height: 7rem; max-height: 65vh; resize: vertical; overflow-y: auto;
+      field-sizing: content; box-sizing: border-box; }
+    .discussion { margin-top: 1rem; }
+    .discussion summary { color: var(--link); cursor: pointer; font-weight: 500; }
+    .discussion textarea { min-height: 3.5rem; max-height: 32vh; margin-block: .6rem; }
+    .discussion [role="log"] p { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .discussion .question { border-left: 3px solid var(--link); padding-left: .75rem; }
+    .discussion [role="status"] { display: block; }
     textarea:read-only { background: var(--surface-alt); }
     article { margin-block: 1rem; }
     aside { padding: .8rem 1rem; margin-top: 1rem; border-radius: 8px;
@@ -153,7 +160,7 @@ const hosted = !session && location.origin === 'https://math.grazer.net';
 let ready = false;
 let loading;
 
-async function challenge() {
+async function challenge(action = 'grade') {
   loading ??= new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -173,7 +180,7 @@ async function challenge() {
       const fail = () => reject(Error('Sicherheitsprüfung bitte wiederholen.'));
       timeout = setTimeout(fail, 150000);
       widget = window.turnstile.render(container, {
-        sitekey:'0x4AAAAAAG6t_gILhLaiq2bu', action:'grade', appearance:'interaction-only',
+        sitekey:'0x4AAAAAAG6t_gILhLaiq2bu', action, appearance:'interaction-only',
         callback:resolve, 'error-callback':fail, 'expired-callback':fail,
         'before-interactive-callback':() => container.scrollIntoView({block:'center'})
       });
@@ -282,7 +289,7 @@ function topics() {
 const controls = [course, group, count, pick];
 let current = [];
 function change(control) {
-  if (busy || (tasks.some(t => t.box.value) && !confirm('Neue Prüfung laden und bisherige Antworten verwerfen?'))) {
+  if (asking || busy || (tasks.some(t => t.box.value) && !confirm('Neue Prüfung laden und bisherige Antworten verwerfen?'))) {
     controls.forEach((field, i) => { field.value = current[i]; });
     return;
   }
@@ -295,7 +302,31 @@ function change(control) {
   draw();
 }
 
+// Native field sizing where available. Recalculate wrapped lines on older browsers.
+function autosize(box) {
+  if (window.CSS?.supports('field-sizing', 'content')) return;
+  const fit = () => {
+    box.style.height = 'auto';
+    box.style.height = (box.scrollHeight + 2) + 'px';
+  };
+  box.oninput = fit;
+  if (window.ResizeObserver) {
+    let width;
+    const observer = new ResizeObserver(([entry]) => {
+      if (width === entry.contentRect.width) return;
+      width = entry.contentRect.width;
+      fit();
+    });
+    observer.observe(box);
+    return () => observer.disconnect();
+  }
+}
+
 function draw() {
+  for (const t of tasks) {
+    t.stopSizing?.();
+    t.stopChatSizing?.();
+  }
   group.title = group.selectedOptions?.[0]?.text || '';
   pick.title = pick.selectedOptions?.[0]?.text || '';
   current = controls.map(field => field.value);
@@ -327,7 +358,7 @@ function draw() {
     box.setAttribute('aria-label', q.title);
     paper.append(card);
     window.renderMathInElement?.(prompt, {trust:false, throwOnError:false});
-    return {q, box, out:card.lastChild, score:null};
+    return {q, box, out:card.lastChild, score:null, stopSizing:autosize(box)};
   });
   const button = document.createElement('button');
   button.className = 'button primary';
@@ -341,7 +372,7 @@ function draw() {
   const warning = document.createElement('p');
   warning.className = 'muted';
   warning.id = 'submission-info';
-  warning.textContent = 'Beim Schließen oder Neuladen gehen Eingaben und Bewertungen verloren. Speichere deine Antworten bei Bedarf vorher als Textdatei.';
+  warning.textContent = 'Beim Schließen oder Neuladen gehen Eingaben, Bewertungen und Rückfragen verloren. Speichere deine Antworten bei Bedarf vorher als Textdatei.';
   const transfer = document.createElement('strong');
   transfer.id = 'transfer-info';
   transfer.textContent = 'Mit der Abgabe sendest du deine Antworten zur KI-Beurteilung an Groq. Bitte keine persönlichen Daten eingeben.';
@@ -390,6 +421,63 @@ async function grade(task) {
     }
   }
   task.out.append(note);
+  if (hosted && result.signature) task.feedback = result;
+}
+
+let asking = false;
+
+function addDiscussion(task) {
+  const {points,strength,reasons,signature,expires} = task.feedback;
+  const history = [];
+  const panel = document.createElement('details');
+  panel.className = 'discussion';
+  panel.innerHTML = '<summary>Groq zur Bewertung fragen</summary>' +
+    '<p class="muted">Groq erhält diese Aufgabe, deine Antwort, die Bewertung und bis zu drei vorherige Rückfragen mit Antworten. Die Punkte bleiben gleich. Rückfragen sind sechs Stunden ab Bewertung möglich. Bitte keine persönlichen Daten eingeben.</p>' +
+    '<div role="log" aria-label="Gespräch mit Groq"></div>' +
+    '<textarea rows="2" maxlength="1000" placeholder="Was fehlt in meiner Begründung?"></textarea>' +
+    '<button type="button" class="button">Frage senden</button><span role="status"></span>';
+  task.out.after(panel);
+  const input = panel.querySelector('textarea');
+  input.setAttribute('aria-label','Rückfrage zu ' + task.q.title);
+  task.stopChatSizing = autosize(input);
+  const send = panel.querySelector('button');
+  const log = panel.querySelector('[role=log]');
+  const status = panel.querySelector('[role=status]');
+  send.onclick = async () => {
+    const message = input.value.trim();
+    if (!message) { status.textContent = 'Bitte eine Frage eingeben.'; input.focus(); return; }
+    if (Date.now() >= expires) { status.textContent = 'Die Frist für Rückfragen ist abgelaufen.'; return; }
+    if (asking) { status.textContent = 'Bitte warte die laufende Antwort ab.'; return; }
+    asking = send.disabled = input.readOnly = true;
+    status.textContent = 'Groq antwortet …';
+    try {
+      const token = await challenge('followup');
+      const response = await fetch(api + '/followup', {
+        method:'POST', headers:{'Content-Type':'application/json'}, signal:AbortSignal.timeout(75000),
+        body:JSON.stringify({id:task.q.id,answer:task.box.value.trim(),grade:{points,strength,reasons},
+          expires,signature,token,message,history:history.slice(-3)})
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok || typeof data?.reply !== 'string' || !data.reply.trim())
+        throw Error(data?.error || 'Keine Antwort erhalten. Bitte erneut versuchen.');
+      history.push({question:message,reply:data.reply});
+      const question = document.createElement('p');
+      question.className = 'question';
+      question.textContent = 'Du · ' + message;
+      const responseText = document.createElement('p');
+      responseText.textContent = 'Groq · ' + data.reply;
+      log.append(question,responseText);
+      input.value = '';
+      input.oninput?.();
+      status.textContent = '';
+      window.renderMathInElement?.(responseText,{trust:false,throwOnError:false,maxExpand:200,maxSize:10});
+    } catch (error) {
+      status.textContent = error instanceof TypeError || error.name === 'TimeoutError'
+        ? 'Verbindung unterbrochen. Bitte erneut versuchen.' : error.message;
+    } finally {
+      asking = send.disabled = input.readOnly = false;
+    }
+  };
 }
 
 paper.onsubmit = async event => {
@@ -397,6 +485,7 @@ paper.onsubmit = async event => {
   if (!session && !ready) return download();
   if (busy) return;
   const btn = paper.querySelector('button[type=submit]');
+  if (!btn) return;
   busy = btn.disabled = start.disabled = true;
   controls.forEach(field => { field.disabled = true; });
   tasks.forEach(t => t.box.readOnly = true);
@@ -416,6 +505,7 @@ paper.onsubmit = async event => {
     const max = tasks.reduce((s,t) => s + t.q.points, 0);
     notice.textContent = (sent || tasks.some(t => t.box.value.trim()) ? 'KI-Beurteilung mit Groq · ' : '') + 'Gesamt · ' + total.toLocaleString('de-AT') + ' / ' + max + ' Punkte';
     btn.remove();
+    for (const t of tasks) if (t.feedback) addDiscussion(t);
   } catch (error) {
     const message = error.name === 'TimeoutError' || error instanceof TypeError
       ? 'Verbindung unterbrochen. Bitte versuche es erneut.' : error.message;
