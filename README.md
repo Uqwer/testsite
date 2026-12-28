@@ -8,6 +8,7 @@ Quellcode der Website [math.grazer.net](https://math.grazer.net) (GitHub Pages a
 |---|---|
 | `index.html` | Startseite |
 | `analysis-1/` | Skriptum Analysis 1 (aus der LaTeX-Quelle erzeugt) |
+| `learn/` | Lernbereich Analysis 1 (Fragen, Lektion § 3.5, Themenprüfung, Wiederholung) |
 | `dandelin/` | Modell: Dandelin'sche Kugeln in 3D |
 | `videos/` | Videos und Playlists |
 | `CNAME`, `.nojekyll` | Domain und Veröffentlichung auf GitHub Pages |

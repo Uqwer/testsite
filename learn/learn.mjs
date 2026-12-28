@@ -1,5 +1,7 @@
 import { createExamMode } from './exam-mode.mjs?v=probe-2';
 import { STORAGE_KEY, LEARNING_FORMATS, RATINGS, readProgress, recordAttempt, masteryLevel, dueItems, nextItem, itemsForFormat, allowedRatings } from './study-state.mjs?v=lernstand-2';
+import { createEngagement } from './engagement.mjs?v=streak-1';
+import { createSoundPlayer } from './sound.mjs?v=streak-1';
 
 const $ = id => document.getElementById(id);
 const { curriculum: curriculumFile = 'vo-kapitel.json', sourcePath = '/analysis-1/',
@@ -30,6 +32,9 @@ let mode = 'learn';
 let examMode;
 let mockExams;
 let examQuestionIds;
+let engagement;
+let sound;
+let engagementStatus;
 const chapterBars = new Map();
 
 function node(tag, className, value) {
@@ -120,6 +125,63 @@ themeButton.addEventListener('click', () => {
   syncTheme();
 });
 syncTheme();
+
+function setupEngagement() {
+  const intro = $('intro');
+  const toolbar = intro?.querySelector('.learn-toolbar');
+  if (!toolbar) return;
+  const bar = node('div', 'engagement-bar');
+  bar.id = 'learn-engagement';
+  bar.setAttribute('aria-label', 'Serie, Klang und Pilot-Statistik');
+  toolbar.after(bar);
+  engagementStatus = node('p', 'sr-only');
+  engagementStatus.setAttribute('role', 'status');
+  document.body.append(engagementStatus);
+  renderEngagement();
+}
+
+function renderEngagement() {
+  const bar = $('learn-engagement');
+  if (!bar || !engagement) return;
+  const stats = engagement.stats();
+  const chip = node('span', 'streak-chip');
+  chip.append(node('span', '', `Tageserie: ${stats.current} ${stats.current === 1 ? 'Tag' : 'Tage'}`),
+    node('span', 'streak-sep', '·'),
+    node('span', '', `Antworten in Folge: ${engagement.answerStreak}`));
+  const soundToggle = button(engagement.soundOn() ? 'Klang: an' : 'Klang: aus', () => {
+    engagement.setSound(!engagement.soundOn());
+    renderEngagement();
+  }, 'text-button sound-toggle');
+  soundToggle.setAttribute('aria-pressed', String(engagement.soundOn()));
+  const details = node('details', 'pilot-stats');
+  details.append(node('summary', '', 'Pilot-Statistik'));
+  const list = node('dl', 'stats-grid');
+  const accuracy = stats.accuracy === null ? '–' : Math.round(stats.accuracy * 100) + ' %';
+  for (const [label, value] of [
+    ['Gelernte Tage', String(stats.daysStudied)],
+    ['Versuche', String(stats.attempts)],
+    ['Trefferquote', accuracy],
+    ['Beste Tageserie', String(stats.best)],
+    ['Beste Antwortserie', String(stats.answerBest)]
+  ]) {
+    list.append(node('dt', '', label), node('dd', '', value));
+  }
+  details.append(list);
+  bar.replaceChildren(chip, soundToggle, details);
+}
+
+function recordTurn(correct) {
+  if (!engagement) return null;
+  const info = engagement.record({ correct });
+  sound?.play(info.milestone ? 'milestone' : correct ? 'correct' : 'incorrect');
+  renderEngagement();
+  if (engagementStatus) {
+    engagementStatus.textContent = info.milestone
+      ? `Meilenstein: ${info.answerStreak} richtige Antworten in Folge.`
+      : correct ? 'Richtig.' : 'Noch nicht richtig.';
+  }
+  return info;
+}
 
 function restoreProgress() {
   const empty = () => readProgress({ getItem: () => null }, allItems, storageKey);
@@ -514,6 +576,13 @@ function showAreaOverview(focus = true) {
   }
 
   renderStudyStart(items, allInArea);
+  const lesson = (curriculum.lessons ?? []).find(entry => entry.voSection === selectedArea);
+  if (lesson) {
+    const lessonLinks = node('div', 'lesson-links');
+    lessonLinks.append(navLink('Lektion lesen: ' + lesson.title.replace(/^§ [\d.]+\s*·\s*/, ''), lesson.href, 'button primary'));
+    if (lesson.examHref) lessonLinks.append(navLink('Themenprüfung § ' + lesson.voSection, lesson.examHref, 'button'));
+    panel.append(lessonLinks);
+  }
   const oldQuestions = items.filter(item => item.bank || examQuestionIds.has(item.id));
   if (oldQuestions.length) panel.append(examLink(oldQuestions, label + ' · ' + area.title));
   if (!allInArea.length) panel.append(node('p', 'muted', 'Hier ist bisher die Mitschrift verfügbar.'));
@@ -821,6 +890,8 @@ function finish(rating, feedback = null) {
   }
   active.result = { rating, feedback, kept };
   active.showAnswer = true;
+  const quizCorrect = feedback && typeof feedback === 'object' && 'correct' in feedback ? Boolean(feedback.correct) : null;
+  recordTurn(quizCorrect !== null ? quizCorrect : rating !== 'repeat');
   if (round) saveRound();
   else saveLearningResult();
   renderItem('.attempt-result');
@@ -1358,6 +1429,9 @@ try {
   itemById = new Map(allItems.map(item => [item.id, item]));
   if (itemById.size !== allItems.length) throw new Error('Doppelte Lernfragen-ID');
   restoreProgress();
+  engagement = createEngagement({ storage: storage ?? null, now: () => new Date() });
+  sound = createSoundPlayer();
+  setupEngagement();
   examQuestionIds = new Set(curriculum.exams.flatMap(exam => exam.itemIds || []));
   const examItems = id => allItems.filter(item => item.bank === id);
   mockExams = curriculum.exams.filter(exam => {

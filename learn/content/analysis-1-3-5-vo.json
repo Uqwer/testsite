@@ -1,0 +1,190 @@
+[
+  {
+    "id": "cauchy-quantoren-card",
+    "voSection": "3.5",
+    "type": "card",
+    "title": "Cauchy-Kriterium mit allen Quantoren",
+    "source": "satz-2.16",
+    "sourceLabel": "Satz 2.16",
+    "question": "Formuliere das Cauchy-Kriterium für die Reihe \\(\\sum_{k=0}^{\\infty}a_k\\) mit allen Quantoren und erkläre, wovon \\(N\\) abhängen darf.",
+    "solution": [
+      "\\(\\sum_{k=0}^{\\infty}a_k\\) konvergiert genau dann, wenn \\(\\forall\\varepsilon>0\\ \\exists N\\ \\forall n\\ge N\\ \\forall m\\in\\mathbb{N}_0:\\ |\\sum_{k=n}^{n+m}a_k|<\\varepsilon\\).",
+      "\\(N\\) wird nach der Wahl von \\(\\varepsilon\\) gewählt und darf von \\(\\varepsilon\\) abhängen. Es muss für alle \\(n\\ge N\\) und alle \\(m\\in\\mathbb{N}_0\\) gleichzeitig gelten."
+    ],
+    "checks": [
+      "Reihenfolge: ε zuerst, dann N, dann alle n ≥ N und alle m ∈ ℕ₀.",
+      "Der Block läuft von k = n bis n + m (einschließlich).",
+      "Die Betragsstriche stehen um die ganze Blocksumme, nicht um einzelne Glieder."
+    ],
+    "hints": [
+      "Beginne mit „Für jedes ε > 0 gibt es ein N …“ und frage dich, welche Größen danach noch „für alle“ gelten müssen."
+    ]
+  },
+  {
+    "id": "cauchy-negative-quiz",
+    "voSection": "3.5",
+    "type": "quiz",
+    "title": "Negation des Cauchy-Kriteriums",
+    "source": "satz-2.16",
+    "sourceLabel": "Satz 2.16",
+    "question": "Welche Aussage ist die korrekte Negation von \\(\\forall\\varepsilon>0\\ \\exists N\\ \\forall n\\ge N\\ \\forall m\\in\\mathbb{N}_0:\\ |\\sum_{k=n}^{n+m}a_k|<\\varepsilon\\)?",
+    "options": [
+      {
+        "label": "\\(\\exists\\varepsilon>0\\ \\forall N\\ \\exists n\\ge N\\ \\exists m\\in\\mathbb{N}_0:\\ \\left|\\sum_{k=n}^{n+m}a_k\\right|\\ge\\varepsilon\\).",
+        "feedback": "Richtig. „Für alle ε“ wird zu „es gibt ein ε > 0“, die folgenden Quantoren werden einzeln negiert, und „<“ wird zu „≥“."
+      },
+      {
+        "label": "\\(\\forall\\varepsilon>0\\ \\exists N\\ \\forall n\\ge N\\ \\exists m\\in\\mathbb{N}_0:\\ \\left|\\sum_{k=n}^{n+m}a_k\\right|\\ge\\varepsilon\\).",
+        "feedback": "Falsch: Das erste „für alle ε“ und das „existiert N“ sind nicht negiert. Bei der Negation werden alle Quantoren der Reihe nach umgedreht."
+      },
+      {
+        "label": "\\(\\exists\\varepsilon>0\\ \\forall N\\ \\forall n\\ge N\\ \\forall m\\in\\mathbb{N}_0:\\ \\left|\\sum_{k=n}^{n+m}a_k\\right|\\ge\\varepsilon\\).",
+        "feedback": "Falsch: Aus „für alle n ≥ N“ wird „es gibt ein n ≥ N“ und aus „für alle m“ wird „es gibt ein m“. Ein einziges Gegenbeispielpaar (n, m) genügt."
+      }
+    ],
+    "correct": 0,
+    "hints": [
+      "Negiere die Aussage schrittweise von links nach rechts: aus ∀ wird ∃, aus ∃ wird ∀, und aus < wird ≥."
+    ],
+    "solution": [
+      "Die Negation lautet \\(\\exists\\varepsilon>0\\ \\forall N\\ \\exists n\\ge N\\ \\exists m\\in\\mathbb{N}_0:\\ \\left|\\sum_{k=n}^{n+m}a_k\\right|\\ge\\varepsilon\\). Jeder Quantor wird umgedreht, die strikte Ungleichung wird zu ≥."
+    ]
+  },
+  {
+    "id": "cauchy-indexshift-quiz",
+    "voSection": "3.5",
+    "type": "quiz",
+    "title": "Indexverschiebung im Beweis von Satz 2.16",
+    "source": "satz-2.16",
+    "sourceLabel": "Beweis zu Satz 2.16",
+    "question": "Im Beweis von Satz 2.16 wird \\(s_{n+\\ell}-s_n=\\sum_{k=n+1}^{n+\\ell}a_k\\) mit \\(j=n+1\\) und \\(m=\\ell-1\\) umgeschrieben. Welche untere Indexgrenze \\(j\\) gehört zu \\(n\\ge N\\)?",
+    "options": [
+      {
+        "label": "\\(j\\ge N\\), denn die Verschiebung ändert die Schranke nicht.",
+        "feedback": "Falsch: Aus n ≥ N folgt j = n + 1 ≥ N + 1. Die Schwelle verschiebt sich um 1."
+      },
+      {
+        "label": "\\(j\\ge N+1\\), denn \\(j=n+1\\) und \\(n\\ge N\\).",
+        "feedback": "Richtig. Mit j = n + 1 und m = ℓ − 1 wird der Block zu ∑_{k=j}^{j+m} a_k, und aus n ≥ N wird j ≥ N + 1."
+      },
+      {
+        "label": "\\(j\\ge N-1\\), denn \\(n=j-1\\) und somit \\(j-1\\ge N\\).",
+        "feedback": "Falsch: Aus n = j − 1 und n ≥ N folgt j ≥ N + 1, nicht j ≥ N − 1."
+      }
+    ],
+    "correct": 1,
+    "hints": [
+      "Setze j = n + 1 in die Ungleichung n ≥ N ein und löse nach j auf."
+    ],
+    "solution": [
+      "Mit \\(j=n+1\\) gilt \\(n=j-1\\). Aus \\(n\\ge N\\) folgt \\(j-1\\ge N\\), also \\(j\\ge N+1\\)."
+    ]
+  },
+  {
+    "id": "absolute-konvergenz-card",
+    "voSection": "3.5",
+    "type": "card",
+    "title": "Absolute Konvergenz und Satz 2.17",
+    "source": "satz-2.17",
+    "sourceLabel": "Satz 2.17",
+    "question": "Definiere absolute Konvergenz einer Reihe und formuliere Satz 2.17. Welche Reihe wird im Beweis mit dem Cauchy-Kriterium geprüft?",
+    "solution": [
+      "Eine Reihe \\(\\sum a_k\\) heißt absolut konvergent, wenn \\(\\sum|a_k|\\) konvergiert.",
+      "Satz 2.17: Jede absolut konvergente Reihe konvergiert.",
+      "Im Beweis wendet man Satz 2.16 auf \\(\\sum|a_k|\\) an und überträgt die Blockabschätzung mit der Dreiecksungleichung auf \\(\\sum a_k\\)."
+    ],
+    "checks": [
+      "Absolute Konvergenz verlangt die Konvergenz der Betragsreihe ∑|a_k|.",
+      "Satz 2.17 zeigt: absolut konvergent ⇒ konvergent.",
+      "Der Beweis nutzt das Cauchy-Kriterium für ∑|a_k| und die Dreiecksungleichung."
+    ],
+    "hints": [
+      "Welche Reihe ist nach Voraussetzung konvergent, und welche möchtest du mit Satz 2.16 nachweisen?"
+    ]
+  },
+  {
+    "id": "cauchy-absolut-quiz",
+    "voSection": "3.5",
+    "type": "quiz",
+    "title": "Welcher Schritt zeigt absolute Konvergenz ⇒ Konvergenz?",
+    "source": "satz-2.17",
+    "sourceLabel": "Beweis zu Satz 2.17",
+    "question": "Im Beweis von Satz 2.17 ist \\(\\sum_{k=n}^{n+m}|a_k|<\\varepsilon\\) für alle \\(n\\ge N\\) und alle \\(m\\in\\mathbb{N}_0\\) bereits bekannt. Welcher Schritt liefert \\(\\sum a_k\\) konvergiert?",
+    "options": [
+      {
+        "label": "Die Dreiecksungleichung \\(|\\sum_{k=n}^{n+m}a_k|\\le\\sum_{k=n}^{n+m}|a_k|<\\varepsilon\\) und danach Satz 2.16.",
+        "feedback": "Richtig. Die Dreiecksungleichung überträgt die Blockabschätzung auf die Ausgangsreihe, sodass Satz 2.16 die Konvergenz liefert."
+      },
+      {
+        "label": "Die Nullfolgenbedingung \\(a_k\\to 0\\), denn daraus folgt die Konvergenz der Reihe.",
+        "feedback": "Falsch: a_k → 0 ist nur notwendig, nicht hinreichend (harmonische Reihe)."
+      },
+      {
+        "label": "Die Monotonie der Partialsummen von \\(\\sum|a_k|\\).",
+        "feedback": "Falsch: Die Monotonie liefert nicht die Konvergenz von ∑a_k; entscheidend ist die Blockabschätzung plus Dreiecksungleichung."
+      }
+    ],
+    "correct": 0,
+    "hints": [
+      "Vergleiche den Betrag der Blocksumme von a_k mit der Blocksumme der Beträge."
+    ],
+    "solution": [
+      "Aus der Cauchy-Bedingung für \\(\\sum|a_k|\\) folgt mit der Dreiecksungleichung \\(\\left|\\sum_{k=n}^{n+m}a_k\\right|\\le\\sum_{k=n}^{n+m}|a_k|<\\varepsilon\\) für dieselben \\(n,m\\). Satz 2.16 liefert dann die Konvergenz von \\(\\sum a_k\\)."
+    ]
+  },
+  {
+    "id": "cauchy-harmonisch-quiz",
+    "voSection": "3.5",
+    "type": "quiz",
+    "title": "Warum die harmonische Reihe das Kriterium verletzt",
+    "source": "cauchy-kriterium-und-absolute-konvergenz",
+    "sourceLabel": "§ 3.5 · Bemerkung zur harmonischen Reihe",
+    "question": "Für die harmonische Reihe gilt \\(a_n\\to 0\\). Welches Argument zeigt, dass sie das Cauchy-Kriterium dennoch verletzt?",
+    "options": [
+      {
+        "label": "Für jedes \\(n\\ge 1\\) ist \\(\\sum_{k=n}^{2n}1/k\\ge (n+1)/(2n)>1/2\\), also scheitert das Kriterium für \\(\\varepsilon=1/2\\) bei jedem \\(N\\) (wähle \\(n\\ge N\\), \\(m=n\\)).",
+        "feedback": "Richtig. Der Block von n bis 2n bleibt unabhängig von n größer als 1/2; damit gibt es zu ε = 1/2 kein passendes N."
+      },
+      {
+        "label": "Weil die Glieder \\(1/k\\) nicht gegen 0 gehen.",
+        "feedback": "Falsch: 1/k → 0. Die Nullfolgenbedingung ist erfüllt, reicht aber nicht aus."
+      },
+      {
+        "label": "Weil die Partialsummen monoton wachsen.",
+        "feedback": "Falsch: Monotonie allein widerspricht der Konvergenz nicht; eine beschränkte monotone Folge konvergiert. Entscheidend ist das Scheitern der Blockabschätzung."
+      }
+    ],
+    "correct": 0,
+    "hints": [
+      "Fasse die Glieder k = n bis 2n zusammen und zähle, wie viele davon mindestens 1/(2n) sind."
+    ],
+    "solution": [
+      "Für jedes \\(n\\ge1\\) gilt \\(\\sum_{k=n}^{2n}1/k\\ge(n+1)/(2n)>1/2\\). Mit \\(\\varepsilon=1/2\\) und \\(n\\ge N\\), \\(m=n\\) scheitert das Cauchy-Kriterium für jedes \\(N\\)."
+    ]
+  },
+  {
+    "id": "cauchy-transfer-alternating",
+    "voSection": "3.5",
+    "type": "proof",
+    "title": "Transfer: alternierende harmonische Reihe",
+    "source": "satz-2.16",
+    "sourceLabel": "Satz 2.16 (Cauchy-Kriterium für Reihen)",
+    "question": "Zeige mit dem Cauchy-Kriterium für Reihen (Satz 2.16), dass die alternierende harmonische Reihe \\(\\sum_{k=1}^{\\infty}\\frac{(-1)^{k-1}}{k}\\) konvergiert. Schätze dazu den Block \\(\\left|\\sum_{k=n}^{n+m}\\frac{(-1)^{k-1}}{k}\\right|\\) ab und wähle \\(N\\) in Abhängigkeit von \\(\\varepsilon\\).",
+    "hints": [
+      "Fasse die Glieder des Blocks paarweise zusammen: \\(\\frac{1}{k}-\\frac{1}{k+1}\\ge 0\\) und \\(-\\frac{1}{k}+\\frac{1}{k+1}\\le 0\\).",
+      "Der Block ist eine alternierende Summe mit betragsmäßig fallenden Gliedern; sein Betrag ist höchstens der Betrag des ersten Gliedes \\(1/n\\).",
+      "Wähle \\(N\\) so, dass \\(1/N<\\varepsilon\\) gilt — unabhängig von \\(m\\)."
+    ],
+    "solution": [
+      "Sei \\(\\varepsilon>0\\). Wähle \\(N\\in\\mathbb{N}\\) mit \\(1/N<\\varepsilon\\) (etwa \\(N>1/\\varepsilon\\)). Für \\(n\\ge N\\) und beliebiges \\(m\\in\\mathbb{N}_0\\) betrachten wir den Block \\(B=\\sum_{k=n}^{n+m}\\frac{(-1)^{k-1}}{k}\\).",
+      "Durch paarweises Zusammenfassen je zweier aufeinanderfolgender Glieder (je nach Parität von \\(n\\) und \\(m\\) mit oder ohne letztes Einzelglied) sieht man: \\(B\\) liegt zwischen zwei aufeinanderfolgenden Partialsummen der alternierenden Reihe. Da die Glieder \\(1/k\\) monoton gegen 0 fallen, gilt \\(|B|\\le \\frac{1}{n}\\).",
+      "Für \\(n\\ge N\\) folgt \\(\\left|\\sum_{k=n}^{n+m}\\frac{(-1)^{k-1}}{k}\\right|\\le\\frac{1}{n}\\le\\frac{1}{N}<\\varepsilon\\). Das gilt für alle \\(n\\ge N\\) und alle \\(m\\in\\mathbb{N}_0\\); nach Satz 2.16 konvergiert die Reihe."
+    ],
+    "checks": [
+      "Das Cauchy-Kriterium wird mit beliebigem ε > 0 und einem passenden N begonnen.",
+      "Der Block wird für alle n ≥ N und alle m ∈ ℕ₀ abgeschätzt, nicht nur für feste m.",
+      "Die Schranke 1/n nutzt die alternierende Struktur und die monotone Nullfolge 1/k.",
+      "N wird unabhängig von m gewählt (z. B. N > 1/ε)."
+    ]
+  }
+]

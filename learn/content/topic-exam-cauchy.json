@@ -1,0 +1,135 @@
+{
+  "id": "themenpruefung-3-5",
+  "title": "Themenprüfung § 3.5 · Cauchy-Kriterium und absolute Konvergenz",
+  "description": "Feste Themenprüfung zu Satz 2.16 und Satz 2.17. Quizfragen werden automatisch gewertet, die Beweisaufgabe stufst du anhand der Prüfpunkte selbst ein.",
+  "voSection": "3.5",
+  "part": "analysis-1a",
+  "gradeThresholds": [
+    0.875,
+    0.75,
+    0.625,
+    0.5
+  ],
+  "items": [
+    {
+      "id": "exam-cauchy-negation",
+      "type": "quiz",
+      "points": 2,
+      "title": "Negation des Cauchy-Kriteriums",
+      "question": "Welche Aussage negiert das Cauchy-Kriterium \\(\\forall\\varepsilon>0\\ \\exists N\\ \\forall n\\ge N\\ \\forall m\\in\\mathbb{N}_0:\\ |\\sum_{k=n}^{n+m}a_k|<\\varepsilon\\) korrekt?",
+      "options": [
+        {
+          "label": "\\(\\exists\\varepsilon>0\\ \\forall N\\ \\exists n\\ge N\\ \\exists m\\in\\mathbb{N}_0:\\ |\\sum_{k=n}^{n+m}a_k|\\ge\\varepsilon\\).",
+          "feedback": "Richtig: Alle Quantoren werden umgedreht und < wird zu ≥."
+        },
+        {
+          "label": "\\(\\forall\\varepsilon>0\\ \\exists N\\ \\forall n\\ge N\\ \\exists m\\in\\mathbb{N}_0:\\ |\\sum_{k=n}^{n+m}a_k|\\ge\\varepsilon\\).",
+          "feedback": "Falsch: ε und N sind nicht negiert."
+        },
+        {
+          "label": "\\(\\exists\\varepsilon>0\\ \\forall N\\ \\forall n\\ge N\\ \\forall m\\in\\mathbb{N}_0:\\ |\\sum_{k=n}^{n+m}a_k|\\ge\\varepsilon\\).",
+          "feedback": "Falsch: Aus ∀n und ∀m muss ∃n und ∃m werden."
+        }
+      ],
+      "correct": 0,
+      "solution": [
+        "Die Negation lautet \\(\\exists\\varepsilon>0\\ \\forall N\\ \\exists n\\ge N\\ \\exists m\\in\\mathbb{N}_0:\\ |\\sum_{k=n}^{n+m}a_k|\\ge\\varepsilon\\)."
+      ]
+    },
+    {
+      "id": "exam-cauchy-index",
+      "type": "quiz",
+      "points": 2,
+      "title": "Indexverschiebung",
+      "question": "Bei der Indexverschiebung \\(j=n+1\\), \\(m=\\ell-1\\) im Beweis von Satz 2.16 wird aus \\(n\\ge N\\) welche Bedingung an \\(j\\)?",
+      "options": [
+        {
+          "label": "\\(j\\ge N\\)",
+          "feedback": "Falsch: Die Schwelle verschiebt sich um eins."
+        },
+        {
+          "label": "\\(j\\ge N+1\\)",
+          "feedback": "Richtig: Aus n ≥ N folgt j = n+1 ≥ N+1."
+        },
+        {
+          "label": "\\(j\\ge N-1\\)",
+          "feedback": "Falsch: Das wäre die falsche Richtung der Verschiebung."
+        }
+      ],
+      "correct": 1,
+      "solution": [
+        "Mit \\(j=n+1\\) gilt \\(n=j-1\\ge N\\), also \\(j\\ge N+1\\)."
+      ]
+    },
+    {
+      "id": "exam-cauchy-harmonic",
+      "type": "quiz",
+      "points": 2,
+      "title": "Harmonische Reihe",
+      "question": "Warum erfüllt die harmonische Reihe \\(\\sum 1/k\\) das Cauchy-Kriterium nicht, obwohl \\(1/k\\to0\\)?",
+      "options": [
+        {
+          "label": "Für alle \\(n\\ge1\\) gilt \\(\\sum_{k=n}^{2n}1/k\\ge(n+1)/(2n)>1/2\\), sodass \\(\\varepsilon=1/2\\) für jedes \\(N\\) scheitert.",
+          "feedback": "Richtig: Der Block ab n bis 2n bleibt größer als 1/2."
+        },
+        {
+          "label": "Weil \\(1/k\\) keine Nullfolge ist.",
+          "feedback": "Falsch: 1/k → 0."
+        },
+        {
+          "label": "Weil die Partialsummen monoton steigen.",
+          "feedback": "Falsch: Monotonie allein ist kein Hindernis; die unbeschränkte Blockbildung ist es."
+        }
+      ],
+      "correct": 0,
+      "solution": [
+        "Wähle \\(\\varepsilon=1/2\\). Zu jedem \\(N\\) setze man \\(n=\\max(N,1)\\) und \\(m=n\\); dann ist der Block \\(\\sum_{k=n}^{2n}1/k\\ge(n+1)/(2n)>1/2\\)."
+      ]
+    },
+    {
+      "id": "exam-cauchy-absolute",
+      "type": "quiz",
+      "points": 2,
+      "title": "Satz 2.17",
+      "question": "Welche Abschätzung zeigt im Beweis von Satz 2.17, dass \\(\\sum|a_k|<\\infty\\) die Konvergenz von \\(\\sum a_k\\) erzwingt?",
+      "options": [
+        {
+          "label": "\\(|\\sum_{k=n}^{n+m}a_k|\\le\\sum_{k=n}^{n+m}|a_k|\\) zusammen mit Satz 2.16.",
+          "feedback": "Richtig: Die Dreiecksungleichung überträgt die Cauchy-Bedingung auf die Ausgangsreihe."
+        },
+        {
+          "label": "\\(a_k\\to0\\), weil die Glieder einer konvergenten Reihe gegen 0 gehen.",
+          "feedback": "Falsch: Das ist nur eine notwendige Bedingung."
+        },
+        {
+          "label": "Die Folge der Partialsummen von \\(\\sum a_k\\) ist beschränkt.",
+          "feedback": "Falsch: Beschränktheit allein reicht nicht ohne Monotonie."
+        }
+      ],
+      "correct": 0,
+      "solution": [
+        "Aus der Konvergenz von \\(\\sum|a_k|\\) liefert Satz 2.16 die Blockabschätzung \\(\\sum_{k=n}^{n+m}|a_k|<\\varepsilon\\). Die Dreiecksungleichung gibt \\(|\\sum_{k=n}^{n+m}a_k|\\le\\sum_{k=n}^{n+m}|a_k|<\\varepsilon\\), also Konvergenz von \\(\\sum a_k\\) nach Satz 2.16."
+      ]
+    },
+    {
+      "id": "exam-cauchy-proof",
+      "type": "proof",
+      "points": 4,
+      "title": "Beweisaufgabe: Satz 2.16 und Satz 2.17",
+      "question": "Formuliere das Cauchy-Kriterium für Reihen (Satz 2.16) mit allen Quantoren. Beweise damit Satz 2.17: Jede absolut konvergente Reihe konvergiert. Notiere zuerst die Voraussetzung von Satz 2.17 und dann den Beweis als lineare Argumentation.",
+      "hints": [
+        "Beginne mit \\(\\sum|a_k|\\) konvergent. Wende Satz 2.16 auf die Betragsreihe an und setze danach die Dreiecksungleichung ein."
+      ],
+      "solution": [
+        "Satz 2.16: \\(\\sum_{k=0}^\\infty a_k\\) konvergiert genau dann, wenn \\(\\forall\\varepsilon>0\\ \\exists N\\ \\forall n\\ge N\\ \\forall m\\in\\mathbb{N}_0:\\ |\\sum_{k=n}^{n+m}a_k|<\\varepsilon\\).",
+        "Satz 2.17: Sei \\(\\sum|a_k|\\) konvergent. Zu jedem \\(\\varepsilon>0\\) gibt es nach Satz 2.16 ein \\(N\\) mit \\(\\sum_{k=n}^{n+m}|a_k|<\\varepsilon\\) für alle \\(n\\ge N\\) und alle \\(m\\in\\mathbb{N}_0\\). Dann liefert die Dreiecksungleichung \\(|\\sum_{k=n}^{n+m}a_k|\\le\\sum_{k=n}^{n+m}|a_k|<\\varepsilon\\) für dieselben \\(n,m\\). Nach Satz 2.16 konvergiert \\(\\sum a_k\\)."
+      ],
+      "checks": [
+        "Voraussetzung: ∑|a_k| ist konvergent.",
+        "Satz 2.16 wird auf die Betragsreihe angewendet und liefert ein N für alle Blöcke.",
+        "Die Dreiecksungleichung überträgt die Blockabschätzung auf ∑a_k.",
+        "Der Schluss mit Satz 2.16 nennt die Konvergenz von ∑a_k."
+      ]
+    }
+  ]
+}
