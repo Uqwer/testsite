@@ -675,3 +675,14 @@ body:has(.question-picker[open]) { overflow: hidden; }
 .probe-last { margin: 0 0 .5rem; }
 .exam-groups li > .button + .button { margin-top: .5rem; }
 .study-panel > .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1rem; }
+
+/* Serie, Klang und Pilot-Statistik sowie Lektionslinks */
+.engagement-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin-top: .75rem; }
+.streak-chip { display: inline-flex; flex-wrap: wrap; gap: .35rem .5rem; align-items: center; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: .9rem; }
+.streak-sep { color: var(--mute); }
+.pilot-stats { font-size: .9rem; color: var(--mute); }
+.pilot-stats summary { cursor: pointer; }
+.stats-grid { display: grid; grid-template-columns: auto auto; gap: .2rem .9rem; margin: .5rem 0 0; }
+.stats-grid dt { color: var(--mute); }
+.stats-grid dd { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+.lesson-links { display: flex; flex-wrap: wrap; gap: .55rem; margin: .85rem 0 .35rem; }

@@ -1,0 +1,171 @@
+{
+  "id": "analysis-1a-cauchy-kriterium",
+  "voSection": "3.5",
+  "part": "analysis-1a",
+  "title": "Cauchy-Kriterium und absolute Konvergenz",
+  "subtitle": "Analysis 1a · § 3.5 · Mitschrift Grabner · WiSe 2026",
+  "sourceAnchor": "cauchy-kriterium-und-absolute-konvergenz",
+  "sourcePath": "/analysis-1/",
+  "blocks": [
+    {
+      "type": "p",
+      "id": "einleitung",
+      "text": "In § 3.5 geht es um eine Konvergenzbedingung für Reihen, die ohne Kenntnis des Grenzwerts auskommt: das <strong>Cauchy-Kriterium für Reihen</strong> (Satz 2.16). Dazu betrachtet man nicht einzelne Glieder, sondern ganze <em>Blöcke</em> \\(\\sum_{k=n}^{n+m}a_k\\). Anschließend zeigt Satz 2.17, dass absolute Konvergenz die gewöhnliche Konvergenz nach sich zieht. Grundlage ist die Partialsummenfolge \\(s_n=\\sum_{k=0}^n a_k\\) und das Cauchy-Kriterium für Folgen."
+    },
+    {
+      "type": "formula",
+      "tex": "s_n=\\sum_{k=0}^n a_k,\\qquad \\sum_{k=0}^{\\infty}a_k\\text{ konvergiert }\\iff (s_n)\\text{ konvergiert.}"
+    },
+    {
+      "type": "theorem",
+      "id": "satz-2-16",
+      "number": "Satz 2.16",
+      "title": "Cauchy-Kriterium für Reihen",
+      "body": [
+        "Die Reihe \\(\\sum_{k=0}^{\\infty}a_k\\) konvergiert genau dann, wenn",
+        "\\[\\forall\\varepsilon>0\\ \\exists N\\ \\forall n\\ge N\\ \\forall m\\in\\mathbb{N}_0:\\quad \\left|\\sum_{k=n}^{n+m}a_k\\right|<\\varepsilon.\\]",
+        "Die Reihenfolge der Quantoren ist wesentlich: \\(\\varepsilon\\) wird zuerst vorgegeben, \\(N\\) darf von \\(\\varepsilon\\) abhängen, und der Block gilt danach für alle \\(n\\ge N\\) und alle \\(m\\in\\mathbb{N}_0\\) zugleich."
+      ],
+      "source": {
+        "anchor": "satz-2.16",
+        "label": "Satz 2.16 in der Mitschrift"
+      }
+    },
+    {
+      "type": "model",
+      "id": "cauchy-series-explorer",
+      "title": "Interaktives Modell: Blöcke gegen ε",
+      "caption": "Wähle eine Reihe, ein ε und die Blockgrenzen n und m. Der Balken zeigt |∑_{k=n}^{n+m} a_k| im Vergleich zur Schranke ε."
+    },
+    {
+      "type": "intuition",
+      "title": "Was die Grafik zeigt — und was nicht",
+      "body": [
+        "Das Modell macht die <strong>Quantorenstruktur</strong> sichtbar: Für ein festes \\(\\varepsilon>0\\) sucht man eine Schwelle \\(N\\), ab der <em>jeder</em> endliche Block \\(\\sum_{k=n}^{n+m}a_k\\) mit \\(n\\ge N\\) betragsmäßig kleiner als \\(\\varepsilon\\) bleibt. Bei den positiven, monoton fallenden Beispielreihen genügt es, den unendlichen Rest ab \\(n\\) zu betrachten: Er ist eine obere Schranke für alle Blöcke ab \\(n\\).",
+        "Bei der <strong>harmonischen Reihe</strong> \\(\\sum 1/k\\) findet das Modell zu jedem \\(N\\) einen verletzenden Block: Für \\(m=n\\) gilt \\(\\sum_{k=n}^{2n}1/k\\ge (n+1)/(2n)>1/2\\). Für jedes \\(\\varepsilon\\le 1/2\\) ist das Cauchy-Kriterium damit verletzt — obwohl die Glieder \\(1/k\\) gegen \\(0\\) gehen.",
+        "<strong>Grenze des Modells:</strong> Endlich viele geprüfte Blöcke beweisen die Ungleichung für <em>alle</em> \\(m\\in\\mathbb{N}_0\\) nicht. Die Grafik ist eine Veranschaulichung, kein Beweis; der Beweis von Satz 2.16 steht im Text über den Beweisschritten."
+      ]
+    },
+    {
+      "type": "proof",
+      "id": "beweis-satz-2-16",
+      "title": "Beweis von Satz 2.16",
+      "intro": "Der Beweis übersetzt das Cauchy-Kriterium für Partialsummen in die Blockform.",
+      "caption": "Schrittweise durch den Beweis — Veranschaulichung des Beweisgangs, kein Ersatz für den Beweis.",
+      "steps": [
+        {
+          "id": "proof-2-16-step-1",
+          "uses": "Definition der Partialsummen",
+          "text": "Sei \\(s_n=\\sum_{k=0}^n a_k\\). Die Reihe konvergiert genau dann, wenn die Folge \\((s_n)\\) konvergiert."
+        },
+        {
+          "id": "proof-2-16-step-2",
+          "uses": "Satz über Cauchy-Folgen",
+          "text": "Nach dem Satz über Cauchy-Folgen ist \\((s_n)\\) genau dann konvergent, wenn \\[\\forall\\varepsilon>0\\ \\exists N\\ \\forall n\\ge N\\ \\forall\\ell\\in\\mathbb{N}_0:\\quad |s_{n+\\ell}-s_n|<\\varepsilon.\\]"
+        },
+        {
+          "id": "proof-2-16-step-3",
+          "uses": "Teleskopsumme der Partialsummen",
+          "text": "Für \\(\\ell\\ge 1\\) ist \\(s_{n+\\ell}-s_n=\\sum_{k=0}^{n+\\ell}a_k-\\sum_{k=0}^n a_k=\\sum_{k=n+1}^{n+\\ell}a_k\\). Die ersten \\(n\\) Glieder heben sich weg."
+        },
+        {
+          "id": "proof-2-16-step-4",
+          "uses": "Indexverschiebung j = n+1, m = ℓ−1",
+          "text": "Schreibt man \\(j=n+1\\) und \\(m=\\ell-1\\), so wird daraus \\(\\sum_{k=j}^{j+m}a_k\\). Aus \\(n\\ge N\\) wird \\(j\\ge N+1\\). Damit hat der Block genau die Form aus Satz 2.16."
+        },
+        {
+          "id": "proof-2-16-step-5",
+          "uses": "Rückrichtung mit ℓ = m+1",
+          "text": "Umgekehrt setze man \\(\\ell=m+1\\). Für \\(\\ell=0\\) ist die Partialsummendifferenz \\(s_n-s_n=0\\) und die Ungleichung automatisch erfüllt. Also sind beide Bedingungen äquivalent."
+        }
+      ],
+      "source": {
+        "anchor": "satz-2.16",
+        "label": "Beweis zu Satz 2.16 in der Mitschrift"
+      }
+    },
+    {
+      "type": "remark",
+      "title": "Notwendige Bedingung und die harmonische Reihe",
+      "body": [
+        "Für \\(m=0\\) liefert das Cauchy-Kriterium \\(|a_n|<\\varepsilon\\) für alle \\(n\\ge N\\), also \\(a_n\\to 0\\). Das ist eine <strong>notwendige</strong>, aber keine hinreichende Bedingung.",
+        "Die harmonische Reihe zeigt das: Für \\(n\\ge 1\\) gilt \\[\\sum_{k=n}^{2n}\\frac{1}{k}\\ge \\frac{n+1}{2n}>\\frac{1}{2}.\\] Mit \\(\\varepsilon=\\frac{1}{2}\\) scheitert das Cauchy-Kriterium für jedes \\(N\\), denn man wähle \\(n\\ge N\\) und \\(m=n\\)."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "itemId": "cauchy-quantoren-card"
+    },
+    {
+      "type": "checkpoint",
+      "itemId": "cauchy-negative-quiz"
+    },
+    {
+      "type": "checkpoint",
+      "itemId": "cauchy-indexshift-quiz"
+    },
+    {
+      "type": "theorem",
+      "id": "satz-2-17",
+      "number": "Satz 2.17",
+      "title": "Absolute Konvergenz",
+      "body": [
+        "Eine Reihe \\(\\sum a_k\\) heißt <strong>absolut konvergent</strong>, wenn \\(\\sum |a_k|\\) konvergiert.",
+        "<strong>Satz 2.17.</strong> Jede absolut konvergente Reihe konvergiert."
+      ],
+      "source": {
+        "anchor": "satz-2.17",
+        "label": "Satz 2.17 in der Mitschrift"
+      }
+    },
+    {
+      "type": "proof",
+      "id": "beweis-satz-2-17",
+      "title": "Beweis von Satz 2.17",
+      "intro": "Der Beweis vergleicht die Blöcke der Reihe mit den Blöcken der Absolutbeträge.",
+      "caption": "Schrittweise durch den Beweis — Veranschaulichung des Beweisgangs, kein Ersatz für den Beweis.",
+      "steps": [
+        {
+          "id": "proof-2-17-step-1",
+          "uses": "Satz 2.16, angewendet auf ∑|a_k|",
+          "text": "Sei \\(\\sum|a_k|\\) konvergent. Zu jedem \\(\\varepsilon>0\\) gibt es nach Satz 2.16 ein \\(N\\) mit \\[\\forall n\\ge N\\ \\forall m\\in\\mathbb{N}_0:\\quad \\sum_{k=n}^{n+m}|a_k|<\\varepsilon.\\]"
+        },
+        {
+          "id": "proof-2-17-step-2",
+          "uses": "Dreiecksungleichung",
+          "text": "Für dieselben \\(n\\) und \\(m\\) liefert die Dreiecksungleichung \\[\\left|\\sum_{k=n}^{n+m}a_k\\right|\\le\\sum_{k=n}^{n+m}|a_k|<\\varepsilon.\\]"
+        },
+        {
+          "id": "proof-2-17-step-3",
+          "uses": "Satz 2.16, Rückrichtung der Anwendung",
+          "text": "Damit erfüllt \\(\\sum a_k\\) das Cauchy-Kriterium aus Satz 2.16 und ist folglich konvergent."
+        }
+      ],
+      "source": {
+        "anchor": "satz-2.17",
+        "label": "Beweis zu Satz 2.17 in der Mitschrift"
+      }
+    },
+    {
+      "type": "checkpoint",
+      "itemId": "absolute-konvergenz-card"
+    },
+    {
+      "type": "checkpoint",
+      "itemId": "cauchy-absolut-quiz"
+    },
+    {
+      "type": "checkpoint",
+      "itemId": "cauchy-harmonisch-quiz"
+    },
+    {
+      "type": "checkpoint",
+      "itemId": "cauchy-transfer-alternating"
+    },
+    {
+      "type": "p",
+      "id": "weiter",
+      "text": "Weiter geht es mit der <a href=\"./pruefung/\">Themenprüfung § 3.5</a> oder zurück zur <a href=\"../../#lernen/3.5\">Fragenübersicht § 3.5</a> im Lernbereich."
+    }
+  ]
+}
